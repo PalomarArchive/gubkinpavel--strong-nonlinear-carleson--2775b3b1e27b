@@ -1,0 +1,2127 @@
+% !TeX program = xelatex
+% Compiles with xelatex (as the original), lualatex or pdflatex. Run the engine three times.
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,calc}
+\definecolor{linkblue}{rgb}{0.10,0.10,0.55}
+\definecolor{citegreen}{rgb}{0.05,0.42,0.12}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=linkblue,pagebackref=true]{hyperref}
+
+% back references in the bibliography
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1\relax\or (Cited on page~#2.)\else (Cited on pages~#2.)\fi}
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{ and~}
+\renewcommand*{\backreflastsep}{, and~}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\setcounter{tocdepth}{1}
+\setlist[itemize]{leftmargin=2em}
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.97}
+\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% notation
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sU}{\mathsf{U}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\sP}{\mathsf{P}}
+\newcommand{\sM}{\mathsf{M}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\sR}{\mathsf{R}}
+\newcommand{\sB}{\mathsf{B}}
+\newcommand{\sA}{\mathsf{A}}
+\newcommand{\sZ}{\mathsf{Z}}
+\newcommand{\sO}{\mathsf{O}}
+\newcommand{\sm}{\mathsf{m}}
+\newcommand{\sff}{\mathsf{f}}
+\newcommand{\st}{\mathsf{t}}
+\newcommand{\sg}{\mathsf{g}}
+\newcommand{\sh}{\mathsf{h}}
+\newcommand{\sk}{\mathsf{k}}
+\newcommand{\sr}{\mathsf{r}}
+\newcommand{\ssb}{\mathsf{b}}
+\newcommand{\sx}{\mathsf{x}}
+\newcommand{\sy}{\mathsf{y}}
+\newcommand{\Bd}{\mathsf{Bd}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fv}{\mathfrak{v}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\SU}{\mathrm{SU}(1,1)}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{arctanh}}
+\newcommand{\tr}{\mathsf{t}}
+
+\begin{document}
+
+\title[The theory of NLFT, Part III: maximal bounds and a.e.\ convergence]{The theory of NLFT: Part III,\\ maximal bounds and a.e.\ convergence}
+
+\date{December 14, 2026}
+\subjclass[2020]{Primary 42A20, 42C05; Secondary 30J10, 31A05, 34L25}
+\keywords{Nonlinear Fourier transform, Carleson's theorem, maximal functions, Schur algorithm, orthogonal polynomials on the unit circle, Szeg\H{o} class, hyperbolic geometry, subharmonic functions}
+
+\begin{abstract}
+For an ordered product of $\SU$ matrices with complex Schur parameters $\alpha_0,\dots,\alpha_{N-1}$, let $a_n$ denote the upper left entry of the first $n$ factors. We prove the maximal estimate
+\[
+\int_{\T}\max_{0\le n\le N}\log|a_n|^2\,dm\le C\sum_{j<N}-\log(1-|\alpha_j|^2).
+\]
+The constant is absolute. The sum on the right equals the integral of the terminal height $\log|a_N|^2$. At each cut of the product we decompose the harmonic extension of this height into two Bessonov--Denisov entropy functions, one for each side of the cut, and a nonnegative remainder. As the cut moves, one entropy increases and the other decreases. The remainder is the squared norm of a vector with harmonic coordinates, and this allows us to restrict the boundary data to a range of amplitudes. At large heights a positive harmonic function gives exponential decay after a suitable selection of degrees.
+
+Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable parameters and a fixed left endpoint we obtain almost everywhere convergence of the Schur approximants $b_n/\ol{a_n}$ and decay of the Schur iterates. For every probability measure in the Szeg\H{o} class with density $w$ of its absolutely continuous part, the orthonormal polynomials satisfy $|\varphi_n|^2\to 1/w$ almost everywhere. Reversing a construction of Denisov gives everywhere divergence of the projective ratios for symmetric truncations of two-sided data. We also derive higher moment bounds and the continuous half-line maximal inequality.
+\end{abstract}
+
+\maketitle
+\markboth{THE THEORY OF NLFT, PART III: MAXIMAL BOUNDS AND A.E. CONVERGENCE}{THE THEORY OF NLFT, PART III: MAXIMAL BOUNDS AND A.E. CONVERGENCE}
+
+\vspace*{25.81pt}
+\tableofcontents
+\vspace*{-14pt}
+\newpage
+
+\section{Introduction}\label{s1}
+
+\subsection{From Fourier series to products of matrices}\label{ss1.1}
+Let $\D=\{z\in\CC:|z|<1\}$ be the unit disk, $\T=\partial\D$ the unit circle, and $m$ normalized arc length on $\T$, so that $m(\T)=1$. One of the central theorems of harmonic analysis, due to Carleson \cite{Car66} (see also Hunt \cite{Hun68}), asserts that the Fourier series of a square-integrable function converges almost everywhere. In particular, if $(c_j)_{j\ge0}$ is a square-summable sequence of complex numbers, then the partial sums
+\begin{equation}\label{e1.1}
+S_n(\zeta)=\sum_{j=0}^{n-1}c_j\zeta^j
+\end{equation}
+converge for $m$-almost every $\zeta\in\T$. The maximal inequality bounds $\|\sup_n|S_n|\|_{L^2(m)}$ by a constant times $\|(c_j)\|_{\ell^2}$. It allows one to choose the cut-off $n$ separately at each point of the circle.
+
+This paper is about what remains of Carleson's theorem when sums are replaced by products of matrices. All logarithms are natural. Fix $N\ge1$ and $\alpha_0,\dots,\alpha_{N-1}\in\D$, and set
+\[
+\rho_j=(1-|\alpha_j|^2)^{1/2},\qquad E_{[a,b)}=\sum_{j=a}^{b-1}-\log(1-|\alpha_j|^2),\qquad E=E_{[0,N)}.
+\]
+We call $E_{[a,b)}$ the \emph{entropy} of the block $[a,b)$. Since $t\le-\log(1-t)$, we have $\sum|\alpha_j|^2\le E$, and $E\le2\sum|\alpha_j|^2$ when all $|\alpha_j|^2\le1/2$. Thus for small parameters the entropy is comparable to the squared $\ell^2$ norm. The \emph{discrete} $\SU$ \emph{nonlinear Fourier transform} of the sequence is the family of ordered products
+\begin{equation}\label{e1.2}
+G_n(\zeta)=\prod_{j=0}^{n-1}\rho_j^{-1}\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix}=\begin{pmatrix}a_n&b_n\\ \ol{b_n}&\ol{a_n}\end{pmatrix},\qquad\zeta\in\T,\quad0\le n\le N.
+\end{equation}
+Factors are ordered by increasing $j$ from left to right, and empty products are identities. Each factor has the displayed conjugation symmetry and determinant one. Such matrices form the group $\SU$, so $G_n$ has the displayed form and
+\[
+|a_n|^2-|b_n|^2=1.
+\]
+
+\emph{Linearization.} In \eqref{e1.2} put $\alpha_j=\delta c_j$, where $N$ and the $c_j$ are fixed and $\delta$ is real. The off-diagonal entries are odd in $\delta$ and the diagonal entries are even. Expanding at $\delta=0$ gives, uniformly in $\zeta$ and $0\le n\le N$,
+\begin{equation}\label{e1.3}
+b_n=\delta S_n+O_{N,c}(\delta^3),\qquad H_n:=\log|a_n|^2=\log(1+|b_n|^2)=\delta^2|S_n|^2+O_{N,c}(\delta^4).
+\end{equation}
+Thus $H_n$ is a nonnegative nonlinear counterpart of $|S_n|^2$. Section~\ref{s12} relates these matrices to the Szeg\H{o} recurrence with Verblunsky coefficients $\alpha_j$ \cite{Sim05}.
+
+\emph{The nonlinear Plancherel identity.} Parseval's identity $\int|S_n|^2\,dm=\sum_{j<n}|c_j|^2$ has an exact nonlinear counterpart,
+\begin{equation}\label{e1.4}
+\int_{\T}H_n\,dm=E_{[0,n)},
+\end{equation}
+proved in Section~\ref{s3}; the reason is that $H_n$ is the boundary value of a harmonic function whose value at the origin is $E_{[0,n)}$. So each single $H_n$ is controlled in $L^1(m)$ by the entropy.
+
+\begin{example}[One and two factors]\label{t1.1}
+For $N=1$ we have $a_1=\rho_0^{-1}$, so $H_1=E$ at every point of the circle. For $N=2$, multiplying two factors gives $a_2=\rho_0^{-1}\rho_1^{-1}(1+\alpha_0\ol{\alpha_1}\zeta^{-1})$, hence
+\[
+H_2(\zeta)=E+\log\bigl|1+\alpha_0\ol{\alpha_1}\bar\zeta\bigr|^2.
+\]
+The second term has mean zero on $\T$, in agreement with \eqref{e1.4}. If both coefficients are nonzero, the height is largest when $\alpha_0\ol{\alpha_1}\bar\zeta$ is positive real and smallest at the antipodal point. With many factors the location of a maximum can vary with the degree.
+\end{example}
+
+\subsection{The question and the main theorem}\label{ss1.2}
+The identity \eqref{e1.4} controls each degree $n$ separately. The question is whether one may choose the degree \emph{separately at each point of the circle}:
+\begin{quote}
+\emph{Is the maximal function $H^*(\zeta)=\max_{0\le n\le N}\log|a_n(\zeta)|^2$ controlled by the entropy $E$, uniformly in $N$?}
+\end{quote}
+For Fourier sums the answer is the Carleson--Hunt theorem. For the continuous scattering transform, Muscalu, Tao and Thiele formulated both a strong and a weak estimate \cite[Conjectures 1.2 and 1.3]{MTT03a}. We first prove the discrete strong estimate.
+
+\begin{theorem}[Maximal inequality]\label{t1.2}
+There is an absolute constant $C$ such that for every $N\ge1$ and every $\alpha_0,\dots,\alpha_{N-1}\in\D$,
+\begin{equation}\label{e1.5}
+\int_{\T}\max_{0\le n\le N}\log|a_n(\zeta)|^2\,dm(\zeta)\ \le\ C\,E.
+\end{equation}
+The same holds, with the same constant, for an infinite sequence $(\alpha_j)_{j\ge0}$ in $\D$ of finite entropy, with the maximum replaced by the supremum over all $n\ge0$.
+
+More generally, for finite products and every $1\le p<\infty$ we have
+\begin{equation}\label{e1.6}
+\int_{\T}(H^*)^p\,dm\le C_pE_p,\qquad H^*=\max_{0\le n\le N}H_n,\qquad E_p=\int_{\T}H_N^p\,dm.
+\end{equation}
+Here $C_p$ depends only on $p$, and $E_1=E$.
+\end{theorem}
+
+For example, with $p=2$ the mean square of the largest height seen along the product is controlled by the mean square of the terminal height. For $p>1$ the right side involves the full distribution of $H_N$. At $p=1$ the identity \eqref{e1.4} identifies $E_p$ with the additive entropy of the coefficients. Three features of the endpoint estimate \eqref{e1.5} should be kept in mind.
+\begin{itemize}
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} Since $\int_{\T}\log|a_N|^2\,dm=E$ by \eqref{e1.4}, the left side of \eqref{e1.5} is at least $E$. So the maximal function over all degrees has the same size in $L^1(m)$ as the single terminal function $H_N$.
+\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_j|$, and the constant does not depend on $N$. Already for $N=1$, $H_1=E$ everywhere, so replacing $E$ by $\sum|\alpha_j|^2$ would fail as $|\alpha_0|\to1$ (Example~\ref{t1.1}).
+\item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|^2$, equivalently $-\log(1-|b_n/\ol{a_n}|^2)$. The phase can diverge everywhere, as discussed in Section~\ref{ss1.4}.
+\end{itemize}
+By Chebyshev's inequality, \eqref{e1.5} contains the weak-type estimate.
+
+\begin{corollary}[Weak maximal inequality]\label{t1.3}
+With the constant $C$ of Theorem~\ref{t1.2}, for every $T>0$,
+\begin{equation}\label{e1.7}
+m\left\{\zeta\in\T:\max_{0\le n\le N}\log|a_n(\zeta)|^2>T\right\}\le\frac{CE}{T},
+\end{equation}
+and equivalently, for every $0<r<1$,
+\begin{equation}\label{e1.8}
+m\left\{\max_{0\le n\le N}\left|\frac{b_n}{\ol{a_n}}\right|>r\right\}\le\frac{CE}{-\log(1-r^2)}.
+\end{equation}
+\end{corollary}
+
+The equivalence of \eqref{e1.7} and \eqref{e1.8} follows from $|a_n|^2-|b_n|^2=1$, which gives $H_n=-\log(1-|b_n/\ol{a_n}|^2)$. In terms of the amplitude $(\log|a_n|)^{1/2}$, \eqref{e1.7} says that the maximal amplitude lies in weak $L^2$ with quasi-norm at most $(CE/2)^{1/2}$. This is the discrete analogue of \cite[Conjecture 1.3]{MTT03a}. For $E>0$, the integral of $CE/T$ diverges logarithmically at both $0$ and $\infty$. The proof of Theorem~\ref{t1.2} obtains separate gains at small and large thresholds (Section~\ref{ss1.5}).
+
+\subsection{Three consequences}\label{ss1.3}
+\emph{Carleson's theorem.} By \eqref{e1.3}, replacing $\alpha_j$ by $\delta c_j$ and letting $\delta\to0$ turns Theorem~\ref{t1.2} into a statement about Fourier sums.
+
+\begin{corollary}[Carleson--Hunt maximal inequality in $L^2$]\label{t1.4}
+With the constant $C$ of Theorem~\ref{t1.2}, for every $N\ge1$ and every $c_0,\dots,c_{N-1}\in\CC$,
+\[
+\int_{\T}\max_{1\le n\le N}\Bigl|\sum_{j=0}^{n-1}c_j\zeta^j\Bigr|^2dm(\zeta)\le C\sum_{j=0}^{N-1}|c_j|^2.
+\]
+\end{corollary}
+
+The scaling argument is given at the end of Section~\ref{s11}. The corollary concerns one-sided sums, and Carleson's theorem follows from it in the usual way. For $f\in L^2(\T)$ apply the corollary to the part of $f$ with nonnegative frequencies and to the complex conjugate of the part with negative frequencies. By the triangle inequality and Parseval's identity, and letting $N\to\infty$, the maximal function of the symmetric partial sums of $f$ is bounded in $L^2$ by a constant times $\|f\|_2$. For trigonometric polynomials the partial sums are eventually constant. Applying the maximal inequality to the difference of $f$ and an approximating polynomial shows that the oscillation of the partial sums of $f$ vanishes almost everywhere.
+
+\emph{Schur functions.} For $a\in\D$ define the disk automorphism $\phi_a(v)=(v+a)/(1+\bar av)$. Given an infinite sequence $(\alpha_j)_{j\ge0}$ in $\D$, there is a unique analytic $f:\D\to\ol{\D}$ (its \emph{Schur function}) and analytic $f^{(j)}:\D\to\ol{\D}$ (its \emph{Schur iterates}) with
+\begin{equation}\label{e1.9}
+f^{(j)}(z)=\phi_{\alpha_j}\bigl(zf^{(j+1)}(z)\bigr),\qquad f^{(j)}(0)=\alpha_j,\qquad f=f^{(0)};
+\end{equation}
+this is the Schur algorithm \cite{Sch17}, see \cite[Section 1.3]{Sim05}. Write $f_{[a,b)}$ for the finite recursion started at $a$ and terminated with the zero function at $b$, that is $f_{[b,b)}=0$ and $f_{[j,b)}=\phi_{\alpha_j}(zf_{[j+1,b)})$ for $a\le j<b$. In particular $f_n=f_{[0,n)}$ is the $n$th \emph{finite Schur approximant}. We distinguish these finite approximants $f_n$ from the infinite iterates $f^{(n)}$, and use the same symbols for almost everywhere radial boundary values. It will be shown in \eqref{e12.2} that $f_n=b_n/\ol{a_n}$ on $\T$: the ratio in \eqref{e1.8} is the $n$th Schur approximant.
+
+\begin{theorem}[Pointwise consequences]\label{t1.5}
+Suppose $\alpha_j\in\D$ for all $j$ and $\sum_{j\ge0}|\alpha_j|^2<\infty$. Then for $m$-almost every $\zeta\in\T$,
+\begin{equation}\label{e1.10}
+\begin{aligned}
+f_n(\zeta)=b_n(\zeta)/\ol{a_n(\zeta)}&\longrightarrow f(\zeta)\in\D, &\qquad f^{(n)}(\zeta)&\longrightarrow0,\\
+|a_n(\zeta)|&\longrightarrow(1-|f(\zeta)|^2)^{-1/2}, &\qquad |b_n(\zeta)|&\longrightarrow\frac{|f(\zeta)|}{\sqrt{1-|f(\zeta)|^2}}.
+\end{aligned}
+\end{equation}
+If $d\mu=w\,dm+d\mu_{\mathrm s}$ is a probability measure on $\T$ with $\mu_{\mathrm s}\perp m$ and $\int\log w\,dm>-\infty$, then its orthonormal polynomials $\varphi_n$ with positive leading coefficients satisfy
+\begin{equation}\label{e1.11}
+|\varphi_n(\zeta)|^2\longrightarrow w(\zeta)^{-1}\qquad\text{for $m$-almost every $\zeta$.}
+\end{equation}
+In particular $\sup_n|\varphi_n(\zeta)|<\infty$ for $m$-almost every $\zeta$.
+\end{theorem}
+
+The condition $\int\log w\,dm>-\infty$ defines the \emph{Szeg\H{o} class}. For probability measures of infinite support, the theorems of Verblunsky and Szeg\H{o} make this condition equivalent to square summability of the Verblunsky coefficients. Theorem~\ref{t1.5} concerns $b_n/\ol{a_n}$ and moduli. It asserts no convergence of the individual phases of $a_n$, $b_n$ or $\varphi_n^*$. Its proof needs only Corollary~\ref{t1.3}.
+
+\subsection{Phase and the choice of endpoint}\label{ss1.4}
+Denisov \cite[Theorem 1.1 and the remark after it]{Den26b} constructed square-summable data supported on the nonnegative integers for which both $a_n$ and $b_n$ diverge at every point of $\T$. He also constructed a continuous positive weight, uniformly close to $1$, for which $\varphi_n^*$ diverges everywhere \cite[Theorems 1.2 and 3.1]{Den26b}. See \cite{Den26a} for the continuous setting and \cite{Den25} for related quantitative questions. Our convention in \eqref{e1.2} gives $G_n=\widetilde X_{n-1}^{\mathrm t}$ in \cite[(1.3)]{Den26b} for $F_j=\alpha_j$ on $0\le j<n$ and zero elsewhere. Transposition reverses the order and puts $F_j\zeta^j$ in the upper right entry before normalization.
+
+\emph{How a phase can diverge.} In the construction of \cite[Section 2]{Den26b}, a daisy consists of pieces with reflection data concentrated on successive arcs. For two consecutive blocks the upper left entry of their product is $a^{(1)}a^{(2)}+b^{(1)}\ol{b^{(2)}}$. Controlling the cross term makes these entries approximately multiplicative at the ends of the pieces. For $\nu$ pieces of amplitude $\delta$, with sufficiently small approximation errors, the heights there can stay of order $O(\delta^2)$ while the accumulated phase reaches order $\delta^2\log\nu$. Here phase means a continuous lift, obtained for $\ol{a_n}$ from the analytic logarithm of the zero-free polynomial $D_{[0,n)}$ that is real at the origin (Section~\ref{s3}). The imaginary part of that logarithm is the harmonic conjugate of $\frac12h_n$. Contributions from different arcs can add in this conjugate even where the height is small.
+
+\emph{What the example rules out, and what it does not.} Theorem~\ref{t1.5} cannot in general be strengthened to convergence of $a_n$, $b_n$ or $\varphi_n^*$. Accordingly, the proof of \eqref{e1.5} contains no maximal estimate for the lifted phase of $a_n$. This does not mean that phases are absent from the proof: relative phases matter. Indeed, by \eqref{e3.3} the forward response satisfies on $\T$
+\[
+u_n(\zeta)=\zeta^n\,\frac{\ol{b_n}}{\ol{a_n}}=\zeta^n\,\ol{f_n}\,\frac{a_n}{\ol{a_n}},
+\]
+so it carries twice the phase of $a_n$ relative to that of the Schur approximant. What the argument keeps is the complex interaction $1+u_js_j$ of the two responses at a cut, including the cancellation in its modulus (Lemma~\ref{t4.1}). The proof never sums absolute values of phase changes. In Section~\ref{s6} we count separated cuts using a compensated sum over intervals of cuts. The total expected cost of the selections is bounded by $E$ or, after restriction, by the part of $E$ carried by the chosen amplitude band.
+
+\emph{Why our statements avoid the phase.} The quotient $b_n/\ol{a_n}$ cancels a common phase in the second column of $G_n$. Similarly, $\varphi_n^*=D_{[0,n)}(1-\zeta f_n)$ on $\T$ by \eqref{e12.6}, so only $|D_{[0,n)}|$ enters the modulus of the polynomial. This is why Theorems~\ref{t1.2} and~\ref{t1.5} are compatible with the examples above.
+
+\emph{The left endpoint.} Theorem~\ref{t1.5} concerns products with a fixed left endpoint. Question $\mathrm{Q2}_{\Z}$ in \cite[Section 1.1]{Den26b} asks about the projective ratio when the two endpoints move symmetrically. For such truncations the cancellation of the phase is lost: we show in Section~\ref{ss12.3} that reflecting the example just described gives everywhere divergence, and hence a negative answer.
+
+\subsection{How the proof works}\label{ss1.5}
+The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Here is a guided tour. It is written so that it can be read before, and again after, the proofs.
+
+\emph{The layer-cake formula and two regimes.} We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_n\log|a_n|^2$ we have
+\[
+\int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
+\]
+For $E>0$, the weak upper bound $CE/T$ fails to be integrable at both ends of this integral. We treat the two ranges separately.
+\begin{itemize}
+\item for \emph{small heights}, $T\le1$, we prove $\sum_{n\ge0}4^{-n}\,m\{H^*>4^{-n}\}\lesssim E$ (Proposition~\ref{t9.1}). The gain comes from restricting the entropy to a band of values of the terminal height $g$. The band varies with $T$, and we estimate its overlap over the thresholds.
+\item for \emph{large heights} the estimate is
+\[
+m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+Ce^{-\sigma}E/\sigma
+\]
+for $\sigma\ge\sigma_*$ (Proposition~\ref{t11.1}). The gain is exponential, and comes from a positive harmonic function attached to each cut.
+\end{itemize}
+
+\emph{Step 0. Analytic normalization.} The second column of $G_n$ extends polynomially into the disk. The first one does so after multiplication by $\zeta^n$. In particular $\ol{a_n}$ extends to a zero-free polynomial $D_{[0,n)}$, so $H_n$ extends to the nonnegative harmonic function $h_n=\log|D_{[0,n)}|^2$, the \emph{height}. Let $g=h_N$ be the terminal height. We observe all objects at the \emph{centers} $z_J$ of dyadic arcs $J\subset\T$, where $z_J$ lies at depth $1-|z_J|=|J|$ below the midpoint of $J$ (Figure~\ref{f1.1}). Moving from an arc to one of its halves means looking at the same place of the circle at twice the resolution. A point $x\in\T$ is thus approached along the \emph{branch} of dyadic arcs containing it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.1,>={Stealth[length=1.6mm]}]
+  \foreach \r in {0.5,0.75,0.875} \draw[dashed,gray!80,line width=0.3pt] (0,0) circle (\r);
+  \draw[line width=0.7pt] (0,0) circle (1);
+  \draw[dotted,line width=0.5pt] (0,0) -- (0,1);
+  \draw[dotted,line width=0.5pt] (0,0) -- (1,0);
+  \draw[dotted,line width=0.5pt] (0,0) -- (45:1);
+  \draw[blue!35,line width=1.4pt] (1.045,0) arc (0:90:1.045);
+  \draw[blue!70!black,line width=1.8pt] (45:1) arc (45:90:1);
+  \draw[red!75!black,line width=1.6pt] (45:0.875) arc (45:90:0.875);
+  \fill (67.5:0.875) circle (0.012) node[below=1pt] {\small $z_J$};
+  \fill (45:0.75) circle (0.012) node[below=2pt] {\small $z_{J^-}$};
+  \fill (0,0) circle (0.012) node[below right=-1pt] {\small $0=z_{\T}$};
+  \node[blue!70!black] at (64:1.115) {$J$};
+  \node[blue!35] at (22:1.16) {\small $J^-$};
+  \node[red!75!black] at (83:0.77) {\small $\Gamma_J$};
+  \coordinate (Z0) at (0,0);
+  \coordinate (Z1) at (205.7:0.5);
+  \coordinate (Z2) at (221.5:0.75);
+  \coordinate (Z3) at (211.4:0.875);
+  \coordinate (X) at (216.5:1);
+  \draw[green!45!black,line width=0.7pt,->] (Z0) -- (Z1);
+  \draw[green!45!black,line width=0.7pt,->] (Z1) -- (Z2);
+  \draw[green!45!black,line width=0.7pt,->] (Z2) -- (Z3);
+  \draw[green!45!black,line width=0.7pt,->] (Z3) -- (X);
+  \foreach \p in {Z1,Z2,Z3,X} \fill[green!45!black] (\p) circle (0.012);
+  \node[green!45!black,above right=-1pt] at (Z1) {\small $Z_1$};
+  \node[green!45!black,below right=-1pt] at (Z2) {\small $Z_2$};
+  \node[green!45!black,above=1pt] at (Z3) {\small $Z_3$};
+  \node[green!45!black,below left=-1pt] at (X) {\small $X$};
+  \draw[gray,line width=0.3pt,->] (-66:1.08) -- (-67.6:0.5);
+  \node[gray!70!black] at (-66:1.14) {\tiny $\frac12$};
+  \draw[gray,line width=0.3pt,->] (-48.5:1.07) -- (-46.9:0.75);
+  \node[gray!70!black] at (-48.5:1.13) {\tiny $\frac34$};
+  \draw[gray,line width=0.3pt,->] (-27:1.08) -- (-25.9:0.875);
+  \node[gray!70!black] at (-27:1.14) {\tiny $\frac78$};
+\end{tikzpicture}
+\caption{Geometry in the disk. A dyadic arc $J$ (here of length $\frac18$), its center $z_J$ at depth $|J|$, its observation arc $\Gamma_J$ on the circle $|z|=1-|J|$, and its parent $J^-$ with center $z_{J^-}$. Lower left: a realization of the Poisson chain $0=Z_0,Z_1,Z_2,Z_3,X$ of Section~\ref{s5}; each point is chosen from the Poisson kernel of the previous one.}\label{f1.1}
+\end{figure}
+
+\emph{Step 1. Two responses and two entropies.} At cut $j$, the first $j$ factors produce a disk-valued analytic function $u_j$, the \emph{forward response}. The last $N-j$ factors produce the \emph{backward response} $s_j$ (Figure~\ref{f1.2}). On the circle $-\log(1-|u_j|^2)=H_j$, so bounding $\max_jH_j$ means bounding how close the forward responses come to the unit circle. Write $d(u)=-\log(1-|u|^2)$ and $d(p,q)=2\log\cosh\beta(p,q)$, where $\beta$ is the hyperbolic distance of Section~\ref{ss2.2}. Thus $d(u)=d(0,u)$. Define
+\[
+F_j=h_j-d(u_j),\qquad R_j=g-h_{[j,N)}+d(s_j),\qquad\cD_j=R_j-F_j.
+\]
+The basic facts (Lemma~\ref{t4.1}) are
+\[
+0=F_0\le F_1\le\dots\le F_N,\qquad R_0\le\dots\le R_N=g,\qquad F_j\le R_j,
+\]
+that $F_j$ is superharmonic and $R_j$ subharmonic, and that the \emph{mismatch} $\cD_j$ equals $d(u_j,-\ol{s_j})=2\log\cosh\beta(u_j,-\ol{s_j})$. Thus the harmonic function $g$ splits at every cut into three nonnegative parts,
+\[
+g=F_j+(g-R_j)+\cD_j.
+\]
+The first two are Bessonov--Denisov entropy functions \cite{BD21}: for $j<N$, $F_j$ is the entropy function of the measure whose parameters are those of the prefix $[0,j)$, conjugated and in reversed order, and $g-R_j$ is that of the measure with the parameters in $[j+1,N)$. Note the shift by one: the backward response $s_j$ starts with $\alpha_j$, whereas the measure giving $g-R_j$ starts one index later. The factor at the cut belongs to neither side and is accounted for by the mismatch. At $j=N$ the second term vanishes (Section~\ref{ss1.6}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.6mm]},font=\small]
+  \foreach \x/\t in {0/$W_0$,1.75/$W_1$,3.5/$\cdots$,5.25/$W_{j-1}$,7.05/$W_j$,8.8/$\cdots$,10.55/$W_{N-1}$}
+    \draw (\x,0) rectangle node {\t} (\x+1.6,0.68);
+  \draw[red!80!black,dashed,line width=1.1pt] (6.95,-0.35) -- (6.95,1.2);
+  \node[red!80!black,above] at (6.95,1.15) {cut $j$};
+  \draw[->] (0.2,0.95) -- (6.5,0.95) node[midway,above] {\footnotesize $u_{i+1}=z\,\phi_{\ol{\alpha_i}}(u_i)$};
+  \draw[->] (12.1,0.95) -- (7.4,0.95) node[midway,above] {\footnotesize $s_i=\phi_{\alpha_i}(z\,s_{i+1})$};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (0,-0.12) -- (6.85,-0.12);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (7.05,-0.12) -- (12.15,-0.12);
+  \node[align=center] at (3.42,-0.82) {prefix $[0,j)$: height $h_j$,\\ forward response $u_j=C_{[0,j)}/D_{[0,j)}$};
+  \node[align=center] at (9.6,-0.82) {suffix $[j,N)$: height $h_{[j,N)}$,\\ backward response $s_j=B_{[j,N)}/D_{[j,N)}$};
+\end{tikzpicture}
+\caption{A cut $j$ splits the product into a prefix and a suffix. The forward response is propagated from the left end, the backward response from the right end.}\label{f1.2}
+\end{figure}
+
+\emph{Step 2. A harmonic vector.} The function $d$ is a squared Hilbert space distance. There is a map $\Upsilon:\D\to\ell^2$ with $\|\Upsilon(p)-\Upsilon(q)\|^2=d(p,q)$. Therefore $\cD_j=\|\sU_j\|^2$ with $\sU_j=\Upsilon(u_j)-\Upsilon(-\ol{s_j})$, and $\sU_j$ is a \emph{harmonic} $\ell^2$-valued function whose norm on the circle is $\sqrt g$, for every $j$ (Lemma~\ref{t4.8}). Two consequences drive the whole proof. First, all mismatches are bounded by one function,
+\[
+\cD_j(z)\le\bigl(P[\sqrt g](z)\bigr)^2\le\sG(z):=\bigl(P[g^{3/4}](z)\bigr)^{4/3}\qquad\text{for all $j$,}
+\]
+and the dyadic maximal function $\sG^*$ of $\sG$ is integrable with $\int\sG^*\,dm\lesssim E$. Second, the boundary values of $\sU_j$ can be restricted to any subset of the circle, and the restricted vectors still obey the same evolution in $j$. This allows localization to a band of amplitudes.
+
+\emph{Step 3. Tests.} Fix a cost $q>0$. A cut $j$ \emph{passes the test} at an arc $J$ if $\cD_j\le q$ on the hyperbolic ball of fixed radius $\varrho+2$ about $z_J$, and \emph{fails} otherwise. To estimate the motion of the responses on a passing ball, observe that
+\[
+d(\fp,u_j)+d(\fv,s_j)-\cD_j
+\]
+is harmonic for fixed $\fp,\fv\in\D$. Taking the two responses at $z_J$ as reference points and adding $q$ gives a harmonic function that is nonnegative on the test ball. Harnack's inequality on that ball bounds the motion on a smaller ball by $O(\Psi(q))$ (Lemma~\ref{t7.2}).
+
+\emph{Step 4. Packing} (Section~\ref{s6}). Picture a pair $(b,J)$ as a rectangle with horizontal extent $J$ and vertical extent a \emph{window} of cuts of half-width $k/|J|$ around $b$ (Figure~\ref{f1.3}). These are time--frequency tiles enlarged by a factor $k$ in frequency. For $0<q\le T$ consider pairs with $\sG(z_J)\le T$ at which the test of cost $q$ fails. With $k\ge K(1+\log\Xi)$ and the windows separated as in \eqref{e6.7}, Lemma~\ref{t6.6} bounds the integral of the number of such pairs on a branch by
+\[
+C_\varrho\,\Xi\,q^{-1}\int_{\{q/64\le g\le\Xi^2q\}}g\,dm,\qquad\Xi=64e^{4(\varrho+2)}(T/q)^{3/2}.
+\]
+After restricting the boundary data to this band, we follow the cuts along a Poisson chain. The selection rule uses only the points already observed. The conditional expected increase of the compensated sum is at least $q/32$ per selection. At the last interior observation its expectation is at most the entropy in the band. The factor $\Xi$ accounts for the probability of observing a failure. The list of pairs to be counted may depend on the entire branch.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.6mm]},font=\scriptsize]
+  \draw[->] (-0.25,0) -- (11.2,0) node[right] {\small position on $\T$};
+  \draw[->] (0,-0.1) -- (0,5.65) node[above] {\small degree (cut)};
+  \filldraw[fill=blue!12,draw=black] (0,0.55) rectangle (10.4,1.05);
+  \filldraw[fill=blue!12,draw=black] (5.2,1.65) rectangle (10.4,2.65);
+  \filldraw[fill=blue!12,draw=black] (5.2,3.25) rectangle (7.8,5.25);
+  \draw[dashed] (0,0.8) -- (10.4,0.8);
+  \draw[dashed] (5.2,2.15) -- (10.4,2.15);
+  \draw[dashed] (5.2,4.25) -- (7.8,4.25);
+  \draw[dotted] (0,2.15) -- (5.2,2.15);
+  \draw[dotted] (0,4.25) -- (5.2,4.25);
+  \node[left] at (-0.05,0.8) {$b_1$};
+  \node[left] at (-0.05,2.15) {$b_2$};
+  \node[left] at (-0.05,4.25) {$b_3$};
+  \draw[<->] (0,0.3) -- (10.4,0.3);
+  \node[fill=white,inner sep=1pt] at (5.2,0.13) {$J_1$};
+  \draw[<->] (5.2,1.45) -- (10.4,1.45) node[midway,below] {$J_2$};
+  \draw[<->] (5.2,3.05) -- (7.8,3.05) node[midway,below] {$J_3$};
+  \draw[<->] (10.72,0.55) -- (10.72,1.05) node[midway,right] {$2k\Lambda_{J_1}$};
+  \draw[<->] (10.72,1.65) -- (10.72,2.65) node[midway,right] {$2k\Lambda_{J_2}$};
+  \draw[<->] (8.12,3.25) -- (8.12,5.25) node[midway,right] {$2k\Lambda_{J_3}$};
+  \draw[red!80!black,line width=0.9pt] (6.5,-0.05) -- (6.5,5.5);
+  \node[red!80!black,below] at (6.5,-0.05) {$x$};
+\end{tikzpicture}
+\caption{Pairs (cut, arc) as rectangles of equal area. Three pairs $(b_i,J_i)$ on the branch of a point $x$, with nested arcs and windows of half-width $k\Lambda_{J_i}$, where $\Lambda_J=1/|J|$. The windows shown are disjoint; the separation hypotheses of the packing lemmas ask that they be far apart compared with their heights (the picture is schematic).}\label{f1.3}
+\end{figure}
+
+\emph{Step 5. Displacement on passing chains} (Section~\ref{s8}). Fix a cut $j$ and an arc $J_0$. Follow each branch below $J_0$ while $j$ passes the tests. On a region covered by the passing balls, Step~3 gives a harmonic majorant of $d(u_j(z_{J_0}),u_j(z))$ whose value at the root is at most $q$. The maximum principle then bounds the fraction of $J_0$ on which the hyperbolic displacement reaches $c_*\Psi(\sigma)$. For $q/\sigma$ sufficiently small this fraction is small, independently of the length of the chains (Lemma~\ref{t8.1}).
+
+\emph{Step 6. First crossings} (Section~\ref{s9}). For $0<T\le1$ keep the arcs with $\sG\le T$ along the branch, up to and including the first arc where any forward height reaches $T$. At each level $\ell$ record the first crossings of $\sigma_\ell=T4^{-\ell-1}$ and select a separated family greedily. Write $L_\ell$ for the sum of their lengths, counting multiplicities. For a selected pair $(b,J)$ let $J'$ be the first crossing of $\sigma_{\ell+1}$ by the same cut. Between the parent of $J'$ and $J$, the response $u_b$ must travel a hyperbolic distance at least a fixed multiple of $\Psi(\sigma_\ell)$, even if $J'=J$. A failed test is counted by packing. If the tests pass, we transfer the displacement to a nearby cut selected at the lower threshold. Step~5 bounds the resulting fraction of its selection arc by $p_*\le2^{-12}$. Thus
+\[
+L_\ell\le C\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,T}}g\,dm+p_*L_{\ell+1},
+\]
+where $\Bd_{\ell,T}$ is the band of amplitudes belonging to level $\ell$ and threshold $T$. As $T$ runs over the powers of four in $(0,1]$, each value of $g$ lies in only $O(\ell+1)$ bands $\Bd_{\ell,T}$. Iterating in $\ell$ and summing over these $T$ gives $\sum_TT\,m\{H^*>T\}\lesssim E$.
+
+\emph{Step 7. Large heights} (Sections~\ref{s10} and~\ref{s11}). Keep the arcs on which $g\le\sigma^2$ and $\sG\le\delta\sigma$ along the branch, stopping at the first forward height of size $\sigma^2$. The same recursion as in Step~6 now waits longer before transferring a displacement. It counts crossings at widely separated cuts. To handle separations as small as $e^{-C\sigma}$ times the resolution, we compare a crossing with a coarser ancestor. Either the height was already large there or a single observation gives a simultaneous gain for both responses. Lemma~\ref{t10.2} bounds the integrated count by $Ce^{C\sigma}E/\sigma$.
+
+For each fixed cut $j$ we have the two bounds
+\[
+e^{d(u_j)-\cD_j}\le\sP_j:=\re\frac{1-u_js_j}{1+u_js_j}\le4e^{d(u_j)}.
+\]
+At a starting arc with $d(u_j)\le\sigma+2\varrho_0$, the positive harmonic function $\sP_j$ is at most $4e^{\sigma+2\varrho_0}$. At a descendant where $d(u_j)\ge t$ it is at least $e^{t-\delta\sigma}$. This gives the factor $Ce^{(1+\delta)\sigma-t}$ in \eqref{e11.5}.
+
+To apply this gain to all cuts at once, we group the cuts into intervals, each with a representative. At the time of assignment the algorithm bounds the heights at all intervening cuts. Propagation then bounds the height of a covered cut at every descendant by that of its representative plus $O(\sigma)$. The separated count controls the initial representatives. The remaining representatives occur on successively smaller sets by \eqref{e11.5}. Choosing $t$ a sufficiently large multiple of $\sigma$ makes the exponential gain dominate the counting cost.
+
+\subsection{The role of the Bessonov--Denisov entropy}\label{ss1.6}
+For a probability measure $\mu=w\,dm+\mu_{\mathrm s}$ in the Szeg\H{o} class, Bessonov and Denisov \cite{BD21} consider the \emph{entropy function}
+\[
+\cK(\mu,z)=\log P[\mu](z)-P[\log w](z)\ \ge0,\qquad z\in\D,
+\]
+the difference between the logarithm of the Poisson integral of the measure and the Poisson integral of the logarithm of the density of its absolutely continuous part. At the origin it equals $-\int\log w\,dm$, the sum of $-\log(1-|\alpha_k|^2)$ over the Verblunsky coefficients of $\mu$. For general $z$ the same quantity is computed with the harmonic measure of $z$ in place of $m$, so it records the entropy of the measure at the location and at the scale determined by $z$.
+
+For $0\le j<N$, Proposition~\ref{t4.4} gives
+\[
+F_j=\cK(\widetilde\mu_{[0,j)},z),\qquad g-R_j=\cK(\mu_{[j+1,N)},z).
+\]
+The first measure has Verblunsky coefficients $\ol{\alpha_{j-1}},\dots,\ol{\alpha_0}$ and the second has $\alpha_{j+1},\dots,\alpha_{N-1}$, in each case followed by zeros. An empty list gives the measure $m$, whose entropy function is zero. The factor at $j$ belongs to neither list. At the origin its entropy $-\log(1-|\alpha_j|^2)$ is exactly the mismatch $\cD_j(0)$, and the decomposition $g=F_j+(g-R_j)+\cD_j$ is the additivity of the entropy. Away from the origin the mismatch is no longer the contribution of one factor: it depends on both responses.
+
+Two points should be kept apart. The function that we decompose is $g$, the harmonic extension of the terminal height $H_N$. It is not the entropy function of the measure of the whole list $\alpha_0,\dots,\alpha_{N-1}$: that function is $g-d(zs_0)$, which is superharmonic and in general differs from $g$. So the proof does not study one entropy function. It uses two of them, one on each side of a moving cut, together with the mismatch, and it represents all three through one vector-valued boundary function, which makes it possible to restrict the boundary data to a set. Section~\ref{ss4.3} explains how these facts enter the estimates.
+
+\subsection{The linear dictionary}\label{ss1.7}
+The leading terms under the scaling $\alpha_i=\delta c_i$ have a useful interpretation. Write $\Phi(\zeta)=\sum_{i<N}c_i\zeta^i$, split at $j$ into $\Phi_{<j}$ and $\Phi_{\ge j}$, and let $P_z$ be Poisson averaging at $z$. By Remark~\ref{t4.6}, as $\delta\to0$,
+\begin{align*}
+\delta^{-1}\ol{u_j(z)}&\longrightarrow P_z[\zeta^{-j}\Phi_{<j}], &\delta^{-1}s_j(z)&\longrightarrow P_z[\zeta^{-j}\Phi_{\ge j}],\\
+\delta^{-2}\cD_j(z)&\longrightarrow\bigl|P_z[\zeta^{-j}\Phi]\bigr|^2.
+\end{align*}
+Thus the conjugate of the forward response gives a Poisson-smoothed, demodulated partial sum to first order. The leading term of the mismatch is the square of a wave-packet coefficient at frequency $j$ and position $z$. The leading coefficients of $F_j$ and $g-R_j$ at order $\delta^2$ are the variances of $\zeta^{-j}\Phi_{<j}$ and $\zeta^{-j}\Phi_{\ge j}$, respectively, under harmonic measure at $z$. This gives the following interpretation.
+\begin{itemize}
+\item At a fixed test cost and under an amplitude cap, Lemma~\ref{t6.6} bounds the integrated count of large wave-packet coefficients. The required separation depends on the ratio of the cap to the cost. Band localization restricts $\Phi$ to a range of values of $|\Phi|$.
+\item Write $G=\Pi_-G+\Pi_+G$ for the anti-analytic and analytic parts of a Poisson extension. For constants $c_1,c_2$ the function $|\Pi_-G-c_1|^2+|\Pi_+G-c_2|^2-|G|^2$ is harmonic. As in Lemma~\ref{t8.1}, a bound for $G$ on the test region limits the measure of branches on which a projection moves far from its root value.
+\item The pairs (cut, arc) correspond to tiles in the proofs of Carleson's theorem by Fefferman \cite{Fef73} and by Lacey and Thiele \cite{LT00}. The packing lemmas correspond to the energy estimate for separated tiles and the displacement lemma to the estimate for a single tree.
+\end{itemize}
+The treatment of large heights (Section~\ref{s11}) has no linear counterpart: in the linear regime all heights are small. We make no use of this dictionary in the proofs, but it is the best guide to them.
+
+\subsection{Relation to previous work}\label{ss1.8}
+\emph{Carleson's theorem.} Carleson \cite{Car66} proved almost everywhere convergence for Fourier series of $L^2$ functions. Hunt \cite{Hun68} obtained the maximal theorem for $1<p<\infty$. See also Fefferman \cite{Fef73} and Lacey and Thiele \cite{LT00}. The proof of Corollary~\ref{t1.4} below uses orthogonality in $L^2(\omega_z)$. In that space one centers the positive and nonpositive Fourier parts separately by subtracting their respective means under harmonic measure (Lemma~\ref{t6.2}).
+
+\emph{Nonlinear Fourier analysis below the endpoint.} For background on the $\SU$ nonlinear Fourier transform we refer to the lecture notes of Tao and Thiele \cite{TT12}. Christ and Kiselev \cite{CK01a,CK01b} proved maximal inequalities associated with filtrations and deduced almost everywhere convergence results for potentials in $L^p$, $1\le p<2$, the nonlinear analogue of the Menshov--Paley--Zygmund theorem. Oberlin, Seeger, Tao, Thiele and Wright \cite[Appendices B and C]{OSTTW12} gave a variational argument in this range using a variational Menshov--Paley--Zygmund theorem and an estimate of Lyons type. The multilinear expansion used by Christ and Kiselev encounters an obstruction at $p=2$. Muscalu, Tao and Thiele \cite{MTT03b} gave counterexamples to the requisite endpoint bounds for individual terms.
+
+\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.2} and Corollary~\ref{t1.3} are their discrete counterparts. Section~\ref{s13} gives the passage to the continuous maximal estimate for potentials on the half-line and for compactly supported data on the line. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials.
+
+\emph{Orthogonal polynomials on the unit circle.} By the theorems of Verblunsky, Geronimus and Szeg\H{o} \cite{Ver36,Ger44,Sze20}, \cite[Chapters 1--3]{Sim05}, measures in the Szeg\H{o} class correspond exactly to square-summable parameter sequences. In this class the reversed polynomials $\varphi_n^*$ converge locally uniformly in the open disk to the reciprocal of the Szeg\H{o} function \cite[Chapter 2]{Sim05}; the question is what happens on the circle. M\'at\'e, Nevai and Totik \cite{MNT91} proved the almost everywhere asymptotics of the Christoffel function, $\frac1n\sum_{k<n}|\varphi_k|^2\to1/w$, which is a Ces\`aro form of \eqref{e1.11}. Khrushchev \cite{Khr01} proved that $\int_{\T}|f^{(n)}|^2dm\to0$ if and only if $w>0$ almost everywhere; the second limit in \eqref{e1.10} upgrades this, within the Szeg\H{o} class, from convergence in mean to convergence almost everywhere. Bessonov and Denisov \cite{BD21} proved that almost everywhere convergence of $|\varphi_n|$ in the Szeg\H{o} class is equivalent to a condition on the zeros of $\varphi_n$ and related it to the behaviour of the Schur iterates. Their main tool is the entropy function of a measure, introduced in \cite{BD20} for canonical systems on the line and in \cite{BD21} for measures on the circle (see also \cite{Bes21}). Our functions $F_j$ and $g-R_j$ are exactly the entropy functions of the measures specified in Proposition~\ref{t4.4}. Sections~\ref{ss1.6} and~\ref{ss4.3} explain this connection. We rederive the relevant finite identities from the product. The proof of the maximal estimate uses Lemma~\ref{t4.1} directly and is independent of the interpretation in terms of measures.
+
+\emph{Related methods.} The organization by first crossings is related to the stopping arguments in \cite{Car66,Fef73}. The kernel $-\log(1-v\bar w)$ is the classical reproducing kernel of the Dirichlet space normalized at zero. Suragan \cite[Sections 2--3]{Sur26} uses the same Hilbert space representation and affine unitary action in the nonlinear Hausdorff--Young problem. Here the difference of two embedded responses evolves linearly, which permits localization in the boundary variable before taking Fourier projections. The use of a Poisson integral and the maximum principle in Lemma~\ref{t8.1} has a probabilistic antecedent in \cite{BGS71}.
+
+\subsection{Organization, prerequisites and conventions}\label{ss1.9}
+\emph{Prerequisites.} Section~\ref{s2} records the standard facts about harmonic and subharmonic functions, disk maps and maximal functions used below. We also use orthogonal Fourier projections in $L^2(\T,\ell^2)$, applied coordinate by coordinate. The Poisson chain is a finite sequence of points on concentric circles. Each expectation can be read as an iterated integral. For the application to orthogonal polynomials we use the classical results collected in \cite{Sim05}.
+
+\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} identifies $F_j$ and $g-R_j$ with Bessonov--Denisov entropy functions and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof. Section~\ref{s12} proves Theorem~\ref{t1.5} and examines symmetric truncations. Section~\ref{s13} passes to the continuous model. Section~\ref{s14} lists open problems.
+
+\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.7mm]},font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt}]
+  \node[box] (L51) at (-4.99,0) {Lemma~\ref{t5.1}\\ Poisson chain};
+  \node[box] (L41) at (0,0) {Lemmas~\ref{t4.1}, \ref{t4.8}\\ entropy identities,\\ mismatch vector};
+  \node[box] (L52) at (4.99,0) {Lemmas~\ref{t5.2}, \ref{t5.3}\\ maximal functions};
+  \node[box] (S6) at (-4.99,-1.6) {Section~\ref{s6}\\ splitting, selection};
+  \node[box] (L71) at (0,-1.6) {Lemmas~\ref{t7.1}, \ref{t7.2}\\ propagation, motion};
+  \node[box] (L64) at (-4.99,-3.12) {Lemmas~\ref{t6.4}, \ref{t6.6}\\ packing};
+  \node[box] (L81) at (0,-3.12) {Lemma~\ref{t8.1}\\ displacement on chains};
+  \node[box] (L112) at (4.99,-3.12) {Lemmas~\ref{t11.2}, \ref{t11.3}\\ rare growth, grouping};
+  \node[box] (P91) at (-3.61,-4.72) {Propositions~\ref{t9.1}, \ref{t9.2}\\ small heights, recursion};
+  \node[box] (L101) at (1.16,-4.72) {Lemmas~\ref{t10.1}, \ref{t10.2}\\ narrow separation};
+  \node[box] (P111) at (4.99,-4.72) {Proposition~\ref{t11.1}\\ large heights};
+  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\max_n\log|a_n|^2\,dm\le CE$};
+  \node[box] (C13) at (-4.39,-7.71) {Corollaries~\ref{t1.3}, \ref{t1.4}\\ weak bound, Carleson--Hunt};
+  \node[box] (T15) at (3.99,-7.71) {Theorem~\ref{t1.5}\\ Schur functions, OPUC};
+  \draw[->] (L51) -- (S6);
+  \draw[->] (L41.200) -- (S6.north east);
+  \draw[->] (L41) -- (L71);
+  \draw[->] (L52) -- (L112);
+  \draw[->] (S6) -- (L64);
+  \draw[->] (L71) -- (L81);
+  \draw[->] (L71.west) -- (-2.7,-1.6) -- (-2.7,-3.8) -- (P91.north);
+  \draw[->] (L71.-10) -- (3.1,-2.15) -- (L112.165);
+  \draw[->] (L64) -- (P91.140);
+  \draw[->] (L81) -- (P91.25);
+  \draw[->] (P91) -- (L101);
+  \draw[->] (L101) -- (P111);
+  \draw[->] (L112) -- (P111);
+  \draw[->] (P91.-25) -- (T12.150);
+  \draw[->] (P111.-140) -- (T12.30);
+  \draw[->] (T12.210) -- (C13.north);
+  \draw[->] (T12.-30) -- (T15.north);
+\end{tikzpicture}
+\caption{Logical dependence of the main steps.}\label{f1.4}
+
+\bigskip
+\makeatletter\def\@captype{table}\makeatother
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$E_{[a,b)}$, $E$ & entropy of a block of parameters, total entropy\\
+$H_n=\log|a_n|^2$, $H^*$ & boundary heights and their maximal function\\
+$W_I$; $A_I,B_I,C_I,D_I$ & analytic transfer matrix of the block $I$ and its entries \eqref{e3.1}\\
+$h_I=\log|D_I|^2$, $h_j$, $g$ & heights; $h_j=h_{[0,j)}$, $g=h_N$\\
+$u_j$, $v_j$, $s_j$ & forward responses and backward response \eqref{e3.5}\\
+$\beta(p,q)$, $d(p,q)$, $d(q)$ & hyperbolic distance and $d=2\log\cosh\beta$; $d(q)=d(0,q)$\\
+$\Psi(t)=\sqrt t+t$, $\fr$ & comparison function; inverse of $x\mapsto2\log\cosh x$\\
+$F_j$, $R_j$, $\cD_j=R_j-F_j$ & monotone functions of the cut and their gap\\
+$\cK(\mu,z)$ & entropy function of a measure \eqref{e4.7}; $F_j$, $g-R_j$ are of this form\\
+$\mu_i$, $\nu_i$ & increments of $F$ and $R$ in the degree\\
+$E_p=\int_{\T}H_N^p\,dm$ & terminal moment, $1\le p<\infty$\\
+$\Upsilon$, $\sT_a$, $\sU_j$ & embedding of $\D$ in $\ell^2$, its unitaries, the mismatch vector \eqref{e4.15}\\
+$\sG=(P[g^{3/4}])^{4/3}$ & common majorant of all mismatches \eqref{e4.18}\\
+$J$, $|J|$, $\Lambda_J=|J|^{-1}$ & dyadic arc, its normalized length, its resolution\\
+$z_J$, $\Gamma_J$, $\BB_J$ & center, observation arc, ball of radius $\varrho+2$ about $z_J$\\
+$\sh^*$ & dyadic maximal function $\sup_{J\ni x}\sh(z_J)$; used for $g$, $\sG$\\
+$q$; $\Xi$, $\Bd$ & cost of a test (Definition~\ref{t6.5}); band parameter and band \eqref{e6.6}\\
+$\varrho_0=\arsinh\pi$, $C_H=e^{2\varrho_0}$ & bound for the basic hyperbolic distances; Harnack constant\\
+$\omega_w$; $Z_0,\dots,Z_{n_*}$, $X$ & harmonic measure; the Poisson chain of Section~\ref{s5}\\
+$\sx_i$, $\sy_i$ & displacements of $u_i$, $s_i$ between two points (Lemma~\ref{t7.1})\\
+$B$; $\sigma_\ell,q_\ell,\sm_\ell,\Xi_\ell,k_\ell,\Theta_\ell$ & stopping height and parameters of level $\ell$ \eqref{e9.4}\\
+$\sL$, $\theta$; $\sP_j$ & large-height parameters \eqref{e11.1} and harmonic function \eqref{e11.3}\\
+\bottomrule
+\end{tabular}
+\normalsize
+\caption{Notation.}\label{tab1}
+\end{figure}
+
+\noindent The letter $\mu$ alone or with an interval subscript denotes a measure. With an integer subscript, $\mu_i$ is the increment of $F$. In a measure decomposition $w$ denotes the density of the absolutely continuous part. Elsewhere $w$ often denotes a point of the disk. A \emph{cut} is an integer $j\in\{0,\dots,N\}$, thought of as the position between the factors $j-1$ and $j$; we also call it a \emph{degree}, because the prefix $[0,j)$ has $j$ factors. The \emph{branch} of a point $x\in\T$ is the sequence of dyadic arcs containing $x$. Sans serif letters ($\sff$, $\st$, $\sg$, $\sh$, \dots) denote auxiliary functions and parameters local to a proof or a section. The symbols $F_j$ and $R_j$ denote the monotone functions of Section~\ref{s4}, except in Sections~\ref{ss12.3} and~\ref{s13}, where $F$ is a sequence or a potential, as in the literature quoted there.
+
+\section{Preliminaries}\label{s2}
+
+\subsection{Standard facts about harmonic functions in the disk}\label{ss2.1}
+All of the following can be found in \cite[Chapter I]{Gar07}.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=3em]
+\item \noprotrusion\emph{Poisson integral.} The harmonic measure $\omega_w$ of a point $w\in\D$ is the probability measure on $\T$ with density $(1-|w|^2)/|x-w|^2$ with respect to $m$. If $\sh$ is continuous on $\ol{\D}$ and harmonic in $\D$, then $\sh(w)=\int\sh\,d\omega_w$. Conversely, for $\varphi$ continuous on $\T$, $P\varphi(w)=\int\varphi\,d\omega_w$ is harmonic in $\D$ and extends continuously to $\ol{\D}$ with boundary values $\varphi$.
+\item \noprotrusion\emph{Subharmonic functions.} A $C^2$ function $V$ is subharmonic if and only if $\Delta V\ge0$, and superharmonic if $-V$ is subharmonic. If $V$ is continuous on $\ol{\D}$ and subharmonic in $\D$, then $V(w)\le\int V\,d\omega_w$ for $w\in\D$ (the sub-mean-value property in its Poisson form).
+\item \noprotrusion\emph{Maximum principle.} A function that is harmonic in a bounded open set, continuous on its closure and nonpositive on its boundary is nonpositive inside.
+\item \noprotrusion\emph{Harnack's inequality.} If $\sh\ge0$ is harmonic in $\D$, then $\frac{1-|z|}{1+|z|}\sh(0)\le\sh(z)\le\frac{1+|z|}{1-|z|}\sh(0)$.
+\item \noprotrusion\emph{Fatou's theorem.} A bounded analytic function in $\D$ has radial limits at $m$-almost every point of $\T$. The Poisson integral of a function in $L^1(m)$ has radial limits equal to the function almost everywhere, and the Poisson integral of a finite measure has radial limits equal to the density of its absolutely continuous part almost everywhere.
+\item \noprotrusion\emph{Schwarz--Pick.} Disk automorphisms are isometries of the hyperbolic metric, and analytic self-maps of the disk do not increase hyperbolic distances.
+\item \noprotrusion\emph{Two Laplacians.} If $D$ is analytic and zero-free, then $\log|D|^2$ is harmonic. If $v$ is analytic with values in $\D$, then $\Delta\bigl(-\log(1-|v|^2)\bigr)=4|v'|^2/(1-|v|^2)^2\ge0$, where $\Delta=4\partial\bar\partial$ is the ordinary Laplacian.
+\item \noprotrusion\emph{Maximal functions.} Let $\sM\varphi(x)=\sup_{I\ni x}m(I)^{-1}\int_I|\varphi|\,dm$, the supremum over arcs $I\subseteq\T$ containing $x$, be the Hardy--Littlewood maximal function. It is of weak type $(1,1)$ and bounded on $L^p(m)$ for $1<p\le\infty$. For each $A>0$ there is $C_A$ with $P[|\varphi|](z)\le C_A\sM\varphi(x)$ whenever $|z-x|\le A(1-|z|)$ \cite[Chapter I, Sections 4 and 5]{Gar07} (stated there for the half-plane, with identical proofs for the disk).
+\end{enumerate}
+We give the two-point version of (F4) in \eqref{e5.2} and the metric calculation for (F6) in Lemma~\ref{t2.1}.
+
+\subsection{Two measures of displacement in the disk}\label{ss2.2}
+We measure displacement in two ways. The hyperbolic distance $\beta$ adds along geodesics. The height $d$ has the Laplacian in (F7) and behaves like $\beta^2$ near zero and like $2\beta$ at infinity. For $p,q\in\D$ put
+\[
+\beta(p,q)=\artanh\Bigl|\frac{q-p}{1-\bar pq}\Bigr|,\qquad d(p,q)=2\log\cosh\beta(p,q),\qquad d(q)=d(0,q).
+\]
+We use the hyperbolic metric with line element $|dv|/(1-|v|^2)$.
+
+\begin{lemma}\label{t2.1}
+\begin{enumerate}[label=(\roman*)]
+\item For $p,q,a,v\in\D$,
+\begin{gather}
+d(q)=-\log(1-|q|^2),\qquad d(p,q)=d(p)+d(q)+2\log|1-\bar pq|,\label{e2.1}\\
+\sinh\beta(p,q)=\frac{|p-q|}{\sqrt{(1-|p|^2)(1-|q|^2)}},\label{e2.2}\\
+d(\phi_a(v))-d(v)=2\log|1+\bar av|-\log(1-|a|^2).\label{e2.3}
+\end{gather}
+\item $\beta$ is the distance function of the hyperbolic metric. Each $\phi_a$ and the reflection $v\mapsto-\bar v$ preserve $\beta$, and for $z\in\ol{\D}$ the map $v\mapsto zv$ satisfies $\beta(zp,zq)\le|z|\,\beta(p,q)$.
+\item For $z\in\ol{\D}$ and $v\in\D$, $d(zv)\le|z|^2d(v)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Expanding both squares gives
+\begin{equation}\label{e2.4}
+|1-\bar pq|^2-|p-q|^2=(1-|p|^2)(1-|q|^2).
+\end{equation}
+Divide by $|1-\bar pq|^2$. The left side becomes $1-\tanh^2\beta=1/\cosh^2\beta$. Taking the negative logarithm gives \eqref{e2.1}, and multiplying $\tanh\beta$ by $\cosh\beta$ gives \eqref{e2.2}. With $p=-a$ and $q=v$ the same calculation reads
+\begin{equation}\label{e2.5}
+1-|\phi_a(v)|^2=\frac{(1-|a|^2)(1-|v|^2)}{|1+\bar av|^2},
+\end{equation}
+which gives \eqref{e2.3}.
+
+(ii) Since $|\phi_a'(v)|=(1-|a|^2)/|1+\bar av|^2$, \eqref{e2.5} shows that $\phi_a$ preserves the line element. So does reflection. The shortest path from $0$ to $q$ is radial, since $|dr|\le|dv|$ for $r=|v|$, and its length is $\int_0^{|q|}(1-r^2)^{-1}\,dr=\artanh|q|$. Moving $p$ to $0$ by $\phi_{-p}$ now gives the stated formula for the distance. Finally, multiplication by $z$ scales the line element by $|z|(1-|v|^2)/(1-|zv|^2)\le|z|$, so the image of a path has length at most $|z|$ times its original length. For a general analytic map $f:\D\to\D$, apply Schwarz's lemma to $\phi_{-f(p)}\circ f\circ\phi_p$, which fixes zero, at $\phi_{-p}(q)$. This gives $\beta(f(p),f(q))\le\beta(p,q)$, as used in (F6).
+
+(iii) For the convex function $f(x)=-\log(1-x)$, $0\le x<1$, we have $f(\lambda x)\le\lambda f(x)$ when $0\le\lambda\le1$. Use $x=|v|^2$ and $\lambda=|z|^2$.
+\end{proof}
+
+Set $\Psi(t)=\sqrt t+t$ for $t\ge0$. The inverse of $x\mapsto2\log\cosh x$ on $[0,\infty)$ is
+\begin{equation}\label{e2.6}
+\fr(t)=\arcosh(e^{t/2})=\frac t2+\log\bigl(1+\sqrt{1-e^{-t}}\bigr),\qquad\fr'(t)=\frac1{2\sqrt{1-e^{-t}}}\quad(t>0),
+\end{equation}
+as follows by differentiating. Thus $\beta(p,q)=\fr(d(p,q))$. Since $1-e^{-t}\le\min(1,t)$,
+\begin{equation}\label{e2.7}
+\fr'(t)\ge\tfrac12\max\bigl(1,t^{-1/2}\bigr)\ge\tfrac14\bigl(1+t^{-1/2}\bigr),
+\end{equation}
+and conversely $\fr'(t)\lesssim1+t^{-1/2}$. Integrating from $0$, $\fr(t)\asymp\Psi(t)$, that is,
+\[
+\beta(p,q)\asymp\Psi(d(p,q)).
+\]
+Since $\Psi(\lambda t)\le\max(\lambda,\sqrt\lambda)\Psi(t)$ and $\Psi$ is increasing, it follows that for every fixed $c>0$
+\begin{equation}\label{e2.8}
+\beta(p,q)\le c\Psi(t)\ \Longrightarrow\ d(p,q)\lesssim_ct,\qquad\beta(p,q)\ge c\Psi(t)\ \Longrightarrow\ d(p,q)\gtrsim_ct.
+\end{equation}
+
+\section{The product inside the disk}\label{s3}
+
+Only the second column of $G_n$ is polynomial in general. Multiplying the first column by $\zeta^n$ puts both on the same footing. This lets us follow each of the two responses in the disk.
+
+\subsection{Analytic factors and boundary normalization}\label{ss3.1}
+For $z\in\ol{\D}$ let
+\begin{equation}\label{e3.1}
+W_j(z)=\rho_j^{-1}\begin{pmatrix}z&\alpha_j\\ z\ol{\alpha_j}&1\end{pmatrix},\qquad W_I(z)=\prod_{j\in I}W_j(z)=\begin{pmatrix}A_I&B_I\\ C_I&D_I\end{pmatrix},\quad I=[a,b),
+\end{equation}
+with factors in increasing order from left to right. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(z,1)$. Then $W_j(z)=W_j(1)Q(z)$, and since $Q(\zeta)^jW_j(1)Q(\zeta)^{-j}$ is exactly the $j$th factor of \eqref{e1.2} when $|\zeta|=1$, moving each diagonal factor to the right gives
+\begin{equation}\label{e3.2}
+W_{[0,n)}(\zeta)=\Bigl(\prod_{j=0}^{n-1}Q(\zeta)^jW_j(1)Q(\zeta)^{-j}\Bigr)Q(\zeta)^n=G_n(\zeta)Q(\zeta)^n,\qquad\zeta\in\T.
+\end{equation}
+Hence on $\T$
+\begin{equation}\label{e3.3}
+A_{[0,n)}=a_n\zeta^n,\qquad B_{[0,n)}=b_n,\qquad C_{[0,n)}=\ol{b_n}\zeta^n,\qquad D_{[0,n)}=\ol{a_n}.
+\end{equation}
+For $I=[a,b)$ write $G_I$ for the product with the original indices and $\widetilde G_{b-a}$ for the product with the indices restarted at zero. The same telescoping gives, on $\T$,
+\[
+W_I=Q^{-a}G_IQ^b=\widetilde G_{b-a}Q^{b-a}.
+\]
+Since $\widetilde G_{b-a}\in\SU$ and $Q^{b-a}$ only multiplies the first column by a unimodular scalar there,
+\begin{equation}\label{e3.4}
+|D_I|^2-|C_I|^2=|D_I|^2-|B_I|^2=1.
+\end{equation}
+
+\subsection{Responses and heights}\label{ss3.2}
+See Figure~\ref{f1.2}. The forward response $u_j$ is read off the bottom row of the prefix $W_{[0,j)}$, and the backward response $s_j$ off the right column of the suffix $W_{[j,N)}$. Write
+\[
+u_j=\frac{C_{[0,j)}}{D_{[0,j)}},\qquad s_j=\frac{B_{[j,N)}}{D_{[j,N)}},\qquad0\le j\le N.
+\]
+Right multiplication of a matrix with bottom row $(C,D)$ by $W_j$ produces the bottom row $\rho_j^{-1}\bigl(z(C+\ol{\alpha_j}D),\,D+\alpha_jC\bigr)$. Left multiplication of a matrix with right column $(B,D)^{\mathrm t}$ by $W_j$ produces the right column $\rho_j^{-1}\bigl(zB+\alpha_jD,\,D+z\ol{\alpha_j}B\bigr)^{\mathrm t}$. Therefore, as long as the denominators do not vanish,
+\begin{equation}\label{e3.5}
+u_0=s_N=0,\qquad v_j:=\phi_{\ol{\alpha_j}}(u_j),\qquad u_{j+1}=zv_j,\qquad s_j=\phi_{\alpha_j}(zs_{j+1}),
+\end{equation}
+and the lower right entries obey
+\begin{equation}\label{e3.6}
+D_{[0,j+1)}=D_{[0,j)}\,\frac{1+\alpha_ju_j}{\rho_j},\qquad D_{[j,N)}=D_{[j+1,N)}\,\frac{1+\ol{\alpha_j}zs_{j+1}}{\rho_j}.
+\end{equation}
+For every $z\in\ol{\D}$, induction from either end shows that the ratios $u_j,v_j,s_j$ take values in $\D$ (automorphisms preserve $\D$ and $|z|\le1$), the factors in \eqref{e3.6} do not vanish, and hence $D_{[0,j)}$ and $D_{[j,N)}$ have no zeros in $\ol{\D}$. The argument applies verbatim to any block $I$. Thus the \emph{heights}
+\[
+h_I=\log|D_I|^2,\qquad h_j=h_{[0,j)},\qquad g=h_N
+\]
+are continuous on $\ol{\D}$, and each $h_I$ is harmonic in $\D$. By \eqref{e3.4}, $h_I\ge0$ on $\T$, hence $h_I\ge0$ on $\ol{\D}$ by the minimum principle. At $z=0$ all forward ratios vanish, so \eqref{e3.6} gives $D_I(0)=\prod_{j\in I}\rho_j^{-1}$ and
+\begin{equation}\label{e3.7}
+h_I(0)=E_I=\int_{\T}h_I\,dm
+\end{equation}
+by the mean value property. By \eqref{e3.3}, $h_n|_{\T}=H_n$, so \eqref{e3.7} contains \eqref{e1.4}. Also $g(0)=E$. Finally, the row relation in \eqref{e3.4} gives $1-|u_j|^2=|D_{[0,j)}|^{-2}$ on $\T$, that is, the boundary identity
+\begin{equation}\label{e3.8}
+d(u_j(\zeta))=h_j(\zeta)=H_j(\zeta),\qquad\zeta\in\T.
+\end{equation}
+
+\begin{example}[One nonzero coefficient]\label{t3.1}
+Let $\alpha_0=\alpha\ne0$ and $\alpha_j=0$ for $1\le j<N$. Then $W_j(z)=Q(z)$ for $j\ge1$, so for $j\ge1$
+\[
+W_{[0,j)}(z)=W_0(z)Q(z)^{j-1}=\rho_0^{-1}\begin{pmatrix}z^j&\alpha\\ \ol{\alpha}z^j&1\end{pmatrix},\qquad W_{[j,N)}(z)=Q(z)^{N-j}.
+\]
+Hence $D_{[0,j)}=\rho_0^{-1}$ and $h_j=-\log(1-|\alpha|^2)=d(\alpha)$ for all $j\ge1$. In particular $g=d(\alpha)$ is constant. The responses are
+\[
+u_j(z)=\ol{\alpha}z^j\quad(j\ge1),\qquad s_0=\alpha,\qquad s_j=0\quad(j\ge1).
+\]
+On the circle $d(u_j)=d(\alpha)=h_j$, as \eqref{e3.8} says. Inside the disk the forward response decays like $|z|^j$. A point at depth $y=1-|z|$ no longer feels the coefficient at distance much more than $1/y$ behind the cut. This is the basic relation between depth and resolution in the degree, and it is the reason for windows of half-width proportional to $1/y$ below. We continue this example in Example~\ref{t4.2}.
+\end{example}
+
+\section{Two entropy functions}\label{s4}
+
+On the circle $h_j=d(u_j)$. Inside the disk, the difference $F_j=h_j-d(u_j)$ measures the loss caused by the factors of $z$ in \eqref{e3.5}. The suffix gives a second loss, $g-R_j$. Their sum accounts for all of $g$ except the mismatch $\cD_j$. The two losses $F_j$ and $g-R_j$ are the entropy functions of the title (Section~\ref{ss4.2}). In the estimates it is more convenient to work with the pair $F_j$, $R_j$, both nondecreasing in $j$. Figure~\ref{f4.1} shows how these quantities vary with the cut.
+
+\subsection{Entropy identities}\label{ss4.1}
+Define, for $0\le j\le N$ and $z\in\ol{\D}$,
+\[
+F_j=h_j-d(u_j),\qquad R_j=g-h_{[j,N)}+d(s_j),\qquad\cD_j=R_j-F_j,
+\]
+and for $0\le i<N$
+\[
+\mu_i=d(v_i)-d(zv_i),\qquad\nu_i=d(s_{i+1})-d(zs_{i+1}).
+\]
+These increments are nonnegative because $|zv|\le|v|$. Note that the factor $z$ multiplies $v_i$, the response \emph{after} the $i$th automorphism, in the first formula, and $s_{i+1}$, the response \emph{before} it, in the second.
+
+\begin{lemma}[Entropy identities]\label{t4.1}
+For each $z\in\ol{\D}$,
+\begin{gather}
+F_{i+1}-F_i=\mu_i,\qquad R_{i+1}-R_i=\nu_i\qquad(0\le i<N),\label{e4.1}\\
+\cD_j=d(u_j,-\ol{s_j}),\qquad0=F_0\le F_j\le R_j\le R_N=g.\label{e4.2}
+\end{gather}
+In $\D$
+\begin{equation}\label{e4.3}
+-\Delta F_j=\frac{4|u_j'|^2}{(1-|u_j|^2)^2}\ge0,\qquad\Delta R_j=\frac{4|s_j'|^2}{(1-|s_j|^2)^2}\ge0.
+\end{equation}
+Thus $F_j$ is superharmonic and $R_j$ is subharmonic. Moreover, for every fixed $\fp,\fv\in\D$ the function
+\begin{equation}\label{e4.4}
+d(\fp,u_j)+d(\fv,s_j)-\cD_j
+\end{equation}
+is harmonic in $\D$.
+\end{lemma}
+
+\begin{proof}
+There are two moves in \eqref{e3.5}. The automorphism changes the height and the value of $d$ by the same amount. Indeed, \eqref{e3.6} and \eqref{e2.3} give
+\begin{align}
+h_{i+1}-h_i&=d(v_i)-d(u_i),\label{e4.5}\\
+h_{[i,N)}-h_{[i+1,N)}&=d(s_i)-d(zs_{i+1}).\label{e4.6}
+\end{align}
+Thus $F_{i+1}-F_i=d(v_i)-d(u_{i+1})$ and $R_{i+1}-R_i=d(s_{i+1})-d(zs_{i+1})$. These are precisely the losses under multiplication by $z$ in \eqref{e4.1}.
+
+To identify what remains, multiply the prefix by the suffix at cut $j$. The lower right entry is
+\[
+D_{[0,N)}=D_{[0,j)}D_{[j,N)}(1+u_js_j).
+\]
+Taking $\log|\cdot|^2$ and using \eqref{e2.1} gives
+\[
+R_j-F_j=d(u_j)+d(s_j)+2\log|1+u_js_j|=d(u_j,-\ol{s_j}).
+\]
+This is nonnegative. Monotonicity and the empty products at $0$ and $N$ give the rest of \eqref{e4.2}.
+
+The heights are harmonic, so (F7) gives \eqref{e4.3}. By \eqref{e2.1}, $d(\fp,u_j)-d(u_j)$ is harmonic as well, since $1-\ol{\fp}u_j$ is analytic and zero-free. The same holds for $s_j$ and $\fv$. The displayed expression for $R_j-F_j$ then gives \eqref{e4.4} because $1+u_js_j$ is also zero-free.
+\end{proof}
+
+\begin{example}[One nonzero coefficient, continued]\label{t4.2}
+In the situation of Example~\ref{t3.1},
+\[
+F_0=0,\qquad F_j=d(\alpha)-d(\alpha z^j)\quad(j\ge1),\qquad R_j=d(\alpha)=g\quad(0\le j\le N).
+\]
+Thus $R_j$ stays fixed while $F_j$ approaches it as $j$ grows past the scale $1/(1-|z|)$. The mismatch is $d(\alpha z^j)$ even at $j=0$. The increments are $\mu_i=d(\alpha z^i)-d(\alpha z^{i+1})$ and $\nu_i=0$.
+\end{example}
+
+\subsection{The entropy function of Bessonov and Denisov}\label{ss4.2}
+We identify $F_j$ and $g-R_j$ with entropy functions of measures associated with the cut $j$. This gives an interpretation of Lemma~\ref{t4.1} in the language of orthogonal polynomials. It is not a step of the proof of Theorem~\ref{t1.2}, which uses the product identities of that lemma directly; a reader interested only in the proof may pass to Section~\ref{ss4.5}.
+
+Let $\mu=w\,dm+\mu_{\mathrm s}$ be a probability measure on $\T$ in the Szeg\H{o} class, that is, $\mu_{\mathrm s}\perp m$ and $\log w\in L^1(m)$. Its \emph{entropy function} is \cite[(3)]{BD21}
+\begin{equation}\label{e4.7}
+\cK(\mu,z)=\log P[\mu](z)-P[\log w](z),\qquad z\in\D,
+\end{equation}
+where $P[\mu](z)=\int\frac{1-|z|^2}{|\xi-z|^2}\,d\mu(\xi)$ is the Poisson integral of the measure. Since $P[\mu]\ge P[w]$, Jensen's inequality for the probability measure $\omega_z$ gives $\cK(\mu,z)\ge0$. The entropy function is superharmonic, being the logarithm of a positive harmonic function minus a harmonic function. At the origin, $\cK(\mu,0)=-\int\log w\,dm$, which by Szeg\H{o}'s theorem is $\sum_k-\log(1-|\alpha_k|^2)$ for the Verblunsky coefficients $\alpha_k$ of $\mu$ \cite[(4)]{BD21}. So $\cK(\mu,z)$ is a version of the entropy $E$ that is localized at the point $z$. It vanishes only for $\mu=m$; in general it measures, with harmonic measure at $z$ as the weight, how far the density is from a constant and how much singular mass there is.
+
+For completeness we give a proof of the Schur representation of the entropy function from \cite[Lemma 1, (8)]{BD21}.
+
+\begin{lemma}\label{t4.3}
+Let $\mu$ be in the Szeg\H{o} class and let $f$ be its Schur function, defined by $\int\frac{\xi+z}{\xi-z}\,d\mu(\xi)=\frac{1+zf(z)}{1-zf(z)}$. Then $d(f)\in L^1(m)$ and
+\begin{equation}\label{e4.8}
+\cK(\mu,z)=P\bigl[d(f)\bigr](z)-d\bigl(zf(z)\bigr)\qquad(z\in\D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Taking real parts gives $P[\mu](z)=(1-|zf(z)|^2)/|1-zf(z)|^2$. We first justify taking logarithms on the boundary. Since $\re(1-zf(z))>0$, the analytic function $L(z)=\log(1-zf(z))$ with $L(0)=0$ has $|\im L|<\pi/2$. The mean value of $L^2$ on every concentric circle is zero. Taking real parts shows that $\re L$ and $\im L$ have equal mean squares there. Thus $L\in H^2$, so $L$ is the Poisson integral of its almost everywhere radial boundary values \cite[Chapter II]{Gar07}. Exponentiating these finite limits shows $1-\zeta f(\zeta)\ne0$ almost everywhere, and $\log|1-zf(z)|^2=2\re L(z)$ is the Poisson integral of $\log|1-\zeta f(\zeta)|^2\in L^1(m)$.
+
+By (F5) we can now take radial limits in the real-part identity to get $w=(1-|f|^2)/|1-\zeta f|^2$ almost everywhere. Therefore $\log(1-|f|^2)=\log w+\log|1-\zeta f|^2$ is integrable, and
+\[
+P[\log w](z)=P\bigl[\log(1-|f|^2)\bigr](z)-\log|1-zf(z)|^2.
+\]
+Subtract this from $\log P[\mu](z)=\log(1-|zf(z)|^2)-\log|1-zf(z)|^2$.
+\end{proof}
+
+Equivalently, $\cK(\mu,z)$ is the Jensen gap for the convex function $d$ applied to $\zeta f(\zeta)$ under $\omega_z$, since $P[\zeta f(\zeta)](z)=zf(z)$ and $d(\zeta f(\zeta))=d(f(\zeta))$ a.e.
+
+\begin{proposition}[Entropy functions at a cut]\label{t4.4}
+For $0\le j\le N$ let $\mu_{[j,N)}$ be the probability measure on $\T$ with Verblunsky coefficients $\alpha_j,\alpha_{j+1},\dots,\alpha_{N-1},0,0,\ldots$, and let $\widetilde\mu_{[0,j)}$ be the probability measure with Verblunsky coefficients $\ol{\alpha_{j-1}},\ol{\alpha_{j-2}},\dots,\ol{\alpha_0},0,0,\ldots$. In particular $\mu_{[N,N)}=\widetilde\mu_{[0,0)}=m$. Then in $\D$
+\begin{align}
+F_j&=\cK\bigl(\widetilde\mu_{[0,j)},z\bigr)&&(0\le j\le N),\label{e4.9}\\
+g-R_j&=\cK\bigl(\mu_{[j+1,N)},z\bigr)&&(0\le j<N),\label{e4.10}
+\end{align}
+and consequently, for $0\le j<N$,
+\begin{equation}\label{e4.11}
+g=\cK\bigl(\widetilde\mu_{[0,j)},z\bigr)+\cK\bigl(\mu_{[j+1,N)},z\bigr)+\cD_j,\qquad\cD_j=d(u_j,-\ol{s_j})\ge0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Geronimus' theorem \cite{Ger44}, \cite[Section 3.1]{Sim05}, the Schur function of a measure is the function whose Schur parameters in \eqref{e1.9} are the Verblunsky coefficients of the measure.
+
+\emph{The suffix.} By \eqref{e3.5}, $s_N=0$ and $s_i=\phi_{\alpha_i}(zs_{i+1})$. So $s_i$ is the Schur function of $\mu_{[i,N)}$. By the column relation in \eqref{e3.4}, $d(s_i)=h_{[i,N)}$ on $\T$, and $h_{[i,N)}$ is harmonic in $\D$ and continuous on $\ol{\D}$, so $P[d(s_i)]=h_{[i,N)}$. Lemma~\ref{t4.3} and \eqref{e4.6} give
+\[
+\cK\bigl(\mu_{[j+1,N)},z\bigr)=h_{[j+1,N)}-d(zs_{j+1})=h_{[j,N)}-d(s_j)=g-R_j.
+\]
+
+\emph{The prefix.} By \eqref{e3.5}, $v_i=\phi_{\ol{\alpha_i}}(zv_{i-1})$ for $i\ge1$ and $v_0=\ol{\alpha_0}$. So $v_{j-1}$ is the Schur function of $\widetilde\mu_{[0,j)}$ for $j\ge1$. On $\T$ we have $|v_{j-1}|=|u_j|$, hence $P[d(v_{j-1})]=h_j$ by \eqref{e3.8}, and $zv_{j-1}=u_j$. Lemma~\ref{t4.3} gives $\cK(\widetilde\mu_{[0,j)},z)=h_j-d(u_j)=F_j$. For $j=0$ both sides vanish.
+
+Substitution into $\cD_j=R_j-F_j$ gives \eqref{e4.11}. At the terminal cut $g-R_N=0$ and $\cD_N=d(u_N)$ since $s_N=0$.
+\end{proof}
+
+\begin{remark}[Reading Lemma~\ref{t4.1} in these terms]\label{t4.5}
+(i) \emph{Removing the first coefficient.} Put $K_k(z)=\cK(\mu_{[k,N)},z)=h_{[k,N)}-d(zs_k)$ for $0\le k\le N$. For every $0\le k<N$, \eqref{e4.6} gives
+\[
+K_k-K_{k+1}=d(s_k)-d(zs_k)=\log\frac{1-|zs_k(z)|^2}{1-|s_k(z)|^2}.
+\]
+So removing the leading coefficient $\alpha_k$ from the list lowers the entropy function by this nonnegative amount. Since $R_{k-1}=g-K_k$ by \eqref{e4.10}, for $1\le k<N$ the amount is the increment $\nu_{k-1}=R_k-R_{k-1}$. For $k=0$ the same computation applies, but no increment of $R$ has this index, because $R_0=g-K_1$ already omits $\alpha_0$. At the other end $\nu_{N-1}=0$, since $s_N=0$. Summing from $k=j$ and using $K_N=0$ gives the finite case of \cite[Theorem 1, (5)]{BD21},
+\[
+K_j(z)=\sum_{k=j}^{N-1}\log\frac{1-|zs_k(z)|^2}{1-|s_k(z)|^2},\qquad0\le j\le N.
+\]
+At $z=0$ the sum equals $E_{[j,N)}$, because $s_k(0)=\alpha_k$. On the other side of the cut, $\mu_i=F_{i+1}-F_i$ is the increase of the entropy function when $\ol{\alpha_i}$ is placed at the front of the reversed conjugate prefix.
+
+(ii) \emph{Superharmonicity.} The inequalities \eqref{e4.3} say that $F_j$ and $g-R_j$ are superharmonic. This is the superharmonicity of the entropy function.
+
+(iii) \emph{The remainder at a cut.} For $0\le j<N$, \eqref{e4.11} at the origin reads
+\[
+E=E_{[0,j)}+E_{[j+1,N)}+d(\alpha_j).
+\]
+Indeed $u_j(0)=0$ and $s_j(0)=\alpha_j$, so $\cD_j(0)=d(\alpha_j)$ is the entropy of the factor at the cut. At a general point of the disk the mismatch is not the defect of additivity of $\cK$ between the whole list and its two parts. By (i), the entropy function of the whole list is $K_0=g-d(zs_0)$, so
+\[
+\cD_j=g-F_j-K_{j+1}=K_0-F_j-K_{j+1}+d(zs_0).
+\]
+The extra term $d(zs_0)$ is present even for one nonzero coefficient: in Example~\ref{t4.2} it equals $d(\alpha z)$. Thus \eqref{e4.11} is a decomposition of the harmonic height $g$, and not of the superharmonic function $K_0$.
+\end{remark}
+
+\subsection{How the entropy function is used in the proof}\label{ss4.3}
+We now indicate where each property of the functions $F_j$, $g-R_j$ and $\cD_j$ is used. Four properties enter the estimates.
+\begin{itemize}
+\item \noprotrusion\emph{Size.} The forward height is $d(u_j)=h_j-F_j$. The terminal height satisfies $g(0)=E=\cK(\mu_{[0,N)},0)$. This is the total budget: the counts in Section~\ref{s6} are bounded by multiples of $E$, or of the part of $E$ carried by a range of amplitudes, divided by the cost of one event.
+\item \noprotrusion\emph{Monotonicity in the degree.} As $j$ increases, $F_j$ is nondecreasing and $g-R_j$ is nonincreasing. Their changes are given by the Schur terms in Remark~\ref{t4.5}. It follows that $R_t-F_s$ can only increase when the interval $[s,t]$ expands.
+\item \noprotrusion\emph{Superharmonicity.} Both $F_j$ and $g-R_j$ are superharmonic. Since $g$ is harmonic, $R_t-F_s$ is subharmonic for fixed cuts $s,t$. Given the Poisson chain through any step, the conditional mean of $R_t-F_s$ at the next step is at least its current value (Section~\ref{s5}): what an interval of cuts has accumulated at one scale is not lost, on average, at finer scales.
+\item \noprotrusion\emph{Alignment of the responses.} The remainder is $\cD_j=2\log\cosh\beta(u_j,-\ol{s_j})$. The test of Definition~\ref{t6.5} bounds this quantity on a ball. The harmonicity of $d(\fp,u_j)+d(\fv,s_j)-\cD_j$ then controls the motion of the two responses, first on a smaller ball and then along chains of passing tests (Lemmas~\ref{t7.2} and~\ref{t8.1}).
+\end{itemize}
+Two additional estimates allow us to count the failures of these tests. The first is a decoupling of distant cuts. For $a<b$, Lemma~\ref{t6.3} yields
+\[
+F_b+(g-R_a)\ge(1-|z|^{b-a})g\ge\bigl(1-e^{-(b-a)(1-|z|)}\bigr)g.
+\]
+The underlying lists use the indices $[0,b)$ and $[a+1,N)$, respectively. Their overlap is $[a+1,b)$. So when the overlap is long compared with the resolution $1/(1-|z|)$, the two entropy functions together account for almost all of $g$. This estimate controls the error in merging intervals of cuts. The second is the restriction to a boundary set. Lemma~\ref{t6.2} realizes $F_j$ and $g-R_j$ as variances of the two Fourier projections of a single boundary vector. Multiplying this vector by an indicator before projecting preserves the estimates needed for packing and replaces the total $E=\int g\,dm$ by the integral of $g$ over the chosen boundary set. The entropy function itself has no such restriction, since it is not additive in the measure.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm,>={Stealth[length=1.6mm]},font=\small]
+  \draw[->] (-0.3,0) -- (8.9,0) node[right] {cut $j$};
+  \draw[->] (0,-0.05) -- (0,4.4);
+  \draw[dashed] (0,3.75) -- (8,3.75);
+  \node[left] at (-0.05,3.75) {$g$};
+  \draw[red!75!black,line width=0.7pt] (0,0.85) -- (1,1.2) -- (2,1.36) -- (3,2.03) -- (4,2.54) -- (5,2.72) -- (6,3.39) -- (7,3.75) -- (8,3.75);
+  \foreach \x/\y in {0/0.85,1/1.2,2/1.36,3/2.03,4/2.54,5/2.72,6/3.39,7/3.75,8/3.75}
+    \fill[red!75!black] (\x,\y) circle (1.1pt);
+  \draw[blue!75!black,line width=0.7pt] (0,0) -- (1,0.18) -- (2,0.42) -- (3,0.51) -- (4,1.2) -- (5,1.52) -- (6,1.7) -- (7,2.21) -- (8,2.38);
+  \foreach \x/\y in {0/0,1/0.18,2/0.42,3/0.51,4/1.2,5/1.52,6/1.7,7/2.21,8/2.38}
+    \fill[blue!75!black] (\x,\y) circle (1.1pt);
+  \draw[<->] (4,1.24) -- (4,2.5) node[midway,left] {$\cD_b$};
+  \node[red!75!black] at (8.3,4.05) {$R_j$};
+  \node[blue!75!black] at (8.3,2.1) {$F_j$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (4,0) {$b$};
+  \node[below] at (8,0) {$N$};
+\end{tikzpicture}
+\caption{The monotone functions of the cut at fixed $z$ (schematic). Here $F_0=0$, $F_j\le R_j$ and $R_{N-1}=R_N=g$. The vertical gap at $j$ is $\cD_j$.}\label{f4.1}
+\end{figure}
+
+\subsection{The linear regime}\label{ss4.4}
+The following remark is not used in the proofs. It justifies the dictionary of Section~\ref{ss1.7} and may help the reader who knows the linear theory.
+
+\begin{remark}[Linear regime]\label{t4.6}
+Fix the list and replace $\alpha_i$ by $t\alpha_i$ with $t$ real. Put $\Phi(\zeta)=\sum_{i<N}\alpha_i\zeta^i$ and split it at $j$. To first order, \eqref{e3.5} reads $u_{i+1}=z(u_i+t\ol{\alpha_i})$ and $s_i=t\alpha_i+zs_{i+1}$. Hence, with $P_z$ the Poisson average,
+\[
+\ol{u_j(z)}=tP_z[\zeta^{-j}\Phi_{<j}]+O(t^3),\qquad s_j(z)=tP_z[\zeta^{-j}\Phi_{\ge j}]+O(t^3).
+\]
+Thus $\ol{u_j}$ is to first order the smoothed, demodulated partial sum. On the boundary $h_j=d(u_j)=|u_j|^2+O(t^4)$, and the analogous identity holds for the suffix. Taking Poisson averages gives
+\[
+F_j=t^2\Var_{\omega_z}(\zeta^{-j}\Phi_{<j})+O(t^4),\qquad g-R_j=t^2\Var_{\omega_z}(\zeta^{-j}\Phi_{\ge j})+O(t^4).
+\]
+Finally, directly from the mismatch formula, $\cD_j=t^2|P_z[\zeta^{-j}\Phi]|^2+O(t^4)$. Here the errors are uniform in $z$ for the fixed finite list.
+\end{remark}
+
+\subsection{A Hilbert space model of the mismatch}\label{ss4.5}
+We now obtain an exact version of the variance picture. The first step is to realize $d$ as squared distance in a Hilbert space. This will let us restrict the boundary data to a measurable subset while keeping the monotonicity needed for packing.
+
+Let $\ell^2$ be the Hilbert space of square-summable complex sequences $(c_l)_{l\ge1}$, with inner product $\langle c,c'\rangle=\sum_lc_l\ol{c_l'}$, and define
+\[
+\Upsilon:\D\to\ell^2,\qquad\Upsilon(v)=\Bigl(\frac{v^l}{\sqrt l}\Bigr)_{l\ge1}.
+\]
+
+\begin{lemma}[Embedding]\label{t4.7}
+\begin{enumerate}[label=(\roman*)]
+\item For $v,w\in\D$,
+\begin{equation}\label{e4.12}
+\langle\Upsilon(v),\Upsilon(w)\rangle=-\log(1-v\bar w),\qquad\|\Upsilon(v)-\Upsilon(w)\|^2=d(v,w),
+\end{equation}
+with the principal branch of the logarithm. In particular $\sqrt d$ satisfies the triangle inequality
+\begin{equation}\label{e4.13}
+\sqrt{d(p,q)}\le\sqrt{d(p,v)}+\sqrt{d(v,q)}\qquad(p,q,v\in\D).
+\end{equation}
+\item For every $a\in\D$ there is a unitary operator $\sT_a$ on $\ell^2$ such that
+\begin{equation}\label{e4.14}
+\sT_a\Upsilon(v)=\Upsilon(\phi_a(v))-\Upsilon(a)\qquad(v\in\D).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $|v\bar w|<1$, the power series of the logarithm gives $\sum_{l\ge1}v^l\bar w^l/l=-\log(1-v\bar w)$. Expanding the square of the norm,
+\[
+\|\Upsilon(v)-\Upsilon(w)\|^2=-\log(1-|v|^2)-\log(1-|w|^2)+2\re\log(1-v\bar w)=d(v)+d(w)+2\log|1-\bar wv|,
+\]
+which is $d(w,v)$ by \eqref{e2.1}. The triangle inequality for the norm gives \eqref{e4.13}.
+
+(ii) Put $\sk(v,w)=-\log(1-v\bar w)$. Since
+\[
+1-\phi_a(v)\ol{\phi_a(w)}=\frac{(1-|a|^2)(1-v\bar w)}{(1+\bar av)(1+a\bar w)},
+\]
+we have
+\[
+\sk(\phi_a(v),\phi_a(w))=-\log(1-|a|^2)+\sk(v,w)+\log(1+\bar av)+\log(1+a\bar w).
+\]
+The branches agree by continuity and evaluation at $v=w=0$. Subtracting the values at $(v,0)$ and $(0,w)$ and adding back the value at $(0,0)$ cancels all terms depending on just one variable. Thus
+\[
+\bigl\langle\Upsilon(\phi_a(v))-\Upsilon(a),\,\Upsilon(\phi_a(w))-\Upsilon(a)\bigr\rangle=\sk(v,w).
+\]
+So the map $\Upsilon(v)\mapsto\Upsilon(\phi_a(v))-\Upsilon(a)$ preserves inner products on the set $\{\Upsilon(v):v\in\D\}$. It therefore extends, by linearity and continuity, to a linear isometry $\sT_a$ of the closed linear span of this set onto the closed linear span of the image. Both spans are all of $\ell^2$. Indeed, if $c\in\ell^2$ is orthogonal to every $\Upsilon(v)$, then the power series $\sum_l\ol{c_l}v^l/\sqrt l$ vanishes identically in $\D$, so $c=0$. Also the image contains $\Upsilon(\phi_a(-a))-\Upsilon(a)=-\Upsilon(a)$ because $\phi_a(-a)=0$ and $\Upsilon(0)=0$. Since $\phi_a$ maps $\D$ onto $\D$, its span contains every $\Upsilon(w)$. Hence $\sT_a$ is unitary.
+\end{proof}
+
+By \eqref{e4.2} and \eqref{e4.12} the mismatch is the square of a norm, namely
+\begin{equation}\label{e4.15}
+\cD_j(z)=\|\sU_j(z)\|^2,\qquad\sU_j(z)=\Upsilon(u_j(z))-\Upsilon\bigl(-\ol{s_j(z)}\bigr)\qquad(z\in\ol{\D}).
+\end{equation}
+We also record the consequence of \eqref{e4.13} for the three points $0$, $u_j$, $-\ol{s_j}$ with $d(-\bar s)=d(s)$, namely
+\begin{equation}\label{e4.16}
+\Bigl|\sqrt{d(u_j)}-\sqrt{d(s_j)}\Bigr|\le\sqrt{\cD_j},\qquad\cD_j\le2\bigl(d(u_j)+d(s_j)\bigr).
+\end{equation}
+
+\begin{lemma}[The mismatch vector]\label{t4.8}
+For $0\le j\le N$ the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item Each coordinate of $\sU_j$ is continuous on $\ol{\D}$ and harmonic in $\D$, and for every $c\in\ell^2$ the function $z\mapsto\langle\sU_j(z),c\rangle$ is continuous on $\ol{\D}$ and harmonic in $\D$.
+\item On the circle the norm does not depend on $j$. We have $\|\sU_j(\zeta)\|^2=\cD_j(\zeta)=g(\zeta)$ for $\zeta\in\T$.
+\item On the circle the vectors evolve by unitary operators. For $\zeta\in\T$ and $0\le j<N$,
+\begin{equation}\label{e4.17}
+\sU_{j+1}(\zeta)=\sS(\zeta)\,\sT_{\ol{\alpha_j}}\,\sU_j(\zeta),\qquad\sS(\zeta)=\diag(\zeta^l)_{l\ge1}.
+\end{equation}
+\item For every $z\in\D$,
+\begin{equation}\label{e4.18}
+\cD_j(z)\le\bigl(P[\sqrt g](z)\bigr)^2\le\sG(z)\le g(z),\qquad\sG:=\bigl(P[g^{3/4}]\bigr)^{4/3},
+\end{equation}
+where $P[\varphi](z)=\int\varphi\,d\omega_z$ is the Poisson integral of the boundary function $\varphi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The functions $u_j$ and $s_j$ are analytic in a neighbourhood of $\ol{\D}$ and $\sup_{\ol{\D}}\max(|u_j|,|s_j|)=\sr<1$. The $l$th coordinate of $\sU_j$ is $\bigl(u_j^l-(-1)^l\ol{s_j}^{\,l}\bigr)/\sqrt l$, the sum of an analytic and an anti-analytic function. Its modulus is at most $2\sr^l$, so the series $\langle\sU_j(z),c\rangle=\sum_l(\sU_j(z))_l\ol{c_l}$ converges uniformly on $\ol{\D}$, and a uniform limit of harmonic functions is harmonic.
+
+(ii) and (iii) Let $\zeta\in\T$. The suffix recursion in \eqref{e3.5} says $\zeta s_{j+1}=(s_j-\alpha_j)/(1-\ol{\alpha_j}s_j)$. Taking the negative conjugate and using $\bar\zeta^{-1}=\zeta$, we obtain
+\[
+u_{j+1}=\zeta\phi_{\ol{\alpha_j}}(u_j),\qquad-\ol{s_{j+1}}=\zeta\phi_{\ol{\alpha_j}}(-\ol{s_j}).
+\]
+So on the circle the two points $u_j$ and $-\ol{s_j}$ are moved by the same map. Apply $\Upsilon$ and subtract. By \eqref{e4.14} the automorphism acts on each term by $\sT_{\ol{\alpha_j}}$ up to the translation $\Upsilon(\ol{\alpha_j})$, which cancels in the difference, and multiplication by $\zeta$ acts by $\sS(\zeta)$. This proves \eqref{e4.17}. The norm is therefore constant in $j$. At the cut $N$ we have $s_N=0$, so $\sU_N=\Upsilon(u_N)$ and the squared norm is $d(u_N)=g$ by \eqref{e3.8}.
+
+(iv) Apply the Poisson formula coordinatewise and the triangle inequality to get $\|\sU_j(z)\|\le P[\sqrt g](z)$. The two other bounds in \eqref{e4.18} follow from monotonicity of the $L^p(\omega_z)$ norms of $\sqrt g$ for $p=1,3/2,2$ and $P[g]=g$.
+\end{proof}
+
+\begin{remark}\label{t4.9}
+For the scaled parameters of Remark~\ref{t4.6}, the first-order term of $\sU_j$ is $t\,\ol{P_z[\zeta^{-j}\Phi]}\,\mathsf{e}_1$. The power $3/4$ in \eqref{e4.18} lets us obtain a uniform integral estimate for $\sG^*$ in Lemma~\ref{t5.3}. For each finite list $g^*$ is bounded, but the usual Poisson maximal theorem gives only a weak $(1,1)$ estimate for the input $g$. We keep the power $3/4$ fixed, since it also determines the band width in \eqref{e6.6}.
+\end{remark}
+
+\section{Dyadic arcs, the Poisson chain, and maximal functions}\label{s5}
+
+The centers in Figure~\ref{f1.1} are convenient for testing functions, but harmonic functions need not average exactly over dyadic children. We use the Poisson formula on successive circles to recover exact averaging and show that this procedure sees each relevant arc.
+
+\subsection{Dyadic arcs}\label{ss5.1}
+A dyadic arc of generation $n\ge0$ is a half-open arc $J=\{e^{2\pi i\theta}:l2^{-n}\le\theta<(l+1)2^{-n}\}$ for an integer $0\le l<2^n$. Its normalized length is $|J|=m(J)=2^{-n}$. Write
+\[
+\Lambda_J=|J|^{-1}=2^n,\qquad z_J=(1-|J|)\zeta_J,\qquad\Gamma_J=\{(1-|J|)\zeta:\zeta\in J\},
+\]
+where $\zeta_J$ is the midpoint of $J$. We call $\Lambda_J$ the \emph{resolution}, $z_J$ the \emph{center} and $\Gamma_J$ the \emph{observation arc} of $J$. The root is $J=\T$, with $z_{\T}=0$ and $\Gamma_{\T}=\{0\}$. The \emph{depth} of $z\in\D$ is $1-|z|$. All points of $\Gamma_J$ have depth $|J|$.
+
+Each dyadic arc of generation $n\ge1$ is one of the two halves (\emph{children}) of a unique arc of generation $n-1$, its \emph{parent}. The arcs containing a given arc are its \emph{ancestors}. The choice of depth equal to length makes the Poisson kernel at $z_J$ concentrate on the scale of $J$.
+
+Put $\varrho_0=\arsinh\pi$. We claim that
+\begin{equation}\label{e5.1}
+\beta(z_J,w)\le\varrho_0\quad(w\in\Gamma_J),\qquad\beta(z_J,z_{J^-})\le\varrho_0\quad(J^-\text{ the parent of }J).
+\end{equation}
+The first bound is immediate at the root. Otherwise the angle between $w$ and $z_J$ is at most $\pi|J|$, so $|w-z_J|\le\pi|J|$, while $1-|w|^2=1-|z_J|^2\ge|J|$. Apply \eqref{e2.2}. For the second, the depths are $|J|$ and $2|J|$ and the angle between the midpoints is $2\pi(|J|/2)=\pi|J|$. Hence $|z_J-z_{J^-}|\le(1+\pi)|J|$ and $\sinh\beta(z_J,z_{J^-})\le(1+\pi)/\sqrt2<\pi$.
+
+\subsection{Harnack's inequality}\label{ss5.2}
+If $\sh\ge0$ is harmonic in $\D$, then
+\begin{equation}\label{e5.2}
+\sh(z)\le e^{2\beta(z,w)}\sh(w)\qquad(z,w\in\D).
+\end{equation}
+For $w=0$ this is the Poisson kernel bound $\sh(z)\le\frac{1+|z|}{1-|z|}\sh(0)$ together with $\frac{1+r}{1-r}=e^{2\artanh r}$. The general case follows by composing with an automorphism, which preserves harmonicity and $\beta$. With $C_H=e^{2\varrho_0}$, \eqref{e5.1} gives
+\begin{equation}\label{e5.3}
+C_H^{-1}\sh(z_J)\le\sh(w)\le C_H\sh(z_J)\qquad(w\in\Gamma_J)
+\end{equation}
+for every nonnegative harmonic function $\sh$ in $\D$, in particular for $g$ and for $P[g^{3/4}]$.
+
+We also need Harnack's inequality for functions that are positive only on a hyperbolic ball. Let $c\in\D$ and $\varrho>0$, and let $\sh$ be continuous and nonnegative on the closed hyperbolic ball $\{\xi:\beta(\xi,c)\le\varrho+2\}$ and harmonic in its interior. Then
+\begin{equation}\label{e5.4}
+\sh(z)\le\sH_\varrho\,\sh(c)\quad\text{whenever }\beta(z,c)\le\varrho,\qquad\sH_\varrho=\frac{2\cosh(\varrho+2)\cosh\varrho}{\sinh2}.
+\end{equation}
+Indeed, after an automorphism we may assume $c=0$. The ball is then the Euclidean disk of radius $\sR=\tanh(\varrho+2)$, and $|z|\le\tanh\varrho$. Harnack's inequality (F4) in that disk gives $\sh(z)\le\frac{\sR+|z|}{\sR-|z|}\sh(0)$, and $\tanh(\varrho+2)-\tanh\varrho=\sinh2/(\cosh(\varrho+2)\cosh\varrho)$.
+
+Finally, here are the elementary relations between hyperbolic and Euclidean sizes near an arc. Let $J$ be a dyadic arc, $w\in\Gamma_J$, and let $z\in\D$ satisfy $\beta(z,z_J)\le\varrho$. Then, with $y=|J|$,
+\begin{equation}\label{e5.5}
+e^{-2\varrho}y\le1-|z|\le e^{2\varrho}y,\qquad|z-w|\le A(\varrho)\,y,\qquad A(\varrho)=2e^{\varrho}\sinh\varrho+\pi.
+\end{equation}
+Indeed $1-|z|=2/(1+e^{2\beta(0,z)})$ and $|\beta(0,z)-\beta(0,z_J)|\le\varrho$. Now \eqref{e2.2} gives $|z-z_J|\le2e^{\varrho}y\sinh\varrho$, while $|z_J-w|\le\pi y$. For nested dyadic arcs $J\subseteq M$ we also use
+\begin{equation}\label{e5.6}
+|z_J-w|\le A_0|M|\quad(w\in\Gamma_M),\qquad A_0=2+3\pi,
+\end{equation}
+because for $x\in J$ and $w=(1-|M|)\zeta$ with $\zeta\in M$ we have $|z_J-x|\le(1+\pi)|J|$ and $|x-w|\le|x-\zeta|+|M|\le(1+2\pi)|M|$.
+
+\subsection{Harmonic measure and the Poisson chain}\label{ss5.3}
+For $w\in\D$ denote harmonic measure by
+\begin{equation}\label{e5.7}
+\omega_w(S)=\int_S\frac{1-|w|^2}{|x-w|^2}\,dm(x),\qquad S\subset\T\text{ Borel.}
+\end{equation}
+Fix an integer $n_*\ge0$, let $r_n=1-2^{-n}$ for $0\le n\le n_*$ and $r_{n_*+1}=1$. Define a finite random sequence as follows. Start with $Z_0=0$. Given $Z_0,\dots,Z_n$, let $Z_{n+1}=r_{n+1}y$, where $y\in\T$ is distributed according to $\omega_{Z_n/r_{n+1}}$. Thus $|Z_n|=r_n$, and $X:=Z_{n_*+1}\in\T$. We call this the \emph{Poisson chain} of depth $n_*$. It is a Markov chain, and every expectation below is a finite iterated integral against Poisson kernels. (It is the law of planar Brownian motion observed at its first hits of the circles $|z|=r_n$, but we shall not use this.)
+
+\begin{lemma}[Poisson chain]\label{t5.1}
+\begin{enumerate}[label=(\roman*)]
+\item If $V$ is continuous on $\ol{\D}$ and subharmonic in $\D$, then for $0\le n\le n_*$
+\begin{equation}\label{e5.8}
+\E\bigl[V(Z_{n+1})\mid Z_0,\dots,Z_n\bigr]\ge V(Z_n),
+\end{equation}
+with equality if $V$ is harmonic in $\D$.
+\item The law of $X$ is $m$, and for $1\le n\le n_*$ the direction $Z_n/r_n$ has law $m$.
+\item If $J$ is a dyadic arc of generation $n$, $0\le n\le n_*$, then for $m$-almost every $x\in J$
+\begin{equation}\label{e5.9}
+\PP\{Z_n\in\Gamma_J\mid X=x\}\ge(1+2\pi)^{-2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Apply (F2) to $w\mapsto V(r_{n+1}w)$ at $w=Z_n/r_{n+1}$. For $n<n_*$ only continuity and subharmonicity in the open disk are needed, since the next circle is strictly inside it.
+
+(ii) Rotation invariance of the initial point and the transition rule gives uniformity of every direction $Y_i=Z_i/r_i$, $i\ge1$, including $Y_{n_*+1}=X$.
+
+(iii) For continuous $\varphi$ on $\T$, iterating (i) for its Poisson integral gives $\E[\varphi(X)\mid Z_0,\dots,Z_n]=P[\varphi](Z_n)$. For $1\le n\le n_*$ the joint density of $(Y_n,X)$ with respect to $m\times m$ at $(y,x)$ is therefore
+\[
+\frac{1-r_n^2}{|x-r_ny|^2}=\frac{1-r_n^2}{|y-r_nx|^2}.
+\]
+Thus the conditional law in the reverse direction is also a Poisson kernel,
+\begin{equation}\label{e5.10}
+\PP\{Y_n\in S\mid X=x\}=\omega_{r_nx}(S).
+\end{equation}
+For $x,y\in J$ we have $|y-r_nx|\le(1+2\pi)|J|$ and $1-r_n^2\ge|J|$. Integrating this lower bound for the density over $J$ yields \eqref{e5.9}. At the root the event is certain.
+\end{proof}
+
+\subsection{Three maximal functions}\label{ss5.4}
+For a function $\sh$ on $\D$ we define its \emph{dyadic maximal function} on the circle by
+\[
+\sh^*(x)=\sup_{J\ni x}\sh(z_J),\qquad x\in\T,
+\]
+the supremum being over all dyadic arcs containing $x$. Thus $\sh^*(x)\le\lambda$ means that $\sh\le\lambda$ at the centers of the whole branch of $x$. We use this for the terminal height $g$, for the function $\sG$ of \eqref{e4.18}, and for positive harmonic functions attached to single cuts.
+
+\begin{lemma}[Positive harmonic functions]\label{t5.2}
+Let $\sP$ be a nonnegative harmonic function in $\D$, let $I$ be a dyadic arc and $\lambda>0$. The union of all dyadic arcs $Q\subseteq I$ with $\sP(z_Q)\ge\lambda$ has measure at most
+\[
+C\,|I|\,\frac{\sP(z_I)}{\lambda}
+\]
+with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+First let $\sP=P[h]$ with $h\ge0$ continuous on $\T$. Write $p_w(\xi)=(1-|w|^2)/|\xi-w|^2$. For $Q\subseteq I$ we have $|z_I-z_Q|\le A_0|I|$ by \eqref{e5.6}, whence
+\[
+\frac{p_{z_Q}(\xi)}{p_{z_I}(\xi)}\le\frac{2|Q|}{|I|}\Bigl(2+\frac{2A_0^2|I|^2}{|\xi-z_Q|^2}\Bigr)\lesssim1+|I|p_{z_Q}(\xi).
+\]
+Integrating against $h\,p_{z_I}\,dm$ and using (F8) gives, for $x\in Q$,
+\[
+\sP(z_Q)\le C\bigl(\sP(z_I)+|I|\sM(hp_{z_I})(x)\bigr).
+\]
+If $\lambda\le2C\sP(z_I)$ the claim follows from the size of $I$. Otherwise use weak type $(1,1)$ and $\int hp_{z_I}\,dm=\sP(z_I)$. For general $\sP$ first limit the depth of $Q$ and apply this bound to $\sP(r\,\cdot)$ with threshold $\lambda/2$ for $r$ close to one. Let $r\uparrow1$ and then remove the depth limit.
+\end{proof}
+
+\begin{lemma}[Maximal functions]\label{t5.3}
+For $1\le p<\infty$, $\lambda>0$ and $c>0$,
+\begin{align}
+m\{g^*>\lambda\}&\lesssim\lambda^{-p}E_p,\label{e5.11}\\
+\int_{\T}(\sG^*)^p\,dm&\lesssim_pE_p,\label{e5.12}\\
+\sum_{T\in\{4^n:\,n\in\Z\}}T^p\,m\{\sG^*>cT\}&\lesssim_pc^{-p}E_p.\label{e5.13}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Jensen's inequality gives $g(z)^p\le P[H_N^p](z)$. Apply Lemma~\ref{t5.2} at $I=\T$ to this majorant with threshold $\lambda^p$. For $x\in J$, $|x-z_J|\le(1+\pi)|J|$, so (F8) gives $\sG^*(x)\lesssim(\sM[H_N^{3/4}](x))^{4/3}$. The maximal theorem at exponent $4p/3>1$ proves \eqref{e5.12}. Finally, at each $x$ the sum of $T^p$ over powers of four with $T<\sG^*(x)/c$ is at most $(\sG^*(x)/c)^p/(1-4^{-p})$. Integrate to obtain \eqref{e5.13}.
+\end{proof}
+
+Thus capping $\sG^*$ at $T$ costs an exceptional set whose measure, multiplied by $T$, is summable over powers of $4$. In the endpoint argument we use the weak bound for $g^*$ only at levels that grow quadratically in the threshold.
+
+\section{Packing}\label{s6}
+
+The task is to count separated cuts where a test fails along the branch of a typical point. Two weighted orthogonal projections show that distant cuts share very little entropy, even after restricting the boundary data to a measurable set. This lets us pay for failures using only the entropy in the relevant range of amplitudes.
+
+\subsection{Fourier splitting and restriction to a boundary set}\label{ss6.1}
+The key to decoupling distant cuts is a projection identity in $L^2(\omega_z;\ell^2)$. The evolution between cuts $a$ and $b$ is unitary on the circle, but on analytic functions evaluated at $z$ its norm is at most $|z|^{b-a}$. We use this fact for the full boundary data and for their restrictions. We first isolate the three properties of $(F_j,R_j,g)$ that the counting arguments use: the behaviour under averaging in $z$, the monotonicity in the cut, and the decoupling of distant cuts.
+
+\begin{definition}\label{t6.1}
+A \emph{packing triple} consists of a nonnegative harmonic function $\sg$ in $\D$ and functions $\sff_i,\st_i$, $0\le i\le N$, continuous in $\D$, such that at every point of $\D$
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sff_i$ is superharmonic and $\st_i$ is subharmonic;
+\item both sequences are nondecreasing in $i$, and $0\le\sff_i\le\st_i\le\sg$;
+\item $\st_a(z)-\sff_b(z)\le e^{-(b-a)(1-|z|)}\sg(z)$ for $0\le a\le b\le N$.
+\end{enumerate}
+\end{definition}
+
+Let $V=(V_0,\dots,V_N)$ be a family in $L^2(\T;\ell^2)$ satisfying
+\begin{equation}\label{e6.1}
+V_{j+1}(\zeta)=\sS(\zeta)\,\sT_{\ol{\alpha_j}}V_j(\zeta)\qquad\text{for almost every }\zeta\in\T.
+\end{equation}
+By \eqref{e4.17} the family $V_j=\sU_j|_{\T}$ has this property, and so does $V_j=\mathbf 1_B\sU_j|_{\T}$ for every measurable $B\subseteq\T$, because a scalar cutoff commutes with the operators in \eqref{e6.1}. A family is determined by $V_0$, so these families form a linear space.
+
+Expand each coordinate of $V_j$ in a Fourier series. Write $V_j^+$ for the sum of the modes of strictly positive frequency and $V_j^-$ for the sum of the modes of nonpositive frequency. By Parseval's identity both belong to $L^2(\T;\ell^2)$. The Poisson extension $P[V_j^+]$ has analytic coordinates, and $P[V_j^-]$ has anti-analytic coordinates. For $W\in L^2(\T;\ell^2)$ and $z\in\D$ define the variance of $W$ under harmonic measure,
+\[
+\Var_z(W)=P[\|W\|^2](z)-\|P[W](z)\|^2\ \ge0.
+\]
+Nonnegativity follows by Cauchy--Schwarz for the probability measure $\omega_z$.
+
+\begin{lemma}[Fourier splitting]\label{t6.2}
+Let $V$ satisfy \eqref{e6.1}. Then
+\[
+\sg=P[\|V_j\|^2],\qquad\sff_j=\Var_z(V_j^+),\qquad\st_j=\sg-\Var_z(V_j^-)
+\]
+form a packing triple. The function $\sg$ does not depend on $j$, and
+\begin{equation}\label{e6.2}
+\st_j-\sff_j=\|P[V_j]\|^2=:\cD_j^\flat.
+\end{equation}
+For fixed $z$ each of $\sff_j$ and $\st_j$ is a quadratic form on these families.
+\end{lemma}
+
+\begin{proof}
+\emph{Property (a).} The operators in \eqref{e6.1} are unitary on the circle, so $\|V_j(\zeta)\|$ is independent of $j$. For $W=V_j^\pm$, $P[\|W\|^2]$ is harmonic and $\|P[W]\|^2$ is subharmonic and continuous. Indeed the latter is a sum of squares of moduli of analytic or anti-analytic functions. Its tails tend to zero locally uniformly, being bounded by the Poisson integral of the corresponding tails of $\|W\|^2$. Thus both variances are continuous and superharmonic. Hence $\sff_j$ is superharmonic and $\st_j$, which is the harmonic function $\sg$ minus a variance, is subharmonic. This is (a).
+
+\emph{Projections at a fixed point.} Fix $z\in\D$ and work in $\cH=L^2(\T,\omega_z;\ell^2)$, with norm $\|\cdot\|_z$. The Poisson density is bounded above and below by positive constants for fixed $z$, so the usual Fourier subspaces are closed in $\cH$. Write $\cA$ for the subspace with nonnegative frequencies, $\cA_0$ for its members with mean zero under $\omega_z$, and $\cB_0$ for the analogous mean-zero subspace with nonpositive frequencies. We have the orthogonal decomposition
+\[
+\cH=\cA_0\oplus\{\text{constant vectors}\}\oplus\cB_0.
+\]
+Indeed the decomposition of $W$ is obtained by centering its two Fourier parts and putting their means together. The centered parts are orthogonal because for analytic $h$ and anti-analytic $k$,
+\[
+P[\langle h,k\rangle](z)=\langle P[h](z),P[k](z)\rangle.
+\]
+For polynomials this follows by evaluating the analytic product, and $L^2$ approximation gives the general case by Cauchy--Schwarz. Write $\Pi_L$ for orthogonal projection onto $L$ in $\cH$. The three components of $V_j$ are $V_j^+-P[V_j^+](z)$, the constant vector $P[V_j](z)$ and $V_j^--P[V_j^-](z)$, with squared norms $\Var_z(V_j^+)$, $\|P[V_j](z)\|^2$ and $\Var_z(V_j^-)$. Since $\cA=\cA_0\oplus\{\text{constant vectors}\}$, we obtain
+\[
+\sff_j=\|\Pi_{\cA_0}V_j\|_z^2,\qquad\st_j=\|\Pi_{\cA}V_j\|_z^2,\qquad\sg=\|V_j\|_z^2.
+\]
+This gives \eqref{e6.2} and the pointwise bounds in (b).
+
+\emph{Evolution between cuts.} For $a\le b$ write $V_b=MV_a$, where $M$ is the ordered composition of the multipliers in \eqref{e6.1}, the identity if $a=b$. It is unitary on $\cH$. Each step preserves analyticity and acts on values at $z$ by $\sS(z)\sT_{\ol{\alpha_j}}$, where $\sS(z)=\diag(z^l)_{l\ge1}$. This follows directly by applying the constant unitary and then shifting the coordinates. Thus for $h\in\cA$, writing $h(z)=P[h](z)$, we have
+\[
+(Mh)(z)=M(z)h(z),\qquad\|M(z)\|\le|z|^{b-a},
+\]
+where the zeroth power is one. In particular $M\cA\subseteq\cA$ and $M\cA_0\subseteq\cA_0$. Since $M$ is unitary, $\|\Pi_LV_a\|_z=\|\Pi_{ML}V_b\|_z$ for every closed subspace $L$. Projecting onto a smaller subspace decreases the norm, so the two inclusions give $\sff_a\le\sff_b$ and $\st_a\le\st_b$, which is the monotonicity in (b). The projection formulas also give the quadratic form assertion.
+
+\emph{Decoupling.} Put $P_1=\Pi_{M\cA}$ and $P_2=I-\Pi_{\cA_0}$, so that for $x=V_b$ we have $\|P_1x\|_z^2=\st_a$ and $\|P_2x\|_z^2=\sg-\sff_b$. The two ranges are almost orthogonal. For $h\in\cA$, $P_2Mh$ is the constant $(Mh)(z)$, so
+\[
+\|P_2Mh\|_z\le|z|^{b-a}\|h(z)\|\le|z|^{b-a}\|Mh\|_z.
+\]
+Thus $\|P_2P_1\|\le r:=|z|^{b-a}$. For $x\in\cH$ set $S=\|P_1x\|_z^2+\|P_2x\|_z^2$. Since $P_1^2=P_1$, we have $|\langle P_1x,P_2x\rangle_z|\le\|P_2P_1x\|_z\|P_2x\|_z\le r\|P_1x\|_z\|P_2x\|_z$. Hence
+\[
+\|P_1x+P_2x\|_z^2\le(1+r)S,\qquad S=\langle x,P_1x+P_2x\rangle_z\le\|x\|_z\sqrt{(1+r)S}.
+\]
+Thus $S\le(1+r)\|x\|_z^2$. Taking $x=V_b$ gives
+\[
+\st_a-\sff_b=S-\|x\|_z^2\le|z|^{b-a}\sg(z)\le e^{-(b-a)(1-|z|)}\sg(z),
+\]
+which proves (c).
+\end{proof}
+
+\emph{The full boundary data.} Take $V_j=\sU_j|_{\T}$, so that $\sg=P[g]=g$ by Lemma~\ref{t4.8}(ii). The splitting recovers the two responses,
+\[
+V_j^+=\Upsilon(u_j),\qquad V_j^-=-\Upsilon(-\ol{s_j}),
+\]
+because the coordinates of $\Upsilon(u_j)$ are analytic and vanish at the origin ($u_j(0)=0$), while those of $\Upsilon(-\ol{s_j})$ are anti-analytic. On the circle their squared norms are $d(u_j)=h_j$ and $d(s_j)=h_{[j,N)}$, by \eqref{e3.4}. Taking Poisson integrals, $\Var_z(V_j^+)=h_j-d(u_j)$ and $\Var_z(V_j^-)=h_{[j,N)}-d(s_j)$, that is,
+\[
+\sff_j=F_j,\qquad\st_j=R_j,\qquad\cD_j^\flat=\cD_j.
+\]
+So $(F_j,R_j,g)$ is a packing triple, and property (c) reads as follows.
+
+\begin{lemma}[Debt of a long interval]\label{t6.3}
+For cuts $0\le a\le b\le N$ and $z\in\D$,
+\begin{equation}\label{e6.3}
+R_a(z)-F_b(z)\le|z|^{b-a}g(z)\le e^{-(b-a)(1-|z|)}\,g(z).
+\end{equation}
+\end{lemma}
+
+\subsection{One selection argument for two kinds of estimates}\label{ss6.2}
+Fix a packing triple $(\sff,\st,\sg)$ and run the Poisson chain to depth $n_*+1$. We use steps $0\le n\le n_*$. The final transition we use ends on the interior circle of radius $r_{n_*+1}=1-2^{-(n_*+1)}$. The boundary point is $X=Z_{n_*+2}$. Let $\cF_n=\sigma(Z_0,\dots,Z_n)$, write $\E_n$ for expectation conditional on $\cF_n$, and put
+\[
+\Delta_nh=\E_nh(Z_{n+1})-h(Z_n).
+\]
+The lemma below bounds the number of separated candidate cuts seen along the chain. We maintain a family of disjoint intervals of cuts. Just before step $n$ we sum $\st_t-\sff_s-e^{-k}\sg$ over these intervals $[s,t]$, evaluating each summand at $Z_n$. The correction pays for possible losses when intervals merge. The compensated sums form a submartingale bounded above at step $n$ by $\sg(Z_n)$. The conditional expected increase over that step is at least $\kappa$ times the number of selections made at the step.
+
+We use the lemma twice. In the first application (hypothesis (I)) a candidate is a cut with a large mismatch at the current point. In the second (hypothesis (II)) it is a cut at which both endpoint terms increase in conditional mean.
+
+\begin{lemma}[Selection]\label{t6.4}
+Let $k\ge1$ be an integer, $\gamma=e^{-k}$ and $\kappa>0$. For $0\le n\le n_*$ let the set $\cC_n\subseteq\{0,\dots,N\}$ of candidate cuts be $\cF_n$-measurable, so that it is determined by the history through step $n$. Use one of the following hypotheses throughout the chain, for every $j\in\cC_n$.
+\begin{enumerate}[label=(\Roman*),leftmargin=3em]
+\item $\st_j(Z_n)-\sff_j(Z_n)-\gamma\sg(Z_n)\ge\kappa$.
+\item $\gamma\sg(Z_n)\le\kappa$ and both $\Delta_n(-\sff_j)$ and $\Delta_n\st_j$ are at least $2\kappa$.
+\end{enumerate}
+For each $x\in\T$ let $\cL(x)$ be a measurable choice of a finite list of distinct pairs $(j,J)$ of cuts and dyadic arcs. Fix an integer $d\ge0$ and suppose $n(J)+d\le n_*$ for all listed arcs, where $n(J)$ denotes generation. Assume that for almost every $x$ each listed cut $j$ is a candidate at step $n(J)+d$ with probability at least $\eta>0$ given $X=x$. Suppose distinct pairs on each list satisfy
+\[
+|j-j'|>\lambda\,2^d\max(\Lambda_J,\Lambda_{J'}).
+\]
+In case (I) take $\lambda=12k$. In case (II) any $\lambda>0$ is allowed. Then
+\begin{equation}\label{e6.4}
+\eta\int_{\T}\#\cL\,dm\le\frac{\sg(0)}{\kappa}
+\begin{cases}1&\text{in case (I),}\\ 2(1+12k/\lambda)&\text{in case (II).}\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Selection.} Maintain a family of disjoint closed intervals of cuts, initially empty. An interval covers all cuts between its endpoints, including the endpoints. The gap between neighboring intervals $[s,t]$ and $[s',t']$ with $t<s'$ is $s'-t$. At step $n$ put $D=2^n$ and merge the leftmost neighboring pair with gap less than $8kD$, repeating until all gaps are at least $8kD$.
+
+In case (I) consider candidates farther than $2kD$ from the intervals. In case (II) consider all uncovered candidates. Among those considered, select greedily in increasing order with mutual distances greater than $6kD$. A selected cut within $2kD$ of an interval becomes its new endpoint on that side. Every other selection forms a singleton. Apply the updates simultaneously. Only case (II) can move endpoints.
+
+Indeed, the gaps after merging allow at most one interval within $2kD$ of a selected cut, and the separation of selections allows at most one update per endpoint. An old gap shrinks by at most $4kD$. A new singleton is farther than $2kD$ from the old intervals and farther than $6kD$ from any other selection, including every moved endpoint. Thus all final gaps are at least $2kD$, which is $k$ times the next resolution. Since a merger leaves the other gaps unchanged, it follows by induction that each gap filled at the start of a step, at resolution $D$, has length in $[kD,8kD)$.
+
+\emph{Expected number of selections.} Attach to $[s,t]$ the subharmonic function $\st_t-\sff_s-\gamma\sg$. Write $\Phi_n^-$ for the sum of these functions at $Z_n$ just before step $n$, and $M_n$ for the number selected at that step. Merging $[s,t]$ and $[s',t']$ adds at $Z_n$ the quantity
+\[
+\sff_{s'}-\st_t+\gamma\sg\ge\bigl(\gamma-e^{-(s'-t)/D}\bigr)\sg\ge0
+\]
+by property (c). Moving an endpoint cannot decrease the sum by (b). In case (I) each singleton immediately adds at least $\kappa$. In case (II) a singleton adds at least $-\kappa$ but gains at least $2\kappa$ in conditional mean on the next transition. Each moved endpoint also gains at least $2\kappa$, and the gains add if both ends of an interval move. All remaining terms have nonnegative conditional increment by (a) and harmonicity of $\sg$. The intervals after the updates are known at step $n$, so in both cases
+\[
+\E_n\Phi_{n+1}^-\ge\Phi_n^-+\kappa M_n.
+\]
+The gaps are at least $k2^n$ before each step $n$ and also at the final interior observation $n=n_*+1$. For any such $n$, list the intervals in order as $[s_i,t_i]$, $1\le i\le r$. If $r>0$, each difference $\st_{t_i}-\sff_{s_{i+1}}$ is at most $\gamma\sg$ at $Z_n$ by property (c). Evaluating there gives
+\[
+\Phi_n^-=-\sff_{s_1}+\st_{t_r}+\sum_{i<r}(\st_{t_i}-\sff_{s_{i+1}})-r\gamma\sg\le\sg(Z_n).
+\]
+The empty sum also satisfies this bound. Thus, with $M=\sum_nM_n$,
+\[
+\kappa\E M\le\E\Phi_{n_*+1}^-\le\sg(0).
+\]
+
+\emph{Counting the list.} On a path with $X=x$, count the pairs in $\cL(x)$ whose cuts are candidates at their indicated steps. In case (I) each such cut is within $6kD$ of a selection made by that step. Indeed, a candidate considered but skipped is this close by maximality. A point of a covered interval is within $4kD$ of a past selection, since every gap filled so far was shorter than $8kD$ with previously selected endpoints. An uncovered cut within $2kD$ of an interval is close to one of its endpoints. By separation, two counted pairs cannot use the same selection.
+
+In case (II) count each merger and each selection as one operation. Moving the two ends of one interval simultaneously counts as two operations, one for each selection. If a cut is already covered after merging, assign its pair to the operation that first covered the cut. Otherwise assign it to a selection at this step within $6kD$, possible by maximality. All pairs assigned to an operation at resolution $D$ satisfy $2^d\Lambda_J\ge D$. Their cuts lie in an interval of length at most $12kD$, since a merger fills a gap shorter than $8kD$, and an endpoint update covers only cuts within $2kD$ of its selection. Thus an operation receives at most $1+12k/\lambda$ pairs. The number of mergers is at most $M$, since only singleton insertions create intervals.
+
+The counts are therefore at most $M$ and $2(1+12k/\lambda)M$, respectively. Conditioning on $X$ gives the lower bound $\eta\int\#\cL\,dm$ for the expected count. This proves \eqref{e6.4}. In particular, the lists may depend on the whole branch, since only the candidates enter the selection rule.
+\end{proof}
+
+\subsection{Tests}\label{ss6.3}
+Fix $\varrho\ge\varrho_0$. Section~\ref{s8} chooses $\varrho$ depending only on $p$, with an absolute choice for $p=1$. Until then, constants depending on it carry the subscript $\varrho$. For a dyadic arc $J$ let
+\[
+\BB_J=\{\xi\in\D:\ \beta(\xi,z_J)\le\varrho+2\}
+\]
+be the closed hyperbolic ball of radius $\varrho+2$ about the center of $J$. By \eqref{e5.1} it contains the observation arc $\Gamma_J$ and the centers of the parent (if any) and of the two children of $J$.
+
+\begin{definition}[Tests]\label{t6.5}
+Let $q>0$. A cut $j$ \emph{passes the test of cost $q$ at the arc $J$} if
+\begin{equation}\label{e6.5}
+\cD_j(\xi)\le q\qquad\text{for all }\xi\in\BB_J.
+\end{equation}
+Otherwise $j$ \emph{fails} at $J$, and a point $\xi\in\BB_J$ with $\cD_j(\xi)>q$ is called a \emph{witness}.
+\end{definition}
+
+So a test asks that the part of the entropy that is undecided at the cut $j$ be small everywhere near $z_J$. There is no window in this definition. Windows enter through the separation of the cuts.
+
+\subsection{Packing of failures in a band of amplitudes}\label{ss6.4}
+Let $0<q\le T$ and put
+\begin{equation}\label{e6.6}
+\Xi=64e^{4(\varrho+2)}\Bigl(\frac Tq\Bigr)^{3/2},\qquad\Bd=\bigl\{x\in\T:\ q/64\le g(x)\le\Xi^2q\bigr\},\qquad d_\varrho=\Bigl\lceil1+\frac{2(\varrho+2)}{\log2}\Bigr\rceil.
+\end{equation}
+We call $\Bd$ the \emph{band} of the pair $(q,T)$.
+
+\begin{lemma}[Packing of failures]\label{t6.6}
+There are an absolute constant $K$ and a constant $C_\varrho$ with the following property. Let $0<q\le T$, let $\Xi$, $\Bd$, $d_\varrho$ be as in \eqref{e6.6}, and let $k\ge K(1+\log\Xi)$ be an integer. For each $x\in\T$ let $\cL(x)$ be a finite list of distinct pairs $(j,J)$ such that
+\begin{enumerate}[label=(\arabic*)]
+\item $x\in J$, $\sG(z_J)\le T$, and $j$ fails the test of cost $q$ at $J$.
+\item distinct pairs $(j,J),(j',J')\in\cL(x)$ satisfy
+\begin{equation}\label{e6.7}
+|j-j'|>12\cdot2^{d_\varrho}k\,\max(\Lambda_J,\Lambda_{J'}).
+\end{equation}
+\end{enumerate}
+Assume that the arcs in all lists have generation at most some $n_1$ and that $x\mapsto\cL(x)$ is constant on dyadic arcs of generation $n_1$. Then
+\begin{equation}\label{e6.8}
+\int_{\T}\#\cL(x)\,dm(x)\le C_\varrho\,\frac{\Xi}{q}\int_{\Bd}g\,dm.
+\end{equation}
+\end{lemma}
+
+The important point is that only the entropy carried by the band appears on the right. We will see the failure after discarding the two tails of the boundary data and observing a fixed number of generations later.
+
+\begin{proof}
+We use the packing triple of Lemma~\ref{t6.2} for the truncated family $V_j=\mathbf 1_{\Bd}\sU_j|_{\T}$. Its function $\sg=P[\mathbf 1_{\Bd}g]$ is at most $\Xi^2q$. First we show that $P[V_j]$ remains large at a witness. The Poisson chain detects this a fixed number of generations later with probability at least $c_\varrho/\Xi$. Lemma~\ref{t6.4} then bounds the count.
+
+\emph{Step 1.} For a failed test with witness $\xi\in\BB_J$ we claim
+\begin{equation}\label{e6.9}
+\|P[V_j](\xi)\|\ge\sqrt q/2.
+\end{equation}
+By Lemma~\ref{t4.8}(i) and the Poisson formula, $\sU_j(\xi)$ is the Poisson integral of its boundary values, and $\|\sU_j(\xi)\|=\sqrt{\cD_j(\xi)}>\sqrt q$. Split $\T$ into $\Bd$, the set $\{g<q/64\}$ and the set $\{g>\Xi^2q\}$. On the circle $\|\sU_j\|=\sqrt g$. The second set contributes to $\sU_j(\xi)$ a vector of norm at most $P[\mathbf 1_{\{g<q/64\}}\sqrt g](\xi)\le\sqrt q/8$. On the third set $\sqrt g=g^{3/4}g^{-1/4}\le g^{3/4}(\Xi^2q)^{-1/4}$, so it contributes at most
+\[
+\frac{P[g^{3/4}](\xi)}{\Xi^{1/2}q^{1/4}}\le\frac{e^{2(\varrho+2)}\,\sG(z_J)^{3/4}}{\Xi^{1/2}q^{1/4}}\le\frac{e^{2(\varrho+2)}\,T^{3/4}}{\Xi^{1/2}q^{1/4}}=\frac{\sqrt q}{8},
+\]
+by Harnack's inequality \eqref{e5.2} for the positive harmonic function $P[g^{3/4}]$, the cap $\sG(z_J)\le T$, and the definition of $\Xi$. Hence $\|P[V_j](\xi)\|>\sqrt q-\sqrt q/4$.
+
+\emph{Step 2.} Let $n=n(J)$ and run the chain to depth $n_*+1$ with $n_*=n_1+d_\varrho$. Put $r=r_{n+d_\varrho}$. We claim that for almost every $x\in J$
+\begin{equation}\label{e6.10}
+\PP\bigl\{\cD_j^\flat(Z_{n+d_\varrho})\ge q/16\bigm|X=x\bigr\}\ge\frac{c_\varrho}{\Xi},
+\end{equation}
+with $c_\varrho>0$ depending only on $\varrho$. By \eqref{e5.5}, $1-|\xi|\ge e^{-2(\varrho+2)}|J|$, and by the choice of $d_\varrho$, $1-r=2^{-d_\varrho}|J|\le(1-|\xi|)/2$. So $\xi/r\in\D$, with $1-|\xi/r|\ge(1-|\xi|)/2$.
+
+The function $\psi(w)=\|P[V_j](rw)\|$ is continuous on $\ol{\D}$ and subharmonic in $\D$ (it is the norm of a vector whose coordinates are harmonic). By the sub-mean-value property and \eqref{e6.9},
+\[
+\frac{\sqrt q}{2}\le\psi(\xi/r)\le\int_{\T}\psi\,d\omega_{\xi/r}.
+\]
+Since $\psi\le\sup\|V_j\|\le\Xi\sqrt q$ everywhere, the set $\sO=\{y\in\T:\psi(y)\ge\sqrt q/4\}$ satisfies $\sqrt q/2\le\sqrt q/4+\Xi\sqrt q\,\omega_{\xi/r}(\sO)$, that is, $\omega_{\xi/r}(\sO)\ge1/(4\Xi)$.
+
+By \eqref{e5.10}, given $X=x$ the direction $Z_{n+d_\varrho}/r$ is distributed according to $\omega_{rx}$. The two poles $\xi/r$ and $rx$ are at bounded hyperbolic distance. Their depths are at least $e^{-2(\varrho+2)}|J|/2$ and $2^{-d_\varrho}|J|$, and their Euclidean distance is at most $(1-r)/r+|\xi-z_J|+|z_J-x|+(1-r)\le C_\varrho|J|$ by \eqref{e5.5}; apply \eqref{e2.2}. By Harnack's inequality \eqref{e5.2} for the positive harmonic functions $w\mapsto\omega_w(\sO')$, $\sO'\subseteq\T$, we get $\omega_{rx}\ge4c_\varrho\,\omega_{\xi/r}$ as measures, with $c_\varrho>0$. Hence $\omega_{rx}(\sO)\ge c_\varrho/\Xi$. Finally, $Z_{n+d_\varrho}/r\in\sO$ means $\cD_j^\flat(Z_{n+d_\varrho})\ge q/16$. This proves \eqref{e6.10}.
+
+\emph{Step 3.} Take the candidates $\cC_i=\{j:\cD_j^\flat(Z_i)\ge q/16\}$. At each candidate $\st_j-\sff_j\ge q/16$ at $Z_i$ by \eqref{e6.2}, and $\gamma\sg\le e^{-k}\Xi^2q\le q/32$ for $K$ large enough. Apply Lemma~\ref{t6.4}(I) with $\kappa=q/32$, $d=d_\varrho$ and $\eta=c_\varrho/\Xi$, using \eqref{e6.10} and \eqref{e6.7}. Since $\sg(0)=\int_{\Bd}g\,dm$, this proves \eqref{e6.8}.
+\end{proof}
+
+\section{How the responses move}\label{s7}
+
+To transfer a displacement from one cut to another, we need to know how it changes with the cut and how it changes when we switch from the forward to the backward response. We then estimate the motion at a fixed cut on one passing arc.
+
+\subsection{Propagation in the degree}\label{ss7.1}
+
+\begin{lemma}[Propagation]\label{t7.1}
+Let $w\in\D$, $z\in\ol{\D}$, $y=1-|w|$, and $|z-w|\le Ay$. Put
+\[
+\sx_i=\beta(u_i(z),u_i(w)),\qquad\sy_i=\beta(s_i(z),s_i(w)).
+\]
+For cuts $a\le b$, suppose that $H>0$, $1-|w|^2\le e^{-H}/2$ and
+\[
+d(u_{i+1}(w)),\,d(s_{i+1}(w))\le H\qquad(a\le i<b).
+\]
+Then, with $\varpi=2\sqrt2\,A(b-a)y\sqrt H\,e^H$,
+\begin{equation}\label{e7.1}
+\sx_b\le\sx_a+\varpi,\qquad\sy_a\le\sy_b+\varpi.
+\end{equation}
+Here $H$ is a number bounding the heights along the interval of cuts, and $\varpi$ is the resulting propagation error.
+\end{lemma}
+
+\begin{proof}
+For $v=v_i(w)$ or $v=s_{i+1}(w)$ we have $|v|^2\le2H$ and $1-|v|^2\ge e^{-H}/2$. For the first choice this follows from $wv_i(w)=u_{i+1}(w)$, since
+\[
+|v_i(w)|^2\le\frac{1-e^{-H}}{|w|^2}\le2H,\qquad1-|v_i(w)|^2\ge\frac{e^{-H}-(1-|w|^2)}{|w|^2}.
+\]
+The second choice follows directly from the height bound. By \eqref{e2.2} the cost of changing the multiplier at either input is
+\[
+\beta(zv,wv)\le\sinh\beta(zv,wv)\le\frac{|z-w||v|}{1-|v|^2}\le2\sqrt2\,Ay\sqrt H\,e^H.
+\]
+The automorphisms in \eqref{e3.5} preserve distance, and multiplication by $z$ does not increase it. For the forward step insert $zv_i(w)$ between $zv_i(z)$ and $wv_i(w)$. For the backward step cancel $\phi_{\alpha_i}$, then insert $zs_{i+1}(w)$ between $zs_{i+1}(z)$ and $ws_{i+1}(w)$. These two triangle inequalities bound $\sx_{i+1}-\sx_i$ and $\sy_i-\sy_{i+1}$ by the displayed cost. Summing proves \eqref{e7.1}.
+\end{proof}
+
+\subsection{Forward and backward motion at one cut}\label{ss7.2}
+Let $z,w\in\ol{\D}$ and let $\sx_i,\sy_i$ be as in Lemma~\ref{t7.1}. Then for every cut $i$
+\begin{equation}\label{e7.2}
+|\sx_i-\sy_i|\le\fr\bigl(\cD_i(z)\bigr)+\fr\bigl(\cD_i(w)\bigr).
+\end{equation}
+Indeed $\sy_i$ is unchanged on reflecting both backward values by $v\mapsto-\bar v$. By \eqref{e4.2} the distance between $u_i(z)$ and $-\ol{s_i(z)}$ is $\fr(\cD_i(z))$, and likewise at $w$. The triangle inequality now gives \eqref{e7.2}.
+
+\subsection{A passing test freezes the responses}\label{ss7.3}
+
+\begin{lemma}[Motion]\label{t7.2}
+Let $j$ pass the test of cost $q$ at the dyadic arc $J$. Then for every $z$ with $\beta(z,z_J)\le\varrho$,
+\begin{equation}\label{e7.3}
+\beta\bigl(u_j(z),u_j(z_J)\bigr)+\beta\bigl(s_j(z),s_j(z_J)\bigr)\le C_\varrho'\,\Psi(q),
+\end{equation}
+with $C_\varrho'$ depending only on $\varrho$. In particular this holds for $z\in\Gamma_J$ and, when $J\ne\T$, for the parent center $z=z_{J^-}$.
+\end{lemma}
+
+\begin{proof}
+Put $\fp=u_j(z_J)$, $\fv=s_j(z_J)$ and
+\[
+\ssb(\xi)=d\bigl(\fp,u_j(\xi)\bigr)+d\bigl(\fv,s_j(\xi)\bigr)-\cD_j(\xi)+q.
+\]
+By \eqref{e4.4}, $\ssb$ is harmonic in $\D$. On the ball $\BB_J$ the test gives $q-\cD_j\ge0$, so $\ssb\ge d(\fp,u_j)+d(\fv,s_j)\ge0$ there. At the center both distances vanish, so $\ssb(z_J)=q-\cD_j(z_J)\le q$. By Harnack's inequality on the ball, \eqref{e5.4},
+\[
+d\bigl(\fp,u_j(z)\bigr)+d\bigl(\fv,s_j(z)\bigr)\le\ssb(z)\le\sH_\varrho\,q\qquad(\beta(z,z_J)\le\varrho).
+\]
+Finally $\beta=\fr(d)$ and $\fr(\sH_\varrho q)\lesssim\Psi(\sH_\varrho q)\le\sH_\varrho\Psi(q)$. The last assertion follows from \eqref{e5.1} and $\varrho\ge\varrho_0$.
+\end{proof}
+
+The same harmonic majorant controls motion over many scales. The next section replaces the single ball by a region defined by a finite sum of Poisson kernels.
+
+\section{Displacement on a chain of passing tests}\label{s8}
+
+A \emph{finite tree} of dyadic arcs with root $J_0$ is a finite collection of dyadic subarcs of $J_0$, containing $J_0$ and containing, with each arc, all dyadic arcs between it and $J_0$. The \emph{chain} from $J_0$ to an arc $J$ of the tree consists of all dyadic arcs $K$ with $J\subseteq K\subseteq J_0$. In this section the cut $j$ is fixed. Many small changes of $u_j$ along a chain could in principle accumulate. The next lemma bounds the net displacement over the whole chain, uniformly in the number of its arcs, without summing the increments.
+
+\begin{lemma}[Displacement on passing chains]\label{t8.1}
+Fix $0<p_*<1$ and $c_*>0$. There are a radius $\varrho\ge\varrho_0$, depending only on $p_*$, and $\varepsilon_0\in(0,1]$, depending only on $p_*$ and $c_*$, with the following property, in which tests are understood with this $\varrho$ (Definition~\ref{t6.5}). Let $\sigma>0$, $0<q\le\varepsilon_0\sigma$ and $j\in\{0,\dots,N\}$. In a finite tree with root $J_0$, let $S$ be the union of those arcs $J$ of the tree such that
+\begin{enumerate}[label=(\arabic*)]
+\item $j$ passes the test of cost $q$ at every arc of the chain from $J_0$ to $J$, and
+\item $\beta\bigl(u_j(z_J),u_j(z_{J_0})\bigr)\ge c_*\Psi(\sigma)$.
+\end{enumerate}
+Then $m(S)\le p_*|J_0|$.
+\end{lemma}
+
+\begin{proof}
+The idea is to compare two harmonic functions on a region where all tests pass: a Poisson integral of point masses that represents the set $S$, and the harmonic function of \eqref{e4.4}, which is at most $q$ at the root and at least a multiple of $\sigma$ wherever $u_j$ has moved far. Let $\cJ$ be the maximal arcs satisfying (1) and (2). They are disjoint and cover $S$. We may assume $\cJ$ is nonempty. Write $z_0=z_{J_0}$ and $y_0=|J_0|$. We put the mass of each $J\in\cJ$ at its midpoint $\zeta_J$ and take the Poisson integral
+\[
+\sh_{\cJ}(z)=\sum_{J\in\cJ}|J|\,\frac{1-|z|^2}{|z-\zeta_J|^2}.
+\]
+At the root $|z_0-\zeta_J|\le(1+\pi)y_0$ and $1-|z_0|^2\ge y_0$, so
+\begin{equation}\label{e8.1}
+\frac{m(S)}{(1+\pi)^2y_0}\le\sh_{\cJ}(z_0).
+\end{equation}
+We will compare $\sh_{\cJ}$ to the harmonic function of \eqref{e4.4} on a region where the tests pass.
+
+\emph{Geometry of the region.} Fix $\eta=p_*/(2(1+\pi)^2)$. Remove a disk around each pole and set
+\[
+\Omega=\{z\in\D:\ \sh_{\cJ}(z)>\eta,\quad|z-\zeta_J|>|J|\text{ for all }J\in\cJ\}.
+\]
+Its closure is compact in $\D$ since the sum is finite and $\sh_{\cJ}$ vanishes on $\T$ away from the poles. Every $J\in\cJ$ is strictly smaller than $J_0$ by (2), so $|z_0-\zeta_J|\ge y_0>|J|$. If $\sh_{\cJ}(z_0)\le\eta$ we are done. Otherwise $z_0\in\Omega$.
+
+For $z\in\ol{\Omega}$ let $y=1-|z|$ and $r=\min_{J\in\cJ}|z-\zeta_J|$. Then
+\begin{equation}\label{e8.2}
+\eta\le\sh_{\cJ}(z)\le C\,y/r,\qquad\sh_{\cJ}(z)\le2y_0/y.
+\end{equation}
+Indeed, for $R\ge r$ the arcs with $|z-\zeta_J|\le R$ have $|J|\le R$, so lie in $\{x\in\T:|x-z|\le(1+\pi)R\}$, a set of length $O(R)$ by the chord formula. By disjointness the sum of their lengths is $O(R)$. Summing over the annuli $2^nr\le|z-\zeta_J|<2^{n+1}r$, $n\ge0$, gives the first upper bound. The second follows from $r\ge y$ and $\sum_{J\in\cJ}|J|\le y_0$.
+
+Take a nearest midpoint $\zeta_J$. We have $|J|\le r\lesssim y/\eta$ and $y\le2y_0/\eta$. There is an arc $K$ on the chain from $J_0$ to $J$ with $|K|\asymp_\eta y$. Use the nearer endpoint in scale if $y$ is outside $[|J|,y_0]$, and otherwise take $y\le|K|<2y$. Since $\zeta_J\in K$,
+\[
+\sinh\beta(z,z_K)\le\frac{r+(1+\pi)|K|}{\sqrt{y|K|}}\lesssim_\eta1.
+\]
+If $|z-\zeta_J|=|J|$ for a removed disk, its midpoint is nearest. Indeed, disjoint arcs have midpoint separation at least $(|J|+|J'|)/2$ in turns, hence at least $2(|J|+|J'|)$ in chord distance. In this case $r=|J|$ and $y\le r\lesssim y/\eta$, so we can take $K=J$.
+
+\emph{Harmonic comparison.} Choose $\varrho\ge\varrho_0$ depending only on $\eta$ so that $\beta(z,z_K)\le\varrho$ in both cases. Since the test passes at $K$, $\cD_j\le q$ on $\ol{\Omega}$. Put $\fp=u_j(z_0)$, $\fv=s_j(z_0)$ and define the harmonic function
+\[
+\sB=d(\fp,u_j)+d(\fv,s_j)-\cD_j+q.
+\]
+Thus $\sB\ge d(\fp,u_j)\ge0$ on $\ol{\Omega}$ and $\sB(z_0)\le q$. On the boundary of $\Omega$ either $\sh_{\cJ}=\eta$ or $|z-\zeta_J|=|J|$ for some $J\in\cJ$. In the latter case $\beta(z,z_J)\le\varrho$. By (2) and Lemma~\ref{t7.2},
+\[
+\beta(\fp,u_j(z))\ge c_*\Psi(\sigma)-C_\varrho'\Psi(q)\ge\tfrac12c_*\Psi(\sigma)
+\]
+if $C_\varrho'\sqrt{\varepsilon_0}\le c_*/2$. Hence $\sB(z)\gtrsim_{c_*}\sigma$ by \eqref{e2.8}, while $\sh_{\cJ}(z)\le C$ by \eqref{e8.2}. In both cases $\sh_{\cJ}\le\eta+C_{c_*}\sB/\sigma$ on $\partial\Omega$. The maximum principle gives the same estimate at $z_0$. By \eqref{e8.1},
+\[
+m(S)\le(1+\pi)^2y_0(\eta+C_{c_*}\varepsilon_0)\le p_*y_0
+\]
+once $\varepsilon_0$ is chosen sufficiently small in terms of $p_*$ and $c_*$.
+\end{proof}
+
+\begin{remark}[Fixing the constants]\label{t8.2}
+For the rest of the proof fix $1\le p<\infty$ and put $c_*=\frac3{64}$ and $p_*=\min(2^{-12},4^{-p-2})$. In particular $p_*4^{p+3/2}\le4^{-1/2}=1/2$. Fix $\varrho$ and $\varepsilon_0$ by Lemma~\ref{t8.1} and put $d_*=d_\varrho$. The resulting constants depend only on $p$ and are absolute at $p=1$.
+\end{remark}
+
+\section{First crossings and small heights}\label{s9}
+
+With the choice of constants in Remark~\ref{t8.2}, we first prove the following estimate.
+
+\begin{proposition}[Small heights]\label{t9.1}
+For $H^*=\max_{0\le n\le N}H_n$,
+\begin{equation}\label{e9.1}
+\sum_{T\in\{4^{-n}:\,n\ge0\}}T^p\,m\{H^*>T\}\le C_pE_p.
+\end{equation}
+\end{proposition}
+
+We count first crossings on a stopped tree. The same count will serve for large heights in Section~\ref{s10}. At small heights we also use that the count at each threshold is controlled by the part of the integral of $g^p$ in a moving band of amplitudes.
+
+\subsection{The stopped tree and the selection rule}\label{ss9.1}
+Fix $\sigma>0$, put $B=\max(\sigma,\sigma^2)$ and let $\cT$ be any finite tree rooted at $\T$ satisfying
+\begin{equation}\label{e9.2}
+\begin{aligned}
+\sG(z_J)&\le\sigma&&(J\in\cT),\\
+\max_{0\le i\le N}d(u_i(z_M))&<B&&(M\text{ a strict ancestor of some }J\in\cT).
+\end{aligned}
+\end{equation}
+We allow the empty tree, with all counts zero. The first crossing of $B$ may itself be retained. At any strict ancestor $M$ as above, $\cD_i(z_M)\le\sG(z_M)\le\sigma$ by \eqref{e4.18}, so \eqref{e4.16} gives
+\begin{equation}\label{e9.3}
+d(u_i(z_M))<B,\qquad d(s_i(z_M))\le(\sqrt B+\sqrt\sigma)^2\le4B\qquad(0\le i\le N).
+\end{equation}
+
+\emph{Parameters.} Take a large integer $\sM_0$ depending only on $p$. For $\ell=0,1,\dots$ set
+\begin{equation}\label{e9.4}
+\begin{gathered}
+\sigma_\ell=\sigma4^{-\ell-1},\qquad\sm_\ell=\sM_0+\lceil20\max(1,B)\rceil+2\ell,\qquad q_\ell=\frac{\sigma_\ell}{\sM_0^2(\sm_\ell+1)^2},\\
+\Xi_\ell=64e^{4(\varrho+2)}\Bigl(\frac{\sigma}{q_\ell}\Bigr)^{3/2},\qquad k_\ell=\bigl\lceil K(1+\log\Xi_\ell)\bigr\rceil,\qquad\Theta_\ell=100\cdot2^{d_*}k_\ell.
+\end{gathered}
+\end{equation}
+Here $K$ is the constant of Lemma~\ref{t6.6}. Write $\Bd_{\ell,\sigma}$ for the band in \eqref{e6.6} for $(q_\ell,\sigma)$. The waiting time $\sm_\ell$ will make the change in the cut inexpensive even when $B$ is large. The test cost $q_\ell$ makes the total motion over $\sm_\ell+1$ passing arcs small compared with $\Psi(\sigma_\ell)$.
+
+\emph{Offers and acceptances.} Fix a level $\ell$. A pair $(b,J)$, with $b$ a cut and $J\in\cT$, is an \emph{offer} of level $\ell$ if
+\[
+d(u_b(z_J))\ge\sigma_\ell\qquad\text{and}\qquad d(u_b(z_K))<\sigma_\ell\quad\text{for every strict ancestor $K$ of $J$.}
+\]
+So on each branch of the tree a cut is offered at most once, at its \emph{first crossing} of the height $\sigma_\ell$. Process the arcs of $\cT$ from the root downward and, at each arc, the offers in increasing order of $b$. An offer $(b,J)$ is \emph{accepted} if
+\begin{equation}\label{e9.5}
+|b-b'|>\Theta_\ell\Lambda_J
+\end{equation}
+for every pair $(b',J')$ accepted before on the same branch (that is, with $J'$ a strict ancestor of $J$, or with $J'=J$ and $b'<b$). Whether an offer at $J$ is accepted depends only on $J$ and its ancestors. We will use two properties of this rule.
+\begin{enumerate}[label=\textup{(A\arabic*)},leftmargin=2em]
+\item two distinct accepted pairs $(b,J)$, $(b',J')$ on one branch satisfy $|b-b'|>\Theta_\ell\max(\Lambda_J,\Lambda_{J'})$.
+\item for every offer $(b,J)$ there is an accepted pair $(b',J')$ with $J'\supseteq J$ and $|b-b'|\le\Theta_\ell\Lambda_J$ (possibly the offer itself).
+\end{enumerate}
+Let $\cN_\ell(x)$ be the number of pairs accepted at level $\ell$ at arcs containing $x$, and
+\[
+L_\ell=\int_{\T}\cN_\ell\,dm=\sum_{(b,J)\text{ accepted at level }\ell}|J|.
+\]
+Since a cut is offered at most once on a branch, $\cN_\ell\le N+1$ and $L_\ell\le N+1$.
+
+\begin{proposition}[Recursion]\label{t9.2}
+For a sufficiently large $\sM_0$ depending only on $p$, every tree satisfying \eqref{e9.2} obeys
+\begin{equation}\label{e9.6}
+L_\ell\le C_p\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm+p_*L_{\ell+1}\qquad(\ell\ge0).
+\end{equation}
+In particular,
+\begin{equation}\label{e9.7}
+L_0\le C_p\,\sigma^{-p}(1+B)^{2p+3}E_p,\qquad\Theta_0\lesssim_p1+\log(1+B).
+\end{equation}
+\end{proposition}
+
+The proof follows Figure~\ref{f9.1}. We wait $\sm_\ell$ generations after the first crossing of the lower threshold $\sigma_{\ell+1}$. If the tests pass, most of the displacement to the higher threshold $\sigma_\ell$ still lies ahead. Meanwhile the resolution has increased enough to transfer that displacement to a nearby cut selected at the lower threshold. Lemma~\ref{t8.1} then gives the factor $p_*$. Lemma~\ref{t6.6} counts the failures.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>={Stealth[length=1.6mm]}]
+  \draw[blue!30,line width=2.2pt] (0.78,0) -- (6.39,0);
+  \draw[blue!42,line width=2.2pt] (1.56,-0.93) -- (5.37,-0.93);
+  \draw[blue!60,line width=2.2pt] (2.23,-1.72) -- (4.92,-1.72);
+  \draw[blue!78,line width=2.2pt] (3.07,-3.43) -- (4.19,-3.43);
+  \draw[blue,line width=2.2pt] (3.50,-4.99) -- (3.77,-4.99);
+  \draw[dotted] (6.39,0) -- (8.2,0);
+  \draw[dotted] (5.37,-0.93) -- (8.2,-0.93);
+  \draw[dotted] (4.92,-1.72) -- (8.2,-1.72);
+  \draw[dotted] (4.19,-3.43) -- (8.2,-3.43);
+  \draw[dotted] (3.77,-4.99) -- (8.2,-4.99);
+  \node[left] at (0.72,0) {\normalsize $I$};
+  \node[left] at (1.50,-0.93) {\normalsize $P$};
+  \node[left] at (2.17,-1.72) {\normalsize $J'$};
+  \node[left] at (3.01,-3.43) {\normalsize $M$};
+  \node[left] at (3.44,-4.99) {\normalsize $J$};
+  \node at (3.6,-0.42) {$\vdots$};
+  \node at (3.6,-2.55) {$\vdots$};
+  \node at (3.6,-4.18) {$\vdots$};
+  \node[right] at (8.3,0) {$(j,I)$ accepted at level $\ell+1$};
+  \node[right] at (8.3,-0.93) {$d(u_b)<\sigma_\ell/4$};
+  \node[right,align=left] at (8.3,-1.72) {first arc with $d(u_b)\ge\sigma_\ell/4$:\\ $b$ offered at level $\ell+1$};
+  \node[right,align=left] at (8.3,-3.43) {generation $\sm_\ell$ below $J'$:\\ $\Lambda_M=2^{\sm_\ell}\Lambda_{J'}$};
+  \node[right,align=left] at (8.3,-4.99) {$d(u_b)\ge\sigma_\ell$:\\ $(b,J)$ accepted at level $\ell$};
+  \draw[red!80!black,->] (7.04,-1.1) -- (7.04,-4.8);
+  \node[red!80!black,fill=white,align=center,inner sep=2pt] at (7.04,-2.6) {$u_b$ travels\\ $\ge c\,\Psi(\sigma_\ell)$};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (0.1,-5.1) -- (0.1,0.1);
+  \node[left,align=right] at (-0.12,-2.5) {Phase 2:\\ tests of $j$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (1.72,-3.5) -- (1.72,-1.62);
+  \node[left,align=right] at (1.55,-2.56) {Phase 1:\\ tests\\ of $b$};
+\end{tikzpicture}
+\caption{A branch reaching Phase 2. The displacement starts at $P=(J')^-$. The offer at $J'$ has partner $(j,I)$, where $I$ may also equal $P$ or $J'$. Resolution increases downward.}\label{f9.1}
+\end{figure}
+
+\begin{proof}
+Fix $\ell$ and abbreviate $\varsigma=\sigma_\ell$, $q=q_\ell$, $k=k_\ell$, $\sm=\sm_\ell$. Let $(b,J)$ be accepted at level $\ell$ and let $J'$ be the first arc from the root to $J$ where $d(u_b)\ge\varsigma/4$ at the center. We may have $J'=J$. Since $u_b(0)=0$, the parent $P=(J')^-$ exists and $d(u_b(z_P))<\varsigma/4$. Thus by \eqref{e2.7}
+\begin{equation}\label{e9.8}
+\beta\bigl(u_b(z_J),u_b(z_P)\bigr)\ge\fr(\varsigma)-\fr(\varsigma/4)\ge\tfrac{3\varsigma}{16}(1+\varsigma^{-1/2})=c\Psi(\varsigma),\qquad c=\tfrac3{16}=4c_*.
+\end{equation}
+
+\emph{Phase 1.} Test $b$ at cost $q$ from $J'$ down to $J$ or to the $\sm$-th descendant of $J'$ on this chain, whichever comes first. At the first failure record the failing pair and stop. Otherwise let $M$ be the last arc tested. By Lemma~\ref{t7.2} the total change from $P$ to $M$ is at most
+\[
+C_\varrho'(\sm+1)\Psi(q)\le\frac{C_\varrho'}{\sM_0}\Psi(\varsigma)\le\tfrac c4\Psi(\varsigma)
+\]
+for $\sM_0$ sufficiently large. Hence $M$ is a strict ancestor of $J$ by \eqref{e9.8}, and
+\begin{equation}\label{e9.9}
+\Lambda_M=2^{\sm}\Lambda_{J'},\qquad\beta\bigl(u_b(z_J),u_b(z_M)\bigr)\ge\tfrac34c\Psi(\varsigma).
+\end{equation}
+
+\emph{Phase 2.} The pair $(b,J')$ is an offer at level $\ell+1$. Among the accepted pairs that (A2) provides for it at that level, let $(j,I)$ be the first in the order of processing. We call it the \emph{partner} of $(b,J)$. Thus $I\supseteq J'$ and
+\begin{equation}\label{e9.10}
+l:=|b-j|\le\Theta_{\ell+1}\Lambda_{J'}=\Theta_{\ell+1}2^{-\sm}\Lambda_M.
+\end{equation}
+Write $y=|M|$. The choice of waiting time ensures
+\begin{equation}\label{e9.11}
+ly\sqrt B\,e^{4B}\le\Theta_{\ell+1}2^{-\sm}\sqrt B\,e^{4B}\le\sM_0^{-1}\sqrt\varsigma.
+\end{equation}
+Indeed \eqref{e9.4} gives $\Theta_{\ell+1}\lesssim_p1+\ell+\log\sM_0+\log(1+B)$, and $\sqrt{B/\sigma}\le1+B$ in both ranges of $\sigma$. After division by $\sqrt\varsigma=2^{-\ell-1}\sqrt\sigma$, the middle expression is at most
+\[
+C_p(1+\ell+\log\sM_0+\log(1+B))(1+B)2^{-\sM_0-\ell}e^{-(20\log2-4)B}.
+\]
+This is at most $\sM_0^{-1}$ uniformly in $B,\ell$ once $\sM_0$ is large. In particular $ly\le1$, because $\sqrt\varsigma\le\sqrt B$, and therefore $l\le\Lambda_M\le\Lambda_J$.
+
+Test $j$ from $I$ down to $J$ inclusive, then $b$ at $J$, all at cost $q$. Again record the first failure and stop if one occurs.
+
+\emph{Counting failures.} For $x\in\T$ collect the failures recorded for accepted pairs $(b,J)$ with $x\in J$. Each record $(i,K)$ has $K\supseteq J$ and $|i-b|\le\Lambda_J$. For two records coming from distinct accepted pairs, (A1) therefore gives
+\[
+|i_1-i_2|>(\Theta_\ell-2)\max(\Lambda_{J_1},\Lambda_{J_2})\ge12\cdot2^{d_*}k\max(\Lambda_{K_1},\Lambda_{K_2}).
+\]
+Thus the records are distinct. The lists are constant on dyadic arcs of the maximal generation of the tree since all choices depend only on the accepted pairs and their ancestors. By \eqref{e9.2} and Lemma~\ref{t6.6}, integrating the list sizes gives
+\[
+\sum_{(b,J)\text{ with a failure}}|J|\le C_p\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm.
+\]
+
+\emph{Transfer of the displacement.} Suppose all tests pass. Put $w=z_M$, $z=z_J$. Since $M$ is a strict ancestor of $J$, the heights in \eqref{e9.3} are bounded by $H=4B$ at $w$. Also $|z-w|\le A_0y$ by \eqref{e5.6} and $1-|w|^2\le2y\le2^{1-\sm}\le e^{-4B}/2$. Lemma~\ref{t7.1} therefore applies with error
+\[
+\varpi\le Cly\sqrt B\,e^{4B}\le C\sM_0^{-1}\sqrt\varsigma
+\]
+by \eqref{e9.11}. If $j\le b$ it gives $\sx_b\le\sx_j+\varpi$. For $b<j$ it gives $\sy_b\le\sy_j+\varpi$. The tests at both cuts pass at $M$ and $J$. By \eqref{e7.2} the cost of returning to $\sx$ is at most $4\fr(q)$ in total. In either case,
+\[
+\sx_b\le\sx_j+C\sM_0^{-1}\Psi(\varsigma),
+\]
+since $\fr(q)\lesssim\Psi(q)\le\sM_0^{-1}\Psi(\varsigma)$. By \eqref{e9.9}, for sufficiently large $\sM_0$,
+\[
+\beta(u_j(z_J),u_j(z_M))=\sx_j\ge\tfrac12c\Psi(\varsigma)=2c_*\Psi(\varsigma).
+\]
+
+\emph{Counting the passing pairs.} By the triangle inequality, at least one of $Q=M,J$ satisfies $\beta(u_j(z_Q),u_j(z_I))\ge c_*\Psi(\varsigma)$. The tests of $j$ pass all the way from $I$ to $Q$. Hence $J\subseteq Q$ lies in the set $S(j,I)$ of Lemma~\ref{t8.1} applied below $I$ with parameters $\varsigma,q$. Since $q\le\varepsilon_0\varsigma$, we have $m(S(j,I))\le p_*|I|$. On each branch the partners of distinct pairs reaching Phase~2 are distinct, since $|b-j|\le\Lambda_J$ and (A1) precludes a common partner. Integrating this injection over the branches gives
+\[
+\sum_{(b,J)\text{ with all tests passing}}|J|\le\sum_{(j,I)\text{ accepted at level }\ell+1}m(S(j,I))\le p_*L_{\ell+1}.
+\]
+Together with the bound on failures this proves \eqref{e9.6}. Here $\sM_0$ is taken large enough for all the estimates above and for $\sM_0^{-2}\le\varepsilon_0$. Only $p$ enters these choices.
+
+\emph{Iteration.} The remainder after $n$ iterations is at most $p_*^n(N+1)$ and tends to zero. On the band $g\ge q_\ell/64$, hence $g\le(64/q_\ell)^{p-1}g^p$. Using the value of $\Xi_\ell$ gives
+\begin{equation}\label{e9.12}
+\sigma^pL_0\le C_p\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{\sigma}{q_\ell}\Bigr)^{p+3/2}\int_{\Bd_{\ell,\sigma}}g^p\,dm.
+\end{equation}
+By \eqref{e9.4}, $\sigma/q_\ell\lesssim_p4^\ell(1+B)^2(1+\ell)^2$. Bounding each integral by $E_p$ and using
+\[
+\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+3}<\infty
+\]
+gives the first bound in \eqref{e9.7}. The second follows from the same estimate for $\sigma/q_0$ and the definition of $k_0$.
+\end{proof}
+
+\begin{remark}[On the recursion]\label{t9.3}
+We estimate $S(j,I)$ for every accepted pair at the lower threshold, whether or not it serves as a partner. Thus the factor $p_*$ requires no conditioning on later events. The failure lists may depend on the whole branch, as allowed in Lemma~\ref{t6.6}.
+\end{remark}
+
+\subsection{Proof of Proposition \ref{t9.1}}\label{ss9.2}
+Let $T=4^{-n}$ with $n\ge0$ and put $\sigma=B=T$. For each depth limit $n_1$ take all dyadic arcs of generation at most $n_1$ such that $\sG\le T$ at their centers and all ancestor centers, and all forward heights are below $T$ at the strict ancestor centers. This is a tree as in \eqref{e9.2}.
+
+If $H^*(x)>T$ and $\sG^*(x)\le T$, some forward height exceeds $T$ at $x$ by \eqref{e3.8}. By continuity there is a first arc through $x$ where a forward height reaches $T$ at the center. For all sufficiently large $n_1$ this arc is retained. Its crossing cut has an offer at level zero there or earlier, so (A2) gives $\cN_0(x)\ge1$. The sets $\{\cN_0\ge1\}$ increase with $n_1$ because acceptance depends only on the present arc and its ancestors. Their measures are bounded by $L_0$. Passing to the limit in the uniform estimate \eqref{e9.12} therefore gives
+\begin{equation}\label{e9.13}
+T^pm\{H^*>T\}\le T^pm\{\sG^*>T\}+C_p\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{T}{q_\ell}\Bigr)^{p+3/2}\int_{\Bd_{\ell,T}}g^p\,dm.
+\end{equation}
+
+For fixed $\ell$ put $A_\ell=T/q_\ell$. Both $A_\ell$ and $\Xi_\ell$ are independent of $T$ because $\max(1,B)=1$. By \eqref{e6.6} the band of values of $g$ is
+\[
+[q_\ell/64,\ \Xi_\ell^2q_\ell]=T\left[\frac1{64A_\ell},\ 64^2e^{8(\varrho+2)}A_\ell^2\right].
+\]
+Each positive boundary value of $g$ lies in at most $1+\log_4(64\Xi_\ell^2)\lesssim_p1+\ell$ of these bands. Thus $\sum_T\int_{\Bd_{\ell,T}}g^p\,dm\lesssim_p(1+\ell)E_p$. Summing \eqref{e9.13} and using \eqref{e5.13}, we find
+\[
+\sum_TT^pm\{H^*>T\}\lesssim_pE_p+E_p\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+4}\lesssim_pE_p.
+\]
+This proves \eqref{e9.1}.\qed
+
+\section{Counting at narrow separation}\label{s10}
+
+Keep $1\le p<\infty$ fixed and let $\sigma\ge1$. Use a finite tree $\cT$ rooted at $\T$ as in \eqref{e9.2}, with $B=\sigma^2$. We require
+\begin{equation}\label{e10.1}
+\begin{aligned}
+\sG(z_J)\le\delta\sigma,\qquad g(z_J)&\le\sigma^2&&(J\in\cT),\\
+\max_id(u_i(z_M))&<\sigma^2&&(M\text{ a strict ancestor of some }J\in\cT)
+\end{aligned}
+\end{equation}
+with a small absolute constant $\delta\in(0,1)$. In particular, $\cD_i(z_J)\le\delta\sigma$ for every cut by \eqref{e4.18}. The empty tree gives zero counts. Otherwise let $n_1$ be the largest generation in the tree. For each $x\in\T$ let $\cL(x)$ be a list of distinct pairs $(b,J)$ with $x\in J\in\cT$, constant as a list on each dyadic arc of generation $n_1$.
+
+\subsection{The coarse count}\label{ss10.1}
+
+\begin{lemma}[Coarse count]\label{t10.1}
+There is a constant $C_{6,p}$ such that if $d(u_b(z_J))\ge\sigma/4$ for every listed pair and distinct pairs of each list satisfy
+\[
+|b-b'|>C_{6,p}(1+\log\sigma)\max(\Lambda_J,\Lambda_{J'}),
+\]
+then
+\[
+\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}(1+\sigma^2)^{2p+3}E_p.
+\]
+\end{lemma}
+
+\begin{proof}
+Each listed cut was offered at level zero at $J$ or at an ancestor. By (A2) it lies within $\Theta_0\Lambda_J$ of an accepted cut on the branch. By \eqref{e9.7} we can take $C_{6,p}$ large enough that $2\Theta_0\le C_{6,p}(1+\log\sigma)$. Distinct pairs on the list then give distinct acceptances. Thus $\#\cL(x)\le\cN_0(x)$ and the claim follows by the bound for $L_0$ in \eqref{e9.7}.
+\end{proof}
+
+\subsection{A simultaneous gain for both responses}\label{ss10.2}
+We need to count pairs with much smaller separation. The next estimate permits an exponential loss when $\theta$ is exponentially small in $\sigma$. Section~\ref{s11} will absorb that loss by choosing the final height threshold sufficiently large.
+
+\begin{lemma}[Narrow count]\label{t10.2}
+Let $0<\theta\le1$ and assume \eqref{e10.1}. Suppose $d(u_b(z_J))\ge\sigma$ for every listed pair and
+\begin{equation}\label{e10.2}
+|b-b'|>\theta\max(\Lambda_J,\Lambda_{J'})
+\end{equation}
+for distinct pairs in the same list. Set
+\[
+k=\bigl\lceil C_{0,p}(1+\log\sigma+\log(1/\theta))\bigr\rceil,\qquad l=\bigl\lceil\log_2(1024k/\theta)\bigr\rceil.
+\]
+For $\delta$ sufficiently small and $C_{0,p}$ sufficiently large,
+\[
+\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}\bigl((1+\sigma^2)^{2p+3}+(k/\theta)^{p+1}\bigr)E_p.
+\]
+\end{lemma}
+
+\begin{proof}
+We compare each listed pair with a coarser arc. If the height is already of order $\sigma$ there, the coarse count applies at that arc. Otherwise both responses travel far between the two arcs, and one observation of the Poisson chain gains a definite amount for both endpoint terms.
+
+For each $J$ let $U$ be its ancestor $l$ generations above, or the root if there are fewer generations. If $d(u_b(z_U))\ge\sigma/4$, then $U\ne\T$ since $u_b(0)=0$. Replacing $J$ by $U$ in these pairs gives separation greater than $\theta2^l\max(\Lambda_U,\Lambda_{U'})$. Since $\theta2^l\ge1024k$, Lemma~\ref{t10.1} gives the first term of the estimate for $C_{0,p}$ large enough.
+
+Call $b$ active at $J\in\cT$ if $d(u_b(z_U))<\sigma/4$ and $d(u_b(z_J))\ge\sigma$. Every remaining pair is active. As in \eqref{e9.8}, the bound \eqref{e2.7} shows that the forward response moves by at least $\fr(\sigma)-\fr(\sigma/4)\ge3\Psi(\sigma)/16$ between the two centers. By \eqref{e7.2} the backward displacement differs by at most $2\fr(\delta\sigma)\lesssim\sqrt\delta\,\Psi(\sigma)$. Fix $\delta$ so small that for both $v=u_b,s_b$,
+\[
+\beta\bigl(v(z_U),v(z_J)\bigr)\ge\Psi(\sigma)/8.
+\]
+
+\emph{One observation.} Run the Poisson chain to depth $n_1+1$. At step $1\le n\le n_1$ observe the arc $J$ with $Z_n\in\Gamma_J$, and write $\E_n$ for expectation conditional on the history through that step. If $b$ is active there, then for both responses
+\begin{equation}\label{e10.3}
+\E_nd(v(Z_{n+1}))-d(v(Z_n))\ge a,\qquad a=c_2\,2^{-l}\sigma
+\end{equation}
+with $c_2>0$ absolute. Indeed, put $\fp=v(Z_n)$ and $r=r_{n+1}$. Since $d(v)-d(\fp,v)$ is harmonic by \eqref{e2.1}, the left side equals $\E_nd(\fp,v(Z_{n+1}))$. For some $K\in\{U,J\}$, $\beta(\fp,v(z_K))\ge\Psi(\sigma)/16$. Thus by \eqref{e2.8} and subharmonicity,
+\[
+c\sigma\le d(\fp,v(z_K))\le\int_{\T}d(\fp,v(ry))\,d\omega_{z_K/r}(y).
+\]
+The poles $Z_n/r$ and $z_K/r$ have depths at least $|J|/2$ and $|K|/2$, respectively, and are at distance at most $C|K|$ by \eqref{e5.6} and \eqref{e5.1}. Hence \eqref{e2.2} gives $e^{2\beta(Z_n/r,z_K/r)}\le C|K|/|J|\le C2^l$. Harnack's inequality yields $\omega_{Z_n/r}\ge c2^{-l}\omega_{z_K/r}$, proving \eqref{e10.3}. By harmonicity of the heights, both $-F_b$ and $R_b$ gain at least $a$ in conditional mean on this same transition.
+
+\emph{Restricting the data.} Fix this history and cut. For any family $W$ satisfying \eqref{e6.1}, let $\sff_i,\st_i,\sg$ be its triple from Lemma~\ref{t6.2}. Each of the two conditional gains
+\[
+\sff_b(Z_n)-\E_n\sff_b(Z_{n+1}),\qquad\E_n\st_b(Z_{n+1})-\st_b(Z_n)
+\]
+is a nonnegative quadratic form $Q(W)$ by the variance formulas and the mean inequalities. Both are bounded by $\sg(Z_n)$ since $0\le\sff_b\le\st_b\le\sg$ and $\sg$ is harmonic. Split $\sU|_{\T}=V+W$ with $V=\mathbf 1_{\{g\ge a/4\}}\sU|_{\T}$. The discarded family $W$ has $P[\|W_b\|^2]\le a/4$. For each gain the parallelogram identity gives
+\[
+Q(V)\ge\tfrac12Q(\sU|_{\T})-Q(W)\ge a/4.
+\]
+The lower bound $a$ in \eqref{e10.3} is independent of the observed arc, the cut and the history. Thus one fixed restriction $V$ works simultaneously at every active cut on every branch. From now on use the triple of this $V$. It satisfies $\sg\le g$ and
+\[
+\sg(0)=\int_{\{g\ge a/4\}}g\,dm\le(4/a)^{p-1}E_p.
+\]
+
+\emph{Selecting active cuts.} Put $\gamma=e^{-k}$. Enlarge $C_{0,p}$ so that
+\begin{equation}\label{e10.4}
+\gamma C_H\sigma^2\le a/8.
+\end{equation}
+Indeed $2^l\le2048k/\theta$ and $\gamma C_H\sigma^2/a\lesssim ke^{-k}\sigma/\theta\le ke^{-(1-1/C_{0,p})k}$, with $k\ge C_{0,p}$. At step $n$ take as candidates all active cuts at the observed arc if it belongs to $\cT$, and none otherwise. There are no active cuts at the root. These choices use only the current observation. By \eqref{e5.3}, \eqref{e10.1} and \eqref{e10.4}, $\gamma\sg(Z_n)\le a/8$ at each candidate. Both conditional gains for the restricted family are at least $a/4$. Thus Lemma~\ref{t6.4}(II) applies with $n_*=n_1$, $\kappa=a/8$, $d=0$, $\lambda=\theta$ and $\eta=(1+2\pi)^{-2}$ by \eqref{e5.9}. It bounds the integrated count of the remaining pairs by
+\[
+C\,\frac k\theta\,\frac{\sg(0)}{a}\lesssim_p\frac k\theta\left(\frac{2^l}{\sigma}\right)^pE_p\lesssim_p\sigma^{-p}(k/\theta)^{p+1}E_p.
+\]
+Combining this with the coarse count proves the lemma.
+\end{proof}
+
+\section{Large heights and the proof of the main theorem}\label{s11}
+
+Let $\sigma\ge\sigma_*\ge1$. The lower bound $\sigma_*$ will be fixed at the end of the argument. Put
+\begin{equation}\label{e11.1}
+\sL=10\sigma,\qquad\theta=e^{-C_7\sL},
+\end{equation}
+with a large absolute constant $C_7$ chosen below. We work on a finite tree $\cT$ of dyadic arcs, closed under taking ancestors, that satisfies \eqref{e10.1} with these parameters and with the constant $\delta$ of Lemma~\ref{t10.2}.
+
+\begin{proposition}[Tail]\label{t11.1}
+There are constants $\sigma_*$ and $K_1$ depending only on $p$ such that for $\sigma\ge\sigma_*$
+\begin{equation}\label{e11.2}
+m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+C_p\,e^{-\sigma}\frac{E_p}{\sigma^p}.
+\end{equation}
+\end{proposition}
+
+\subsection{An exponential estimate at a fixed cut}\label{ss11.1}
+For a cut $j$ define, in $\ol{\D}$,
+\begin{equation}\label{e11.3}
+\sP_j=\re\frac{1-u_js_j}{1+u_js_j}=\frac{1-|u_js_j|^2}{|1+u_js_j|^2}=\bigl(e^{d(u_j)}+e^{d(s_j)}-1\bigr)e^{-\cD_j}.
+\end{equation}
+The function is positive harmonic since $u_js_j$ is analytic and disk-valued. The last identity follows by substituting $\cD_j=d(u_j)+d(s_j)+2\log|1+u_js_j|$. In particular,
+\begin{equation}\label{e11.4}
+\sP_j\ge e^{d(u_j)-\cD_j},\qquad\sP_j\le\frac{1+|u_j|}{1-|u_j|}\le\frac4{1-|u_j|^2}=4e^{d(u_j)}.
+\end{equation}
+We use the upper bound at the starting arc and the lower bound at its descendants.
+
+\begin{lemma}[Rare growth]\label{t11.2}
+Let $j$ be a cut, $I\in\cT$, and suppose $d(u_j(z_I))\le\sigma+2\varrho_0$. Then for every $t>0$
+\begin{equation}\label{e11.5}
+m\Bigl(\bigcup\bigl\{Q\in\cT:\ Q\subseteq I,\ d(u_j(z_Q))\ge t\bigr\}\Bigr)\le C_8\,e^{(1+\delta)\sigma-t}\,|I|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{e11.4}, $\sP_j(z_I)\le4e^{\sigma+2\varrho_0}$. If $Q\in\cT$ and $d(u_j(z_Q))\ge t$, then by \eqref{e11.4} and \eqref{e10.1}, $\sP_j(z_Q)\ge e^{t-\delta\sigma}$. Apply Lemma~\ref{t5.2} with $\lambda=e^{t-\delta\sigma}$.
+\end{proof}
+
+\subsection{Grouping the cuts}\label{ss11.2}
+To use Lemma~\ref{t11.2} without a factor $N+1$, we group the cuts on each branch into intervals. A single representative will control all subsequent heights of the cuts in its interval.
+
+\emph{The algorithm.} Process $\cT$ from the root downward. Each arc inherits from its parent disjoint intervals of \emph{covered} cuts, each with a fixed representative in that interval. Start with no intervals. They can grow but never shrink or merge.
+
+At $Q$ process the cuts $b$ with $d(u_b(z_Q))\ge\sigma$ in increasing order, skipping any already covered. Each remaining cut $b$ triggers one rule.
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=3em]
+\item If no representative lies within $\theta\Lambda_Q$ of $b$, start the singleton $\{b\}$ with $b$ as a \emph{root representative}.
+\item Otherwise take the nearest representative $j$, breaking ties to the left. No other interval can intervene, since its representative would be closer. If $d(u_j(z_Q))\le\sL$, extend the interval of $j$ through $b$.
+\item If the nearest $j$ within $\theta\Lambda_Q$ has $d(u_j(z_Q))>\sL$, keep its interval unchanged. Form a new interval of all the uncovered cuts between it and $b$, including $b$, with representative $b$, a \emph{child} of $j$.
+\end{enumerate}
+After processing $Q$, all cuts of height at least $\sigma$ are covered. At the root all forward responses vanish. Hence every cut $b$ uncovered on arrival at a non-root $Q$ had height below $\sigma$ at its parent. By Schwarz--Pick and \eqref{e5.1},
+\begin{equation}\label{e11.6}
+d(u_b(z_Q))\le2\log\cosh\bigl(\fr(\sigma)+\varrho_0\bigr)\le\sigma+2\varrho_0
+\end{equation}
+for every such $b$. This applies in particular to each representative at its \emph{birth arc}.
+
+\begin{lemma}[Grouping]\label{t11.3}
+There exist absolute constants $C_9,C_7$ such that whenever cut $i$ is assigned to representative $j$ at $W$, every $Q\in\cT$ with $Q\subseteq W$ satisfies
+\begin{equation}\label{e11.7}
+d(u_i(z_Q))\le d(u_j(z_Q))+C_9\sL.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first record how small the propagation error needs to be. At the time of assignment, $|i-j|\le\theta\Lambda_W$ in all three rules. In (R3) both $i$ and its new representative lie between the trigger and the parent representative. Also the two forward heights at $w=z_W$ are at most $\sL+2\varrho_0$, by \eqref{e11.6} for newly covered cuts and by (R2) for an existing representative. We may assume $i\ne j$.
+
+Suppose Lemma~\ref{t7.1} applies between the two cuts at $w$ and $z=z_Q$ with error at most one. It gives $\sx_i\le\sx_j+1$ if $i>j$ and $\sy_i\le\sy_j+1$ if $i<j$. Using \eqref{e7.2} and \eqref{e10.1} in the latter case, we obtain
+\[
+\sx_i\le\sx_j+1+4\fr(\delta\sigma).
+\]
+The triangle inequality at both cuts yields
+\[
+\beta(0,u_i(z))\le\beta(0,u_j(z))+2\fr(\sL+2\varrho_0)+1+4\fr(\delta\sigma).
+\]
+Since $2\log\cosh$ is $2$-Lipschitz and $\fr(t)\le t/2+\log2$, this proves \eqref{e11.7} with a fixed absolute $C_9$, independent of the choice of $C_7$.
+
+We now justify that propagation bound by induction on the updates along a branch. Consider the cuts $r$ between $i$ and $j$, including both endpoints. In (R2) each was either uncovered immediately before the update or already assigned to $j$, since no other interval can intervene. In (R3) the entire new interval was uncovered. Every cut still uncovered was also uncovered on arrival at $W$, so \eqref{e11.6} applies to it. For a cut already assigned to $j$, the inductive hypothesis and (R2) give $d(u_r(w))\le d(u_j(w))+C_9\sL\le(1+C_9)\sL$. By \eqref{e4.16} and \eqref{e10.1} we can therefore fix an absolute $C_{10}$ such that both heights at every such cut are bounded by $H=C_{10}\sL$.
+
+Since $1\le|i-j|\le\theta\Lambda_W$, we have $y=1-|w|\le\theta$ and $|i-j|y\le\theta$. Choose $C_7$ sufficiently large in terms of $C_{10}$ and $A_0$ that, for all $\sL\ge10$,
+\[
+2\theta\le e^{-H}/2,\qquad2\sqrt2A_0\theta\sqrt H\,e^H\le1.
+\]
+This is possible since $\theta=e^{-C_7\sL}$. Now $1-|w|^2\le2y$ and $|z-w|\le A_0y$ by \eqref{e5.6}. Lemma~\ref{t7.1} applies with the required error, completing the induction.
+\end{proof}
+
+\subsection{Counting the representatives}\label{ss11.3}
+A \emph{birth} $(j,I)$ records a new representative and its birth arc. All branches through $I$ share this birth.
+
+\emph{Root births.} When a root representative $b$ is born at $Q$, no representative lies within $\theta\Lambda_Q$ of $b$. So on each branch the root births $(b,Q)$ satisfy \eqref{e10.2}, and $d(u_b(z_Q))\ge\sigma$. Lemma~\ref{t10.2} applies with $\theta=e^{-10C_7\sigma}$, so $k\lesssim_p\sigma$. Consequently
+\begin{equation}\label{e11.8}
+\sum_{\text{root births }(b,Q)}|Q|\lesssim_p\bigl((1+\sigma^2)^{2p+3}+\sigma^{p+1}e^{10(p+1)C_7\sigma}\bigr)\frac{E_p}{\sigma^p}\lesssim_pe^{C_{11,p}\sigma}\frac{E_p}{\sigma^p}.
+\end{equation}
+The exponent $C_{11,p}$ is fixed before choosing $K_1$.
+
+\emph{Children.} On each branch a representative $j$ has at most one child on each side. Indeed, when a child $b>j$ is born, its interval is adjacent to the interval of $j$ on the right, and it stays adjacent since intervals only grow. Any cut beyond it that triggers later has $b$, or another representative on that side, nearer than $j$. Moreover, by (R3), a child of $j$ is born at an arc $Q$ contained in the birth arc $I$ of $j$ with $d(u_j(z_Q))>\sL$. By \eqref{e11.6} for the birth of $j$ and Lemma~\ref{t11.2},
+\begin{align*}
+\sum_{(b,Q)\text{ child of }(j,I)}|Q|&\le2\,m\Bigl(\bigcup\bigl\{Q\in\cT:\ Q\subseteq I,\ d(u_j(z_Q))\ge\sL\bigr\}\Bigr)\\
+&\le2C_8e^{(1+\delta)\sigma-10\sigma}|I|\le\frac12|I|
+\end{align*}
+for $\sigma_*$ large. The factor two allows one child on each side. Summing the resulting geometric series over generations of representatives and using \eqref{e11.8} gives
+\begin{equation}\label{e11.9}
+\sum_{\text{all births }(j,I)}|I|\lesssim_pe^{C_{11,p}\sigma}\frac{E_p}{\sigma^p}.
+\end{equation}
+
+\subsection{The high tail}\label{ss11.4}
+Fix $K_1\ge C_{11,p}+10C_9+3$. Let $Q\in\cT$ and $i$ be such that $d(u_i(z_Q))>K_1\sigma$. Then $i$ is covered after $Q$ has been processed. Let $j$ be its representative, with birth $(j,I)$. The cut $i$ was covered at an arc containing $Q$ and contained in $I$. By Lemma~\ref{t11.3},
+\[
+d(u_j(z_Q))\ge d(u_i(z_Q))-C_9\sL>(K_1-10C_9)\sigma.
+\]
+So $Q$ is contained in the set of Lemma~\ref{t11.2} for the birth $(j,I)$ and $t=(K_1-10C_9)\sigma$. By \eqref{e11.5} and \eqref{e11.9},
+\begin{equation}\label{e11.10}
+m\bigl(\bigcup\bigl\{Q\in\cT:\ \max_id(u_i(z_Q))>K_1\sigma\bigr\}\bigr)\le C_8e^{(2-K_1+10C_9)\sigma}\sum_{\text{births}}|I|\lesssim_pe^{-\sigma}\frac{E_p}{\sigma^p}.
+\end{equation}
+Here we sum only over births, regardless of the number of cuts they cover.
+
+\begin{proof}[Proof of Proposition~\ref{t11.1}]
+Choose $\sigma_*>K_1$ large enough also for the estimate on children. For each depth limit retain exactly the arcs up to that depth satisfying the two caps in \eqref{e10.1} at the arc and all ancestors, with every forward height below $\sigma^2$ at all strict ancestors. These trees increase with the depth limit.
+
+Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. By \eqref{e3.8} and continuity there is a first arc $Q$ through $x$ with $\max_id(u_i(z_Q))>K_1\sigma$. On every strict ancestor all forward heights are at most $K_1\sigma<\sigma^2$. Thus this first arc is retained as soon as the depth limit reaches its generation. Taking the increasing limit in \eqref{e11.10} proves \eqref{e11.2}.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{t1.2}}\label{ss11.5}
+For a finite product write
+\[
+\int_{\T}(H^*)^p\,dm=p\int_0^\infty T^{p-1}m\{H^*>T\}\,dT.
+\]
+Over $0<T\le1$, monotonicity on each interval $[4^{-n},4^{1-n}]$ bounds this integral, including the factor $p$, by
+\[
+(4^p-1)\sum_{n\ge1}4^{-np}m\{H^*>4^{-n}\}\lesssim_pE_p
+\]
+by Proposition~\ref{t9.1}. On $[1,K_1\sigma_*]$ use its $T=1$ term and the fact that $K_1,\sigma_*$ depend only on $p$. For the remaining range substitute $T=K_1\sigma$ and apply Proposition~\ref{t11.1} and \eqref{e5.11}. The contribution is bounded by a constant depending only on $p$ times
+\[
+\int_{\sigma_*}^\infty\sigma^{p-1}m\{\sG^*>\delta\sigma\}\,d\sigma+E_p\int_{\sigma_*}^\infty\left(\sigma^{-p-1}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
+\]
+The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression by $C_pE_p$. This proves \eqref{e1.6}.
+
+At $p=1$ this gives \eqref{e1.5} since $E_1=E$. For an infinite sequence, each truncation has entropy at most $E$ and leaves its prefix products unchanged. The truncated maxima increase to the full supremum, so monotone convergence finishes the proof.\qed
+
+\begin{proof}[Proof of Corollary~\ref{t1.3}]
+Chebyshev's inequality and \eqref{e1.5} give \eqref{e1.7}. The equivalence with \eqref{e1.8} was explained after the statement.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{t1.4}]
+Let $S_n(\zeta)=\sum_{j<n}c_j\zeta^j$ and apply Theorem~\ref{t1.2} to $\alpha_j=\delta c_j$ with $\delta>0$ small. The remainders below may depend on $N$ and the $c_j$. Expanding the finite product \eqref{e1.2}, the terms of first order in $\delta$ are off-diagonal and those of second order are diagonal, so $b_n=\delta S_n+O(\delta^3)$ uniformly on $\T$ and in $n\le N$. Hence $H_n=\log(1+|b_n|^2)=\delta^2|S_n|^2+O(\delta^4)$ uniformly, and $E=\delta^2\sum|c_j|^2+O(\delta^4)$. By \eqref{e1.5},
+\[
+\delta^2\int_{\T}\max_{1\le n\le N}|S_n|^2\,dm\le\int_{\T}\max_nH_n\,dm+O(\delta^4)\le C\delta^2\sum_{j<N}|c_j|^2+O(\delta^4).
+\]
+Divide by $\delta^2$ and let $\delta\to0$.
+\end{proof}
+
+\begin{remark}[Where the gains come from]\label{t11.4}
+At small heights, localization to amplitude bands makes the sum over first crossings finite. At large heights we pay an exponential cost to count representatives at height $\sigma$ and recover it from \eqref{e11.5} at a larger multiple of $\sigma$. The quadratic threshold for $g^*$ makes its weak bound integrable in this range.
+\end{remark}
+
+\section{Schur convergence and orthogonal polynomials}\label{s12}
+
+\subsection{Projective action}\label{ss12.1}
+A matrix $\bigl(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\bigr)$ acts on $v$ by $v\mapsto(Av+B)/(Cv+D)$. Products act by composition, the rightmost factor acting first. By \eqref{e3.1} the factor $W_j(z)$ acts by $v\mapsto\phi_{\alpha_j}(zv)$. Comparing with the definition of the finite recursion in Section~\ref{s1}, $f_{[a,b)}$ is the image of $0$ under $W_{[a,b)}$:
+\begin{equation}\label{e12.1}
+f_{[a,b)}(z)=\frac{B_{[a,b)}(z)}{D_{[a,b)}(z)}\qquad(z\in\ol{\D}).
+\end{equation}
+In particular $f_{[j,N)}=s_j$, and each $f_{[a,b)}$ is a rational function, analytic on a neighbourhood of $\ol{\D}$, with values in $\D$ on $\ol{\D}$. For $\zeta\in\T$ each $W_j(\zeta)$ acts as a disk automorphism, hence as an isometry for $\beta$. Consequently, for $\zeta\in\T$ and $n\le m$,
+\begin{equation}\label{e12.2}
+d\bigl(f_{[a,b)}(\zeta)\bigr)=h_{[a,b)}(\zeta),\qquad\beta\bigl(f_n(\zeta),f_m(\zeta)\bigr)=\beta\bigl(0,f_{[n,m)}(\zeta)\bigr),\qquad f_n=\frac{b_n}{\ol{a_n}}.
+\end{equation}
+The first identity is \eqref{e12.1} with the column relation in \eqref{e3.4}: $1-|B_I/D_I|^2=|D_I|^{-2}$ on $\T$. For the second, $f_n=W_{[0,n)}\cdot0$ and $f_m=W_{[0,n)}\cdot f_{[n,m)}$; remove the common isometry $W_{[0,n)}(\zeta)$. The third is \eqref{e12.1} with \eqref{e3.3}.
+
+\begin{proof}[Proof of Theorem~\ref{t1.5}, Schur assertions]
+Let $(\alpha_j)_{j\ge0}$ be square-summable. Then $E_{[0,\infty)}=\sum_j-\log(1-|\alpha_j|^2)<\infty$, since $-\log(1-t)\le2t$ for $0\le t\le1/2$ and only finitely many $|\alpha_j|^2$ exceed $1/2$. In particular the tails $E_{[n_0,\infty)}$ tend to zero as $n_0\to\infty$.
+
+\emph{Step 1. A maximal inequality for the oscillation.} Fix integers $0\le n_0<n_1$ and $\lambda>0$, and consider the set
+\[
+\sA(n_0,n_1,\lambda)=\Bigl\{\zeta\in\T:\max_{n_0\le n\le m\le n_1}\beta\bigl(f_n(\zeta),f_m(\zeta)\bigr)>2\lambda\Bigr\}.
+\]
+If $\beta(f_n,f_m)>2\lambda$ at a point, then by the triangle inequality one of $f_n,f_m$ is at distance greater than $\lambda$ from $f_{n_0}$ at that point. By the second identity in \eqref{e12.2}, $\beta(f_{n_0},f_j)=\beta(0,f_{[n_0,j)})$, and by the first identity $d(f_{[n_0,j)})=h_{[n_0,j)}$ on $\T$. Since $d=2\log\cosh\beta$ is increasing in $\beta$, we conclude
+\[
+\sA(n_0,n_1,\lambda)\subset\Bigl\{\max_{n_0\le j\le n_1}h_{[n_0,j)}>2\log\cosh\lambda\Bigr\}.
+\]
+Now the matrix $W_{[n_0,j)}$ depends only on the ordered list $\alpha_{n_0},\dots,\alpha_{j-1}$. So $h_{[n_0,j)}$, restricted to $\T$, is the function $H_{j-n_0}$ of the finite sequence $\alpha_{n_0},\dots,\alpha_{n_1-1}$, by \eqref{e3.3} applied to that sequence. Corollary~\ref{t1.3} for this sequence, with threshold $T=2\log\cosh\lambda$, gives
+\[
+m\bigl(\sA(n_0,n_1,\lambda)\bigr)\le\frac{CE_{[n_0,n_1)}}{2\log\cosh\lambda}\le\frac{CE_{[n_0,\infty)}}{2\log\cosh\lambda}.
+\]
+The sets $\sA(n_0,n_1,\lambda)$ increase with $n_1$. Their union over $n_1$ is the set where the supremum over all $m\ge n\ge n_0$ of $\beta(f_n,f_m)$ exceeds $2\lambda$. Hence
+\begin{equation}\label{e12.3}
+m\left\{\sup_{m\ge n\ge n_0}\beta(f_n,f_m)>2\lambda\right\}\le\frac{CE_{[n_0,\infty)}}{2\log\cosh\lambda}\qquad(\lambda>0).
+\end{equation}
+The uniformity of Corollary~\ref{t1.3} in the length of the sequence is essential here.
+
+\emph{Step 2. The Cauchy property almost everywhere.} Fix $\lambda>0$. The sets on the left of \eqref{e12.3} decrease as $n_0$ increases, and their measures tend to zero. So their intersection $\sZ_\lambda$ over all $n_0$ is a null set, and for $\zeta\notin\sZ_\lambda$ there is $n_0$ with $\beta(f_n(\zeta),f_m(\zeta))\le2\lambda$ for all $m\ge n\ge n_0$. Apply this with $\lambda=1/i$, $i=1,2,\ldots$: outside the null set $\bigcup_i\sZ_{1/i}$ the sequence $f_n(\zeta)$ is a Cauchy sequence for the metric $\beta$. The disk is complete for $\beta$: a Cauchy sequence stays at bounded $\beta$-distance from $0$, hence in a disk $\{|v|\le r\}$ with $r<1$, on which $\beta$ is comparable to the Euclidean metric. Thus
+\[
+f_n(\zeta)\longrightarrow f_\infty(\zeta)\in\D\qquad\text{for almost every }\zeta.
+\]
+Note that the limit lies in the \emph{open} disk; this is where the hyperbolic metric gives more than the Euclidean one.
+
+\emph{Step 3. Identification of the limit.} Fix $z\in\D$. By \eqref{e1.9}, $f(z)$ is obtained from $f^{(n)}(z)$, and $f_n(z)$ from $0$, by the same $n$ maps $v\mapsto\phi_{\alpha_j}(zv)$, $j=n-1,\dots,0$. The first of them, with $j=n-1$, sends $f^{(n)}(z)$ and $0$ to two points at distance $\beta(zf^{(n)}(z),0)\le\artanh|z|$. Each of the remaining $n-1$ maps contracts hyperbolic distances by a factor at most $|z|$ (Lemma~\ref{t2.1}(ii)). Hence
+\[
+\beta(f_n(z),f(z))\le|z|^{n-1}\artanh|z|\longrightarrow0.
+\]
+Now each $f_n$ is analytic on a neighbourhood of $\ol{\D}$, so by (F1) $f_n(z)=\int f_n\,d\omega_z$ for $z\in\D$. On $\T$ we have $|f_n|\le1$ and $f_n\to f_\infty$ almost everywhere, so by dominated convergence
+\[
+f(z)=\lim_nf_n(z)=\int f_\infty\,d\omega_z\qquad(z\in\D).
+\]
+That is, $f$ is the Poisson integral of the bounded function $f_\infty$. By Fatou's theorem (F5) the radial limits of $f$ equal $f_\infty$ almost everywhere. With the convention that $f$ also denotes its boundary function, this is the first limit in \eqref{e1.10}; in particular $|f|<1$ almost everywhere on $\T$.
+
+\emph{Step 4. The iterates.} The bounded analytic functions $f^{(n)}$, $n\ge0$, have radial limits on a common set of full measure, by (F5) applied countably many times. Intersect it with the set where $f_n\to f\in\D$, and fix a point $\zeta$ of the intersection. For $|z|<1$, unwinding \eqref{e1.9} as in Step~3 gives
+\[
+f(z)=W_{[0,n)}(z)\cdot f^{(n)}(z)
+\]
+for the action of matrices on points introduced before \eqref{e12.1}. The entries of $W_{[0,n)}(z)$ are polynomials and $|D_{[0,n)}|>|C_{[0,n)}|$ on $\ol{\D}$ (because $u_n=C_{[0,n)}/D_{[0,n)}$ takes values in $\D$), so the map $(z,v)\mapsto W_{[0,n)}(z)\cdot v$ is continuous on $\ol{\D}\times\ol{\D}$. Letting $z=r\zeta$, $r\uparrow1$,
+\[
+f(\zeta)=W_{[0,n)}(\zeta)\cdot f^{(n)}(\zeta).
+\]
+The matrix $W_{[0,n)}(\zeta)$ acts as a disk automorphism, which maps $\T$ onto $\T$ and $\D$ onto $\D$. Since $f(\zeta)\in\D$, also $f^{(n)}(\zeta)\in\D$. Moreover $f_n(\zeta)=W_{[0,n)}(\zeta)\cdot0$. Automorphisms preserve $\beta$, so
+\[
+\beta\bigl(0,f^{(n)}(\zeta)\bigr)=\beta\bigl(f_n(\zeta),f(\zeta)\bigr)\longrightarrow0,
+\]
+which is the second limit in \eqref{e1.10}.
+
+\emph{Step 5. The moduli.} On $\T$, $f_n=b_n/\ol{a_n}$ and $|a_n|^2-|b_n|^2=1$, so $|a_n|^2=(1-|f_n|^2)^{-1}$ and $|b_n|=|a_n||f_n|$. Since $f_n(\zeta)\to f(\zeta)$ with $|f(\zeta)|<1$, both moduli converge to the stated limits.
+\end{proof}
+
+\subsection{The modulus in the Szeg\H{o} class}\label{ss12.2}
+
+\begin{proof}[Proof of Theorem~\ref{t1.5}, orthogonal polynomial assertion]
+Let $\mu$ be as in the theorem. Its Schur function $f$ is defined by
+\begin{equation}\label{e12.4}
+\int_{\T}\frac{\xi+z}{\xi-z}\,d\mu(\xi)=\frac{1+zf(z)}{1-zf(z)}\qquad(z\in\D).
+\end{equation}
+The left side is the Carath\'eodory function of $\mu$; it is analytic in $\D$ with positive real part and equals $1$ at the origin, and \eqref{e12.4} defines an analytic function $f:\D\to\ol{\D}$. We use three classical facts in the conventions of \cite[Sections 1.3, 1.5, 2.3 and 3.1]{Sim05}. First, since $\int\log w\,dm>-\infty$, $\mu$ has infinite support and its Verblunsky coefficients $(\alpha_n)_{n\ge0}$ are defined. Second, by Geronimus' theorem \cite{Ger44}, the Schur parameters of $f$ in \eqref{e1.9} are the Verblunsky coefficients of $\mu$. Third, by the theorems of Verblunsky and Szeg\H{o} \cite{Ver36,Sze20},
+\[
+\sum_{j\ge0}-\log(1-|\alpha_j|^2)=-\int_{\T}\log w\,dm<\infty,
+\]
+so $\sum_j|\alpha_j|^2<\infty$. With $\varphi_n^*(z)=z^n\ol{\varphi_n(1/\bar z)}$, the two normalized Szeg\H{o} recurrences are
+\begin{equation}\label{e12.5}
+\rho_n\varphi_{n+1}=z\varphi_n-\ol{\alpha_n}\varphi_n^*,\qquad\rho_n\varphi_{n+1}^*=\varphi_n^*-\alpha_nz\varphi_n,\qquad\varphi_0=\varphi_0^*=1.
+\end{equation}
+They are equivalent to the row identity
+\begin{equation}\label{e12.6}
+(-z,\,1)\,W_{[0,n)}(z)=\big(-z\varphi_n(z),\ \varphi_n^*(z)\big)\qquad(n\ge0).
+\end{equation}
+Indeed this holds at $n=0$, and by \eqref{e3.1} and \eqref{e12.5}
+\[
+\big(-z\varphi_n,\varphi_n^*\big)W_n=\rho_n^{-1}\big(-z(z\varphi_n-\ol{\alpha_n}\varphi_n^*),\ \varphi_n^*-\alpha_nz\varphi_n\big)=\big(-z\varphi_{n+1},\varphi_{n+1}^*\big).
+\]
+Writing $(B_n,D_n)^{\mathrm t}$ for the second column of $W_{[0,n)}$, the second component of \eqref{e12.6} reads $\varphi_n^*=D_n-zB_n$. Thus on $\T$, using $|\varphi_n|=|\varphi_n^*|$, \eqref{e12.1} and \eqref{e12.2},
+\begin{equation}\label{e12.7}
+|\varphi_n|^2=|D_n|^2\,|1-\zeta f_n|^2=\frac{|1-\zeta f_n|^2}{1-|f_n|^2}.
+\end{equation}
+We now compute the real parts of the two sides of \eqref{e12.4}. On the left, $\re\frac{\xi+z}{\xi-z}=\frac{1-|z|^2}{|\xi-z|^2}$ for $|\xi|=1$, so the real part is the Poisson integral of $\mu$. By Fatou's theorem (F5) its radial limit equals the density $w$ of the absolutely continuous part of $\mu$ at almost every point of $\T$. On the right, $\re\frac{1+\omega}{1-\omega}=\frac{1-|\omega|^2}{|1-\omega|^2}$ with $\omega=zf(z)$, so the real part is $(1-|zf|^2)/|1-zf|^2$. Taking radial limits at points where $f$ has a radial limit of modulus less than one, which is almost every point by the first part of the theorem,
+\[
+w(\zeta)=\frac{1-|f(\zeta)|^2}{|1-\zeta f(\zeta)|^2}\qquad\text{for almost every }\zeta.
+\]
+Now \eqref{e1.10} and \eqref{e12.7} give \eqref{e1.11}, the limit being finite because $|f(\zeta)|<1$.
+\end{proof}
+
+\subsection{Why the left endpoint matters}\label{ss12.3}
+The proof of \eqref{e12.3} cancels a common initial product, and this is possible only because all the products $G_n$ start at the same index. We now show that the conclusion fails when the left endpoint moves. Extend \eqref{e1.2} to integer indices, still multiplying in increasing order. For a sequence $F$ on $\Z$ with values in $\D$ let $G^F_{[-N,N]}$ be the product over $-N\le j\le N$ with $\alpha_j=F_j$. As for $G_n$, its \emph{projective ratio} is the upper right entry divided by the lower right entry. By transposition this is the ratio in \cite[(1.3) and Question $\mathrm{Q2}_{\Z}$]{Den26b}.
+
+\begin{corollary}[Symmetric truncations]\label{t12.1}
+There are square-summable parameters $F$ supported on the nonpositive integers for which the projective ratios of $G^F_{[-N,N]}$ diverge, as $N\to\infty$, at every point of $\T$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1. A one-sided example.} We use the construction in \cite[Lemma 2.11, proof of Theorem 1.1 and (2.56)--(2.59)]{Den26b}. In our convention it provides square-summable parameters $\alpha_1,\alpha_2,\dots$ with the following properties. Let $(\mathring a_n,\mathring b_n)$ be the first row of the product \eqref{e1.2} taken over the indices $1\le j<n$, and put $\mathring f_n=\mathring b_n/\ol{\mathring a_n}$. Then the sequence $\mathring a_n$ diverges at every point of $\T$, and $\mathring f_n$ converges uniformly on $\T$ to a function $\mathring f$ with $\|\mathring f\|_\infty<1/4$. The last bound is obtained by taking the parameter $n_*$ of that construction large enough.
+
+Now put $\alpha_0=1/2$. The prefix $G_n$ of \eqref{e1.2} is the factor with index $0$ times the product over $1\le j<n$. Multiplying out, for $n\ge1$,
+\[
+\ol{a_n}=\rho_0^{-1}\,\ol{\mathring a_n}\,\bigl(1+\alpha_0\mathring f_n\bigr),\qquad f_n=\frac{b_n}{\ol{a_n}}=\phi_{\alpha_0}(\mathring f_n).
+\]
+The multiplier of $\ol{\mathring a_n}$ converges uniformly to a function without zeros, so $a_n$ still diverges at every point. At every point $f_n$ tends to $\phi_{1/2}(\mathring f)\in\D\setminus\{0\}$, and therefore $|a_n|=(1-|f_n|^2)^{-1/2}$ has a finite positive limit. Thus at every point the modulus of $a_n$ converges and its phase does not. (This step does not use Theorem~\ref{t1.5}.)
+
+\emph{Step 2. Reflection.} Set $F_{-j}=\alpha_j$ for $j\ge0$ and $F_j=0$ for $j>0$. Then $G^F_{[-N,N]}(\zeta)$ is the product of the same factors as $G_{N+1}(\bar\zeta)$, in the opposite order. Each factor of \eqref{e1.2} is a Hermitian matrix. Writing $\dagger$ for the conjugate transpose, we get
+\[
+G^F_{[-N,N]}(\zeta)=G_{N+1}(\bar\zeta)^\dagger=\begin{pmatrix}\ol{a_{N+1}}&b_{N+1}\\ \ol{b_{N+1}}&a_{N+1}\end{pmatrix}(\bar\zeta),
+\]
+so that the projective ratio of $G^F_{[-N,N]}$ at $\zeta$ is
+\[
+\frac{b_{N+1}}{a_{N+1}}(\bar\zeta)=\Bigl(f_{N+1}\,\frac{\ol{a_{N+1}}}{a_{N+1}}\Bigr)(\bar\zeta).
+\]
+Compared with the ratio $f_{N+1}=b_{N+1}/\ol{a_{N+1}}$ of the one-sided product, the phase of $a_{N+1}$ no longer cancels; it enters squared.
+
+\emph{Step 3. The squared phase diverges.} Suppose the ratio converges at some $\zeta$. Since $f_n(\bar\zeta)$ has a nonzero limit, $(a_n/|a_n|)^2$ converges at $\bar\zeta$. On the other hand
+\[
+\frac{a_{n+1}}{a_n}=\rho_n^{-1}\Bigl(1+\frac{b_n}{a_n}\,\ol{\alpha_n}\,\zeta^{-n}\Bigr)\longrightarrow1
+\]
+uniformly on $\T$, because $|b_n/a_n|<1$ and $\alpha_n\to0$. So the differences of the successive unimodular numbers $a_n/|a_n|$ tend to zero. These numbers are eventually confined to two disjoint small neighbourhoods of the two square roots of the limit of their squares, and they cannot switch between the two neighbourhoods. Hence $a_n/|a_n|$ converges, and with it $a_n$, which contradicts Step~1.
+\end{proof}
+
+\section{The continuous maximal estimate}\label{s13}
+
+We pass from products to an ordinary differential equation, in the spectral normalization of \cite[(2)--(3)]{MTT03a}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the initial intervals. In this section $N$ denotes the number of mesh cells.
+
+\begin{corollary}\label{t13.1}
+Let $F\in L^2(0,\infty)$ and $k\in\R$. Let $Y$ be the locally absolutely continuous solution of
+\[
+\partial_xY=\cW(x,k)Y,\qquad Y(0,k)=I,\qquad\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix}.
+\]
+Then, with the constant $C$ of Theorem~\ref{t1.2},
+\[
+\int_{\R}\sup_{x\ge0}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^\infty|F(x)|^2\,dx.
+\]
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1. A mesh and its parameters.} Fix $\sR>0$ and an integer $N\ge1$, let $\tau=\sR/N$ be the mesh size, and set $c_j=\int_{j\tau}^{(j+1)\tau}F(x)\,dx$ for $0\le j<N$. Take $\alpha_j=(c_j/|c_j|)\tanh|c_j|$ when $c_j\ne0$, and $\alpha_j=0$ otherwise. The entropy of these parameters is
+\[
+E_\tau=\sum_{j<N}2\log\cosh|c_j|\le\sum_{j<N}|c_j|^2\le\tau\int_0^{\sR}|F|^2\,dx,
+\]
+because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwarz inequality.
+
+\emph{Step 2. The mesh equation is a product.} On each mesh interval $[j\tau,(j+1)\tau)$ replace $F$ by its average $c_j/\tau$ and freeze the phase at $x=j\tau$. Denote the resulting generator and solution by $\cW_\tau$ and $Y_\tau$. On that interval $\tau\cW_\tau$ is a constant matrix with $(\tau\cW_\tau)^2=|c_j|^2I$, so with $\zeta=e^{2ik\tau}$
+\[
+\exp(\tau\cW_\tau)=\cosh|c_j|\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix},
+\]
+which is the $j$th factor of \eqref{e1.2}, since $\rho_j^{-1}=\cosh|c_j|$. In the differential equation later factors multiply from the left, and the factors are Hermitian, so $Y_\tau(n\tau,k)=G_n(\zeta)^\dagger$ and $|(Y_\tau)_{11}(n\tau,k)|=|a_n(\zeta)|$. As $k$ runs over one period $(-\pi/(2\tau),\pi/(2\tau))$, the point $\zeta$ runs once over $\T$ and $dm=(\tau/\pi)\,dk$. Theorem~\ref{t1.2} and Step~1 give
+\begin{equation}\label{e13.1}
+\int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|(Y_\tau)_{11}(n\tau,k)|^2\,dk\le\frac{\pi C}{\tau}\,E_\tau\le\pi C\int_0^{\sR}|F|^2\,dx.
+\end{equation}
+
+\emph{Step 3. The limit $N\to\infty$.} Fix $k$. The generators converge in $L^1(0,\sR)$: the cell averages of $F$ converge to $F$ in $L^1$ (by density of continuous functions and contractivity of averaging), and freezing the phase changes the generator by at most $2|k|\tau\|F\|_{L^1(0,\sR)}$ in $L^1$. With the operator norm on matrices, the integral equations and Gronwall's inequality give
+\[
+\sup_{0\le x\le\sR}\|Y_\tau(x,k)-Y(x,k)\|\le\exp\bigl(\|\cW_\tau\|_1+\|\cW\|_1\bigr)\,\|\cW_\tau-\cW\|_1\longrightarrow0.
+\]
+For any fraction $s\in[0,1]$ of a cell, the exponential formula of Step~2 with $c_j$ replaced by $sc_j$ gives a matrix in $\SU$. Hence $Y_\tau$ takes values in $\SU$ throughout each cell, as does its uniform limit $Y$ on $[0,\sR]$. The heights are nonnegative and converge uniformly there since $|Y_{11}|,|(Y_\tau)_{11}|\ge1$. By continuity of the limiting height and the vanishing mesh size, the maxima over the grid in \eqref{e13.1} tend to $\max_{0\le x\le\sR}\log|Y_{11}(x,k)|^2$. Each grid maximum is continuous in $k$, so the limit is measurable. Extend the integrands in \eqref{e13.1} by zero outside their periods, which exhaust $\R$, and apply Fatou's lemma:
+\[
+\int_{\R}\max_{0\le x\le\sR}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^{\sR}|F|^2\,dx.
+\]
+
+\emph{Step 4.} Let $\sR\to\infty$ and use monotone convergence.
+\end{proof}
+
+\begin{remark}[Data on the line]\label{t13.2}
+Let $F\in L^2(\R)$ have compact support, and start the equation to the left of the support. Translating the starting point to the origin conjugates the evolution, for each $k$, by a constant diagonal unitary matrix, which does not change the modulus of the diagonal entries. So Corollary~\ref{t13.1} gives the strong estimate of \cite[Conjecture 1.2]{MTT03a} for compactly supported data, with a constant that does not depend on the support, and the weak estimate of \cite[Conjecture 1.3]{MTT03a} follows by Chebyshev's inequality.
+
+For $F\in L^2(\R)$ and $Y(0,k)=I$ the same bound holds with the supremum and the integral of $|F|^2$ taken over the whole line. Indeed, $Y(-s,k)$ for $s\ge0$ solves the half-line problem with potential $-F(-s)$ and spectral parameter $-k$. Add the two half-line bounds and use nonnegativity of the heights. This argument fixes the initial point at zero. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
+\end{remark}
+
+\section{Open problems}\label{s14}
+
+\emph{Variation and jumps.} For $\lambda>0$ let $N_\lambda(\zeta)$ be the largest number of disjoint intervals $[a,b)\subseteq[0,N)$ with integer endpoints for which $\beta(f_a(\zeta),f_b(\zeta))>\lambda$. Does the estimate
+\[
+(2\log\cosh\lambda)\int_{\T}N_\lambda\,dm\le CE
+\]
+hold uniformly in $\lambda$, the coefficients and $N$?
+
+A pointwise bound depending only on $E$ and $\lambda$ cannot hold. Take $M^2$ equal coefficients $\alpha=\sqrt{1-e^{-1/M^2}}$, so $E=1$. At $\zeta=1$ each block of $M$ steps has displacement $M\artanh\alpha\ge1$, by the addition formula for $\tanh$ and $2\log\cosh t\le t^2$. Thus $N_{1/2}\ge M$ on an open arc by continuity. What $r$-variation estimates hold for $r>2$? Compare \cite{OSTTW12}.
+
+\emph{Sharp constants.} What is the optimal constant in \eqref{e1.5}? Is it approached in the linear regime? What is the best exponential rate in Proposition~\ref{t11.1} for a fixed choice of the thresholds?
+
+\begin{thebibliography}{OSTTW12}
+
+\bibitem[Bes21]{Bes21} R.~V. Bessonov, \emph{Entropy function and orthogonal polynomials}, J. Approx. Theory \textbf{272} (2021), 105650. \doi{10.1016/j.jat.2021.105650}.
+
+\bibitem[BD20]{BD20} R.~Bessonov and S.~Denisov, \emph{A spectral Szeg\H{o} theorem on the real line}, Adv. Math. \textbf{359} (2020), 106851. \doi{10.1016/j.aim.2019.106851}.
+
+\bibitem[BD21]{BD21} R.~Bessonov and S.~Denisov, \emph{Zero sets, entropy, and pointwise asymptotics of orthogonal polynomials}, J. Funct. Anal. \textbf{280} (2021), no.~12, 109002. \doi{10.1016/j.jfa.2021.109002}.
+
+\bibitem[BGS71]{BGS71} D.~L. Burkholder, R.~F. Gundy and M.~L. Silverstein, \emph{A maximal function characterization of the class $H^p$}, Trans. Amer. Math. Soc. \textbf{157} (1971), 137--153. \doi{10.1090/S0002-9947-1971-0274767-6}.
+
+\bibitem[Car66]{Car66} L.~Carleson, \emph{On convergence and growth of partial sums of Fourier series}, Acta Math. \textbf{116} (1966), 135--157. \doi{10.1007/BF02392815}.
+
+\bibitem[CK01a]{CK01a} M.~Christ and A.~Kiselev, \emph{Maximal functions associated to filtrations}, J. Funct. Anal. \textbf{179} (2001), no.~2, 409--425. \doi{10.1006/jfan.2000.3687}.
+
+\bibitem[CK01b]{CK01b} M.~Christ and A.~Kiselev, \emph{WKB asymptotic behavior of almost all generalized eigenfunctions for one-dimensional Schr\"odinger operators with slowly decaying potentials}, J. Funct. Anal. \textbf{179} (2001), no.~2, 426--447. \doi{10.1006/jfan.2000.3688}.
+
+\bibitem[Den25]{Den25} S.~A. Denisov, \emph{Two quantitative versions of the Nonlinear Carleson Conjecture}, C. R. Math. Acad. Sci. Paris \textbf{363} (2025), 1533--1541. \doi{10.5802/crmath.806}.
+
+\bibitem[Den26a]{Den26a} S.~A. Denisov, \emph{The strong version of nonlinear Carleson conjecture fails}, preprint (2026), \arxiv{2605.01658}.
+
+\bibitem[Den26b]{Den26b} S.~A. Denisov, \emph{Pointwise behavior of $\mathrm{SU}(1,1)$ nonlinear Fourier transform}, preprint (2026), \arxiv{2605.25108v2}.
+
+\bibitem[Fef73]{Fef73} C.~Fefferman, \emph{Pointwise convergence of Fourier series}, Ann. of Math. (2) \textbf{98} (1973), 551--571. \doi{10.2307/1970917}.
+
+\bibitem[Gar07]{Gar07} J.~B. Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics, vol.~236, Springer, New York, 2007.
+
+\bibitem[Ger44]{Ger44} Ya.~L. Geronimus, \emph{On polynomials orthogonal on the circle, on trigonometric moment problem, and on allied Carath\'eodory and Schur functions}, Mat. Sb. \textbf{15(57)} (1944), 99--130.
+
+\bibitem[Hun68]{Hun68} R.~A. Hunt, \emph{On the convergence of Fourier series}, in: Orthogonal Expansions and their Continuous Analogues (Proc. Conf., Edwardsville, Ill., 1967), Southern Illinois Univ. Press, Carbondale, IL, 1968, pp.~235--255.
+
+\bibitem[Khr01]{Khr01} S.~Khrushchev, \emph{Schur's algorithm, orthogonal polynomials, and convergence of Wall's continued fractions in $L^2(\mathbb{T})$}, J. Approx. Theory \textbf{108} (2001), no.~2, 161--248. \doi{10.1006/jath.2000.3500}.
+
+\bibitem[LT00]{LT00} M.~Lacey and C.~Thiele, \emph{A proof of boundedness of the Carleson operator}, Math. Res. Lett. \textbf{7} (2000), no.~4, 361--370. \doi{10.4310/MRL.2000.v7.n4.a1}.
+
+\bibitem[MNT91]{MNT91} A.~M\'at\'e, P.~Nevai and V.~Totik, \emph{Szeg\H{o}'s extremum problem on the unit circle}, Ann. of Math. (2) \textbf{134} (1991), no.~2, 433--453. \doi{10.2307/2944352}.
+
+\bibitem[Mna25]{Mna25} G.~Mnatsakanyan, \emph{Weak $L^2$ bound of the lacunary Carleson operator for the non-linear Fourier transform}, preprint (2025), \arxiv{2210.00309v5}.
+
+\bibitem[MTT03a]{MTT03a} C.~Muscalu, T.~Tao and C.~Thiele, \emph{A Carleson type theorem for a Cantor group model of the scattering transform}, Nonlinearity \textbf{16} (2003), no.~1, 219--246. \doi{10.1088/0951-7715/16/1/314}.
+
+\bibitem[MTT03b]{MTT03b} C.~Muscalu, T.~Tao and C.~Thiele, \emph{A counterexample to a multilinear endpoint question of Christ and Kiselev}, Math. Res. Lett. \textbf{10} (2003), no.~2, 237--246. \doi{10.4310/MRL.2003.v10.n2.a10}.
+
+\bibitem[OSTTW12]{OSTTW12} R.~Oberlin, A.~Seeger, T.~Tao, C.~Thiele and J.~Wright, \emph{A variation norm Carleson theorem}, J. Eur. Math. Soc. \textbf{14} (2012), no.~2, 421--464. \doi{10.4171/JEMS/307}.
+
+\bibitem[Sch17]{Sch17} I.~Schur, \emph{\"Uber Potenzreihen, die im Innern des Einheitskreises beschr\"ankt sind}, J. Reine Angew. Math. \textbf{147} (1917), 205--232; \textbf{148} (1918), 122--145.
+
+\bibitem[Sim05]{Sim05} B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle. Part 1. Classical Theory}, American Mathematical Society Colloquium Publications, vol.~54, part~1, American Mathematical Society, Providence, RI, 2005.
+
+\bibitem[Sur26]{Sur26} D.~Suragan, \emph{The nonlinear Hausdorff--Young inequality}, preprint (2026), \arxiv{2608.15895}.
+
+\bibitem[Sze20]{Sze20} G.~Szeg\H{o}, \emph{Beitr\"age zur Theorie der Toeplitzschen Formen}, Math. Z. \textbf{6} (1920), 167--202. \doi{10.1007/BF01199955}.
+
+\bibitem[TT12]{TT12} T.~Tao and C.~Thiele, \emph{Nonlinear Fourier Analysis} (2012), \arxiv{1201.5129}.
+
+\bibitem[Ver36]{Ver36} S.~Verblunsky, \emph{On positive harmonic functions (second paper)}, Proc. London Math. Soc. (2) \textbf{40} (1936), 290--320. \doi{10.1112/plms/s2-40.1.290}.
+
+\end{thebibliography}
+
+\end{document}
