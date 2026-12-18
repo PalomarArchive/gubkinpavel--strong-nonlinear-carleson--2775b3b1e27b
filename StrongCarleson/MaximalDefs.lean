@@ -1,0 +1,58 @@
+module
+
+public import StrongCarleson.Product
+public import StrongCarleson.PoissonDefs
+public import StrongCarleson.ArcDefs
+
+/-!
+# Dyadic maximal functions and the interfaces of the main argument
+
+* `dyadMax h` is the dyadic maximal function `h^*(x) = sup_{J ∋ x} h(z_J)` of Section 5.4;
+* `Gfun α N` is the function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.18);
+* `SmallHeights`, `TailBound`, `WeakMaxBound`, `StrongMaxBound` are the statements of
+  Proposition 9.1, Proposition 11.1 and of (5.11), (5.12) in Lemma 5.3, with explicit
+  constants. Theorem 1.2 is derived from them in Section 11.5.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory
+open scoped ENNReal
+
+namespace StrongCarleson
+
+/-- The dyadic maximal function `h^*(x) = sup_{J ∋ x} h(z_J)`. -/
+def dyadMax (h : ℂ → ℝ) (x : UnitAddCircle) : ℝ≥0∞ :=
+  ⨆ n : ℕ, ENNReal.ofReal (h (arcOf n x).center)
+
+/-- The function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.18). -/
+def Gfun (α : ℕ → ℂ) (N : ℕ) (z : ℂ) : ℝ :=
+  (poissonInt (fun x => gfun α N (circ x) ^ (3 / 4 : ℝ)) z) ^ (4 / 3 : ℝ)
+
+/-- Proposition 9.1 with the constant `C`: the sum over the thresholds `T = 4^{-n}`. -/
+def SmallHeights (p C : ℝ) : Prop :=
+  ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) → ∀ M : ℕ,
+    ∑ n ∈ Finset.range M,
+      ((4 : ℝ)⁻¹ ^ n) ^ p * (mT {x | (4 : ℝ)⁻¹ ^ n < maxHeight α N x}).toReal ≤ C * Ep p α N
+
+/-- Proposition 11.1 with the constants `δ`, `σ_*`, `K₁`, `C`. -/
+def TailBound (p δ σs K₁ C : ℝ) : Prop :=
+  ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) → ∀ σ : ℝ, σs ≤ σ →
+    (mT {x | K₁ * σ < maxHeight α N x}).toReal ≤
+      (mT {x | ENNReal.ofReal (δ * σ) < dyadMax (Gfun α N) x}).toReal +
+        (mT {x | ENNReal.ofReal (σ ^ 2) < dyadMax (gfun α N) x}).toReal +
+          C * Real.exp (-σ) * Ep p α N / σ ^ p
+
+/-- Estimate (5.11) with the constant `C`. -/
+def WeakMaxBound (p C : ℝ) : Prop :=
+  ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) → ∀ lam : ℝ, 0 < lam →
+    (mT {x | ENNReal.ofReal lam < dyadMax (gfun α N) x}).toReal ≤ C * Ep p α N / lam ^ p
+
+/-- Estimate (5.12) with the constant `C`. -/
+def StrongMaxBound (p C : ℝ) : Prop :=
+  ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
+    ∫⁻ x, dyadMax (Gfun α N) x ^ p ∂mT ≤ ENNReal.ofReal (C * Ep p α N)
+
+end StrongCarleson
