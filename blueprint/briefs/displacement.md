@@ -11,21 +11,15 @@
 
 ## Формулировка
 
-```lean
-theorem displacement {pstar cstar : ℝ} (hp : 0 < pstar) (hp1 : pstar < 1) (hc : 0 < cstar) :
-    ∃ ϱ : ℝ, rho0 ≤ ϱ ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧
-      ∀ (α : ℕ → ℂ) (N j : ℕ), (∀ i, ‖α i‖ < 1) → j ≤ N →
-      ∀ (σ q : ℝ), 0 < σ → 0 < q → q ≤ ε₀ * σ →
-      ∀ (J₀ : Arc) (𝒯 : Finset Arc), (∀ J ∈ 𝒯, J ≤ J₀) →
-        mT (⋃ J ∈ {J ∈ 𝒯 | (∀ K : Arc, J ≤ K → K ≤ J₀ → Passes α N ϱ q j K) ∧
-            cstar * Psi σ ≤ hdist (fwd α j J.center) (fwd α j J₀.center)}, J.set) ≤
-          ENNReal.ofReal (pstar * J₀.len)
-```
+Интерфейс `DisplacementBound pstar cstar ϱ ε₀` определён в `StrongCarleson/CountDefs.lean`
+(не менять). Доказать:
 
-`ϱ` должно зависеть только от `pstar` (в доказательстве это видно из явной формулы; в
-формулировке достаточно порядка кванторов выше — но выбери `ϱ` до использования `cstar`,
-и дай отдельную лемму-определение `def dispRadius (pstar : ℝ) : ℝ`, чтобы зависимость была
-явной: итоговая теорема тогда имеет вид «для `ϱ = dispRadius pstar` существует `ε₀` …»).
+```lean
+def dispRadius (pstar : ℝ) : ℝ   -- явная формула, `rho0 ≤ dispRadius pstar`
+
+theorem displacement {pstar cstar : ℝ} (hp : 0 < pstar) (hp1 : pstar < 1) (hc : 0 < cstar) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ DisplacementBound pstar cstar (dispRadius pstar) ε₀
+```
 
 ## Доказательство (проверено на бумаге, константы явные)
 
