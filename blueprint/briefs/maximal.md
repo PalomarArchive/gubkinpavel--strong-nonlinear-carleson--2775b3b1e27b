@@ -2,7 +2,9 @@
 
 Зависимости: `blueprint/api/HLMaximal.md` (`HLmax`, `laverage_ball_le_HLmax`,
 `measure_ofReal_lt_HLmax_le`, `lintegral_HLmax_rpow_le`), `PoissonCircle.md`, `Dyadic.md`,
-`Mismatch.md` (`Gfun`, непрерывность и неотрицательность `gfun` на окружности, (4.18)),
+`StrongCarleson/ProductAnalytic.lean` (`harmonicOnNhd_hfwd`, `height_eq_hfwd`: `gfun α N = hfwd α N`
+гармонична в окрестности замкнутого круга, на окружности равна `height α N`), `Entropy.lean`
+(`gfun_nonneg`), `StrongCarleson/CountDefs.lean` (интерфейс `ArcWeakType` — не менять),
 `StrongCarleson/MaximalDefs.lean` (`dyadMax`, `Gfun`, `WeakMaxBound`, `StrongMaxBound`),
 `MainTheorem.md` (свойства `height`, `Ep`). Рукопись: (F8) (строка 560), раздел 5.4
 (строки 1045–1085). Блупринт: `blueprint/s05.md`, раздел 5.4.
@@ -25,6 +27,8 @@
    (Отношение ядер `P z_Q ξ / P z_I ξ ≤ 4 + 4A₀²·I.len·P z_Q ξ`… см. рукопись и `s05.md`;
    затем (F8c) с `A = π` для функции `h·P z_I` и слабый тип (1,1).) Дай и версию для
    счётного объединения по всем дугам `Q ≤ I` (монотонный предел конечных).
+   Итог оформить как `theorem arcWeakType : ∃ C₅ : ℝ, 0 < C₅ ∧ ArcWeakType C₅`
+   (`ArcWeakType` из `CountDefs.lean`).
 3. (5.11): `WeakMaxBound p C` для некоторой `C` при `p ≥ 1`: `gfun α N z ^ p ≤
    poissonInt (fun x => height α N x ^ p) z` (Йенсен; `gfun` на окружности равна `height`),
    лемма 5.2 при `I = Arc.root`, порог `λ^p`; `{x | ofReal λ < dyadMax g x}` — объединение
@@ -35,4 +39,9 @@
 5. (5.13): для `c > 0` и всех конечных наборов степеней четырёх:
    `∑ n ∈ Finset.range M, ((4:ℝ)⁻¹^n)^p * (mT {x | ofReal (c * (4:ℝ)⁻¹^n) < dyadMax (Gfun α N) x}).toReal
      ≤ C * c^(-p) * Ep p α N` (в предложении 9.1 используются только `T = 4^{-n}`, `n ≥ 0`).
-Все утверждения — при `hα : ∀ j < N, ‖α j‖ < 1`.
+Итоговые теоремы: `∃ C, WeakMaxBound p C` и `∃ C, StrongMaxBound p C` при `1 ≤ p` — в точности
+интерфейсы из `MaximalDefs.lean`, с гипотезой `∀ j < N, ‖α j‖ < 1` (переход от `∀ j` — через
+`truncCoeff` из `ProductAnalytic.lean`: докажи `gfun (truncCoeff α N) N = gfun α N` и то же для
+`Gfun`, `height`, `Ep`; что уже есть — см. `height_truncCoeff`, `maxHeight_truncCoeff`).
+Пункт 5 — тоже при `∀ j < N`. Если в `blueprint/api/Mismatch.md` (пишет другой исполнитель)
+уже есть нужные факты о `Gfun`/`gfun` — пользуйся ими, но не жди их.
