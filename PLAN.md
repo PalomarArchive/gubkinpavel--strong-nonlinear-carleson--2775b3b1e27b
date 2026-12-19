@@ -415,7 +415,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | в работе (агент) |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
 | 7 | раздел 11: аналитическая часть — `Pfun`, лемма 11.2, (11.6), шаг группировки, дерево (10.1), предел по глубине (`Tail*.lean`, бриф `tail-analytic.md`) | готово |
-| 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBirths*.lean`, `TailBound.lean`, бриф `tail-assembly.md`) | в работе (агент) |
+| 7 | раздел 11: лемма 11.3, подсчёт рождений (11.8)–(11.10), предложение 11.1 из `NarrowCount` и `ArcWeakType` (`TailBirths*.lean`, `TailBound.lean`, бриф `tail-assembly.md`) | готово |
 | 7 | сборка констант и теорема 1.2 (`Assembly.lean`) | не начато |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
 | 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
