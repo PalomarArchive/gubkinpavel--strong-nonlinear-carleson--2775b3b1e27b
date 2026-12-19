@@ -1,7 +1,10 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": [],
+  "theorem_names": [
+    "StrongCarleson.integral_height_eq_entropy",
+    "StrongCarleson.scattering_wellPosed"
+  ],
   "definition_names": [],
   "permitted_axioms": [
     "propext",
