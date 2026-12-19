@@ -410,7 +410,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 5 | раздел 7: леммы 7.1, 7.2 (`Propagation`, `Motion`) | готово |
 | 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | готово |
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
-| 6 | предложение 9.2, рекурсия (9.6) (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | в работе (агент) |
+| 6 | предложение 9.2, рекурсия (9.6): `recursionStep_of` из `DisplacementBound` и `PackingFailures` (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | готово |
 | 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
 | 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | в работе (агент) |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
@@ -426,6 +426,11 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+14. (19.12.2026) Рекурсия (9.6) (`Recursion*.lean`): `c_* = 3/64`; оценка `Θ_ℓ` взята грубой
+    (`Θ_ℓ ≤ C_ϱ 𝗺_ℓ²`), для (9.11) этого достаточно; партнёр в фазе 2 — произвольная пара из
+    (A2) (в подсчёте нужна только инъективность на ветви); `n₁ = 𝒯.sup Arc.gen`. Требования на
+    `𝖬₀` собраны в структуру `LargeM0`.
 
 13. (19.12.2026) Леммы 6.2, 6.3 (`Packing*.lean`): свойство (a) и непрерывность троек
     получены из непрерывности `poissonInt` и тождества дисперсии `gainVar_eq`, а не через хвосты
