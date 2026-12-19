@@ -413,7 +413,8 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 6 | предложение 9.2, рекурсия (9.6) (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | в работе (агент) |
 | 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
 | 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | не начато: ждёт 6.4 и тройки упаковки |
-| 7 | раздел 11: группировка (`Grouping*.lean`, бриф `grouping.md`), аналитическая часть (`Tail*.lean`, бриф `tail-analytic.md`) | в работе (агенты) |
+| 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
+| 7 | раздел 11: аналитическая часть (`Tail*.lean`, бриф `tail-analytic.md`) | в работе (агент) |
 | 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBound`); сборка констант и теорема 1.2 | не начато |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
 | 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
