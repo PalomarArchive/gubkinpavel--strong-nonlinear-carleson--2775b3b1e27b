@@ -79,18 +79,52 @@ theorem intervalIntegrable_meshGen_cell (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < 
     (countable_singleton (((j : ℝ) + 1) * τ)).ae_notMem _] with v hv hv'
   exact (meshGen_eq_of_mem hτ ζ ⟨hv.1.le, lt_of_le_of_ne hv.2 hv'⟩).symm
 
+/-- A matrix `[[a, b w], [b w̄, a]]` with real `a, b` and `a² − b²|w|² = 1` preserves
+`J = diag(1, −1)`. -/
+theorem signJ_of_real_entries (w : ℂ) (a b : ℝ) (hab : a ^ 2 - b ^ 2 * ‖w‖ ^ 2 = 1) :
+    (!![(a : ℂ), (b : ℂ) * w; (b : ℂ) * conj w, (a : ℂ)])ᴴ * signJ *
+      !![(a : ℂ), (b : ℂ) * w; (b : ℂ) * conj w, (a : ℂ)] = signJ := by
+  have hww : conj w * w = ((‖w‖ ^ 2 : ℝ) : ℂ) := by rw [Complex.conj_mul']; push_cast; ring
+  have hc : ((a ^ 2 - b ^ 2 * ‖w‖ ^ 2 : ℝ) : ℂ) = 1 := by exact_mod_cast hab
+  push_cast at hc hww
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [signJ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+  all_goals first
+    | linear_combination hc - (b : ℂ) ^ 2 * hww
+    | linear_combination -hc + (b : ℂ) ^ 2 * hww
+    | ring
+
+/-- The cell matrix preserves `J = diag(1, −1)`, since `cosh² − sinh² = 1`. -/
+theorem cellMatrix_signJ (w : ℂ) (s : ℝ) :
+    (cellMatrix w s)ᴴ * signJ * cellMatrix w s = signJ := by
+  rw [cellMatrix_apply]
+  refine signJ_of_real_entries w _ _ ?_
+  have hsh : sinhDiv ‖w‖ s * ‖w‖ = Real.sinh (‖w‖ * s) := sinhDiv_mul_self
+  calc Real.cosh (‖w‖ * s) ^ 2 - sinhDiv ‖w‖ s ^ 2 * ‖w‖ ^ 2
+      = Real.cosh (‖w‖ * s) ^ 2 - (sinhDiv ‖w‖ s * ‖w‖) ^ 2 := by ring
+    _ = 1 := by rw [hsh, Real.cosh_sq_sub_sinh_sq]
+
+/-- A product of matrices preserving `J` preserves `J`. -/
+theorem signJ_mul {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : Aᴴ * signJ * A = signJ)
+    (hB : Bᴴ * signJ * B = signJ) : (A * B)ᴴ * signJ * (A * B) = signJ := by
+  rw [Matrix.conjTranspose_mul]
+  calc Bᴴ * Aᴴ * signJ * (A * B) = Bᴴ * (Aᴴ * signJ * A) * B := by simp only [Matrix.mul_assoc]
+    _ = signJ := by rw [hA, hB]
+
 /-- **The mesh evolution.** It exists on `[0, mτ]`, its values at the grid points are the
-adjoints of the products (1.2), and it is bounded by `exp (∑ |c_j|)`. -/
+adjoints of the products (1.2), it is bounded by `exp (∑ |c_j|)`, and it preserves `J`. -/
 theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) (m : ℕ) :
     ∃ H : ℝ → Matrix (Fin 2) (Fin 2) ℂ,
       IsEvolution (meshGen f τ ζ) 0 ((m : ℝ) * τ) H ∧
       IntervalIntegrable (meshGen f τ ζ) volume 0 ((m : ℝ) * τ) ∧
       (∀ n ≤ m, H ((n : ℝ) * τ) = (nlft (meshSeq f τ) n ζ)ᴴ) ∧
-      ∀ u ∈ Icc 0 ((m : ℝ) * τ),
-        ‖H u‖ ≤ Real.exp (∑ i ∈ Finset.range m, ‖cellInt f τ i‖) := by
+      (∀ u ∈ Icc 0 ((m : ℝ) * τ),
+        ‖H u‖ ≤ Real.exp (∑ i ∈ Finset.range m, ‖cellInt f τ i‖)) ∧
+      ∀ u ∈ Icc 0 ((m : ℝ) * τ), (H u)ᴴ * signJ * H u = signJ := by
   induction m with
   | zero =>
-    refine ⟨fun _ => 1, ?_, ?_, ?_, ?_⟩
+    refine ⟨fun _ => 1, ?_, ?_, ?_, ?_, ?_⟩
     · refine ⟨continuousOn_const, fun u hu => ?_⟩
       simp only [Nat.cast_zero, zero_mul] at hu
       have : u = 0 := le_antisymm hu.2 hu.1
@@ -100,8 +134,9 @@ theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : �
       have : n = 0 := by omega
       simp [this, nlft_zero']
     · intro u _; simp
+    · intro u _; simp
   | succ m ih =>
-    obtain ⟨H, hH, hint, hval, hbound⟩ := ih
+    obtain ⟨H, hH, hint, hval, hbound, hJ⟩ := ih
     set w : ℂ := (cellInt f τ m / (τ : ℂ)) * ζ ^ m with hw
     have hm1 : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
     have hmle : (m : ℝ) * τ ≤ ((m : ℝ) + 1) * τ := by nlinarith
@@ -116,7 +151,7 @@ theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : �
       rw [hw, norm_mul, hzm, mul_one, norm_div, Complex.norm_real, Real.norm_of_nonneg hτ.le]
       field_simp
     refine ⟨fun u => if u ≤ (m : ℝ) * τ then H u else cellMatrix w (u - (m : ℝ) * τ) *
-      H ((m : ℝ) * τ), ?_, ?_, ?_, ?_⟩
+      H ((m : ℝ) * τ), ?_, ?_, ?_, ?_, ?_⟩
     · rw [hm1]
       exact hH.glue h0m hmle hintAll hC
     · rw [hm1]; exact hintAll
@@ -156,6 +191,13 @@ theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : �
               mul_le_mul h1 h2 (norm_nonneg _) (Real.exp_pos _).le
           _ = Real.exp (∑ i ∈ Finset.range (m + 1), ‖cellInt f τ i‖) := by
               rw [← Real.exp_add, Finset.sum_range_succ, add_comm]
+    · intro u hu
+      rw [hm1] at hu
+      by_cases hum : u ≤ (m : ℝ) * τ
+      · simp only [hum, ↓reduceIte]
+        exact hJ u ⟨hu.1, hum⟩
+      · simp only [hum, ↓reduceIte]
+        exact signJ_mul (cellMatrix_signJ _ _) (hJ _ ⟨h0m, le_rfl⟩)
 
 end Sec13
 

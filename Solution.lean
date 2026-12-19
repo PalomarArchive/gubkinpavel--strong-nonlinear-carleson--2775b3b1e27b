@@ -58,45 +58,34 @@ theorem momentMaximalEstimate (p : ℝ) (hp : 1 ≤ p) :
 
 /-! ### Section 13 -/
 
-/-- Well-posedness of the equation of Section 13 in integral form: on an interval `S`
-containing the initial point `x₀`, for a potential that is integrable on every bounded
-subinterval, the solution exists and is unique on `S`. -/
-theorem scattering_wellPosed (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (hS : S.OrdConnected)
-    (h₀ : x₀ ∈ S) (hF : ∀ x ∈ S, IntervalIntegrable F volume x₀ x) :
-    ∃ Y, IsScattering F k x₀ S Y ∧ ∀ Z, IsScattering F k x₀ S Z → ∀ x ∈ S, Z x = Y x := by
-  exact scattering_wellPosed' F k x₀ S hS h₀ hF
+/-- Well-posedness of the definition of `lineTransfer`: for `F` integrable on `[s,t]` the
+solution of `∂ₓG = 𝒲(x,k) G`, `G(s) = I` on `[s,t]` exists and is unique, and
+`lineTransfer F s t k` is its value at `t`. -/
+theorem lineTransfer_wellPosed (F : ℝ → ℂ) (s t k : ℝ) (hst : s ≤ t)
+    (hF : IntervalIntegrable F volume s t) :
+    ∃ Y, IsScattering F k s (Set.Icc s t) Y ∧ Y t = lineTransfer F s t k ∧
+      ∀ Z, IsScattering F k s (Set.Icc s t) Z → ∀ x ∈ Set.Icc s t, Z x = Y x := by
+  exact lineTransfer_wellPosed' F s t k hst hF
 
-/-- **Corollary 13.1**. For `F ∈ L²(0,∞)` and the solution `Y(·,k)` of `∂ₓY = 𝒲(x,k)Y`,
-`Y(0,k) = I` on `[0,∞)`,
-`∫_ℝ sup_{x≥0} log|Y₁₁(x,k)|² dk ≤ C ∫_0^∞ |F|²` with an absolute constant `C`. The
-manuscript gives the constant `πC` with `C` of Theorem 1.2; here the constant is
-quantified separately. The left side is an integral in `ℝ≥0∞`. -/
-theorem halfLineStrongMaximalEstimate :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 (volume.restrict (Set.Ioi 0)) →
-      ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 (Set.Ici 0) (Y k)) →
-        ∫⁻ k : ℝ, ⨆ x : ℝ, ⨆ _ : 0 ≤ x, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-          ENNReal.ofReal (C * ∫ x in Set.Ioi 0, ‖F x‖ ^ 2) := by
-  exact halfLineStrongMaximalEstimate'
-
-/-- **Remark 13.2**, first part. Let `F ∈ L²(ℝ)` vanish almost everywhere to the left of
-`x₀`, and let `Y(·,k)` solve the equation on `ℝ` with `Y(x₀,k) = I` (so `Y = I` to the left
-of the support). Then `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ C ∫_ℝ |F|²`. The manuscript assumes
-compact support; only the bound of the support from the left is used. -/
-theorem leftSupportedStrongMaximalEstimate :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
-      ∀ x₀ : ℝ, (∀ᵐ x ∂volume, x < x₀ → F x = 0) →
-        ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k x₀ Set.univ (Y k)) →
-          ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-            ENNReal.ofReal (C * ∫ x, ‖F x‖ ^ 2) := by
-  exact leftSupportedStrongMaximalEstimate'
-
-/-- **Remark 13.2**, second part. For `F ∈ L²(ℝ)` and the solution on `ℝ` with
-`Y(0,k) = I`, `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ C ∫_ℝ |F|²`. -/
+/-- **Corollary 13.1**. There is an absolute constant `C` such that for every `s ∈ ℝ` and
+`F ∈ L²(s,∞)`, `∫_ℝ sup_{t>s} log|a_{[s,t)}(k)|² dk ≤ C ∫_s^∞ |F|²`. For `F` vanishing on
+`(−∞,s)` this is the estimate of Remark 13.2 for data on the line normalized at `−∞`. The
+manuscript gives the constant `πC` with `C` of Theorem 1.2; here the constant is quantified
+separately. The left side is an integral in `ℝ≥0∞`. -/
 theorem lineStrongMaximalEstimate :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
-      ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 Set.univ (Y k)) →
-        ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-          ENNReal.ofReal (C * ∫ x, ‖F x‖ ^ 2) := by
+    ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (s : ℝ), MemLp F 2 (volume.restrict (Set.Ioi s)) →
+      ∫⁻ k : ℝ, ⨆ t : ℝ, ⨆ _ : s < t,
+          ENNReal.ofReal (Real.log (‖lineTransfer F s t k 0 0‖ ^ 2)) ≤
+        ENNReal.ofReal (C * ∫ x in Set.Ioi s, ‖F x‖ ^ 2) := by
   exact lineStrongMaximalEstimate'
+
+/-- **Remark 13.2**, the left endpoint varies. There is an absolute constant `C` such that for
+every `t ∈ ℝ` and `F ∈ L²(−∞,t)`, `∫_ℝ sup_{s<t} log|a_{[s,t)}(k)|² dk ≤ C ∫_{−∞}^t |F|²`. -/
+theorem lineStrongMaximalEstimate_leftEndpoint :
+    ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (t : ℝ), MemLp F 2 (volume.restrict (Set.Iio t)) →
+      ∫⁻ k : ℝ, ⨆ s : ℝ, ⨆ _ : s < t,
+          ENNReal.ofReal (Real.log (‖lineTransfer F s t k 0 0‖ ^ 2)) ≤
+        ENNReal.ofReal (C * ∫ x in Set.Iio t, ‖F x‖ ^ 2) := by
+  exact lineStrongMaximalEstimate_leftEndpoint'
 
 end StrongCarleson

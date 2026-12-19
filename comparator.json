@@ -5,10 +5,9 @@
     "StrongCarleson.integral_height_eq_entropy",
     "StrongCarleson.strongMaximalEstimate",
     "StrongCarleson.momentMaximalEstimate",
-    "StrongCarleson.scattering_wellPosed",
-    "StrongCarleson.halfLineStrongMaximalEstimate",
-    "StrongCarleson.leftSupportedStrongMaximalEstimate",
-    "StrongCarleson.lineStrongMaximalEstimate"
+    "StrongCarleson.lineTransfer_wellPosed",
+    "StrongCarleson.lineStrongMaximalEstimate",
+    "StrongCarleson.lineStrongMaximalEstimate_leftEndpoint"
   ],
   "definition_names": [],
   "permitted_axioms": [

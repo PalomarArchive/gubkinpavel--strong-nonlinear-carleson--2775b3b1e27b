@@ -41,7 +41,7 @@ theorem exists_isEvolution_scatGen {F : ℝ → ℂ} {p q : ℝ} (hpq : p ≤ q)
   have hfI : IntervalIntegrable f volume 0 (q - p) := by
     have := hg.comp_add_left p
     simpa [f] using this
-  obtain ⟨G, -, hG, -, -⟩ := exists_mesh_limit (sub_pos.2 hlt) hfI 0
+  obtain ⟨G, -, hG, -, -, -⟩ := exists_mesh_limit (sub_pos.2 hlt) hfI 0
   have e : (fun s => scatGen F k (p + s)) = scatGen f 0 := by
     funext s; simp [scatGen, f]
   exact ⟨fun u => G (u - p), isEvolution_shift (by rw [e]; exact hG)⟩

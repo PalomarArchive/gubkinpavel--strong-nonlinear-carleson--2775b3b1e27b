@@ -62,4 +62,11 @@ continuous solution of the manuscript. -/
 def IsScattering (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   ContinuousOn Y S ∧ ∀ x ∈ S, Y x = 1 + ∫ t in x₀..x, scatGen F k t * Y t
 
+/-- `G_{[s,t)}(k)`: the value at `t` of the solution of `∂ₓG = 𝒲(x,k) G`, `G(s) = I` on
+`[s,t]` (the identity when no solution exists; see `lineTransfer_wellPosed`). Its upper left
+entry `lineTransfer F s t k 0 0` is `a_{[s,t)}(k)`. -/
+def lineTransfer (F : ℝ → ℂ) (s t k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  open Classical in
+  if h : ∃ Y, IsScattering F k s (Set.Icc s t) Y then Classical.choose h t else 1
+
 end StrongCarleson

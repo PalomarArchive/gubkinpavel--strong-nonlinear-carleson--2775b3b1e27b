@@ -39,7 +39,7 @@ theorem hgt_le_liminf_gridMax {F : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     (hY : IsEvolution (scatGen F k) 0 R Y) {x : ℝ} (hx : x ∈ Icc 0 R) :
     hgt (Y x 0 0) ≤
       liminf (fun N => (periodSet (meshStep R N)).indicator (gridMax F R N) k) atTop := by
-  obtain ⟨G, H, hG, hunif, hval⟩ := exists_mesh_limit hR hF k
+  obtain ⟨G, H, hG, hunif, hval, -⟩ := exists_mesh_limit hR hF k
   have hGY : G x = Y x := hG.unique (intervalIntegrable_scatGen hF k) hY x hx
   have hτ := meshStep_pos hR
   set n : ℕ → ℕ := fun N => ⌊x / meshStep R N⌋₊ with hn_def

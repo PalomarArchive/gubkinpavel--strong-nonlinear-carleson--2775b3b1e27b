@@ -125,7 +125,7 @@ For an ordered product of $\SU$ matrices with complex Schur parameters $\alpha_0
 \]
 The constant is absolute. The sum on the right equals the integral of the terminal height $\log|a_N|^2$. At each cut of the product we decompose the harmonic extension of this height into two Bessonov--Denisov entropy functions, one for each side of the cut, and a nonnegative remainder. As the cut moves, one entropy increases and the other decreases. The remainder is the squared norm of a vector with harmonic coordinates, and this allows us to restrict the boundary data to a range of amplitudes. At large heights a positive harmonic function gives exponential decay after a suitable selection of degrees.
 
-Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable parameters and a fixed left endpoint we obtain almost everywhere convergence of the Schur approximants $b_n/\ol{a_n}$ and decay of the Schur iterates. For every probability measure in the Szeg\H{o} class with density $w$ of its absolutely continuous part, the orthonormal polynomials satisfy $|\varphi_n|^2\to 1/w$ almost everywhere. Reversing a construction of Denisov gives everywhere divergence of the projective ratios for symmetric truncations of two-sided data. We also derive higher moment bounds and the continuous half-line maximal inequality.
+Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable parameters and a fixed left endpoint we obtain almost everywhere convergence of the Schur approximants $b_n/\ol{a_n}$ and decay of the Schur iterates. For every probability measure in the Szeg\H{o} class with density $w$ of its absolutely continuous part, the orthonormal polynomials satisfy $|\varphi_n|^2\to 1/w$ almost everywhere. Reversing a construction of Denisov gives everywhere divergence of the projective ratios for symmetric truncations of two-sided data. We also derive higher moment bounds and the continuous maximal inequality on the line with one endpoint fixed.
 \end{abstract}
 
 \maketitle
@@ -460,7 +460,7 @@ The treatment of large heights (Section~\ref{s11}) has no linear counterpart: in
 
 \emph{Nonlinear Fourier analysis below the endpoint.} For background on the $\SU$ nonlinear Fourier transform we refer to the lecture notes of Tao and Thiele \cite{TT12}. Christ and Kiselev \cite{CK01a,CK01b} proved maximal inequalities associated with filtrations and deduced almost everywhere convergence results for potentials in $L^p$, $1\le p<2$, the nonlinear analogue of the Menshov--Paley--Zygmund theorem. Oberlin, Seeger, Tao, Thiele and Wright \cite[Appendices B and C]{OSTTW12} gave a variational argument in this range using a variational Menshov--Paley--Zygmund theorem and an estimate of Lyons type. The multilinear expansion used by Christ and Kiselev encounters an obstruction at $p=2$. Muscalu, Tao and Thiele \cite{MTT03b} gave counterexamples to the requisite endpoint bounds for individual terms.
 
-\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.2} and Corollary~\ref{t1.3} are their discrete counterparts. Section~\ref{s13} gives the passage to the continuous maximal estimate for potentials on the half-line and for compactly supported data on the line. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials.
+\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.2} and Corollary~\ref{t1.3} are their discrete counterparts. Section~\ref{s13} gives the passage to the continuous maximal estimate on the line, with one endpoint of the interval fixed. For data whose support is bounded on the left, in particular for compactly supported data, this is the strong estimate of \cite[Conjecture 1.2]{MTT03a}. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials.
 
 \emph{Orthogonal polynomials on the unit circle.} By the theorems of Verblunsky, Geronimus and Szeg\H{o} \cite{Ver36,Ger44,Sze20}, \cite[Chapters 1--3]{Sim05}, measures in the Szeg\H{o} class correspond exactly to square-summable parameter sequences. In this class the reversed polynomials $\varphi_n^*$ converge locally uniformly in the open disk to the reciprocal of the Szeg\H{o} function \cite[Chapter 2]{Sim05}; the question is what happens on the circle. M\'at\'e, Nevai and Totik \cite{MNT91} proved the almost everywhere asymptotics of the Christoffel function, $\frac1n\sum_{k<n}|\varphi_k|^2\to1/w$, which is a Ces\`aro form of \eqref{e1.11}. Khrushchev \cite{Khr01} proved that $\int_{\T}|f^{(n)}|^2dm\to0$ if and only if $w>0$ almost everywhere; the second limit in \eqref{e1.10} upgrades this, within the Szeg\H{o} class, from convergence in mean to convergence almost everywhere. Bessonov and Denisov \cite{BD21} proved that almost everywhere convergence of $|\varphi_n|$ in the Szeg\H{o} class is equivalent to a condition on the zeros of $\varphi_n$ and related it to the behaviour of the Schur iterates. Their main tool is the entropy function of a measure, introduced in \cite{BD20} for canonical systems on the line and in \cite{BD21} for measures on the circle (see also \cite{Bes21}). Our functions $F_j$ and $g-R_j$ are exactly the entropy functions of the measures specified in Proposition~\ref{t4.4}. Sections~\ref{ss1.6} and~\ref{ss4.3} explain this connection. We rederive the relevant finite identities from the product. The proof of the maximal estimate uses Lemma~\ref{t4.1} directly and is independent of the interpretation in terms of measures.
 
@@ -2009,18 +2009,25 @@ uniformly on $\T$, because $|b_n/a_n|<1$ and $\alpha_n\to0$. So the differences 
 
 We pass from products to an ordinary differential equation, in the spectral normalization of \cite[(2)--(3)]{MTT03a}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the initial intervals. In this section $N$ denotes the number of mesh cells.
 
-\begin{corollary}\label{t13.1}
-Let $F\in L^2(0,\infty)$ and $k\in\R$. Let $Y$ be the locally absolutely continuous solution of
+For $k\in\R$, $s\le t$ and $F$ integrable on $[s,t]$ let $G_{[s,t)}(k)$ be the value at $t$ of the absolutely continuous solution of
 \[
-\partial_xY=\cW(x,k)Y,\qquad Y(0,k)=I,\qquad\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix}.
+\partial_xG(x,k)=\cW(x,k)G(x,k)\quad(s\le x\le t),\qquad G(s,k)=I,\qquad\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix},
 \]
-Then, with the constant $C$ of Theorem~\ref{t1.2},
+and let $a_{[s,t)}(k)$ be its upper left entry. Later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$.
+
+\begin{corollary}\label{t13.1}
+Let $s\in\R$ and $F\in L^2(s,\infty)$. Then, with the constant $C$ of Theorem~\ref{t1.2},
 \[
-\int_{\R}\sup_{x\ge0}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^\infty|F(x)|^2\,dx.
+\int_{\R}\sup_{t>s}\log|a_{[s,t)}(k)|^2\,dk\le\pi C\int_s^\infty|F(x)|^2\,dx.
 \]
 \end{corollary}
 
 \begin{proof}
+\emph{Step 0. Reduction to $s=0$.} Put $F_s(y)=F(s+y)$ and $D=\operatorname{diag}(e^{iks},e^{-iks})$. Since $D^{-1}\cW(s+y,k)D$ is the generator of $F_s$ at the point $y$, the function $y\mapsto D^{-1}G_{[s,s+y)}(k)D$ solves the equation for $F_s$ with the value $I$ at $y=0$. Conjugation by $D$ does not change the upper left entry, so $a_{[s,t)}(k)$ for $F$ equals $a_{[0,t-s)}(k)$ for $F_s$, and $\int_s^\infty|F|^2\,dx=\int_0^\infty|F_s|^2\,dy$. We may therefore assume $s=0$. Write $Y(x,k)=G_{[0,x)}(k)$ for $x\ge0$, so that $Y_{11}(x,k)=a_{[0,x)}(k)$ and $Y$ solves $\partial_xY=\cW(x,k)Y$, $Y(0,k)=I$ on $[0,\infty)$. The claim reads
+\[
+\int_{\R}\sup_{x\ge0}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^\infty|F(x)|^2\,dx.
+\]
+
 \emph{Step 1. A mesh and its parameters.} Fix $\sR>0$ and an integer $N\ge1$, let $\tau=\sR/N$ be the mesh size, and set $c_j=\int_{j\tau}^{(j+1)\tau}F(x)\,dx$ for $0\le j<N$. Take $\alpha_j=(c_j/|c_j|)\tanh|c_j|$ when $c_j\ne0$, and $\alpha_j=0$ otherwise. The entropy of these parameters is
 \[
 E_\tau=\sum_{j<N}2\log\cosh|c_j|\le\sum_{j<N}|c_j|^2\le\tau\int_0^{\sR}|F|^2\,dx,
@@ -2049,9 +2056,19 @@ For any fraction $s\in[0,1]$ of a cell, the exponential formula of Step~2 with $
 \end{proof}
 
 \begin{remark}[Data on the line]\label{t13.2}
-Let $F\in L^2(\R)$ have compact support, and start the equation to the left of the support. Translating the starting point to the origin conjugates the evolution, for each $k$, by a constant diagonal unitary matrix, which does not change the modulus of the diagonal entries. So Corollary~\ref{t13.1} gives the strong estimate of \cite[Conjecture 1.2]{MTT03a} for compactly supported data, with a constant that does not depend on the support, and the weak estimate of \cite[Conjecture 1.3]{MTT03a} follows by Chebyshev's inequality.
+Let $F\in L^2(\R)$ vanish on $(-\infty,s)$. Then $G_{[r,t)}(k)=G_{[s,t)}(k)$ for $r\le s\le t$, so $a_{[s,t)}(k)$ is the entry $a(t,k)$ of the solution normalized by $G(-\infty,k)=I$, as in \cite[(2)--(3)]{MTT03a}. Corollary~\ref{t13.1} gives
+\[
+\int_{\R}\sup_{t\in\R}\log|a(t,k)|^2\,dk\le\pi C\int_{\R}|F(x)|^2\,dx.
+\]
+This is the strong estimate of \cite[Conjecture 1.2]{MTT03a} for data whose support is bounded on the left, in particular for compactly supported data, with a constant that does not depend on the support. The weak estimate of \cite[Conjecture 1.3]{MTT03a} follows by Chebyshev's inequality.
 
-For $F\in L^2(\R)$ and $Y(0,k)=I$ the same bound holds with the supremum and the integral of $|F|^2$ taken over the whole line. Indeed, $Y(-s,k)$ for $s\ge0$ solves the half-line problem with potential $-F(-s)$ and spectral parameter $-k$. Add the two half-line bounds and use nonnegativity of the heights. This argument fixes the initial point at zero. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
+The right endpoint can be fixed instead of the left one: for $t\in\R$ and $F\in L^2(-\infty,t)$,
+\[
+\int_{\R}\sup_{s<t}\log|a_{[s,t)}(k)|^2\,dk\le\pi C\int_{-\infty}^t|F(x)|^2\,dx.
+\]
+Indeed, put $F^\natural(y)=-F(-y)$ and denote its transfers by $G^\natural$, with entries $a^\natural$. The function $V(x)=G^\natural_{[-t,-x)}(-k)$, $x\le t$, solves $\partial_xV=\cW(x,k)V$ with $V(t)=I$. Since $x\mapsto V(x)V(s)^{-1}$ solves the equation with the value $I$ at $s$, we get $G_{[s,t)}(k)=V(s)^{-1}=G^\natural_{[-t,-s)}(-k)^{-1}$. By Step~3 and Step~0 all transfers lie in $\SU$, and the inverse of $\begin{pmatrix}a&b\\ \ol b&\ol a\end{pmatrix}\in\SU$ has upper left entry $\ol a$. Hence $|a_{[s,t)}(k)|=|a^\natural_{[-t,-s)}(-k)|$. Apply Corollary~\ref{t13.1} to $F^\natural$ with the left endpoint $-t$ and substitute $k\mapsto-k$.
+
+For $F\in L^2(\R)$ and the solution $Y$ on $\R$ with $Y(r,k)=I$ we have $Y(x,k)=G_{[r,x)}(k)$ for $x\ge r$ and $Y(x,k)=G_{[x,r)}(k)^{-1}$ for $x\le r$. Adding the two estimates at the point $r$ gives $\int_{\R}\sup_{x\in\R}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_{\R}|F|^2\,dx$, since the heights are nonnegative. In all these estimates one endpoint of the interval is fixed. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
 \end{remark}
 
 \section{Open problems}\label{s14}

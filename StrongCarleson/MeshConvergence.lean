@@ -165,17 +165,19 @@ theorem meshStep_mul (R : ℝ) (N : ℕ) : ((N + 1 : ℕ) : ℝ) * meshStep R N 
 
 /-- **The mesh limit.** For a potential integrable on `[0,𝖱]` the mesh solutions `H N` on the
 meshes `τ_N = 𝖱/(N+1)` converge uniformly on `[0,𝖱]` to a solution `G` of the equation of
-Section 13. At the grid points `H N` is the adjoint of the product (1.2). -/
+Section 13. At the grid points `H N` is the adjoint of the product (1.2). The mesh solutions
+preserve `J = diag(1, −1)`, hence so does `G` (Step 3: `G` takes values in `SU(1,1)`). -/
 theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     (hf : IntervalIntegrable f volume 0 R) (k : ℝ) :
     ∃ (G : ℝ → Matrix (Fin 2) (Fin 2) ℂ) (H : ℕ → ℝ → Matrix (Fin 2) (Fin 2) ℂ),
       IsEvolution (scatGen f k) 0 R G ∧ TendstoUniformlyOn H G atTop (Icc 0 R) ∧
-      ∀ N : ℕ, ∀ n : ℕ, n ≤ N + 1 → H N ((n : ℝ) * meshStep R N) =
-        (nlft (meshSeq f (meshStep R N)) n (gridPhase k (meshStep R N)))ᴴ := by
+      (∀ N : ℕ, ∀ n : ℕ, n ≤ N + 1 → H N ((n : ℝ) * meshStep R N) =
+        (nlft (meshSeq f (meshStep R N)) n (gridPhase k (meshStep R N)))ᴴ) ∧
+      ∀ u ∈ Icc 0 R, (G u)ᴴ * signJ * G u = signJ := by
   have hτ : ∀ N, 0 < meshStep R N := meshStep_pos hR
   have hex := fun N => exists_meshEvolution f (hτ N) (norm_gridPhase k (meshStep R N)) (N + 1)
-  choose H hH hB hval hbound using hex
-  simp only [meshStep_mul] at hH hB hbound
+  choose H hH hB hval hbound hJ using hex
+  simp only [meshStep_mul] at hH hB hbound hJ
   set M := Real.exp (∫ v in (0 : ℝ)..R, ‖f v‖)
   have hM : ∀ N, ∀ u ∈ Icc 0 R, ‖H N u‖ ≤ M := by
     intro N u hu
@@ -186,7 +188,12 @@ theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     fun N => ⟨N + 1, (meshStep_mul R N).symm⟩
   obtain ⟨G, hG, hunif⟩ := WeakCarleson.exists_isEvolution_of_tendsto
     (intervalIntegrable_scatGen hf k) hB hH hM hconv hR.le
-  exact ⟨G, H, hG, hunif, hval⟩
+  refine ⟨G, H, hG, hunif, hval, fun u hu => ?_⟩
+  have hcont : Continuous fun M : Matrix (Fin 2) (Fin 2) ℂ => Mᴴ * signJ * M :=
+    (continuous_id.matrix_conjTranspose.matrix_mul continuous_const).matrix_mul continuous_id
+  have hlim := (hcont.tendsto (G u)).comp (hunif.tendsto_at hu)
+  refine tendsto_nhds_unique hlim ?_
+  exact tendsto_const_nhds.congr fun N => (hJ N u hu).symm
 
 end Sec13
 

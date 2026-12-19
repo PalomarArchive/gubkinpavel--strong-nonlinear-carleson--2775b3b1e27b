@@ -9,6 +9,15 @@ ScatteringWellPosed} → HalfLine → Line`. Для итоговых теоре�
 (`IsEvolution`, Гронуолл, склейка). Теорема 1.2 используется только как гипотеза
 `StrongEstimate C`. Других модулей `StrongCarleson` раздел не импортирует.
 
+Итоговые формулировки Challenge выражены через перенос `lineTransfer F s t k = G_{[s,t)}(k)`
+и собраны в `LineTransfer.lean` (импортирует `Line`): `lineTransfer_eq`, `lineTransfer_congr`,
+`lineTransfer_wellPosed'`; `signJ_of_isEvolution` (решения лежат в `SU(1,1)`, через предел
+сеточных решений, `exists_mesh_limit` теперь даёт и `J`-унитарность);
+`norm_lineTransfer_reflect` (`|a_{[s,t)}(k)| = |a♮_{[−t,−s)}(−k)|` для `F♮(x) = −F(−x)`);
+`lineStrong_of_strongEstimate` (следствие 13.1 при любом `s`) и
+`lineStrongLeft_of_strongEstimate` (замечание 13.2, правый конец фиксирован). Теоремы ниже
+в терминах решения `Y` остаются библиотечными леммами.
+
 Пространства имён. Четыре итоговые теоремы и леммы `IsScattering.*` лежат в `StrongCarleson`.
 Все вспомогательные объявления лежат в `StrongCarleson.Sec13` (чтобы не пересекаться с именами
 других модулей: `nlft_succ`, `rho_pos`, `continuous_circ`, `volume_unitAddCircle` и т. п.).
@@ -16,7 +25,7 @@ ScatteringWellPosed} → HalfLine → Line`. Для итоговых теоре�
 ## Итоговые теоремы (`namespace StrongCarleson`)
 
 ```lean
--- ScatteringWellPosed.lean; в точности утверждение `scattering_wellPosed` из Challenge.lean
+-- ScatteringWellPosed.lean
 theorem scattering_wellPosed' (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (hS : S.OrdConnected)
     (h₀ : x₀ ∈ S) (hF : ∀ x ∈ S, IntervalIntegrable F volume x₀ x) :
     ∃ Y, IsScattering F k x₀ S Y ∧ ∀ Z, IsScattering F k x₀ S Z → ∀ x ∈ S, Z x = Y x
@@ -44,11 +53,10 @@ theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
           ENNReal.ofReal (Real.pi * C * ∫ x, ‖F x‖ ^ 2)
 ```
 
-Применение в `Solution.lean` (проверено во временном файле): из `0 < C₀` и
-`h : StrongEstimate C₀` теоремы `halfLineStrongMaximalEstimate`,
-`leftSupportedStrongMaximalEstimate`, `lineStrongMaximalEstimate` получаются термами
-`⟨Real.pi * C₀, by positivity, halfLine_of_strongEstimate hC h⟩` и аналогичными;
-`scattering_wellPosed` — термом `scattering_wellPosed' F k x₀ S hS h₀ hF`.
+Применение в `Solution.lean`: теоремы `lineStrongMaximalEstimate` и
+`lineStrongMaximalEstimate_leftEndpoint` получаются в `Final.lean` из
+`lineStrong_of_strongEstimate` и `lineStrongLeft_of_strongEstimate` с константой `πC₀`;
+`lineTransfer_wellPosed` — термом `lineTransfer_wellPosed' F s t k hst hF`.
 
 ## Леммы об `IsScattering` (`namespace StrongCarleson`, точечная запись)
 

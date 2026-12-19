@@ -3,8 +3,7 @@ module
 public import StrongCarleson.Assembly
 public import StrongCarleson.PackingFailures
 public import StrongCarleson.NarrowCount
-public import StrongCarleson.HalfLine
-public import StrongCarleson.Line
+public import StrongCarleson.LineTransfer
 
 /-!
 # Theorem 1.2 and its continuous versions
@@ -16,8 +15,8 @@ The final statements, in the form of `Challenge.lean`:
 * `momentMaximalEstimate'`: estimate (1.6);
 * `strongMaximalEstimate'`: estimate (1.5), finite and infinite case;
 * `exists_strongEstimate`: the finite case as `StrongEstimate C`;
-* `halfLineStrongMaximalEstimate'`, `leftSupportedStrongMaximalEstimate'`,
-  `lineStrongMaximalEstimate'`: Corollary 13.1 and Remark 13.2.
+* `lineStrongMaximalEstimate'`, `lineStrongMaximalEstimate_leftEndpoint'`: Corollary 13.1 and
+  Remark 13.2 for the transfer `G_{[s,t)}` on the line.
 -/
 
 @[expose] public section
@@ -61,32 +60,24 @@ theorem exists_strongEstimate : ∃ C : ℝ, 0 < C ∧ StrongEstimate C := by
   obtain ⟨C, hC, h, -⟩ := strongMaximalEstimate'
   exact ⟨C, hC, h⟩
 
-/-- **Corollary 13.1.** -/
-theorem halfLineStrongMaximalEstimate' :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 (volume.restrict (Set.Ioi 0)) →
-      ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 (Set.Ici 0) (Y k)) →
-        ∫⁻ k : ℝ, ⨆ x : ℝ, ⨆ _ : 0 ≤ x, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-          ENNReal.ofReal (C * ∫ x in Set.Ioi 0, ‖F x‖ ^ 2) := by
-  obtain ⟨C, hC, h⟩ := exists_strongEstimate
-  exact ⟨Real.pi * C, by positivity, halfLine_of_strongEstimate hC h⟩
-
-/-- **Remark 13.2**, data vanishing to the left of the initial point. -/
-theorem leftSupportedStrongMaximalEstimate' :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
-      ∀ x₀ : ℝ, (∀ᵐ x ∂volume, x < x₀ → F x = 0) →
-        ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k x₀ Set.univ (Y k)) →
-          ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-            ENNReal.ofReal (C * ∫ x, ‖F x‖ ^ 2) := by
-  obtain ⟨C, hC, h⟩ := exists_strongEstimate
-  exact ⟨Real.pi * C, by positivity, leftSupported_of_strongEstimate hC h⟩
-
-/-- **Remark 13.2**, data on the line, solution normalized at the origin. -/
+/-- **Corollary 13.1**, for the transfer `G_{[s,t)}` with the left endpoint fixed. -/
 theorem lineStrongMaximalEstimate' :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
-      ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 Set.univ (Y k)) →
-        ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
-          ENNReal.ofReal (C * ∫ x, ‖F x‖ ^ 2) := by
+    ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (s : ℝ), MemLp F 2 (volume.restrict (Set.Ioi s)) →
+      ∫⁻ k : ℝ, ⨆ t : ℝ, ⨆ _ : s < t,
+          ENNReal.ofReal (Real.log (‖lineTransfer F s t k 0 0‖ ^ 2)) ≤
+        ENNReal.ofReal (C * ∫ x in Set.Ioi s, ‖F x‖ ^ 2) := by
   obtain ⟨C, hC, h⟩ := exists_strongEstimate
-  exact ⟨Real.pi * C, by positivity, line_of_strongEstimate hC h⟩
+  exact ⟨Real.pi * C, by positivity, fun F s hF =>
+    (lineStrong_of_strongEstimate hC h F s hF).trans_eq (by rw [mul_assoc])⟩
+
+/-- **Remark 13.2**, for the transfer `G_{[s,t)}` with the right endpoint fixed. -/
+theorem lineStrongMaximalEstimate_leftEndpoint' :
+    ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (t : ℝ), MemLp F 2 (volume.restrict (Set.Iio t)) →
+      ∫⁻ k : ℝ, ⨆ s : ℝ, ⨆ _ : s < t,
+          ENNReal.ofReal (Real.log (‖lineTransfer F s t k 0 0‖ ^ 2)) ≤
+        ENNReal.ofReal (C * ∫ x in Set.Iio t, ‖F x‖ ^ 2) := by
+  obtain ⟨C, hC, h⟩ := exists_strongEstimate
+  exact ⟨Real.pi * C, by positivity, fun F t hF =>
+    (lineStrongLeft_of_strongEstimate hC h F t hF).trans_eq (by rw [mul_assoc])⟩
 
 end StrongCarleson

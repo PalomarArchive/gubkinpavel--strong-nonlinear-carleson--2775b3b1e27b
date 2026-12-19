@@ -176,8 +176,7 @@ end Sec13
 open Sec13 in
 /-- Well-posedness of the equation of Section 13 in integral form: on an interval `S`
 containing the initial point `x₀`, for a potential that is integrable on every bounded
-subinterval, the solution exists and is unique on `S`. This is the statement of
-`scattering_wellPosed` in `Challenge.lean`. -/
+subinterval, the solution exists and is unique on `S`. -/
 theorem scattering_wellPosed' (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (hS : S.OrdConnected)
     (h₀ : x₀ ∈ S) (hF : ∀ x ∈ S, IntervalIntegrable F volume x₀ x) :
     ∃ Y, IsScattering F k x₀ S Y ∧ ∀ Z, IsScattering F k x₀ S Z → ∀ x ∈ S, Z x = Y x :=
