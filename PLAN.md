@@ -408,7 +408,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | в работе (агент) |
 | 4 | лемма 6.6 (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | не начато: ждёт 6.4 и тройки упаковки |
 | 5 | раздел 7: леммы 7.1, 7.2 (`Propagation`, `Motion`) | готово |
-| 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | в работе (агент) |
+| 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | готово |
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
 | 6 | предложение 9.2, рекурсия (9.6) (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | в работе (агент) |
 | 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
@@ -424,6 +424,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+11. (19.12.2026) Лемма 8.1 (`Displacement*.lean`): `displacement` даёт
+    `DisplacementBound pstar cstar (dispRadius pstar) ε₀` для любых `0 < pstar < 1`, `0 < cstar`.
+    Константы: `η = pstar/(2(1+π)²)`, `A = 8(1+π)/η`, `C(η) = A√(2/η) + (1+π)√A`,
+    `ϱ = max(ϱ₀, arsinh C(η))`. Три случая выбора дуги `K` сведены к одному
+    (`(η/2)y ≤ |K| ≤ A y`). Замкнутость `𝒯` относительно предков не используется.
 
 10. (19.12.2026) Раздел 5.3 (`Maximal*.lean`), отличия от рукописи только в константах и
     форме: (F8c) с константой `8(1+A)²` при `‖z − circ x‖ ≤ A(1 − ‖z‖)`; лемма 5.2 доказана для
