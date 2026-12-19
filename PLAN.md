@@ -412,12 +412,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
 | 6 | предложение 9.2, рекурсия (9.6): `recursionStep_of` из `DisplacementBound` и `PackingFailures` (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | готово |
 | 6 | итерация (9.12), (9.7), лемма 10.1 (`coarseCount_of`), предложение 9.1 (`smallHeights_of`) из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | готово |
-| 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | в работе (агент) |
+| 7 | лемма 10.2: `narrowCount_of` (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | готово |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
 | 7 | раздел 11: аналитическая часть — `Pfun`, лемма 11.2, (11.6), шаг группировки, дерево (10.1), предел по глубине (`Tail*.lean`, бриф `tail-analytic.md`) | готово |
 | 7 | раздел 11: лемма 11.3, подсчёт рождений (11.8)–(11.10), предложение 11.1 из `NarrowCount` и `ArcWeakType` (`TailBirths*.lean`, `TailBound.lean`, бриф `tail-assembly.md`) | готово |
 | 7 | сборка констант (`Assembly.lean`): `interfaces_of` — четыре интерфейса раздела 11.5 из лемм 6.6 и 10.2 как гипотез | готово |
-| 7 | теорема 1.2 без гипотез (подстановка лемм 6.6 и 10.2) | ждёт лемм 6.6 и 10.2 |
+| 7 | теорема 1.2 ((1.5), (1.6)), следствие 13.1, замечание 13.2 без гипотез (`Final.lean`) | готово |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
 | 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
 | 9 | проверка формулировок человеком, лицензия, публикация, отправка | требует пользователя |
@@ -427,6 +427,11 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+18. (19.12.2026) Лемма 10.2 (`NarrowCount*.lean`): `δ = 2^{-10}`; `l` — любое натуральное с
+    `1024k/θ ≤ 2^l ≤ 2048k/θ`; множитель Гарнака 400, `c₂ = 1/102400`, `C₀ = max(80, C₆/1024)`;
+    субсредность `d(𝔭, v)` получена из разложения `d(𝔭, v) = ‖Υ(v)‖² − (d(v) − d(𝔭, v))` с
+    гармонической скобкой; множество срезки `{x | a/4 ≤ height α N x}`.
 
 17. (19.12.2026) Лемма 6.6 (`PackingFailures*.lean`): `C_ϱ = 32/c_ϱ`, `c_ϱ = e^{-2β₀}/4`; оба
     хвоста в (6.9) оцениваются одним поточечным неравенством
