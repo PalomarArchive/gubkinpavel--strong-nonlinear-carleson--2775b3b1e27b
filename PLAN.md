@@ -405,14 +405,14 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 4 | лемма 6.4, вероятностная часть: `selection_caseI`, `selection_caseII` (`SelectionMartingale*.lean`, бриф `blueprint/briefs/selection-martingale.md`) | готово |
 | 4 | определение 6.5 (`TestDefs`) | готово |
 | 4 | лемма 6.2, анализ Фурье в `L²(𝕋; ℓ²)` (`FourierVec*.lean`) | готово |
-| 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | в работе (агент) |
-| 4 | лемма 6.6 (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | не начато: ждёт 6.4 и тройки упаковки |
+| 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | готово |
+| 4 | лемма 6.6 (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | в работе (агент) |
 | 5 | раздел 7: леммы 7.1, 7.2 (`Propagation`, `Motion`) | готово |
 | 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | готово |
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
 | 6 | предложение 9.2, рекурсия (9.6) (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | в работе (агент) |
 | 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
-| 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | не начато: ждёт 6.4 и тройки упаковки |
+| 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | в работе (агент) |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
 | 7 | раздел 11: аналитическая часть — `Pfun`, лемма 11.2, (11.6), шаг группировки, дерево (10.1), предел по глубине (`Tail*.lean`, бриф `tail-analytic.md`) | готово |
 | 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBirths*.lean`, `TailBound.lean`, бриф `tail-assembly.md`) | в работе (агент) |
@@ -426,6 +426,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+13. (19.12.2026) Леммы 6.2, 6.3 (`Packing*.lean`): свойство (a) и непрерывность троек
+    получены из непрерывности `poissonInt` и тождества дисперсии `gainVar_eq`, а не через хвосты
+    рядов; `packingTriple_full` берёт (a), (b) из раздела 4, из новой теории — только (c)
+    (лемма 6.3). `Ufull` определён через `toH0` (нуль вне `L²`), при `∀ j, ‖α j‖ < 1` совпадает
+    с `𝗨`.
 
 12. (19.12.2026) Раздел 11, аналитическая часть (`Tail*.lean`): константы шага группировки
     явные (`groupC9 = 4 + ϱ₀`, `groupC10 = 2(1 + C₉) + ϱ₀ + 1`, `groupC7 = 2C₁₀ + 2`); в оценке
