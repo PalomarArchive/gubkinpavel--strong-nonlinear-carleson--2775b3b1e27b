@@ -2,25 +2,25 @@
 
 This is a Lean 4 formalization of the following theorem, the strong $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
 
-For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`s\le t`$, $`F`$ integrable on $`[s,t]`$ and $`k\in ℝ`$, let $`G_{[s,t)}(k)`$ be the value at $`t`$ of the solution of
+For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`s\le t`$, $`F`$ integrable on $`[s,t]`$ and $`\xi\in ℝ`$, let $`G_{[s,t)}(\xi)`$ be the value at $`t`$ of the solution of
 
 ```math
-\partial_u G(u,k)=X\bigl(F(u)e^{2iku}\bigr)G(u,k),\qquad G(s,k)=\mathrm{Id},
+\partial_u G(u,\xi)=X\bigl(F(u)e^{2i\xi u}\bigr)G(u,\xi),\qquad G(s,\xi)=\mathrm{Id},
 ```
 
-and let $`a_{[s,t)}(k)`$ be its upper left entry. Then there is an absolute constant $`C`$ such that for every $`s\in ℝ`$ and $`F\in L^2(s,\infty)`$
+and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute constant $`C`$ such that for every $`s\in ℝ`$ and $`F\in L^2(s,\infty)`$
 
 ```math
-\int_{ℝ}\sup_{t\gt s}\log|a_{[s,t)}(k)|^2\,dk\le C\int_s^\infty|F(u)|^2\,du .
+\int_{ℝ}\sup_{t\gt s}\log|a_{[s,t)}(\xi)|^2\,d\xi\le C\int_s^\infty|F(u)|^2\,du .
 ```
 
 The same bound holds with the right endpoint fixed: for every $`t\in ℝ`$ and $`F\in L^2(-\infty,t)`$
 
 ```math
-\int_{ℝ}\sup_{s\lt t}\log|a_{[s,t)}(k)|^2\,dk\le C\int_{-\infty}^t|F(u)|^2\,du .
+\int_{ℝ}\sup_{s\lt t}\log|a_{[s,t)}(\xi)|^2\,d\xi\le C\int_{-\infty}^t|F(u)|^2\,du .
 ```
 
-If $`F`$ vanishes on $`(-\infty,s)`$, then $`a_{[s,t)}(k)`$ is the entry $`a(t,k)`$ of the solution normalized by $`G(-\infty,k)=\mathrm{Id}`$, and the first estimate is [Conjecture 1.2 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139) for data whose support is bounded on the left. In both estimates one endpoint of the interval is fixed.
+If $`F`$ vanishes on $`(-\infty,s)`$, then $`a_{[s,t)}(\xi)`$ is the entry $`a(t,\xi)`$ of the solution normalized by $`G(-\infty,\xi)=\mathrm{Id}`$, and the first estimate is [Conjecture 1.2 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139) for data whose support is bounded on the left. In both estimates one endpoint of the interval is fixed.
 
 The formalization also covers the discrete estimate on the nonnegative integers, from which the continuous one is derived. For $`\alpha_0,\dots,\alpha_{N-1}\in 𝔻`$ and $`\zeta\in 𝕋`$ let $`a_n(\zeta)`$ be the upper left entry of
 
@@ -60,11 +60,11 @@ The statements use normalized Haar measure on the circle `UnitAddCircle`. The su
 
 ### Corollary 13.1 and Remark 13.2
 
-`lineTransfer F s t k` is `G_{[s,t)}(k)`. It is the value at `t` of the continuous solution of `G(x) = I + ∫_s^x 𝒲(u,k) G(u) du` on `[s,t]` (`IsScattering`), with `𝒲(x,k) = X(F(x) e^{2ikx})` (`scatGen`). `lineTransfer_wellPosed` shows that for `F` integrable on `[s,t]` this solution exists and is unique. `lineStrongMaximalEstimate` bounds `∫_ℝ sup_{t>s} log |a_{[s,t)}(k)|² dk` by `C ∫_s^∞ |F|²` for every `s` and every `F ∈ L²(s,∞)`. This is Corollary 13.1 of the manuscript, which is stated for every left endpoint `s` and proved by translation to `s = 0`. `lineStrongMaximalEstimate_leftEndpoint` is the estimate of Remark 13.2 with the right endpoint `t` fixed and the supremum over `s < t`. The manuscript gives the constant `πC` with `C` of Theorem 1.2. In Challenge each continuous estimate has its own constant, and the bound with `πC` is proved in the library (`StrongCarleson/LineTransfer.lean`).
+`lineTransfer F s t ξ` is `G_{[s,t)}(ξ)`. It is the value at `t` of the continuous solution of `G(u) = 1 + ∫_s^u X(F(v) e^{2iξv}) G(v) dv` on `[s,t]` (`IsScattering`, with the generator `scatGen`). The manuscript and the Lean code write `k` for `ξ`. `lineTransfer_wellPosed` shows that for `F` integrable on `[s,t]` this solution exists and is unique. `lineStrongMaximalEstimate` bounds `∫_ℝ sup_{t>s} log |a_{[s,t)}(ξ)|² dξ` by `C ∫_s^∞ |F|²` for every `s` and every `F ∈ L²(s,∞)`. This is Corollary 13.1 of the manuscript, which is stated for every left endpoint `s` and proved by translation to `s = 0`. `lineStrongMaximalEstimate_leftEndpoint` is the estimate of Remark 13.2 with the right endpoint `t` fixed and the supremum over `s < t`. The manuscript gives the constant `πC` with `C` of Theorem 1.2. In Challenge each continuous estimate has its own constant, and the bound with `πC` is proved in the library (`StrongCarleson/LineTransfer.lean`).
 
-Conjecture 1.2 of Muscalu, Tao and Thiele (arXiv:math/0205139) states `‖sup_x (log |a(x,k)|)^{1/2}‖_{L²(dk)} ≤ C ‖F‖₂` for the solution normalized at `−∞`, where `a` is the upper left entry. Squared, this is `∫ sup_x log |a(x,k)| dk ≤ C² ‖F‖₂²`. The manuscript uses the spectral normalization of their equations (2)–(3), and `log |a|² = 2 log |a|`. If `F` vanishes on `(−∞,s)`, then `G_{[r,t)} = G_{[s,t)}` for `r ≤ s`, so `a(t,k) = a_{[s,t)}(k)` for `t > s` and `a(t,k) = 1` for `t ≤ s`. For such `F`, `lineStrongMaximalEstimate` at this `s` is the conjecture. Normalization at `−∞` for general `F ∈ L²(ℝ)` is not covered, as in the manuscript. A human check of this comparison is still pending (`blueprint/review-checklist.md`).
+Conjecture 1.2 of Muscalu, Tao and Thiele (arXiv:math/0205139) states `‖sup_x (log |a(x,k)|)^{1/2}‖_{L²(dk)} ≤ C ‖F‖₂` for the solution normalized at `−∞`, where `a` is the upper left entry. Squared, this is `∫ sup_x log |a(x,k)| dk ≤ C² ‖F‖₂²`; their `k` is our `ξ`. The manuscript uses the spectral normalization of their equations (2)–(3), and `log |a|² = 2 log |a|`. If `F` vanishes on `(−∞,s)`, then `G_{[r,t)} = G_{[s,t)}` for `r ≤ s`, so `a(t,ξ) = a_{[s,t)}(ξ)` for `t > s` and `a(t,ξ) = 1` for `t ≤ s`. For such `F`, `lineStrongMaximalEstimate` at this `s` is the conjecture. Normalization at `−∞` for general `F ∈ L²(ℝ)` is not covered, as in the manuscript. A human check of this comparison is still pending (`blueprint/review-checklist.md`).
 
-The proof follows Section 13. Dyadic meshes turn the equation into the products of Theorem 1.2 (`Mesh*`), and Fatou's lemma and monotone convergence give the half-line estimate for solutions (`HalfLine`, `Line`). `LineTransfer` expresses it through `lineTransfer`. The mesh solutions preserve `J = diag(1, −1)`, hence so do their limits, and every transfer lies in `SU(1,1)` (`signJ_of_isEvolution`). For `F♮(x) = −F(−x)` the transfer satisfies `G_{[s,t)}(k) = G♮_{[−t,−s)}(−k)⁻¹`, so `|a_{[s,t)}(k)| = |a♮_{[−t,−s)}(−k)|` (`norm_lineTransfer_reflect`). This gives the estimate with the right endpoint fixed.
+The proof follows Section 13. Dyadic meshes turn the equation into the products of Theorem 1.2 (`Mesh*`), and Fatou's lemma and monotone convergence give the half-line estimate for solutions (`HalfLine`, `Line`). `LineTransfer` expresses it through `lineTransfer`. The mesh solutions preserve `J = diag(1, −1)`, hence so do their limits, and every transfer lies in `SU(1,1)` (`signJ_of_isEvolution`). For `F♮(u) = −F(−u)` the transfer satisfies `G_{[s,t)}(ξ) = G♮_{[−t,−s)}(−ξ)⁻¹`, so `|a_{[s,t)}(ξ)| = |a♮_{[−t,−s)}(−ξ)|` (`norm_lineTransfer_reflect`). This gives the estimate with the right endpoint fixed.
 
 ### Theorem 1.2
 
