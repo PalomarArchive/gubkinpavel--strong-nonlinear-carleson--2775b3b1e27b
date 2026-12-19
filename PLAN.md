@@ -400,7 +400,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 3 | определения `PoissonDefs`, `ArcDefs`, `PackingDefs`, `MaximalDefs` | готово |
 | 3 | максимальная функция Харди–Литлвуда (`HLMaximal`, `HLMaximalLp`) | готово |
 | 3 | интеграл Пуассона (`PoissonCircle*.lean`), цепь Пуассона, лемма 5.1 (`Chain*.lean`), геометрия дуг (`Dyadic*.lean`), Гарнак (5.4) и принцип максимума (`HarnackBall`, `MaxPrinciple`) | готово |
-| 3 | (F8c), леммы 5.2, 5.3 (`Maximal*.lean`, бриф `blueprint/briefs/maximal.md`) | в работе (агент) |
+| 3 | (F8c), леммы 5.2, 5.3 (`Maximal*.lean`, бриф `blueprint/briefs/maximal.md`) | готово |
 | 4 | лемма 6.4, комбинаторная часть (`Selection*.lean`) | готово |
 | 4 | лемма 6.4, вероятностная часть (`SelectionMartingale*.lean`, бриф `blueprint/briefs/selection-martingale.md`) | в работе (агент) |
 | 4 | определение 6.5 (`TestDefs`) | готово |
@@ -424,6 +424,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+10. (19.12.2026) Раздел 5.3 (`Maximal*.lean`), отличия от рукописи только в константах и
+    форме: (F8c) с константой `8(1+A)²` при `‖z − circ x‖ ≤ A(1 − ‖z‖)`; лемма 5.2 доказана для
+    `𝖯 = P[h]` с непрерывной `h ≥ 0` (как в `ArcWeakType`), константа `24(1+π)²·8(2+π)²`;
+    (5.13) — для порогов `T = 4^{-n}`, `n ≥ 0`, с множителем `4/3` вместо `1/(1 − 4^{-p})`
+    (этого достаточно для предложения 9.1, где `T ≤ 1`).
 
 9. (19.12.2026) Леммы подсчёта связаны через `Prop`-интерфейсы с константами
    (`CountDefs.lean`, `StoppedDefs.lean`): `ArcWeakType`, `PackingFailures`, `DisplacementBound`,
