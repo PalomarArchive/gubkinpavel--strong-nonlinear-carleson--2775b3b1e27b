@@ -23,7 +23,8 @@ sources:
       19 December 2026: Corollary 13.1 and Remark 13.2 are restated for the upper left
       entry a_{[s,t)} of the transfer over [s,t) instead of the solution Y. SHA-256
       e3afddef50cd672a474d1934558730b851263ec26cad66baa4951218517d5fc1.
-      The author field is blank. Only Theorem 1.2, identity (1.4), Corollary 13.1 and Remark 13.2 are in scope.
+      The author field is blank. The manuscript was written by AI; its results were
+      obtained by Sergey Denisov through interaction with AI models. Only Theorem 1.2, identity (1.4), Corollary 13.1 and Remark 13.2 are in scope.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
