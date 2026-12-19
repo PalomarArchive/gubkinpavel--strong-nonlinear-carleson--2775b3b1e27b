@@ -402,7 +402,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 3 | интеграл Пуассона (`PoissonCircle*.lean`), цепь Пуассона, лемма 5.1 (`Chain*.lean`), геометрия дуг (`Dyadic*.lean`), Гарнак (5.4) и принцип максимума (`HarnackBall`, `MaxPrinciple`) | готово |
 | 3 | (F8c), леммы 5.2, 5.3 (`Maximal*.lean`, бриф `blueprint/briefs/maximal.md`) | готово |
 | 4 | лемма 6.4, комбинаторная часть (`Selection*.lean`) | готово |
-| 4 | лемма 6.4, вероятностная часть (`SelectionMartingale*.lean`, бриф `blueprint/briefs/selection-martingale.md`) | в работе (агент) |
+| 4 | лемма 6.4, вероятностная часть: `selection_caseI`, `selection_caseII` (`SelectionMartingale*.lean`, бриф `blueprint/briefs/selection-martingale.md`) | готово |
 | 4 | определение 6.5 (`TestDefs`) | готово |
 | 4 | лемма 6.2, анализ Фурье в `L²(𝕋; ℓ²)` (`FourierVec*.lean`) | готово |
 | 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | в работе (агент) |
