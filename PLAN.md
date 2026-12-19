@@ -393,23 +393,28 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 1 | интерфейсы лемм подсчёта (`CountDefs.lean`: `ArcWeakType`, `PackingFailures`, `DisplacementBound`, `CoarseCount`, `NarrowCount`) | готово |
 | 2 | раздел 2: `HypDefs`, `Hyperbolic`, `HyperbolicDist`, `HyperbolicRr`, `SchwarzPick` | готово |
 | 2 | раздел 3: `Product`, `ProductMatrix`, `ProductAnalytic`, `CircleBridge` (включая тождество (1.4) — `integral_height_eq_entropy'`) | готово |
-| 2 | раздел 4.1: `Entropy` ((4.1), (4.2), порядок `0 ≤ F ≤ R ≤ g`) | готово; (4.4) — `EntropyHarmonic` готово; (4.3), (4.16) — в работе вместе с леммой 4.8 |
+| 2 | раздел 4.1: `Entropy` ((4.1), (4.2), порядок `0 ≤ F ≤ R ≤ g`) | готово; (4.4) — `EntropyHarmonic`, (4.3), (4.16) — `Mismatch*` готово |
 | 2 | раздел 4.5: абстрактные леммы `HilbertSplit`, `IsometryExtend` | готово |
 | 2 | раздел 4.5: вложение `Υ`, `Tmob`, `Sdiag` (`Embedding*.lean`) | готово |
-| 2 | лемма 4.8 (`Umis`, (4.17), (4.18)), (4.3), (4.16) (`Mismatch*.lean`) | в работе (агент) |
+| 2 | лемма 4.8 (`Umis`, (4.17), (4.18)), (4.3), (4.16) (`Mismatch*.lean`) | готово |
 | 3 | определения `PoissonDefs`, `ArcDefs`, `PackingDefs`, `MaximalDefs` | готово |
 | 3 | максимальная функция Харди–Литлвуда (`HLMaximal`, `HLMaximalLp`) | готово |
 | 3 | интеграл Пуассона (`PoissonCircle*.lean`), цепь Пуассона, лемма 5.1 (`Chain*.lean`), геометрия дуг (`Dyadic*.lean`), Гарнак (5.4) и принцип максимума (`HarnackBall`, `MaxPrinciple`) | готово |
 | 3 | (F8c), леммы 5.2, 5.3 (`Maximal*.lean`, бриф `blueprint/briefs/maximal.md`) | в работе (агент) |
-| 4 | лемма 6.4, комбинаторная часть (`Selection*.lean`) | в работе (агент) |
+| 4 | лемма 6.4, комбинаторная часть (`Selection*.lean`) | готово |
+| 4 | лемма 6.4, вероятностная часть (`SelectionMartingale*.lean`, бриф `blueprint/briefs/selection-martingale.md`) | в работе (агент) |
 | 4 | определение 6.5 (`TestDefs`) | готово |
-| 4 | лемма 6.2, анализ Фурье в `L²(𝕋; ℓ²)` (`FourierVec*.lean`) | в работе (агент) |
-| 4 | лемма 6.2 (тройки упаковки), 6.3, 6.4 (вероятностная часть), 6.6 | не начато |
+| 4 | лемма 6.2, анализ Фурье в `L²(𝕋; ℓ²)` (`FourierVec*.lean`) | готово |
+| 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | в работе (агент) |
+| 4 | лемма 6.6 (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | не начато: ждёт 6.4 и тройки упаковки |
 | 5 | раздел 7: леммы 7.1, 7.2 (`Propagation`, `Motion`) | готово |
 | 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | в работе (агент) |
-| 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`) | в работе (агент) |
-| 6 | раздел 9: предложения 9.2, 9.1 | не начато |
-| 7 | разделы 10, 11 | не начато |
+| 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
+| 6 | предложение 9.2, рекурсия (9.6) (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | в работе (агент) |
+| 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
+| 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | не начато: ждёт 6.4 и тройки упаковки |
+| 7 | раздел 11: группировка (`Grouping*.lean`, бриф `grouping.md`), аналитическая часть (`Tail*.lean`, бриф `tail-analytic.md`) | в работе (агенты) |
+| 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBound`); сборка констант и теорема 1.2 | не начато |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
 | 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
 | 9 | проверка формулировок человеком, лицензия, публикация, отправка | требует пользователя |
@@ -419,6 +424,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+9. (19.12.2026) Леммы подсчёта связаны через `Prop`-интерфейсы с константами
+   (`CountDefs.lean`, `StoppedDefs.lean`): `ArcWeakType`, `PackingFailures`, `DisplacementBound`,
+   `RecursionStep`, `CoarseCount`, `NarrowCount`. Каждый раздел доказывает свой интерфейс из
+   предыдущих; постановки заданий агентам хранятся в `blueprint/briefs/`. Лемма 10.1
+   сформулирована на дереве (9.2) с `B = σ²` (слабее условия (10.1)), `δ = 2^{-10}`.
 
 8. (18.12.2026, журнал решений) Независимые модули пишутся параллельными агентами по
    правилам `blueprint/AGENT-BRIEF.md`; интерфейс каждого готового модуля — в `blueprint/api/`.
