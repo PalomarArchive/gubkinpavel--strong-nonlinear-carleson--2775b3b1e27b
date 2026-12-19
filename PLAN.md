@@ -414,8 +414,9 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
 | 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | не начато: ждёт 6.4 и тройки упаковки |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
-| 7 | раздел 11: аналитическая часть (`Tail*.lean`, бриф `tail-analytic.md`) | в работе (агент) |
-| 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBound`); сборка констант и теорема 1.2 | не начато |
+| 7 | раздел 11: аналитическая часть — `Pfun`, лемма 11.2, (11.6), шаг группировки, дерево (10.1), предел по глубине (`Tail*.lean`, бриф `tail-analytic.md`) | готово |
+| 7 | раздел 11: подсчёт рождений, предложение 11.1 (`TailBirths*.lean`, `TailBound.lean`, бриф `tail-assembly.md`) | в работе (агент) |
+| 7 | сборка констант и теорема 1.2 (`Assembly.lean`) | не начато |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
 | 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
 | 9 | проверка формулировок человеком, лицензия, публикация, отправка | требует пользователя |
@@ -425,6 +426,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+12. (19.12.2026) Раздел 11, аналитическая часть (`Tail*.lean`): константы шага группировки
+    явные (`groupC9 = 4 + ϱ₀`, `groupC10 = 2(1 + C₉) + ϱ₀ + 1`, `groupC7 = 2C₁₀ + 2`); в оценке
+    `‖z_Q − z_W‖ ≤ A·y` взято `A = 1 + π` вместо `A₀ = 2 + 3π`. Алгоритм (R1)–(R3)
+    (`Grouping*.lean`) определён для всех дуг, «ближайший, при равенстве меньший» — минимум
+    ключа `2|b − j| + [b < j]`.
 
 11. (19.12.2026) Лемма 8.1 (`Displacement*.lean`): `displacement` даёт
     `DisplacementBound pstar cstar (dispRadius pstar) ε₀` для любых `0 < pstar < 1`, `0 < cstar`.
