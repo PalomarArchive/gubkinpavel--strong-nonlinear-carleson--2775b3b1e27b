@@ -14,7 +14,7 @@ whose midpoints lie within `R` of a common point have total length at most `(1 +
 
 noncomputable section
 
-open AveragedCuts MeasureTheory
+open WeakCarleson MeasureTheory
 
 namespace StrongCarleson
 

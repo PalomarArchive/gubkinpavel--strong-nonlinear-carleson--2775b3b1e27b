@@ -1,12 +1,12 @@
 # Общие правила для агентов-исполнителей
 
-Проект: формализация в Lean 4 / Mathlib рукописи `NLFT-Part-3.tex` (сильное нелинейное
+Проект: формализация в Lean 4 / Mathlib рукописи `strong Carleson/strong Carleson.tex` (сильное нелинейное
 неравенство Карлесона). Каталог проекта: `/local/gubkin/strong nonlinear Carleson`.
 Сначала прочитай `CLAUDE.md`, `blueprint/README.md` и файл блупринта своего раздела.
 
 ## Жёсткие правила
 
-1. Пиши только в файлы, перечисленные в задании. Не меняй `AveragedCuts/*`, `Challenge.lean`,
+1. Пиши только в файлы, перечисленные в задании. Не меняй `WeakCarleson/*`, `Challenge.lean`,
    `Solution.lean`, `StrongCarleson/Defs.lean`, `scripts/*`, `PLAN.md`, чужие модули
    `StrongCarleson/*`. Если чужой модуль нужно поправить — опиши это в отчёте, не правь.
 2. Никаких `sorry`, `admit`, `native_decide`, новых аксиом. Если шаг не удаётся доказать,

@@ -1,6 +1,6 @@
 # Задание: итерация предложения 9.2, лемма 10.1, предложение 9.1
 
-Рукопись: `NLFT-Part-3.tex`, абзац «Iteration» доказательства предложения 9.2 (строки
+Рукопись: `strong Carleson/strong Carleson.tex`, абзац «Iteration» доказательства предложения 9.2 (строки
 1600–1612), раздел 9.2 (строки 1614–1631), лемма 10.1 (строки 1643–1658). Блупринт:
 `blueprint/s09.md`, `blueprint/s10.md`. Готовые определения — `StrongCarleson/StoppedDefs.lean`
 (`RecursionStep`, `Lcount`, `accL`, `crossSet`, параметры (9.4)), `CountDefs.lean`

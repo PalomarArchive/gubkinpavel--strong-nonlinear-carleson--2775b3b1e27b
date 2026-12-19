@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.LineEvolution
+public import WeakCarleson.LineEvolution
 
 /-! # Gluing evolutions
 
@@ -16,7 +16,7 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 variable {E : Type*} [NormedRing E] [NormedSpace ℝ E]
 
@@ -96,4 +96,4 @@ theorem IsEvolution.glue {A : ℝ → E} {G C : ℝ → E} {p r q : ℝ} (hpr : 
     rw [h1, h2, add_mul, one_mul, hG.2 r ⟨hpr, le_rfl⟩]
     abel
 
-end AveragedCuts
+end WeakCarleson

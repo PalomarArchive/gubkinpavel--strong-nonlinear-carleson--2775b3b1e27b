@@ -1,7 +1,7 @@
 module
 
 public import StrongCarleson.CircleBridge
-public import AveragedCuts.DyadicCells
+public import WeakCarleson.DyadicCells
 
 /-!
 # Dyadic arcs: definitions
@@ -16,7 +16,7 @@ center is `0`.
 
 noncomputable section
 
-open AveragedCuts
+open WeakCarleson
 
 namespace StrongCarleson
 

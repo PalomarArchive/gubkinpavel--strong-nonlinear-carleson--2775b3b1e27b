@@ -30,7 +30,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- **Step 3, pointwise.** The height of the solution at `x ∈ [0,𝖱]` is at most the lower
 limit of the grid maxima of the mesh solutions. -/
@@ -124,7 +124,7 @@ theorem halfLine_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C)
   have hF2loc : ∀ R : ℝ, 0 ≤ R → IntervalIntegrable (fun x => ‖F x‖ ^ 2) volume 0 R :=
     fun R hR => (intervalIntegrable_iff_integrableOn_Ioc_of_le hR).2
       (hsq.mono_set Ioc_subset_Ioi_self)
-  have hev : ∀ (R : ℝ) (k : ℝ), AveragedCuts.IsEvolution (scatGen F k) 0 R (Y k) :=
+  have hev : ∀ (R : ℝ) (k : ℝ), WeakCarleson.IsEvolution (scatGen F k) 0 R (Y k) :=
     fun R k => (hY k).isEvolution Icc_subset_Ici_self
   set g : ℕ → ℝ → ℝ≥0∞ := fun n k => ⨆ x ∈ Icc (0 : ℝ) ((n : ℝ) + 1), hgt (Y k x 0 0) with hg
   have hgm : ∀ n, Measurable (g n) := fun n =>

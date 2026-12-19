@@ -17,7 +17,7 @@ Conditional probabilities given `X = x` are stated in integral form:
 
 noncomputable section
 
-open MeasureTheory AveragedCuts Set
+open MeasureTheory WeakCarleson Set
 open scoped ENNReal
 
 namespace StrongCarleson

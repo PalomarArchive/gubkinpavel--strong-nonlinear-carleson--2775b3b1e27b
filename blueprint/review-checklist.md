@@ -2,7 +2,7 @@
 
 Для рецензента-математика. Lean проверяет доказательства, Comparator — совпадение
 `Solution.lean` с `Challenge.lean`. Ни одна машина не проверяет, что формулировки в
-`Challenge.lean` говорят то же, что рукопись `NLFT-Part-3.tex`. Это и нужно проверить.
+`Challenge.lean` говорят то же, что рукопись `strong Carleson/strong Carleson.tex`. Это и нужно проверить.
 Править формулировки следует в `scripts/Statements.lean.in`, затем запустить
 `python3 scripts/generate-statements.py`.
 

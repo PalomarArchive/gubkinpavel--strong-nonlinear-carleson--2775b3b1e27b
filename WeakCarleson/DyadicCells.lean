@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The representative of a point of the unit circle in the half-open interval `[0,1)`. -/
 def unitCoordinate (x : UnitAddCircle) : ℝ :=
@@ -218,4 +218,4 @@ theorem dyadicAverage_ae_eq_condExp [CompleteSpace E] (i : ℕ) {f : UnitAddCirc
       (fun j _ => hf.integrableOn)]
   exact Finset.sum_congr rfl fun j _ => setIntegral_dyadicAverage_cell j f
 
-end AveragedCuts
+end WeakCarleson

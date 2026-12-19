@@ -1,7 +1,7 @@
 module
 
 public import StrongCarleson.PoissonDefs
-public import AveragedCuts.Transitions
+public import WeakCarleson.Transitions
 
 /-!
 # The Poisson kernel on the unit circle and elementary properties of the Poisson integral
@@ -121,7 +121,7 @@ theorem continuousOn_poissonKernel_circ_left (x : UnitAddCircle) :
 theorem integral_poissonKernel_circ {w : ℂ} (hw : ‖w‖ < 1) :
     ∫ x, poissonKernel 0 w (circ x) ∂mT = 1 := by
   rw [← circleAverage_eq_integral_circ (poissonKernel 0 w)]
-  exact AveragedCuts.poissonTransition_mass_one hw
+  exact WeakCarleson.poissonTransition_mass_one hw
 
 theorem integrable_poissonKernel_circ {w : ℂ} (hw : ‖w‖ < 1) :
     Integrable (fun x : UnitAddCircle => poissonKernel 0 w (circ x)) mT :=

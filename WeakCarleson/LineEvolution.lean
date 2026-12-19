@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.IntegralGronwall
+public import WeakCarleson.IntegralGronwall
 
 /-! # Linear evolutions in integral form
 
@@ -17,7 +17,7 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 variable {E : Type*} [NormedRing E]
 
@@ -241,4 +241,4 @@ theorem exists_isEvolution_of_tendsto {A : ℝ → E} {B H : ℕ → ℝ → E} 
     exact tendsto_const_nhds.add hint
   exact tendsto_nhds_unique (hlim u hu) h1
 
-end AveragedCuts
+end WeakCarleson

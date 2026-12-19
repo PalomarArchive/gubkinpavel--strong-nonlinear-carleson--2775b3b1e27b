@@ -23,7 +23,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- The grid phase `ζ = e^{2ikτ}`. -/
 def gridPhase (k τ : ℝ) : ℂ := Complex.exp (2 * Complex.I * k * τ)
@@ -184,7 +184,7 @@ theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     rwa [meshStep_mul] at this
   have hconv := tendsto_integral_meshGen_sub hR.le hf k hτ (tendsto_meshStep R)
     fun N => ⟨N + 1, (meshStep_mul R N).symm⟩
-  obtain ⟨G, hG, hunif⟩ := AveragedCuts.exists_isEvolution_of_tendsto
+  obtain ⟨G, hG, hunif⟩ := WeakCarleson.exists_isEvolution_of_tendsto
     (intervalIntegrable_scatGen hf k) hB hH hM hconv hR.le
   exact ⟨G, H, hG, hunif, hval⟩
 

@@ -14,7 +14,7 @@ mean over the circle `|z| = 1 - 2^{-k}`.
 
 noncomputable section
 
-open MeasureTheory AveragedCuts Set
+open MeasureTheory WeakCarleson Set
 open scoped ENNReal
 
 namespace StrongCarleson

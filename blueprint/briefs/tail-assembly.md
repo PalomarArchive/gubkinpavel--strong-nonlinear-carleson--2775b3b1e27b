@@ -1,6 +1,6 @@
 # Задание: раздел 11, подсчёт рождений и предложение 11.1
 
-Рукопись: `NLFT-Part-3.tex`, разделы 11.2–11.4 (строки 1759–1835). Блупринт:
+Рукопись: `strong Carleson/strong Carleson.tex`, разделы 11.2–11.4 (строки 1759–1835). Блупринт:
 `blueprint/s11.md`. Интерфейсы `TailBound` (`MaximalDefs.lean`), `NarrowCount`, `ArcWeakType`,
 `CappedTree`, `BranchLists`, `Separated`, `narrowK` (`CountDefs.lean`) — **не менять**.
 Зависимости (API в `blueprint/api/`): `Grouping.md` (алгоритм `grpRep`, `grpPrev`, `grpPar`,

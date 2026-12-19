@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.Potential
+public import WeakCarleson.Potential
 
 /-! # The Poisson mean inequality for the transfer gain -/
 
@@ -11,7 +11,7 @@ noncomputable section
 open scoped Matrix
 open InnerProductSpace
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- An affine harmonic majorant for the disk logarithm, tangent at `p`. -/
 def diskLogMajorant (p q : ℂ) : ℝ :=
@@ -206,4 +206,4 @@ theorem intervalPotential_circleAverage_le {α : ℤ → ℂ} (hα : ∀ k, ‖�
     simpa [Metric.mem_sphere, abs_of_pos hR', dist_eq_norm] using hz
   simp [poissonKernel_def, hzn, hR'.ne']
 
-end AveragedCuts
+end WeakCarleson

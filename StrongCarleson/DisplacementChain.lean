@@ -22,7 +22,7 @@ The constants are `η = p_* / (2(1 + π)²)`, `A = 8(1 + π) / η`,
 
 noncomputable section
 
-open AveragedCuts MeasureTheory
+open WeakCarleson MeasureTheory
 
 namespace StrongCarleson
 

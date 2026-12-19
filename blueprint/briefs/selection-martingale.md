@@ -1,6 +1,6 @@
 # Задание: лемма 6.4 (отбор), вероятностная часть
 
-Рукопись: `NLFT-Part-3.tex`, раздел 6.2 (строки 1183–1245). Блупринт: `blueprint/s06.md`,
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 6.2 (строки 1183–1245). Блупринт: `blueprint/s06.md`,
 раздел «Лемма 6.4». Готовые зависимости (API в `blueprint/api/`): `Selection.md`
 (детерминированный процесс: `selState`, `selMerged`, `selSel`, `selPhi` и пункты 0–10),
 `Chain.md` (цепь Пуассона: `chainMeasure`, `chainPt`, `chainEnd`, `chainFiltration`, `stepAvg`,

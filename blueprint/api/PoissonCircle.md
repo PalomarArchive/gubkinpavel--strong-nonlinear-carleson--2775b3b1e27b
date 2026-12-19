@@ -3,7 +3,7 @@
 Интеграл Пуассона на окружности: основа разделов 4–6. Четыре модуля, импортируются цепочкой
 `PoissonCircleBasic → PoissonCircleSemigroup → PoissonCircleJensen → PoissonCircleHarnack`
 (последний импортирует ещё `StrongCarleson.HyperbolicDist`; первый — `StrongCarleson.PoissonDefs`
-и `AveragedCuts.Transitions`). Пространство имён `StrongCarleson`.
+и `WeakCarleson.Transitions`). Пространство имён `StrongCarleson`.
 
 Обозначения: `m = mT`, `P w x = poissonKernel 0 w (circ x)`,
 `poissonInt φ w = ∫ x, P w x • φ x ∂mT` (определение из `PoissonDefs.lean`, не менялось).
@@ -314,7 +314,7 @@ theorem integral_poissonKernel_mul_poissonKernel {r : ℝ} (hr0 : 0 < r) (hr : r
     ∫ y, poissonKernel 0 u (circ y) * poissonKernel 0 (r * circ y) (circ x) ∂mT =
       poissonKernel 0 (r * u) (circ x)
 ```
-Полугрупповое свойство ядра (из `AveragedCuts.poissonTransition_comp`).
+Полугрупповое свойство ядра (из `WeakCarleson.poissonTransition_comp`).
 
 ```lean
 theorem continuous_poissonKernel_mul_circ_circ {r : ℝ} (hr : |r| < 1) :

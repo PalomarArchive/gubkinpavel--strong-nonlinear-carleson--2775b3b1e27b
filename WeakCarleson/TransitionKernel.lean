@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.TransitionDensity
+public import WeakCarleson.TransitionDensity
 
 /-! # The Poisson Markov kernel on angles -/
 
@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Preorder
 open scoped ENNReal
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The transition from angle `θ` at radius `r` to an angle in `(0,2π]` at radius `R`.
 The kernel is Markov when `|r| < R`. -/
@@ -511,4 +511,4 @@ theorem poissonPathMeasure_rectangle_reverse {r : ℕ → ℝ} (hr : ∀ i, 0 �
     poissonPathMeasure_lintegral_rectangle_reverse hr h hij hQ hB
       (f := fun _ => 1) measurable_const
 
-end AveragedCuts
+end WeakCarleson

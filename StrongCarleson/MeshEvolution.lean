@@ -23,7 +23,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- The integral `c_j` of `f` over the cell `[jτ,(j+1)τ]`. -/
 def cellInt (f : ℝ → ℂ) (τ : ℝ) (j : ℕ) : ℂ := ∫ v in (j : ℝ) * τ..((j : ℝ) + 1) * τ, f v

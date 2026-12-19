@@ -5,7 +5,7 @@
 
 | Файл | Содержание | Импорт |
 |---|---|---|
-| `StrongCarleson/ChainDefs.lean` | определения, нормы, измеримость, адаптированность | `ArcDefs`, `PoissonDefs`, `AveragedCuts.TransitionKernel` |
+| `StrongCarleson/ChainDefs.lean` | определения, нормы, измеримость, адаптированность | `ArcDefs`, `PoissonDefs`, `WeakCarleson.TransitionKernel` |
 | `StrongCarleson/ChainLaw.lean` | (ii): законы `X` и направлений `Z_k` | `ChainDefs` |
 | `StrongCarleson/ChainMartingale.lean` | марковское тождество, `stepAvg`, векторные равенства | `ChainLaw` |
 | `StrongCarleson/ChainSubmartingale.lean` | (i): неравенства (5.8) для `SubMean`/`SuperMean`, шаг к границе | `ChainMartingale` |
@@ -413,7 +413,7 @@ theorem poissonInt_origin {φ : UnitAddCircle → E} : poissonInt φ 0 = ∫ x, 
 (`poissonInt_origin` дублирует `poissonInt_zero_center` из `PoissonCircleBasic`; оставлена,
 чтобы модуль не зависел от `PoissonCircle*`.)
 
-Вспомогательное об угловом ядре `AveragedCuts.poissonAngleKernel`:
+Вспомогательное об угловом ядре `WeakCarleson.poissonAngleKernel`:
 
 ```lean
 theorem poissonKernel_circleMap_nonneg {r R : ℝ} (hr : |r| < R) (θ t : ℝ) :
@@ -445,7 +445,7 @@ theorem integral_poissonAngleKernel_angleT {r : ℝ} (hr : |r| < 1) (θ : ℝ)
 ```
 
 Марковское свойство `poissonPathMeasure` на несколько шагов для интегрируемой функции позднего
-угла (обобщение `AveragedCuts.condExp_poissonAngle`, где функция ограничена):
+угла (обобщение `WeakCarleson.condExp_poissonAngle`, где функция ограничена):
 
 ```lean
 theorem condExp_poissonPath_angle {r : ℕ → ℝ} (hr : ∀ i, 0 ≤ r i) (h : ∀ i, |r i| < r (i + 1))

@@ -19,7 +19,7 @@ The proof integrates a lower bound for the density of (5.10): for `x, y ∈ J` o
 
 noncomputable section
 
-open MeasureTheory AveragedCuts Set
+open MeasureTheory WeakCarleson Set
 open scoped ENNReal
 
 namespace StrongCarleson

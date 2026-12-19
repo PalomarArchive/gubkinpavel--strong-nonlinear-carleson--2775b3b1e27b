@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.Poisson
+public import WeakCarleson.Poisson
 
 /-! # Poisson transition identities and comparison of nearby centers -/
 
@@ -10,7 +10,7 @@ noncomputable section
 
 open InnerProductSpace
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The transition density has total mass one with respect to normalized angular measure. -/
 theorem poissonTransition_mass_one {R : ℝ} {w : ℂ} (hw : ‖w‖ < R) :
@@ -97,4 +97,4 @@ theorem intervalLogEntry_le_of_nearby {α : ℤ → ℂ} (hα : ∀ k, ‖α k�
   exact mul_le_mul_of_nonneg_right (poissonKernel_le_of_nearby (hnorm hu) hz hw hK hnear)
     (intervalLogEntry_nonneg hα hst (hnorm hu).le)
 
-end AveragedCuts
+end WeakCarleson

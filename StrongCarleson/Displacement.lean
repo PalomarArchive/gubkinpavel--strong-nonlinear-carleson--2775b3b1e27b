@@ -25,7 +25,7 @@ The constants are `c = min(c_*/2, 1)`, `C = 8(1 + π) / c²` and
 
 noncomputable section
 
-open ComplexConjugate InnerProductSpace Metric AveragedCuts MeasureTheory
+open ComplexConjugate InnerProductSpace Metric WeakCarleson MeasureTheory
 
 namespace StrongCarleson
 

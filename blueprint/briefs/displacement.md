@@ -4,7 +4,7 @@
 `Harnack.md` (`harmonic_le_of_frontier_le`, `harnackConst`), `Motion.md` (`motion`),
 `StrongCarleson/EntropyHarmonic.lean` (`harmonicAt_dd_add_dd_sub_Dmis`), `Entropy.lean`
 (`Dmis_nonneg`), `TestDefs.lean` (`testBall`, `Passes`), `ArcDefs.lean`. Рукопись: раздел 8
-(`NLFT-Part-3.tex`, строки 1375–1432). Блупринт: `blueprint/s08.md`.
+(`strong Carleson/strong Carleson.tex`, строки 1375–1432). Блупринт: `blueprint/s08.md`.
 
 Файлы (имена начинаются с `Displacement`): `DisplacementKernel.lean` (функция `𝗵_𝒥` и её
 оценки), `DisplacementRegion.lean` (область `Ω`, выбор дуги `K`), `Displacement.lean` (итог).

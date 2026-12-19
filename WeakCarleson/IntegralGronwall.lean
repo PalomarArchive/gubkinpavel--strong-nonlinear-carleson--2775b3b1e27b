@@ -17,7 +17,7 @@ noncomputable section
 
 open MeasureTheory Set
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The integral of `a` over short subintervals of `[p,q]` is small. -/
 theorem exists_delta_integral_le {a : ℝ → ℝ} {p q : ℝ} (hpq : p ≤ q)
@@ -165,4 +165,4 @@ theorem exists_gronwall_const {a : ℝ → ℝ} {p q : ℝ} (ha : IntervalIntegr
   rw [div_le_iff₀ hδ] at h1
   linarith [hu.2]
 
-end AveragedCuts
+end WeakCarleson

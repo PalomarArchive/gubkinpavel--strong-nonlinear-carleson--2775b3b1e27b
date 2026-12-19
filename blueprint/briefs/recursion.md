@@ -1,6 +1,6 @@
 # Задание: предложение 9.2, рекурсия (9.6)
 
-Рукопись: `NLFT-Part-3.tex`, раздел 9.1 (строки 1450–1600): дерево (9.2), параметры (9.4),
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 9.1 (строки 1450–1600): дерево (9.2), параметры (9.4),
 предложения и принятия, доказательство предложения 9.2 до абзаца «Iteration» (не включая
 его). Блупринт: `blueprint/s09.md`. Готовые определения — `StrongCarleson/StoppedDefs.lean`
 (`crossSet`, `sigL`, `waitL`, `qL`, `XiL`, `kL`, `ThetaL`, `accL`, `Lcount`, `RecursionStep`) и

@@ -2,7 +2,7 @@ module
 
 public import StrongCarleson.ArcDefs
 public import StrongCarleson.PoissonDefs
-public import AveragedCuts.TransitionKernel
+public import WeakCarleson.TransitionKernel
 
 /-!
 # The Poisson chain: definitions and basic facts
@@ -12,7 +12,7 @@ Section 5.3 of the manuscript. The Poisson chain of depth `n` is the random sequ
 point `Z_{k+1}` is chosen from the Poisson kernel of `Z_k` on the next circle.
 
 The chain is realised on the space `ℕ → ℝ` of sequences of angles with the trajectory measure
-`AveragedCuts.poissonPathMeasure`. The coordinate `k - 1` is the angle of `Z_k`.
+`WeakCarleson.poissonPathMeasure`. The coordinate `k - 1` is the angle of `Z_k`.
 
 * `chainRadius n i` is the radius of the coordinate `i`: `1 - 2^{-(i+1)}` for `i < n`, `1` for
   `i = n` (and `1 + (i - n)` for the unused coordinates `i > n`);
@@ -26,7 +26,7 @@ The chain is realised on the space `ℕ → ℝ` of sequences of angles with the
 
 noncomputable section
 
-open MeasureTheory AveragedCuts
+open MeasureTheory WeakCarleson
 
 namespace StrongCarleson
 
@@ -76,7 +76,7 @@ theorem chainRadius_lt_succ (n i : ℕ) : chainRadius n i < chainRadius n (i + 1
 theorem chainRadius_strictMono (n : ℕ) : StrictMono (chainRadius n) :=
   strictMono_nat_of_lt_succ (chainRadius_lt_succ n)
 
-/-- The radii of the chain satisfy the hypothesis of `AveragedCuts.poissonPathMeasure`. -/
+/-- The radii of the chain satisfy the hypothesis of `WeakCarleson.poissonPathMeasure`. -/
 theorem chainRadius_lt (n i : ℕ) : |chainRadius n i| < chainRadius n (i + 1) := by
   rw [abs_of_pos (chainRadius_pos n i)]
   exact chainRadius_lt_succ n i

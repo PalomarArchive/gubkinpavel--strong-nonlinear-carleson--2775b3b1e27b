@@ -17,7 +17,7 @@ over `𝓕_k`-measurable sets; the case `k = 0` (`Z_0 = 0`, trivial `𝓕_0`) is
 
 noncomputable section
 
-open MeasureTheory AveragedCuts Set
+open MeasureTheory WeakCarleson Set
 
 namespace StrongCarleson
 

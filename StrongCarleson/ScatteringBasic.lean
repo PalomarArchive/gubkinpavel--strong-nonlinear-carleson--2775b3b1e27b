@@ -7,7 +7,7 @@ public import StrongCarleson.MeshConvergence
 
 The equation `∂ₓY = 𝒲(x,k) Y`, `Y(x₀) = I` in the integral form `IsScattering`.
 
-* On `[x₀, b] ⊆ S` a solution is an evolution in the sense of `AveragedCuts.IsEvolution`.
+* On `[x₀, b] ⊆ S` a solution is an evolution in the sense of `WeakCarleson.IsEvolution`.
 * Reflection (Remark 13.2): `s ↦ Y(−s)` solves the equation with the potential `s ↦ −F(−s)`,
   the spectral parameter `−k` and the initial point `−x₀`.
 * Translation (Remark 13.2): `s ↦ D⁻¹ Y(x₀ + s) D` with the diagonal unitary matrix
@@ -26,7 +26,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 theorem _root_.StrongCarleson.IsScattering.mono {F : ℝ → ℂ} {k x₀ : ℝ} {S T : Set ℝ}
     {Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ} (h : IsScattering F k x₀ S Y) (hTS : T ⊆ S) :
@@ -174,7 +174,7 @@ theorem _root_.StrongCarleson.IsScattering.shift {F : ℝ → ℂ} {k x₀ : ℝ
     (fun t => Q * (scatGen F k t * Y t) * P) x₀
   rw [add_zero] at hcomp
   simp only [hpt] at hcomp
-  rw [hcomp, AveragedCuts.intervalIntegral_mul_const (hint.continuousOn_mul continuousOn_const),
+  rw [hcomp, WeakCarleson.intervalIntegral_mul_const (hint.continuousOn_mul continuousOn_const),
     intervalIntegral_const_mul hint, h.2 _ hsS, mul_add, add_mul, mul_one, hQP]
 
 end Sec13

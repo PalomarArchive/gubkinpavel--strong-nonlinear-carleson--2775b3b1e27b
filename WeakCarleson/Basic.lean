@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 
-/-! # Definitions and transfer identities for averaged-cuts -/
+/-! # Definitions and transfer identities for the weak nonlinear Carleson estimate -/
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped ENNReal Matrix Matrix.Norms.L2Operator
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The Szegő normalization factor `ρ = √(1 - |a|²)` for a disk coefficient `a`. -/
 def rho (a : ℂ) : ℝ := Real.sqrt (1 - ‖a‖ ^ 2)
@@ -118,4 +118,4 @@ theorem intervalTransfer_append (α : ℤ → ℂ) {s t u : ℤ} (hst : s ≤ t)
     rw [← add_assoc, intervalTransfer_succ α (by omega : s ≤ t + n),
       intervalTransfer_succ α (by omega : t ≤ t + n), ih, mul_assoc]
 
-end AveragedCuts
+end WeakCarleson

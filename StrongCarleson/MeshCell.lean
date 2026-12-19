@@ -1,7 +1,7 @@
 module
 
 public import StrongCarleson.Interfaces
-public import AveragedCuts.EvolutionGlue
+public import WeakCarleson.EvolutionGlue
 
 /-!
 # Cell matrices: evolutions with a constant generator
@@ -25,7 +25,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- A bound for the operator norm of a `2 × 2` matrix through its action on vectors. -/
 theorem l2_opNorm_le_of_sq {A : Matrix (Fin 2) (Fin 2) ℂ} {B : ℝ} (hB : 0 ≤ B)

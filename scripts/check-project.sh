@@ -72,7 +72,7 @@ ruby -ryaml -e '
 
 # No sorry, admit, native_decide or new axioms outside Challenge.lean.
 if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*(private |protected )?axiom ' --include='*.lean' \
-    AveragedCuts StrongCarleson Solution.lean; then
+    WeakCarleson StrongCarleson Solution.lean; then
   echo "Forbidden token found outside Challenge.lean" >&2
   exit 1
 fi

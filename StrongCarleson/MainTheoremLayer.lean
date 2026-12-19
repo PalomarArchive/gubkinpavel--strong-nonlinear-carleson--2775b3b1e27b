@@ -169,6 +169,6 @@ theorem measurable_dyadMax (h : ℂ → ℝ) : Measurable (dyadMax h) := by
   unfold dyadMax
   refine Measurable.iSup fun n => ENNReal.measurable_ofReal.comp ?_
   exact (measurable_of_finite fun i : Fin (2 ^ n) => h (Arc.mk n i).center).comp
-    (AveragedCuts.measurable_dyadicIndex n)
+    (WeakCarleson.measurable_dyadicIndex n)
 
 end StrongCarleson

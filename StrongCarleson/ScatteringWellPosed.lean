@@ -23,7 +23,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- The solution to the right of `x₀`: the value at `x` of a solution on `[x₀, x]` (the
 identity when no solution exists). -/
@@ -36,7 +36,7 @@ theorem fwdSol_eq {F : ℝ → ℂ} {k x₀ b : ℝ} (hF : IntervalIntegrable F 
     (hx : x ∈ Icc x₀ b) : fwdSol F k x₀ x = G x := by
   have h : ∃ G, IsEvolution (scatGen F k) x₀ x G := ⟨G, hG.mono hx.2⟩
   have hFx : IntervalIntegrable F volume x₀ x :=
-    AveragedCuts.intervalIntegrable_of_le (hx.1.trans hx.2) hF le_rfl hx.1 hx.2
+    WeakCarleson.intervalIntegrable_of_le (hx.1.trans hx.2) hF le_rfl hx.1 hx.2
   unfold fwdSol
   rw [dite_eq_left h]
   exact (Classical.choose_spec h).unique (intervalIntegrable_scatGen hFx k) (hG.mono hx.2) x

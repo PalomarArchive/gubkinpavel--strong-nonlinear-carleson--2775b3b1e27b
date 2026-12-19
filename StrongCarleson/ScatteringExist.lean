@@ -22,7 +22,7 @@ namespace StrongCarleson
 
 namespace Sec13
 
-open AveragedCuts (IsEvolution)
+open WeakCarleson (IsEvolution)
 
 /-- **Existence of the solution** on `[p,q]` for a potential integrable on `[p,q]`. -/
 theorem exists_isEvolution_scatGen {F : ℝ → ℂ} {p q : ℝ} (hpq : p ≤ q)
@@ -51,7 +51,7 @@ theorem exists_bound_of_dominated {a : ℝ → ℝ} {p q : ℝ} (ha : IntervalIn
     (ha0 : ∀ x, 0 ≤ a x) :
     ∃ K : ℝ, ∀ (B G : ℝ → Matrix (Fin 2) (Fin 2) ℂ), IntervalIntegrable B volume p q →
       IsEvolution B p q G → (∀ v, ‖B v‖ ≤ a v) → ∀ u ∈ Icc p q, ‖G u‖ ≤ K := by
-  obtain ⟨K, -, hK⟩ := AveragedCuts.exists_gronwall_const ha ha0
+  obtain ⟨K, -, hK⟩ := WeakCarleson.exists_gronwall_const ha ha0
   refine ⟨K * 1, fun B G hB hG hBa => hK (fun u => ‖G u‖) 1 hG.1.norm
     (fun _ _ => norm_nonneg _) fun u hu => ?_⟩
   have hpq : p ≤ q := hu.1.trans hu.2
@@ -62,7 +62,7 @@ theorem exists_bound_of_dominated {a : ℝ → ℝ} {p q : ℝ} (ha : IntervalIn
   rw [norm_one]
   gcongr
   refine intervalIntegral.norm_integral_le_of_norm_le hu.1 (Eventually.of_forall fun v _ => ?_)
-    ((AveragedCuts.intervalIntegrable_of_le hpq ha le_rfl hu.1 hu.2).mul_continuousOn hGc.norm)
+    ((WeakCarleson.intervalIntegrable_of_le hpq ha le_rfl hu.1 hu.2).mul_continuousOn hGc.norm)
   exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hBa v) (norm_nonneg _))
 
 theorem norm_scatGen_sub_le (F : ℝ → ℂ) (k k₀ t : ℝ) :
@@ -84,7 +84,7 @@ theorem continuous_param {F : ℝ → ℂ} {R : ℝ} (hF : IntervalIntegrable F 
     hK₂ _ _ (intervalIntegrable_scatGen hF k) (hY k) (norm_scatGen_le F k)
   rw [continuous_iff_continuousAt]
   intro k₀
-  obtain ⟨K, hK0, hK⟩ := AveragedCuts.exists_stability_const (intervalIntegrable_scatGen hF k₀)
+  obtain ⟨K, hK0, hK⟩ := WeakCarleson.exists_stability_const (intervalIntegrable_scatGen hF k₀)
   set C := ∫ t in (0 : ℝ)..R, ‖F t‖
   have hK₂0 : 0 ≤ K₂ := (norm_nonneg _).trans (hYb k₀ 0 ⟨le_rfl, hR⟩)
   have hbound : ∀ k, ‖Y k x - Y k₀ x‖ ≤ K * (K₂ * (2 * |k - k₀| * R * C)) := by

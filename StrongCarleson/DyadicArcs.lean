@@ -14,7 +14,7 @@ Every statement is reduced to the branch `arcOf n x` of a point `x` of the arc.
 
 noncomputable section
 
-open AveragedCuts MeasureTheory
+open WeakCarleson MeasureTheory
 
 namespace StrongCarleson
 

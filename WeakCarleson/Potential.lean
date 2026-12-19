@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.Basic
+public import WeakCarleson.Basic
 
 /-! # The indefinite form and the interval potential of Section 2 -/
 
@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped Matrix
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The indefinite Hermitian form `H(v) = |v₁|² - |v₂|²`. -/
 def indefiniteForm (v : Fin 2 → ℂ) : ℝ :=
@@ -387,4 +387,4 @@ theorem intervalLogGain_ge_sum {α : ℤ → ℂ} (hα : ∀ k, ‖α k‖ < 1) 
     rw [transferLogGain_mul B A v hv hAv hBAv]
     exact add_le_add ih (transferLogGain_factor_ge (hα _) hz hAv)
 
-end AveragedCuts
+end WeakCarleson

@@ -1,6 +1,6 @@
 # Задание: лемма 10.2 (узкий подсчёт)
 
-Рукопись: `NLFT-Part-3.tex`, раздел 10.2 (строки 1660–1720). Блупринт: `blueprint/s10.md`.
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 10.2 (строки 1660–1720). Блупринт: `blueprint/s10.md`.
 Интерфейсы `NarrowCount`, `CoarseCount`, `CappedTree`, `StoppedTree`, `narrowK`, `BranchLists`,
 `Separated` — в `StrongCarleson/CountDefs.lean`, **не менять**. Зависимости (API в
 `blueprint/api/`): `SelectionMartingale.md` (`selection_caseII`), `Packing.md` (`Ufull`, `Ucut`,

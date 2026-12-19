@@ -13,8 +13,9 @@ public import StrongCarleson.Final
 /-!
 # The strong nonlinear Carleson inequality: statements
 
-Main results of `NLFT-Part-3.tex` ("The theory of NLFT: Part III, maximal bounds and a.e.
-convergence", version of 14 December 2026) that are in the scope of this formalization.
+Main results of `strong Carleson/strong Carleson.tex` ("The theory of NLFT: Part III,
+maximal bounds and a.e. convergence", version of 14 December 2026) that are in the scope of
+this formalization.
 
 * Identity (1.4) (`integral_height_eq_entropy`): `∫ H_n dm = E_{[0,n)}`.
 * Theorem 1.2, estimate (1.5) for finite products and for infinite sequences

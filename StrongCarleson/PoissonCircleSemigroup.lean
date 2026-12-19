@@ -109,7 +109,7 @@ theorem integral_poissonKernel_mul_poissonKernel {r : ℝ} (hr0 : 0 < r) (hr : r
   have hw : ‖(r : ℂ) * u‖ < r := by
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hr0.le]
     nlinarith
-  have h := AveragedCuts.poissonTransition_comp (u := circ x) hw (by rw [norm_circ]; exact hr)
+  have h := WeakCarleson.poissonTransition_comp (u := circ x) hw (by rw [norm_circ]; exact hr)
   rw [circleAverage_poissonKernel_smul hr0, mul_div_cancel_left₀ _ hrc] at h
   exact h
 

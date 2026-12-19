@@ -1,6 +1,6 @@
 # Задание: лемма 6.6 (упаковка неудач)
 
-Рукопись: `NLFT-Part-3.tex`, раздел 6.4 (строки 1256–1309). Блупринт: `blueprint/s06.md`
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 6.4 (строки 1256–1309). Блупринт: `blueprint/s06.md`
 (конец). Интерфейс `PackingFailures ϱ C` (и `Xi`, `band`, `dRho`, `BranchLists`, `Separated`) —
 в `StrongCarleson/CountDefs.lean`, **не менять**. Зависимости (API в `blueprint/api/`):
 `SelectionMartingale.md` (`selection_caseI`), `Packing.md` (`Ucut`, `famV`, `fV`, `tV`, `gV`,

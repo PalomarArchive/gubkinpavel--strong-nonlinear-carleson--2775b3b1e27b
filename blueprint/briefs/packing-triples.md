@@ -1,6 +1,6 @@
 # Задание: лемма 6.2 (тройки упаковки), лемма 6.3, срезка данных
 
-Рукопись: `NLFT-Part-3.tex`, раздел 6.1 (строки 1092–1181), лемма 10.2, абзац «Restricting
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 6.1 (строки 1092–1181), лемма 10.2, абзац «Restricting
 the data» (строки 1697–1708). Блупринт: `blueprint/s06.md`, раздел «Лемма 6.2». Готовые
 зависимости (API в `blueprint/api/`): `FourierVec.md` (`H0`, `posPart`, `negPart`, `poissonL`,
 `poissonInt_inner_eq`, `evoStep`, `evoStep_mem_Asub`, `evoStep_mem_Aplus`, `poissonL_evoStep`,

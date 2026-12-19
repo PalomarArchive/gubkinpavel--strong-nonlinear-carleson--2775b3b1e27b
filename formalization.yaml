@@ -9,19 +9,20 @@ project:
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
-  license: "not yet chosen"
+  license: "Apache-2.0"
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42A20", "42C05", "68V15"]
 sources:
   - title: "The theory of NLFT: Part III, maximal bounds and a.e. convergence"
     type: "research draft"
-    location: "NLFT-Part-3.tex"
+    location: "strong Carleson/strong Carleson.tex"
     relationship: "formalizes"
     note: >-
-      Research draft dated 14 December 2026. SHA-256
+      Research draft dated 14 December 2026, renamed from NLFT-Part-3.tex without
+      changes to its content. SHA-256
       973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb.
-      Only Theorem 1.2, identity (1.4), Corollary 13.1 and Remark 13.2 are in scope.
+      The author field is blank. Only Theorem 1.2, identity (1.4), Corollary 13.1 and Remark 13.2 are in scope.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
@@ -46,11 +47,11 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude Fable 5.2"]
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: "Lean and Mathlib via Lake in the local repository."
   spend_usd: "not tracked"
-  notes: "The user supplied the manuscript, the plan and the project instructions. The AI agent writes and checks Lean code."
+  notes: "The user supplied the manuscript, the plan and the project instructions. Claude Fable 5.2 wrote and checked the Lean code; Claude Opus 5.5 prepared the repository and the README."
 fidelity:
   divergences: >-
     The circle is the additive unit circle with normalized Haar measure. The
@@ -60,8 +61,8 @@ fidelity:
     (IsScattering). Corollary 13.1 and Remark 13.2 have their own existential
     constant instead of pi*C with C of Theorem 1.2. The first part of Remark 13.2
     assumes only that F vanishes to the left of the initial point (the manuscript
-    assumes compact support). The modules in AveragedCuts are copied unchanged from
-    the project "weak nonlinear Carleson".
+    assumes compact support). The modules in WeakCarleson are copied unchanged from
+    the project "weak nonlinear Carleson" (repository gubkinpavel/weak-nonlinear-carleson).
     The proofs follow the manuscript with these changes, none of which affects a
     statement of Challenge. All implicit constants are explicit and several differ
     from the manuscript (for example K = 4 in Lemma 6.6, delta = 2^(-10) in
@@ -80,8 +81,12 @@ fidelity:
 review:
   status: "self-assessed"
   notes: >-
-    No human mathematical review of the formal statements is documented yet; the
-    checklist for it is blueprint/review-checklist.md.
+    Lean checks the full proofs of all statements in Challenge. Comparator
+    (scripts/verify-comparator.sh) accepts Solution against Challenge with the con-ron,
+    nanoda and default Lean kernels. No human mathematical review of the formal
+    statements is documented yet; the checklist for it is blueprint/review-checklist.md.
+    The repository licence is Apache-2.0 (root LICENSE); the maintainer is Pavel Gubkin.
+    The manuscript source file keeps its own (unknown) licence.
 alignment:
   namespace: "StrongCarleson"
   statements:

@@ -1,6 +1,6 @@
 module
 
-public import AveragedCuts.Transitions
+public import WeakCarleson.Transitions
 
 /-! # Bounds for the Poisson transition density -/
 
@@ -8,7 +8,7 @@ public import AveragedCuts.Transitions
 
 noncomputable section
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-- The denominator of the Poisson density in chordal coordinates on the unit circle. -/
 theorem poisson_chord_denominator {u : ℂ} (hu : ‖u‖ = 1) (r : ℝ) :
@@ -268,4 +268,4 @@ theorem poissonKernel_dyadic_lower_of_angle_sub_le {i j : ℕ} (hij : i < j)
   apply div_le_div_of_nonneg_left hNpos.le (by positivity)
   linarith
 
-end AveragedCuts
+end WeakCarleson

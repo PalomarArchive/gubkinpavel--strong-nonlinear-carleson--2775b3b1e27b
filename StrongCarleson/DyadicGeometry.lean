@@ -15,7 +15,7 @@ observation arc `Γ_J` and of its center `z_J`, including estimate (5.6).
 
 noncomputable section
 
-open AveragedCuts MeasureTheory
+open WeakCarleson MeasureTheory
 
 namespace StrongCarleson
 

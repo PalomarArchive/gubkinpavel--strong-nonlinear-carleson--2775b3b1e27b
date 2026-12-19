@@ -21,7 +21,7 @@ the arcs containing `x` is integrated over the circle:
 
 noncomputable section
 
-open AveragedCuts MeasureTheory
+open WeakCarleson MeasureTheory
 
 open scoped ENNReal
 

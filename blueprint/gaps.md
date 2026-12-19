@@ -1,6 +1,6 @@
 # Пробелы и исправления рукописи
 
-Источник: `NLFT-Part-3.tex` (SHA-256 `973aabce…04fb`). Файл ведётся по правилам `CLAUDE.md`.
+Источник: `strong Carleson/strong Carleson.tex` (SHA-256 `973aabce…04fb`). Файл ведётся по правилам `CLAUDE.md`.
 
 ## Блокирующие пробелы
 

@@ -11,8 +11,8 @@ and `0 ≤ k ≤ n`,
 that is, the conditional law of the endpoint `X` given the history through `Z_k` is the harmonic
 measure `ω_{Z_k}`. The integral form over `𝓕_k`-measurable sets is `setIntegral_chainEnd`.
 
-The trajectory measure of `AveragedCuts` gives this for bounded functions of an angle
-(`AveragedCuts.condExp_poissonAngle`); `condExp_poissonPath_angle` extends it to integrable
+The trajectory measure of `WeakCarleson` gives this for bounded functions of an angle
+(`WeakCarleson.condExp_poissonAngle`); `condExp_poissonPath_angle` extends it to integrable
 functions, using that the Poisson kernel between two circles is bounded.
 -/
 
@@ -20,7 +20,7 @@ functions, using that the Poisson kernel between two circles is bounded.
 
 noncomputable section
 
-open MeasureTheory AveragedCuts ProbabilityTheory Set
+open MeasureTheory WeakCarleson ProbabilityTheory Set
 
 namespace StrongCarleson
 
@@ -121,7 +121,7 @@ theorem integral_poissonAngleKernel_angleT {r : ℝ} (hr : |r| < 1) (θ : ℝ)
 
 variable [CompleteSpace E]
 
-/-- The Markov property of `AveragedCuts.poissonPathMeasure` over several steps, for an
+/-- The Markov property of `WeakCarleson.poissonPathMeasure` over several steps, for an
 integrable function of a later angle. -/
 theorem condExp_poissonPath_angle {r : ℕ → ℝ} (hr : ∀ i, 0 ≤ r i) (h : ∀ i, |r i| < r (i + 1))
     {i j : ℕ} (hij : i < j) {f : ℝ → E} (hf : StronglyMeasurable f)

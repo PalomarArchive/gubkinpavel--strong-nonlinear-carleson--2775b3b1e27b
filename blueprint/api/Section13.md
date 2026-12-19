@@ -5,7 +5,7 @@ MeshConvergence → {MeshHeight → MeshScaling, ScatteringBasic → ScatteringE
 ScatteringWellPosed} → HalfLine → Line`. Для итоговых теорем достаточно
 `public import StrongCarleson.Line`.
 
-Зависимости: `StrongCarleson.Interfaces` (`StrongEstimate`, `mT`), `AveragedCuts.EvolutionGlue`
+Зависимости: `StrongCarleson.Interfaces` (`StrongEstimate`, `mT`), `WeakCarleson.EvolutionGlue`
 (`IsEvolution`, Гронуолл, склейка). Теорема 1.2 используется только как гипотеза
 `StrongEstimate C`. Других модулей `StrongCarleson` раздел не импортирует.
 
@@ -56,7 +56,7 @@ theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
 theorem IsScattering.mono (h : IsScattering F k x₀ S Y) (hTS : T ⊆ S) : IsScattering F k x₀ T Y
 -- решение на S ⊇ [x₀,b] есть эволюция на [x₀,b]
 theorem IsScattering.isEvolution (h : IsScattering F k x₀ S Y) {b : ℝ} (hb : Icc x₀ b ⊆ S) :
-    AveragedCuts.IsEvolution (scatGen F k) x₀ b Y
+    WeakCarleson.IsEvolution (scatGen F k) x₀ b Y
 -- отражение (замечание 13.2)
 theorem IsScattering.reflect (h : IsScattering F k x₀ S Y) :
     IsScattering (fun s => -F (-s)) (-k) (-x₀) (Neg.neg ⁻¹' S) (fun s => Y (-s))

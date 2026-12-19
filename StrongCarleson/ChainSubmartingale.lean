@@ -16,7 +16,7 @@ single circle of `Z_{k+1}`; for `k = n` this is the step to the boundary.
 
 noncomputable section
 
-open MeasureTheory AveragedCuts Set
+open MeasureTheory WeakCarleson Set
 
 namespace StrongCarleson
 

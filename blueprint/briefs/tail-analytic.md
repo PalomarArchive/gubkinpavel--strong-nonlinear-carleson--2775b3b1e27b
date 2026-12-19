@@ -1,6 +1,6 @@
 # Задание: раздел 11, аналитическая часть (леммы 11.2, 11.3, деревья предложения 11.1)
 
-Рукопись: `NLFT-Part-3.tex`, раздел 11 (строки 1722–1835). Блупринт: `blueprint/s11.md`,
+Рукопись: `strong Carleson/strong Carleson.tex`, раздел 11 (строки 1722–1835). Блупринт: `blueprint/s11.md`,
 `blueprint/constants.md`. Готовые зависимости (API в `blueprint/api/`): `Mismatch.md`
 ((4.16): `dH_bwd_le_sq`, `Dmis_le_two_mul`; (4.18): `Dmis_le_Gfun`; `continuousOn_fwd`,
 `continuousOn_bwd`), `Motion.md` (`propagation_fwd`, `propagation_bwd`,
