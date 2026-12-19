@@ -3,7 +3,12 @@
   "solution_module": "Solution",
   "theorem_names": [
     "StrongCarleson.integral_height_eq_entropy",
-    "StrongCarleson.scattering_wellPosed"
+    "StrongCarleson.strongMaximalEstimate",
+    "StrongCarleson.momentMaximalEstimate",
+    "StrongCarleson.scattering_wellPosed",
+    "StrongCarleson.halfLineStrongMaximalEstimate",
+    "StrongCarleson.leftSupportedStrongMaximalEstimate",
+    "StrongCarleson.lineStrongMaximalEstimate"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -4,8 +4,11 @@ Lean 4 / Mathlib formalization of the strong maximal estimate for the SU(1,1) no
 Fourier transform, following `NLFT-Part-3.tex` ("The theory of NLFT: Part III, maximal
 bounds and a.e. convergence", 14 December 2026).
 
-**Status: work in progress.** The statements are fixed in `Challenge.lean`; the proofs are
-being developed in the library `StrongCarleson`. See the table at the end of `PLAN.md`.
+**Status: all statements of `Challenge.lean` are proved in `Solution.lean`** (no `sorry`, axioms
+`propext`, `Classical.choice`, `Quot.sound` only). The proofs are in the library
+`StrongCarleson`; the final statements are assembled in `StrongCarleson/Final.lean`. The formal
+statements have not yet been reviewed by a human (`blueprint/review-checklist.md`), and no
+license has been chosen. See the table at the end of `PLAN.md`.
 
 ## Statements
 

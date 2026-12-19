@@ -349,6 +349,18 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
    По умолчанию дискретная и непрерывная оценки формулируются отдельными теоремами,
    каждая со своим `∃ C`; связь `πC` остаётся библиотечной леммой.
 
+3. **Лицензия в метаданных.** По правилам Palomar `project.license` — идентификатор SPDX,
+   совпадающий с файлом лицензии в корне; сейчас стоит `not yet chosen`, файла `LICENSE` нет.
+4. **Авторы в `formalization.yaml`.** По правилам Palomar в `authors` и
+   `responsible_maintainers` указываются только люди. 19.12.2026 запись об ИИ-агенте убрана
+   из `authors` (она остаётся в `automation`), добавлено `responsible_maintainers`. Нужно
+   подтверждение пользователя, что состав авторов и сопровождающих верен.
+5. **Адрес Mathlib в манифесте.** В `lakefile.toml` и `lake-manifest.json` адрес Mathlib
+   оканчивается на `.git` (как в соседнем проекте); правила требуют вид
+   `https://github.com/owner/repository`. Перед отправкой проверить, принимает ли проверка
+   Palomar суффикс `.git`.
+6. **Проверка формулировок человеком** по `blueprint/review-checklist.md` — не проводилась.
+
 ## 10. Журнал решений, принятых в ходе работы
 
 Решения, не меняющие объём и формулировки по существу. Принимаются по умолчанию плана.
@@ -386,8 +398,8 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 |---|---|---|
 | 0 | каркас проекта, скрипты, перенос модулей (10 модулей `AveragedCuts`) | готово |
 | 0 | `scripts/Statements.lean.in`, `Challenge.lean` (7 формулировок), чек-лист | готово |
-| 0 | сверка формата с первоисточниками Palomar в сети | не сделано: взяты правила из `../weak nonlinear Carleson/AGENTS.md` (сверены 17–18.12.2026) |
-| 1 | блупринт разделов 2–11, 13 (`blueprint/s02.md`…`s13.md`, `constants.md`, `gaps.md`) | блупринт; блокирующих пробелов не найдено |
+| 0 | сверка формата с первоисточниками Palomar в сети | готово (19.12.2026, журнал п. 19); лицензия и подтверждение авторства — вопросы к пользователю |
+| 1 | блупринт разделов 2–11, 13 (`blueprint/s02.md`…`s13.md`, `constants.md`, `gaps.md`) | готово; блокирующих пробелов не найдено |
 | 1 | интерфейсы `StrongEstimate`, `SmallHeights`, `TailBound`, `WeakMaxBound`, `StrongMaxBound` (`Interfaces.lean`, `MaximalDefs.lean`) | готово |
 | 1 | раздел 11.5 из интерфейсов (`MainTheorem*.lean`: `momentMaximalEstimate_of_interfaces`, `strongMaximalEstimate_of_interfaces`) | готово |
 | 1 | интерфейсы лемм подсчёта (`CountDefs.lean`: `ArcWeakType`, `PackingFailures`, `DisplacementBound`, `CoarseCount`, `NarrowCount`) | готово |
@@ -419,7 +431,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 7 | сборка констант (`Assembly.lean`): `interfaces_of` — четыре интерфейса раздела 11.5 из лемм 6.6 и 10.2 как гипотез | готово |
 | 7 | теорема 1.2 ((1.5), (1.6)), следствие 13.1, замечание 13.2 без гипотез (`Final.lean`) | готово |
 | 8 | раздел 13 (`Mesh*`, `Scattering*`, `HalfLine`, `Line`): `scattering_wellPosed'`, следствие 13.1 и замечание 13.2 из `StrongEstimate C` | готово |
-| 9 | `Solution.lean`, Comparator, метаданные | не начато (в `Challenge.lean` 7 формулировок с `sorry`, в `Solution.lean` 0 теорем) |
+| 9 | `Solution.lean` (7 теорем, без `sorry`), `scripts/check-project.sh --final`, `scripts/verify-comparator.sh` (три ядра), `#print axioms`, `formalization.yaml`, README | готово |
 | 9 | проверка формулировок человеком, лицензия, публикация, отправка | требует пользователя |
 
 Замечание. Файлы `StrongCarleson/*.lean` и `blueprint/api/*.md`, которых нет в `git log`,
@@ -427,6 +439,14 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+19. (19.12.2026) Формат сверен с первоисточниками Palomar (правила `CONTRIBUTING.md`, шаблон,
+    страница подачи, `toolchains.json`): корневые файлы, заголовок `module`, пределы размеров
+    (`Challenge.lean` — 155 строк при предупреждении от 300), ключи `comparator.json`, аксиомы,
+    версия метаданных `v0.4`, минимальная версия Lean `v4.35.0-rc2` (у нас `v4.37.0-rc1`,
+    совпадает с Mathlib) — соответствуют. Расхождения: нет файла лицензии и SPDX в
+    `project.license`; в `authors` был ИИ-агент (исправлено); адрес Mathlib с `.git`
+    (вопросы 3–5 раздела 9).
 
 18. (19.12.2026) Лемма 10.2 (`NarrowCount*.lean`): `δ = 2^{-10}`; `l` — любое натуральное с
     `1024k/θ ≤ 2^l ≤ 2048k/θ`; множитель Гарнака 400, `c₂ = 1/102400`, `C₀ = max(80, C₆/1024)`;
