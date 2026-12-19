@@ -406,7 +406,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 4 | определение 6.5 (`TestDefs`) | готово |
 | 4 | лемма 6.2, анализ Фурье в `L²(𝕋; ℓ²)` (`FourierVec*.lean`) | готово |
 | 4 | лемма 6.2 (тройки упаковки), 6.3, срезка (`Packing*.lean`, бриф `blueprint/briefs/packing-triples.md`) | готово |
-| 4 | лемма 6.6 (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | в работе (агент) |
+| 4 | лемма 6.6: `packingFailures` (`PackingFailures*.lean`, бриф `blueprint/briefs/packing-failures.md`) | готово |
 | 5 | раздел 7: леммы 7.1, 7.2 (`Propagation`, `Motion`) | готово |
 | 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | готово |
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
@@ -427,6 +427,12 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+17. (19.12.2026) Лемма 6.6 (`PackingFailures*.lean`): `C_ϱ = 32/c_ϱ`, `c_ϱ = e^{-2β₀}/4`; оба
+    хвоста в (6.9) оцениваются одним поточечным неравенством
+    `𝟙_{𝖡𝖽ᶜ}√g ≤ √q/8 + c·g^{3/4}`; обращение (5.10) применяется один раз к множеству
+    `{x | (j, ν) ∈ 𝓛'(x)}` (без суммирования по дугам); кандидаты заданы через
+    `‖P[𝟙_𝖡𝖽 𝖴_j]‖²`, что в круге равно `𝗍 − 𝖿` срезанной тройки.
 
 16. (19.12.2026) Выбор констант (`Assembly.lean`): `p_* = 4^{-(p+2)}` (тогда
     `p_*·4^{p+3/2} = 1/2`), `c_* = 3/64`, `ϱ = dispRadius p_*`, `ε₀` из леммы 8.1, `𝖬₀ = max(M₁, 1)`,
