@@ -411,7 +411,7 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 | 5 | раздел 8: лемма 8.1 (`Displacement*.lean`, бриф `blueprint/briefs/displacement.md`) | готово |
 | 6 | жадное правило принятия (A1), (A2) (`TreeGreedy`, `TreeCount`), определения 9.1 (`StoppedDefs`) | готово |
 | 6 | предложение 9.2, рекурсия (9.6): `recursionStep_of` из `DisplacementBound` и `PackingFailures` (`Recursion*.lean`, бриф `blueprint/briefs/recursion.md`) | готово |
-| 6 | итерация (9.7), лемма 10.1, предложение 9.1 из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | в работе (агент) |
+| 6 | итерация (9.12), (9.7), лемма 10.1 (`coarseCount_of`), предложение 9.1 (`smallHeights_of`) из `RecursionStep` (`SmallHeights*`, `CoarseCount*`, бриф `blueprint/briefs/small-heights.md`) | готово |
 | 7 | лемма 10.2 (`NarrowCount*.lean`, бриф `blueprint/briefs/narrow-count.md`) | в работе (агент) |
 | 7 | раздел 11: алгоритм группировки (R1)–(R3), свойства (G0)–(G6) (`Grouping*.lean`, бриф `grouping.md`) | готово |
 | 7 | раздел 11: аналитическая часть — `Pfun`, лемма 11.2, (11.6), шаг группировки, дерево (10.1), предел по глубине (`Tail*.lean`, бриф `tail-analytic.md`) | готово |
@@ -426,6 +426,11 @@ SHA-256 `973aabce8a591a38201d6419c38b56150e27b137677a0202d38f8a0541d804fb`).
 (`scripts/lb.sh StrongCarleson.<Модуль>`), проверить на `sorry` и `#print axioms`, и только
 потом коммитить. Общие правила агентов — `blueprint/AGENT-BRIEF.md`; комбинаторный интерфейс
 леммы 6.4 описан в `blueprint/s06.md` и в `blueprint/api/Selection.md`.
+
+15. (19.12.2026) Итерация и предложение 9.1 (`SmallHeights*`, `CoarseCount*`): в члене с `𝖦^*`
+    множитель `4/3` вместо `(1 − 4^{-p})^{-1}`, используется прямо `StrongMaxBound`; кратность
+    полос оценена через `D₀ + 6ℓ + 1` при `64Ξ_ℓ² ≤ 4^{D₀+6ℓ}`; предел по числу итераций берётся
+    после суммирования по порогам `T = 4^{-n}`. Лемма 10.1: `C₆ = 4C₂`.
 
 14. (19.12.2026) Рекурсия (9.6) (`Recursion*.lean`): `c_* = 3/64`; оценка `Θ_ℓ` взята грубой
     (`Θ_ℓ ≤ C_ϱ 𝗺_ℓ²`), для (9.11) этого достаточно; партнёр в фазе 2 — произвольная пара из
