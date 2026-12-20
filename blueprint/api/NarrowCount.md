@@ -8,12 +8,12 @@
 | `NarrowCountMean` | `MismatchMean`, `EntropyHarmonic`, `PoissonCircleHarnack`, `PackingGain` | тождества о среднем для `F_j`, `R_j`; Гарнак для средних по окружности | 239 |
 | `NarrowCountGeom` | `NarrowCountMean`, `DyadicHyperbolic`, `ChainMartingale` | Гарнак для полюсов `z/r`, `z_K/r`; одношаговые приращения | 174 |
 | `NarrowCountObs` | `NarrowCountGeom`, `Propagation`, `MaximalBounds` | активные разрезы, формула (10.3) | 203 |
-| `NarrowCountCut` | `PackingCut`, `MainTheoremHeights` | срезка данных | 141 |
+| `NarrowCountCut` | `PackingCut`, `MainTheoremHeights` | срезка данных | 115 |
 | `NarrowCountChain` | `ChainArc`, `CountDefs`, `TreeCount` | кандидаты на наблюдаемой дуге, гипотеза наблюдения леммы 6.4 | 208 |
-| `NarrowCountActive` | `NarrowCountObs`, `NarrowCountCut`, `NarrowCountChain`, `SelectionMartingale`, `PackingTriple` | подсчёт активных пар (лемма 6.4 (II)) | 161 |
+| `NarrowCountActive` | `NarrowCountObs`, `NarrowCountCut`, `NarrowCountChain`, `SelectionMartingale`, `PackingTriple` | подсчёт активных пар (лемма 6.4 (II)) | 159 |
 | `NarrowCountCoarse` | `NarrowCountObs`, `CountDefs`, `TreeCount` | подсчёт грубых пар (лемма 10.1) | 102 |
-| `NarrowCountParams` | `NarrowCountObs`, `ChainArc`, `CountDefs` | константы, (10.4), арифметика | 205 |
-| `NarrowCount` | три предыдущих | `narrowCount_of` | 118 |
+| `NarrowCountParams` | `NarrowCountObs`, `ChainArc`, `CountDefs` | константы, (10.4), арифметика | 190 |
+| `NarrowCount` | три предыдущих | `narrowCount_of` | 114 |
 
 Для итога достаточно `public import StrongCarleson.NarrowCount`.
 
@@ -24,18 +24,17 @@
 ## Итог (`NarrowCount.lean`)
 
 ```lean
-theorem narrowCount_of {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC₆ : 0 < C₆) (hC' : 0 < C')
-    (h : CoarseCount p C₆ C') :
-    ∃ C₀ C : ℝ, 0 < C₀ ∧ 0 < C ∧ NarrowCount p ((2⁻¹ : ℝ) ^ 10) C₀ C
+theorem narrowCount_of {C₆ C' : ℝ} (hC₆ : 0 < C₆) (hC' : 0 < C') (h : CoarseCount C₆ C') :
+    ∃ C₀ C : ℝ, 0 < C₀ ∧ 0 < C ∧ NarrowCount ((2⁻¹ : ℝ) ^ 10) C₀ C
 ```
 **Лемма 10.2** из леммы 10.1; формулировка совпадает с брифом. Гипотеза `hC₆` не используется.
 
 ```lean
-theorem narrowCount_narrowC0 {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC' : 0 < C')
-    (h : CoarseCount p C₆ C') :
-    NarrowCount p ((2⁻¹ : ℝ) ^ 10) (narrowC0 C₆) (narrowConst p C')
+theorem narrowCount_narrowC0 {C₆ C' : ℝ} (hC' : 0 < C') (h : CoarseCount C₆ C') :
+    NarrowCount ((2⁻¹ : ℝ) ^ 10) (narrowC0 C₆) (narrowConst C')
 ```
-То же с явными константами `C₀ = max(80, C₆/1024)`, `C = C' + 52 (1+2π)² 838860800^p`.
+То же с явными константами `C₀ = max(80, C₆/1024)`, `C = C' + 52 (1+2π)² · 838860800`.
+Итог: `∫ #𝓛 dm ≤ C σ^{-1} ((1+σ²)^5 + (k/θ)²) 𝓔`.
 
 ## Отличия от рукописи и брифа (формулировки интерфейсов не затронуты)
 
@@ -229,14 +228,11 @@ theorem gainT_Ucut_ge (hB : MeasurableSet B) {c a : ℝ} (hc : 0 ≤ c)
     (h : ∀ x ∉ B, height α N x ≤ c) (hj : j ≤ N) (hr : r < 1) (hz : ‖z‖ < r)
     (hgain : a ≤ Real.circleAverage (poissonKernel 0 z • Rfun α N j) 0 r - Rfun α N j z) :
     a / 2 - c ≤ gainT α (Ucut α N B hB) j r z
-theorem setIntegral_height_le (hB : MeasurableSet B) {c : ℝ} (hc : 0 < c)
-    (h : ∀ x ∈ B, c ≤ height α N x) {p : ℝ} (hp : 1 ≤ p) :
-    ∫ x in B, height α N x ∂mT ≤ c ^ (1 - p) * Ep p α N
-theorem gV_Ucut_zero_le (hB : MeasurableSet B) {c : ℝ} (hc : 0 < c)
-    (h : ∀ x ∈ B, c ≤ height α N x) {p : ℝ} (hp : 1 ≤ p) :
-    gV (Ucut α N B hB) 0 ≤ c ^ (1 - p) * Ep p α N
+theorem setIntegral_height_le : ∫ x in B, height α N x ∂mT ≤ entropy α N
+theorem gV_Ucut_zero_le (hB : MeasurableSet B) : gV (Ucut α N B hB) 0 ≤ entropy α N
 ```
-`𝗀_W ≤ c`; `Q(V) ≥ Q(𝖴)/2 − Q(W) ≥ a/2 − c`; `𝗀_V(0) = ∫_B H_N ≤ c^{1−p} E_p`.
+`𝗀_W ≤ c`; `Q(V) ≥ Q(𝖴)/2 − Q(W) ≥ a/2 − c`; `𝗀_V(0) = ∫_B H_N dm ≤ ∫_𝕋 H_N dm = 𝓔`
+(`B` неявный; измеримость `B` для `setIntegral_height_le` не нужна).
 
 ## `NarrowCountChain.lean` — наблюдение дуг списка вдоль цепи
 
@@ -321,11 +317,10 @@ theorem narrow_active_count {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) {𝒯 : 
     {𝓐 : UnitAddCircle → Finset (ℕ × Arc)} (h𝓐 : BranchLists N n₁ 𝓐) {l k : ℕ} (hk : 1 ≤ k)
     (hact : ∀ x, ∀ q ∈ 𝓐 x, q.2 ∈ 𝒯 ∧ NarrowActive α σ l q.1 q.2)
     (hsep : Separated θ 𝓐)
-    (hsmall : Real.exp (-(k : ℝ)) * (Real.exp (2 * rho0) * σ ^ 2) ≤ obsGain l σ / 8)
-    {p : ℝ} (hp : 1 ≤ p) :
+    (hsmall : Real.exp (-(k : ℝ)) * (Real.exp (2 * rho0) * σ ^ 2) ≤ obsGain l σ / 8) :
     ∫⁻ x, ((𝓐 x).card : ℝ≥0∞) ∂mT ≤
       ENNReal.ofReal (chainConst⁻¹ * (2 * (1 + 12 * k / θ) *
-        ((obsGain l σ / 4) ^ (1 - p) * Ep p α N / (obsGain l σ / 8))))
+        (entropy α N / (obsGain l σ / 8))))
 ```
 Подсчёт активных пар при произвольных `l`, `k ≥ 1`, удовлетворяющих (10.4).
 
@@ -350,13 +345,13 @@ theorem separated_ancList {θ D : ℝ} (hsep : Separated θ 𝓐) {l : ℕ} (hD 
 `2^l` раз.
 
 ```lean
-theorem narrow_coarse_count {p C₆ C' : ℝ} (h : CoarseCount p C₆ C')
+theorem narrow_coarse_count {C₆ C' : ℝ} (h : CoarseCount C₆ C')
     (hα : ∀ j, ‖α j‖ < 1) {σ θ : ℝ} (hσ : 1 ≤ σ) (hθ : 0 < θ) {𝒯 : Finset Arc}
     (h𝒯 : CappedTree α N ((2⁻¹ : ℝ) ^ 10) σ 𝒯) (h𝓐 : BranchLists N n₁ 𝓐) {l : ℕ}
     (hmem : ∀ x, ∀ q ∈ 𝓐 x, q.2 ∈ 𝒯 ∧ σ / 4 ≤ dH (fwd α q.1 (q.2.anc l).center))
     (hsep : Separated θ 𝓐) (hl : C₆ * (1 + Real.log σ) ≤ θ * 2 ^ l) :
     ∫⁻ x, ((𝓐 x).card : ℝ≥0∞) ∂mT ≤
-      ENNReal.ofReal (C' * σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N)
+      ENNReal.ofReal (C' * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N)
 ```
 Подсчёт грубых пар леммой 10.1.
 
@@ -364,14 +359,14 @@ theorem narrow_coarse_count {p C₆ C' : ℝ} (h : CoarseCount p C₆ C')
 
 ```lean
 def narrowC0 (C₆ : ℝ) : ℝ := max 80 (C₆ / 1024)
-def narrowConst (p C' : ℝ) : ℝ := C' + 52 * chainConst⁻¹ * (838860800 : ℝ) ^ p
+def narrowConst (C' : ℝ) : ℝ := C' + 52 * chainConst⁻¹ * 838860800
 theorem narrowC0_ge (C₆ : ℝ) : 80 ≤ narrowC0 C₆
 theorem narrowC0_pos (C₆ : ℝ) : 0 < narrowC0 C₆
-theorem narrowConst_pos {p C' : ℝ} (hC' : 0 < C') : 0 < narrowConst p C'
+theorem narrowConst_pos {C' : ℝ} (hC' : 0 < C') : 0 < narrowConst C'
 theorem exp_two_mul_rho0_le : Real.exp (2 * rho0) ≤ 64
 theorem exists_two_pow_between {x : ℝ} (hx : 1 ≤ x) : ∃ l : ℕ, x ≤ 2 ^ l ∧ (2 : ℝ) ^ l ≤ 2 * x
 ```
-Константы `C_{0,p}` и `C`; `e^{2ϱ₀} ≤ 64`; выбор `l`.
+Константы `C_0` и `C`; `e^{2ϱ₀} ≤ 64`; выбор `l`.
 
 Неявные `{C₀ σ θ : ℝ}`:
 
@@ -393,13 +388,12 @@ theorem narrowK_sep {C₆ : ℝ} (hC₀ : 0 ≤ C₀) (hC₆ : C₆ / 1024 ≤ C
 theorem narrow_small {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) {k l : ℕ} (hk : (80 : ℝ) ≤ k)
     (hkσ : σ / θ ≤ Real.exp ((k : ℝ) / 4)) (hl : (2 : ℝ) ^ l ≤ 2048 * k / θ) :
     Real.exp (-(k : ℝ)) * (Real.exp (2 * rho0) * σ ^ 2) ≤ obsGain l σ / 8
-theorem narrow_active_bound {σ θ p : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hp : 1 ≤ p)
+theorem narrow_active_bound {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) (hθ1 : θ ≤ 1)
     {k l : ℕ} (hk : 1 ≤ k) (hl : (2 : ℝ) ^ l ≤ 2048 * k / θ) {E : ℝ} (hE : 0 ≤ E) :
-    chainConst⁻¹ * (2 * (1 + 12 * k / θ) *
-        ((obsGain l σ / 4) ^ (1 - p) * E / (obsGain l σ / 8))) ≤
-      52 * chainConst⁻¹ * (838860800 : ℝ) ^ p * σ ^ (-p) * ((k : ℝ) / θ) ^ (p + 1) * E
+    chainConst⁻¹ * (2 * (1 + 12 * k / θ) * (E / (obsGain l σ / 8))) ≤
+      52 * chainConst⁻¹ * 838860800 * σ⁻¹ * ((k : ℝ) / θ) ^ 2 * E
 ```
-**Условие (10.4)** и оценка правой части леммы 6.4 (II) через `σ^{−p} (k/θ)^{p+1} E_p`.
+**Условие (10.4)** и оценка правой части леммы 6.4 (II) через `σ^{−1} (k/θ)² 𝓔`.
 
 ## Замечания для следующих модулей
 

@@ -8,11 +8,10 @@ public import StrongCarleson.CountDefs
 
 Sections 11.3 and 11.4 of the manuscript, numerical part.
 
-* `tailC11 p C₀` is the exponent `C_{11,p}` of (11.8): for `σ ≥ 1` and `θ = e^{-C₇𝖫}` the
-  factor `(1 + σ²)^{2p+3} + (k/θ)^{p+1}` of Lemma 10.2 is at most `e^{C₁₁σ}`
-  (`narrow_factor_le`);
-* `tailK1 p C₀ = C₁₁ + 10C₉ + 3` is the constant `K₁`;
-* `tailSigma p C₀ C₅` is the threshold `σ_*`: it exceeds `K₁`, is at least `1`, and for
+* `tailC11 C₀` is the exponent `C₁₁` of (11.8): for `σ ≥ 1` and `θ = e^{-C₇𝖫}` the
+  factor `(1 + σ²)^5 + (k/θ)^2` of Lemma 10.2 is at most `e^{C₁₁σ}` (`narrow_factor_le`);
+* `tailK1 C₀ = C₁₁ + 10C₉ + 3` is the constant `K₁`;
+* `tailSigma C₀ C₅` is the threshold `σ_*`: it exceeds `K₁`, is at least `1`, and for
   `σ ≥ σ_*` the factor `2C₈e^{(1+δ)σ-10σ}` of the estimate for the children is at most `1/2`
   (`children_factor_le`), where `C₈ = 4C₅e^{2ϱ₀}`.
 -/
@@ -23,37 +22,34 @@ noncomputable section
 
 namespace StrongCarleson
 
-/-- The exponent `C_{11,p}` of (11.8). -/
-def tailC11 (p C₀ : ℝ) : ℝ :=
-  2 * (2 * p + 3) + (C₀ * (2 + 10 * groupC7) + 1 + 10 * groupC7) * (p + 1) + 1
+/-- The exponent `C₁₁` of (11.8). -/
+def tailC11 (C₀ : ℝ) : ℝ :=
+  2 * 5 + (C₀ * (2 + 10 * groupC7) + 1 + 10 * groupC7) * 2 + 1
 
-/-- The constant `K₁ = C_{11,p} + 10C₉ + 3` of Proposition 11.1. -/
-def tailK1 (p C₀ : ℝ) : ℝ := tailC11 p C₀ + 10 * groupC9 + 3
+/-- The constant `K₁ = C₁₁ + 10C₉ + 3` of Proposition 11.1. -/
+def tailK1 (C₀ : ℝ) : ℝ := tailC11 C₀ + 10 * groupC9 + 3
 
 /-- The threshold `σ_*` of Proposition 11.1. -/
-def tailSigma (p C₀ C₅ : ℝ) : ℝ := max (tailK1 p C₀ + 1) (16 * C₅ * Real.exp (2 * rho0))
+def tailSigma (C₀ C₅ : ℝ) : ℝ := max (tailK1 C₀ + 1) (16 * C₅ * Real.exp (2 * rho0))
 
-theorem tailC11_nonneg {p C₀ : ℝ} (hp : 1 ≤ p) (hC₀ : 0 < C₀) : 0 ≤ tailC11 p C₀ := by
+theorem tailC11_nonneg {C₀ : ℝ} (hC₀ : 0 < C₀) : 0 ≤ tailC11 C₀ := by
   have h7 := groupC7_pos
   have h1 : 0 ≤ C₀ * (2 + 10 * groupC7) + 1 + 10 * groupC7 := by positivity
-  have h2 : 0 ≤ (C₀ * (2 + 10 * groupC7) + 1 + 10 * groupC7) * (p + 1) :=
-    mul_nonneg h1 (by linarith)
   unfold tailC11
   linarith
 
-theorem three_le_tailK1 {p C₀ : ℝ} (hp : 1 ≤ p) (hC₀ : 0 < C₀) : 3 ≤ tailK1 p C₀ := by
-  have h1 := tailC11_nonneg hp hC₀
+theorem three_le_tailK1 {C₀ : ℝ} (hC₀ : 0 < C₀) : 3 ≤ tailK1 C₀ := by
+  have h1 := tailC11_nonneg hC₀
   have h9 := groupC9_pos
   unfold tailK1
   linarith
 
-theorem tailK1_lt_tailSigma (p C₀ C₅ : ℝ) : tailK1 p C₀ < tailSigma p C₀ C₅ :=
+theorem tailK1_lt_tailSigma (C₀ C₅ : ℝ) : tailK1 C₀ < tailSigma C₀ C₅ :=
   (lt_add_one _).trans_le (le_max_left _ _)
 
-theorem one_le_tailSigma {p C₀ : ℝ} (hp : 1 ≤ p) (hC₀ : 0 < C₀) (C₅ : ℝ) :
-    1 ≤ tailSigma p C₀ C₅ := by
-  have := three_le_tailK1 hp hC₀
-  have := tailK1_lt_tailSigma p C₀ C₅
+theorem one_le_tailSigma {C₀ : ℝ} (hC₀ : 0 < C₀) (C₅ : ℝ) : 1 ≤ tailSigma C₀ C₅ := by
+  have := three_le_tailK1 hC₀
+  have := tailK1_lt_tailSigma C₀ C₅
   linarith
 
 /-- `1 + σ² ≤ e^{2σ}`. -/
@@ -100,37 +96,46 @@ theorem narrowK_div_tailTheta_le {C₀ σ : ℝ} (hC₀ : 0 < C₀) (hσ : 1 ≤
     (C₀ * (2 + 10 * groupC7) + 1) * σ + 10 * groupC7 * σ by ring, Real.exp_add]
   exact mul_le_mul_of_nonneg_right (hk.trans h1) (Real.exp_pos _).le
 
-/-- (11.8), the choice of `C_{11,p}`: the factor of Lemma 10.2 for `θ = e^{-C₇𝖫}` is at most
+/-- (11.8), the choice of `C₁₁`: the factor of Lemma 10.2 for `θ = e^{-C₇𝖫}` is at most
 `e^{C₁₁σ}`. -/
-theorem narrow_factor_le {p C₀ σ : ℝ} (hp : 1 ≤ p) (hC₀ : 0 < C₀) (hσ : 1 ≤ σ) :
-    (1 + σ ^ 2) ^ (2 * p + 3) + (narrowK C₀ σ (tailTheta σ) / tailTheta σ) ^ (p + 1) ≤
-      Real.exp (tailC11 p C₀ * σ) := by
+theorem narrow_factor_le {C₀ σ : ℝ} (hC₀ : 0 < C₀) (hσ : 1 ≤ σ) :
+    (1 + σ ^ 2) ^ 5 + (narrowK C₀ σ (tailTheta σ) / tailTheta σ) ^ 2 ≤
+      Real.exp (tailC11 C₀ * σ) := by
   have h7 := groupC7_pos
   have hσ0 : (0 : ℝ) ≤ σ := by linarith
   set A : ℝ := C₀ * (2 + 10 * groupC7) + 1 + 10 * groupC7 with hA
   have hA0 : 0 ≤ A := by positivity
-  have h1 : (1 + σ ^ 2) ^ (2 * p + 3) ≤ Real.exp (2 * σ * (2 * p + 3)) := by
-    rw [Real.exp_mul]
-    exact Real.rpow_le_rpow (by positivity) (one_add_sq_le_exp hσ0) (by linarith)
-  have h2 : (narrowK C₀ σ (tailTheta σ) / tailTheta σ) ^ (p + 1) ≤
-      Real.exp (A * σ * (p + 1)) := by
-    rw [Real.exp_mul]
-    exact Real.rpow_le_rpow (div_nonneg (Nat.cast_nonneg _) (tailTheta_pos σ).le)
-      (narrowK_div_tailTheta_le hC₀ hσ) (by linarith)
-  have ha : 0 ≤ 2 * σ * (2 * p + 3) := mul_nonneg (by linarith) (by linarith)
-  have hb : 0 ≤ A * σ * (p + 1) := mul_nonneg (mul_nonneg hA0 hσ0) (by linarith)
-  have h3 : Real.exp (2 * σ * (2 * p + 3)) ≤
-      Real.exp (2 * σ * (2 * p + 3) + A * σ * (p + 1)) := Real.exp_le_exp.mpr (by linarith)
-  have h4 : Real.exp (A * σ * (p + 1)) ≤
-      Real.exp (2 * σ * (2 * p + 3) + A * σ * (p + 1)) := Real.exp_le_exp.mpr (by linarith)
+  have h1 : (1 + σ ^ 2) ^ 5 ≤ Real.exp (2 * σ * 5) :=
+    calc (1 + σ ^ 2) ^ 5 ≤ Real.exp (2 * σ) ^ 5 :=
+          pow_le_pow_left₀ (by positivity) (one_add_sq_le_exp hσ0) 5
+      _ = Real.exp (2 * σ * 5) := by
+          rw [← Real.exp_natCast_mul]
+          congr 1
+          push_cast
+          ring
+  have h2 : (narrowK C₀ σ (tailTheta σ) / tailTheta σ) ^ 2 ≤ Real.exp (A * σ * 2) :=
+    calc (narrowK C₀ σ (tailTheta σ) / tailTheta σ) ^ 2 ≤ Real.exp (A * σ) ^ 2 :=
+          pow_le_pow_left₀ (div_nonneg (Nat.cast_nonneg _) (tailTheta_pos σ).le)
+            (narrowK_div_tailTheta_le hC₀ hσ) 2
+      _ = Real.exp (A * σ * 2) := by
+          rw [← Real.exp_natCast_mul]
+          congr 1
+          push_cast
+          ring
+  have ha : 0 ≤ 2 * σ * 5 := by positivity
+  have hb : 0 ≤ A * σ * 2 := by positivity
+  have h3 : Real.exp (2 * σ * 5) ≤ Real.exp (2 * σ * 5 + A * σ * 2) :=
+    Real.exp_le_exp.mpr (by linarith)
+  have h4 : Real.exp (A * σ * 2) ≤ Real.exp (2 * σ * 5 + A * σ * 2) :=
+    Real.exp_le_exp.mpr (by linarith)
   have h5 : (2 : ℝ) ≤ Real.exp σ := by
     have := Real.add_one_le_exp σ
     linarith
-  have h6 : tailC11 p C₀ * σ = σ + (2 * σ * (2 * p + 3) + A * σ * (p + 1)) := by
+  have h6 : tailC11 C₀ * σ = σ + (2 * σ * 5 + A * σ * 2) := by
     rw [tailC11, hA]
     ring
   rw [h6, Real.exp_add]
-  have hE := Real.exp_pos (2 * σ * (2 * p + 3) + A * σ * (p + 1))
+  have hE := Real.exp_pos (2 * σ * 5 + A * σ * 2)
   nlinarith
 
 /-- The choice of `σ_*` for the children: `2C₈e^{(1+δ)σ-10σ} ≤ 1/2` with `C₈ = 4C₅e^{2ϱ₀}`. -/
@@ -155,9 +160,9 @@ theorem children_factor_le {δ σ C₅ : ℝ} (hδ1 : δ ≤ 1) (hC₅ : 0 < C�
 
 /-- The exponents of (11.10): with `K₁ = C₁₁ + 10C₉ + 3` and `t = (K₁ - 10C₉)σ`,
 `e^{(1+δ)σ - t} e^{C₁₁σ} ≤ e^{-σ}`. -/
-theorem tail_exponent_le {p C₀ δ σ : ℝ} (hδ1 : δ ≤ 1) (hσ0 : 0 ≤ σ) :
-    Real.exp ((1 + δ) * σ - (tailK1 p C₀ * σ - groupC9 * (10 * σ))) *
-      Real.exp (tailC11 p C₀ * σ) ≤ Real.exp (-σ) := by
+theorem tail_exponent_le {C₀ δ σ : ℝ} (hδ1 : δ ≤ 1) (hσ0 : 0 ≤ σ) :
+    Real.exp ((1 + δ) * σ - (tailK1 C₀ * σ - groupC9 * (10 * σ))) *
+      Real.exp (tailC11 C₀ * σ) ≤ Real.exp (-σ) := by
   rw [← Real.exp_add]
   refine Real.exp_le_exp.mpr ?_
   unfold tailK1

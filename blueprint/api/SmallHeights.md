@@ -4,40 +4,41 @@
 
 | модуль | строк | содержание |
 |---|---|---|
-| `StrongCarleson/SmallHeightsParams.lean` | 218 | параметры (9.4): `σ/q_ℓ`, рост, ряд, оценка `Θ₀` |
-| `StrongCarleson/SmallHeightsIter.lean` | 263 | `L_ℓ ≤ N+1`, итерация (9.6), (9.12), первая оценка (9.7) |
+| `StrongCarleson/SmallHeightsParams.lean` | 205 | параметры (9.4): `σ/q_ℓ`, рост, ряд, оценка `Θ₀` |
+| `StrongCarleson/SmallHeightsIter.lean` | 216 | `L_ℓ ≤ N+1`, итерация (9.6), (9.12), первая оценка (9.7) |
 | `StrongCarleson/CoarseCountCross.lean` | 98 | первое пересечение, ближайшая принятая пара, `#𝓛(x) ≤ 𝒩(x)` |
-| `StrongCarleson/CoarseCount.lean` | 86 | `∫ 𝒩_ℓ ≤ L_ℓ`, **лемма 10.1** (`coarseCount_of`) |
+| `StrongCarleson/CoarseCount.lean` | 85 | `∫ 𝒩_ℓ ≤ L_ℓ`, **лемма 10.1** (`coarseCount_of`) |
 | `StrongCarleson/SmallHeightsTree.lean` | 198 | деревья раздела 9.2, `m{H^*>T} ≤ m{𝖦^*>T} + sup L₀` |
-| `StrongCarleson/SmallHeightsBands.lean` | 262 | кратность полос по `T = 4^{-n}`, диадическая сумма слоёв |
-| `StrongCarleson/SmallHeights.lean` | 169 | (9.13), **предложение 9.1** (`smallHeights_of`) |
+| `StrongCarleson/SmallHeightsBands.lean` | 252 | кратность полос по `T = 4^{-n}`, диадическая сумма слоёв |
+| `StrongCarleson/SmallHeights.lean` | 158 | (9.13), **предложение 9.1** (`smallHeights_of`) |
 
 Для потребителей достаточно `public import StrongCarleson.SmallHeights` (тянет все остальные).
 Все теоремы доказаны без `sorry`; аксиомы — `propext`, `Classical.choice`, `Quot.sound`.
-Единственный вход — гипотезы-интерфейсы `RecursionStep pstar ϱ C M0` и `StrongMaxBound p C₄`.
+Единственный вход — гипотезы-интерфейсы `RecursionStep pstar ϱ C M0` и `StrongMaxBound C₄`. Условие на `p_*` —
+`p_* · 4^{5/2} ≤ 1/2` (в сборке `p_* = 2^{-12}`, `p_* · 4^{5/2} = 2^{-7}`).
 
 ## Главные теоремы
 
 ```lean
-theorem coarseCount_of {p pstar ϱ C : ℝ} {M0 : ℕ} (hp : 1 ≤ p) (hpstar : 0 < pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0) (hϱ : rho0 ≤ ϱ)
+theorem coarseCount_of {pstar ϱ C : ℝ} {M0 : ℕ} (hpstar : 0 < pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0) (hϱ : rho0 ≤ ϱ)
     (hR : RecursionStep pstar ϱ C M0) :
-    ∃ C₆ C', 0 < C₆ ∧ 0 < C' ∧ CoarseCount p C₆ C'
+    ∃ C₆ C', 0 < C₆ ∧ 0 < C' ∧ CoarseCount C₆ C'
 ```
-**Лемма 10.1.** Константы: `C₆ = 4·C₂` (`C₂` из `ThetaL_zero_le`), `C' = lcConst p ϱ C M0 + 1`.
+**Лемма 10.1.** Константы: `C₆ = 4·C₂` (`C₂` из `ThetaL_zero_le`), `C' = lcConst ϱ C M0 + 1`.
 Гипотеза `hϱ` используется только как `0 ≤ ϱ` (чтобы `Ξ₀ ≥ 1`).
 
 ```lean
-theorem smallHeights_of {p pstar ϱ C C₄ : ℝ} {M0 : ℕ} (hp : 1 ≤ p) (hpstar : 0 < pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0)
-    (hR : RecursionStep pstar ϱ C M0) (hS : StrongMaxBound p C₄) : ∃ C', SmallHeights p C'
+theorem smallHeights_of {pstar ϱ C C₄ : ℝ} {M0 : ℕ} (hpstar : 0 < pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0)
+    (hR : RecursionStep pstar ϱ C M0) (hS : StrongMaxBound C₄) : ∃ C', SmallHeights C'
 ```
-**Предложение 9.1.** Константа `C' = shConst p ϱ C C₄ M0 D₀`, `D₀` из `exists_bandDepth`.
+**Предложение 9.1.** Константа `C' = shConst ϱ C C₄ M0 D₀`, `D₀` из `exists_bandDepth`.
 Гипотезы `rho0 ≤ ϱ` здесь **нет** (она не нужна); знак `C₄` не требуется.
 
 ## `SmallHeightsParams.lean`
 
-Действует `variable {M0 : ℕ} {σ B ϱ p pstar : ℝ} {ℓ : ℕ}`.
+Действует `variable {M0 : ℕ} {σ B ϱ pstar : ℝ} {ℓ : ℕ}`.
 
 ```lean
 def AL (M0 : ℕ) (B : ℝ) (ℓ : ℕ) : ℝ :=
@@ -73,23 +74,23 @@ theorem AL_le (hB : 0 ≤ B) :
 `σ/q_ℓ ≤ 4𝖬₀²(𝖬₀+22)²·4^ℓ(1+B)²(1+ℓ)²`.
 
 ```lean
-theorem pstar_pow_mul_AL_rpow_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hM0 : 1 ≤ M0) (hB : 0 ≤ B) :
-    pstar ^ ℓ * AL M0 B ℓ ^ (p + 3 / 2 : ℝ) ≤
-      aConst M0 ^ (p + 3 / 2 : ℝ) * (1 + B) ^ (2 * p + 3) *
-        ((1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ (2 * p + 3))
+theorem pstar_pow_mul_AL_rpow_le (hps0 : 0 ≤ pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hM0 : 1 ≤ M0) (hB : 0 ≤ B) :
+    pstar ^ ℓ * AL M0 B ℓ ^ (5 / 2 : ℝ) ≤
+      aConst M0 ^ (5 / 2 : ℝ) * (1 + B) ^ 5 * ((1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ 5)
 ```
-Общий член ряда (9.12) мажорируется `(1/2)^ℓ(1+ℓ)^{2p+3}`.
+Общий член ряда (9.12) мажорируется `(1/2)^ℓ(1+ℓ)^5`.
 
 ```lean
-theorem summable_geomWeight (s : ℝ) :
+theorem summable_geomWeight (s : ℕ) :
     Summable fun ℓ : ℕ => (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s
-def geomWeight (s : ℝ) : ℝ := ∑' ℓ : ℕ, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s
-theorem geomWeight_nonneg (s : ℝ) : 0 ≤ geomWeight s
-theorem sum_geomWeight_le (s : ℝ) (n : ℕ) :
+def geomWeight (s : ℕ) : ℝ := ∑' ℓ : ℕ, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s
+theorem geomWeight_nonneg (s : ℕ) : 0 ≤ geomWeight s
+theorem sum_geomWeight_le (s : ℕ) (n : ℕ) :
     ∑ ℓ ∈ Finset.range n, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s ≤ geomWeight s
 ```
-Сходимость ряда `∑ (1/2)^ℓ (1+ℓ)^s` для любого вещественного `s`, его сумма и оценка частичных сумм.
+Сходимость ряда `∑ (1/2)^ℓ (1+ℓ)^s` для натурального `s`, его сумма и оценка частичных сумм
+(используются `s = 5` и `s = 6`).
 
 ```lean
 theorem ThetaL_nonneg (ϱ : ℝ) (M0 : ℕ) (σ B : ℝ) (ℓ : ℕ) : 0 ≤ ThetaL ϱ M0 σ B ℓ
@@ -101,7 +102,7 @@ theorem ThetaL_zero_le (hϱ : 0 ≤ ϱ) (hM0 : 1 ≤ M0) :
 
 ## `SmallHeightsIter.lean`
 
-Действует `variable {α : ℕ → ℂ} {N : ℕ} {𝒯 : Finset Arc} {ϱ σ B p pstar C ς : ℝ} {M0 ℓ : ℕ} {J : Arc}`.
+Действует `variable {α : ℕ → ℂ} {N : ℕ} {𝒯 : Finset Arc} {ϱ σ B pstar C ς : ℝ} {M0 ℓ : ℕ} {J : Arc}`.
 
 ```lean
 theorem crossSet_subset_range (α : ℕ → ℂ) (N : ℕ) (𝒯 : Finset Arc) (ς : ℝ) (J : Arc) :
@@ -134,57 +135,50 @@ theorem le_sum_add_of_recursion {L t : ℕ → ℝ} {r : ℝ} (hr : 0 ≤ r)
 ```lean
 theorem measurableSet_band (hα : ∀ j < N, ‖α j‖ < 1) (ϱ q T : ℝ) :
     MeasurableSet (band α N ϱ q T)
-theorem setIntegral_band_height_le (hα : ∀ j < N, ‖α j‖ < 1) (hp : 1 ≤ p) {q : ℝ} (hq : 0 < q)
-    (T : ℝ) :
-    ∫ x in band α N ϱ q T, height α N x ∂mT ≤
-      (64 / q) ^ (p - 1) * ∫ x in band α N ϱ q T, height α N x ^ p ∂mT
-theorem setIntegral_band_rpow_nonneg (hα : ∀ j < N, ‖α j‖ < 1) (ϱ q T p : ℝ) :
-    0 ≤ ∫ x in band α N ϱ q T, height α N x ^ p ∂mT
-theorem setIntegral_band_rpow_le_Ep (hα : ∀ j < N, ‖α j‖ < 1) (hp : 0 ≤ p) (ϱ q T : ℝ) :
-    ∫ x in band α N ϱ q T, height α N x ^ p ∂mT ≤ Ep p α N
+theorem setIntegral_band_nonneg (hα : ∀ j < N, ‖α j‖ < 1) (ϱ q T : ℝ) :
+    0 ≤ ∫ x in band α N ϱ q T, height α N x ∂mT
+theorem setIntegral_band_le_entropy (hα : ∀ j < N, ‖α j‖ < 1) (ϱ q T : ℝ) :
+    ∫ x in band α N ϱ q T, height α N x ∂mT ≤ entropy α N
 ```
-Полоса измерима; на полосе `g ≤ (64/q)^{p-1} g^p`; интегралы по полосе лежат в `[0, E_p]`.
+Полоса измерима; интегралы `H_N` по полосе лежат в `[0, 𝓔]`.
 
 ```lean
-theorem rpow_mul_Xi_div_mul_eq {A E : ℝ} (hσ : 0 < σ) (hA : 0 < A) :
-    σ ^ p * (64 * E * A ^ (3 / 2 : ℝ) / (σ / A)) * (64 / (σ / A)) ^ (p - 1) =
-      64 ^ p * E * A ^ (p + 3 / 2 : ℝ)
-theorem rpow_mul_step_le (hα : ∀ j < N, ‖α j‖ < 1) (hp : 1 ≤ p) (hC : 0 ≤ C) (hM0 : 1 ≤ M0)
-    (hσ : 0 < σ) :
-    σ ^ p * (C * (XiL ϱ M0 σ B ℓ / qL M0 σ B ℓ) *
-        ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ∂mT) ≤
-      C * 64 ^ p * Real.exp (4 * (ϱ + 2)) * (AL M0 B ℓ ^ (p + 3 / 2 : ℝ) *
-        ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ^ p ∂mT)
+theorem mul_Xi_div_eq {A E : ℝ} (hσ : 0 < σ) (hA : 0 < A) :
+    σ * (64 * E * A ^ (3 / 2 : ℝ) / (σ / A)) = 64 * E * A ^ (5 / 2 : ℝ)
+theorem mul_step_le (hM0 : 1 ≤ M0) (hσ : 0 < σ) :
+    σ * (C * (XiL ϱ M0 σ B ℓ / qL M0 σ B ℓ) *
+        ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ∂mT) =
+      C * 64 * Real.exp (4 * (ϱ + 2)) * (AL M0 B ℓ ^ (5 / 2 : ℝ) *
+        ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ∂mT)
 ```
-Один член (9.12): `σ^p (Ξ_ℓ/q_ℓ)(64/q_ℓ)^{p-1} = 64^p e^{4(ϱ+2)} (σ/q_ℓ)^{p+3/2}`.
+Один член (9.12): `σ Ξ_ℓ/q_ℓ = 64 e^{4(ϱ+2)} (σ/q_ℓ)^{5/2}` (несмотря на имя, `mul_step_le` —
+равенство; аргумент `C` неявный, при необходимости передавать `(C := C)`).
 
 ```lean
-theorem rpow_mul_Lcount_zero_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar) (hC : 0 ≤ C) (hM0 : 1 ≤ M0)
+theorem mul_Lcount_zero_le (hps0 : 0 ≤ pstar) (hM0 : 1 ≤ M0)
     (hR : RecursionStep pstar ϱ C M0) (hα : ∀ j, ‖α j‖ < 1) (hσ : 0 < σ)
     (hB : B = max σ (σ ^ 2)) (h𝒯 : StoppedTree α N σ B 𝒯) (n : ℕ) :
-    σ ^ p * Lcount α N 𝒯 ϱ M0 σ B 0 ≤
-      C * 64 ^ p * Real.exp (4 * (ϱ + 2)) *
-          ∑ ℓ ∈ Finset.range n, pstar ^ ℓ * AL M0 B ℓ ^ (p + 3 / 2 : ℝ) *
-            ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ^ p ∂mT +
-        σ ^ p * (pstar ^ n * (N + 1))
+    σ * Lcount α N 𝒯 ϱ M0 σ B 0 ≤
+      C * 64 * Real.exp (4 * (ϱ + 2)) *
+          ∑ ℓ ∈ Finset.range n, pstar ^ ℓ * AL M0 B ℓ ^ (5 / 2 : ℝ) *
+            ∫ x in band α N ϱ (qL M0 σ B ℓ) σ, height α N x ∂mT +
+        σ * (pstar ^ n * (N + 1))
 ```
-**(9.12)** с остатком после `n` итераций (`C_p = C·64^p·e^{4(ϱ+2)}`, `σ/q_ℓ = AL M0 B ℓ`).
+**(9.12)** с остатком после `n` итераций (`C·64·e^{4(ϱ+2)}`, `σ/q_ℓ = AL M0 B ℓ`).
 `B` — свободная переменная с гипотезой `hB`; подставлять `(max_eq_right _).symm` при `σ ≥ 1`
 и `(max_eq_left _).symm` при `σ ≤ 1`.
 
 ```lean
-def lcConst (p ϱ C : ℝ) (M0 : ℕ) : ℝ :=
-  C * 64 ^ p * Real.exp (4 * (ϱ + 2)) * (aConst M0 ^ (p + 3 / 2 : ℝ) * geomWeight (2 * p + 3))
-theorem lcConst_nonneg (hC : 0 ≤ C) (hM0 : 1 ≤ M0) : 0 ≤ lcConst p ϱ C M0
-theorem pstar_le_half (hp : 1 ≤ p) (hps0 : 0 ≤ pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) : pstar ≤ 1 / 2
-theorem Lcount_zero_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar) (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2)
+def lcConst (ϱ C : ℝ) (M0 : ℕ) : ℝ :=
+  C * 64 * Real.exp (4 * (ϱ + 2)) * (aConst M0 ^ (5 / 2 : ℝ) * geomWeight 5)
+theorem lcConst_nonneg (hC : 0 ≤ C) (hM0 : 1 ≤ M0) : 0 ≤ lcConst ϱ C M0
+theorem pstar_le_half (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) : pstar ≤ 1 / 2
+theorem Lcount_zero_le (hps0 : 0 ≤ pstar) (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2)
     (hC : 0 ≤ C) (hM0 : 1 ≤ M0) (hR : RecursionStep pstar ϱ C M0) (hα : ∀ j, ‖α j‖ < 1)
     (hσ : 0 < σ) (hB : B = max σ (σ ^ 2)) (h𝒯 : StoppedTree α N σ B 𝒯) :
-    Lcount α N 𝒯 ϱ M0 σ B 0 ≤
-      lcConst p ϱ C M0 * σ ^ (-p) * (1 + B) ^ (2 * p + 3) * Ep p α N
+    Lcount α N 𝒯 ϱ M0 σ B 0 ≤ lcConst ϱ C M0 * σ⁻¹ * (1 + B) ^ 5 * entropy α N
 ```
-**Первая оценка (9.7)** с явной константой `lcConst`.
+**Первая оценка (9.7)**, `L₀ ≤ C σ^{-1} (1+B)^5 𝓔`, с явной константой `lcConst`.
 
 ## `CoarseCountCross.lean`
 
@@ -294,7 +288,7 @@ theorem card_le_of_band {a b h : ℝ} {D : ℕ} (ha : 0 < a) (hab : b ≤ 4 ^ D 
 ```
 Семейство множеств кратности `≤ k`; число отрезков `[4^{-n}a, 4^{-n}b]`, содержащих данное число.
 
-Далее `variable {α : ℕ → ℂ} {N M0 ℓ : ℕ} {ϱ p T : ℝ}`.
+Далее `variable {α : ℕ → ℂ} {N M0 ℓ : ℕ} {ϱ T : ℝ}`.
 
 ```lean
 theorem exists_bandDepth (ϱ : ℝ) (hM0 : 1 ≤ M0) :
@@ -305,86 +299,82 @@ theorem mem_band_qL (hT : 0 < T) (hT1 : T ≤ 1) {x : UnitAddCircle}
     T * (64 * AL M0 1 ℓ)⁻¹ ≤ height α N x ∧
       height α N x ≤
         T * ((64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 / AL M0 1 ℓ)
-theorem sum_setIntegral_band_le (hα : ∀ j < N, ‖α j‖ < 1) (hp : 0 ≤ p) (hM0 : 1 ≤ M0) {D : ℕ}
+theorem sum_setIntegral_band_le (hα : ∀ j < N, ‖α j‖ < 1) (hM0 : 1 ≤ M0) {D : ℕ}
     (hD : 64 * (64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 ≤ 4 ^ D) (M : ℕ) :
     ∑ n ∈ Finset.range M,
         ∫ x in band α N ϱ (qL M0 ((4 : ℝ)⁻¹ ^ n) ((4 : ℝ)⁻¹ ^ n) ℓ) ((4 : ℝ)⁻¹ ^ n),
-          height α N x ^ p ∂mT ≤
-      ((D + 1 : ℕ) : ℝ) * Ep p α N
+          height α N x ∂mT ≤
+      ((D + 1 : ℕ) : ℝ) * entropy α N
 ```
 `64Ξ_ℓ² ≤ 4^{D₀+6ℓ}`; полоса при `σ = B = T ≤ 1` есть `{T·a ≤ g ≤ T·b}`;
-`∑_n ∫_{Bd_{ℓ,4^{-n}}} g^p ≤ (D+1) E_p`.
+`∑_n ∫_{Bd_{ℓ,4^{-n}}} g ≤ (D+1) 𝓔`.
 
 ```lean
-theorem sum_rpow_ite_le_of_nonneg {y : ℝ} (hp : 1 ≤ p) (hy : 0 ≤ y) (M : ℕ) :
-    ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then ((4 : ℝ)⁻¹ ^ n) ^ p else 0) ≤
-      4 / 3 * y ^ p
-theorem sum_rpow_mul_measure_lt_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] {f : X → ℝ≥0∞} (hf : Measurable f) {c : ℝ} (hp : 1 ≤ p) (hc : 0 ≤ c)
-    (hI : ∫⁻ x, f x ^ p ∂μ ≤ ENNReal.ofReal c) (M : ℕ) :
+theorem sum_ite_le_of_nonneg {y : ℝ} (hy : 0 ≤ y) (M : ℕ) :
+    ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then (4 : ℝ)⁻¹ ^ n else 0) ≤ 4 / 3 * y
+theorem sum_mul_measure_lt_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [IsFiniteMeasure μ] {f : X → ℝ≥0∞} (hf : Measurable f) {c : ℝ} (hc : 0 ≤ c)
+    (hI : ∫⁻ x, f x ∂μ ≤ ENNReal.ofReal c) (M : ℕ) :
     ∑ n ∈ Finset.range M,
-        ((4 : ℝ)⁻¹ ^ n) ^ p * (μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).toReal ≤
+        (4 : ℝ)⁻¹ ^ n * (μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).toReal ≤
       4 / 3 * c
 ```
-Диадическая сумма слоёв: `∑_n T_n^p μ{f > T_n} ≤ (4/3) ∫ f^p`, `T_n = 4^{-n}`.
+Диадическая сумма слоёв: `∑_n T_n μ{f > T_n} ≤ (4/3) ∫ f`, `T_n = 4^{-n}`.
 
 ## `SmallHeights.lean`
 
-Действует `variable {α : ℕ → ℂ} {N M0 : ℕ} {p pstar ϱ C T : ℝ}`.
+Действует `variable {α : ℕ → ℂ} {N M0 : ℕ} {pstar ϱ C T : ℝ}`.
 
 ```lean
-theorem rpow_mul_measure_maxHeight_gt_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar) (hC : 0 ≤ C)
-    (hM0 : 1 ≤ M0) (hR : RecursionStep pstar ϱ C M0) (hα : ∀ j, ‖α j‖ < 1) (hT : 0 < T)
-    (hT1 : T ≤ 1) (k : ℕ) :
-    T ^ p * (mT {x | T < maxHeight α N x}).toReal ≤
-      T ^ p * (mT {x | ENNReal.ofReal T < dyadMax (Gfun α N) x}).toReal +
-        (C * 64 ^ p * Real.exp (4 * (ϱ + 2)) *
-            ∑ ℓ ∈ Finset.range k, pstar ^ ℓ * AL M0 1 ℓ ^ (p + 3 / 2 : ℝ) *
-              ∫ x in band α N ϱ (qL M0 T T ℓ) T, height α N x ^ p ∂mT +
-          T ^ p * (pstar ^ k * (N + 1)))
+theorem mul_measure_maxHeight_gt_le (hps0 : 0 ≤ pstar) (hM0 : 1 ≤ M0)
+    (hR : RecursionStep pstar ϱ C M0) (hα : ∀ j, ‖α j‖ < 1) (hT : 0 < T) (hT1 : T ≤ 1) (k : ℕ) :
+    T * (mT {x | T < maxHeight α N x}).toReal ≤
+      T * (mT {x | ENNReal.ofReal T < dyadMax (Gfun α N) x}).toReal +
+        (C * 64 * Real.exp (4 * (ϱ + 2)) *
+            ∑ ℓ ∈ Finset.range k, pstar ^ ℓ * AL M0 1 ℓ ^ (5 / 2 : ℝ) *
+              ∫ x in band α N ϱ (qL M0 T T ℓ) T, height α N x ∂mT +
+          T * (pstar ^ k * (N + 1)))
 ```
 **(9.13)** с остатком после `k` итераций, для любого `0 < T ≤ 1`.
 
 ```lean
-theorem sum_weight_band_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hM0 : 1 ≤ M0) (hα : ∀ j < N, ‖α j‖ < 1)
+theorem sum_weight_band_le (hps0 : 0 ≤ pstar) (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2)
+    (hM0 : 1 ≤ M0) (hα : ∀ j < N, ‖α j‖ < 1)
     {D₀ : ℕ} (hD₀ : ∀ ℓ : ℕ,
       64 * (64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 ≤ 4 ^ (D₀ + 6 * ℓ))
     (k M : ℕ) :
-    ∑ ℓ ∈ Finset.range k, pstar ^ ℓ * AL M0 1 ℓ ^ (p + 3 / 2 : ℝ) *
+    ∑ ℓ ∈ Finset.range k, pstar ^ ℓ * AL M0 1 ℓ ^ (5 / 2 : ℝ) *
         ∑ n ∈ Finset.range M,
           ∫ x in band α N ϱ (qL M0 ((4 : ℝ)⁻¹ ^ n) ((4 : ℝ)⁻¹ ^ n) ℓ) ((4 : ℝ)⁻¹ ^ n),
-            height α N x ^ p ∂mT ≤
-      aConst M0 ^ (p + 3 / 2 : ℝ) * (1 + 1) ^ (2 * p + 3) * ((D₀ : ℝ) + 6) *
-        geomWeight (2 * p + 4) * Ep p α N
+            height α N x ∂mT ≤
+      aConst M0 ^ (5 / 2 : ℝ) * (1 + 1) ^ 5 * ((D₀ : ℝ) + 6) * geomWeight 6 * entropy α N
 ```
 Двойная сумма по уровням и порогам интегралов по полосам.
 
 ```lean
-def shConst (p ϱ C C₄ : ℝ) (M0 D₀ : ℕ) : ℝ :=
-  4 / 3 * max C₄ 0 + C * 64 ^ p * Real.exp (4 * (ϱ + 2)) *
-    (aConst M0 ^ (p + 3 / 2 : ℝ) * (1 + 1) ^ (2 * p + 3) * ((D₀ : ℝ) + 6) *
-      geomWeight (2 * p + 4))
-theorem sum_rpow_mul_measure_maxHeight_gt_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hC : 0 ≤ C) (hM0 : 1 ≤ M0)
+def shConst (ϱ C C₄ : ℝ) (M0 D₀ : ℕ) : ℝ :=
+  4 / 3 * max C₄ 0 + C * 64 * Real.exp (4 * (ϱ + 2)) *
+    (aConst M0 ^ (5 / 2 : ℝ) * (1 + 1) ^ 5 * ((D₀ : ℝ) + 6) * geomWeight 6)
+theorem sum_mul_measure_maxHeight_gt_le (hps0 : 0 ≤ pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hC : 0 ≤ C) (hM0 : 1 ≤ M0)
     (hR : RecursionStep pstar ϱ C M0) (hα : ∀ j, ‖α j‖ < 1) {C₄ : ℝ}
-    (hI : ∫⁻ x, dyadMax (Gfun α N) x ^ p ∂mT ≤ ENNReal.ofReal (C₄ * Ep p α N)) {D₀ : ℕ}
+    (hI : ∫⁻ x, dyadMax (Gfun α N) x ∂mT ≤ ENNReal.ofReal (C₄ * entropy α N)) {D₀ : ℕ}
     (hD₀ : ∀ ℓ : ℕ,
       64 * (64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 ≤ 4 ^ (D₀ + 6 * ℓ))
     (k M : ℕ) :
     ∑ n ∈ Finset.range M,
-        ((4 : ℝ)⁻¹ ^ n) ^ p * (mT {x | (4 : ℝ)⁻¹ ^ n < maxHeight α N x}).toReal ≤
-      shConst p ϱ C C₄ M0 D₀ * Ep p α N + M * (pstar ^ k * (N + 1))
+        (4 : ℝ)⁻¹ ^ n * (mT {x | (4 : ℝ)⁻¹ ^ n < maxHeight α N x}).toReal ≤
+      shConst ϱ C C₄ M0 D₀ * entropy α N + M * (pstar ^ k * (N + 1))
 ```
 Константа предложения 9.1 и оценка (9.1) с остатком `M p_*^k (N+1)` при `∀ j, ‖α j‖ < 1`;
 `smallHeights_of` получается пределом `k → ∞` и заменой `α` на `truncCoeff α N`.
 
 ## Отличия от рукописи (формулировки интерфейсов не затронуты)
 
-- **[изменение]** В сумме по порогам члена с `𝖦^*` вместо `(1 − 4^{-p})^{-1}` стоит `4/3`
-  (верно при `p ≥ 1`); вместо (5.13) используется прямо `StrongMaxBound`.
+- **[изменение]** В сумме по порогам члена с `𝖦^*` стоит множитель `4/3`; вместо (5.13)
+  используется прямо `StrongMaxBound`.
 - **[уточнение]** Число полос, содержащих данное значение `g`, оценено через `D₀ + 6ℓ + 1`
-  (`64Ξ_ℓ² ≤ 4^{D₀+6ℓ}`) вместо `1 + log₄(64Ξ_ℓ²)`; показатель в итоговом ряде — `2p+4`, как в рукописи.
+  (`64Ξ_ℓ² ≤ 4^{D₀+6ℓ}`) вместо `1 + log₄(64Ξ_ℓ²)`; показатель в итоговом ряде — `6`, как в рукописи (ряд `(1+ℓ)^6`).
 - **[уточнение]** «Первая дуга ветви, где высота достигает `T`» берётся как наименьшее поколение `n₀`
   с `∃ i ≤ N, dH(u_i(z_{arcOf n₀ x})) ≥ T`; дерево глубины `n₀` уже содержит эту дугу, а возрастание
   множеств `{𝒩₀ ≥ 1}` по `n₁` доказано отдельно (`accCount_shTree_mono`).

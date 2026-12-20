@@ -16,7 +16,7 @@ pair `(b, J)` be active (`NarrowActive α σ l b J`), with separation `θ`. With
 with `κ = a/8`, `d = 0`, `λ = θ`, `η = (1 + 2π)^{-2}` and `n_* = n₁`, provided
 `e^{-k} e^{2ϱ₀} σ² ≤ a/8` (condition (10.4)):
 
-`∫ #𝓛 dm ≤ (1 + 2π)² · 2 (1 + 12k/θ) · (a/4)^{1-p} E_p / (a/8)` (`narrow_active_count`).
+`∫ #𝓛 dm ≤ (1 + 2π)² · 2 (1 + 12k/θ) · 𝓔 / (a/8)` (`narrow_active_count`).
 -/
 
 @[expose] public section
@@ -119,11 +119,10 @@ theorem narrow_active_count {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) {𝒯 : 
     {𝓐 : UnitAddCircle → Finset (ℕ × Arc)} (h𝓐 : BranchLists N n₁ 𝓐) {l k : ℕ} (hk : 1 ≤ k)
     (hact : ∀ x, ∀ q ∈ 𝓐 x, q.2 ∈ 𝒯 ∧ NarrowActive α σ l q.1 q.2)
     (hsep : Separated θ 𝓐)
-    (hsmall : Real.exp (-(k : ℝ)) * (Real.exp (2 * rho0) * σ ^ 2) ≤ obsGain l σ / 8)
-    {p : ℝ} (hp : 1 ≤ p) :
+    (hsmall : Real.exp (-(k : ℝ)) * (Real.exp (2 * rho0) * σ ^ 2) ≤ obsGain l σ / 8) :
     ∫⁻ x, ((𝓐 x).card : ℝ≥0∞) ∂mT ≤
       ENNReal.ofReal (chainConst⁻¹ * (2 * (1 + 12 * k / θ) *
-        ((obsGain l σ / 4) ^ (1 - p) * Ep p α N / (obsGain l σ / 8)))) := by
+        (entropy α N / (obsGain l σ / 8)))) := by
   have ha := obsGain_pos l hσ
   have hB := measurableSet_highSet hα N (obsGain l σ)
   set V := Ucut α N (highSet α N (obsGain l σ)) hB with hV
@@ -150,8 +149,7 @@ theorem narrow_active_count {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) {𝒯 : 
   simp only [card_narrowGenList h𝓐] at hsel
   refine (le_ofReal_inv_mul_of_ofReal_mul_le chainConst_pos hsel).trans
     (ENNReal.ofReal_le_ofReal ?_)
-  have hg0 : gV V 0 ≤ (obsGain l σ / 4) ^ (1 - p) * Ep p α N :=
-    gV_Ucut_zero_le hα hB (by positivity) (fun x hx => hx) hp
+  have hg0 : gV V 0 ≤ entropy α N := gV_Ucut_zero_le hα hB
   have hkθ : (0 : ℝ) ≤ 2 * (1 + 12 * k / θ) := by positivity
   gcongr
   exact inv_nonneg.2 chainConst_pos.le

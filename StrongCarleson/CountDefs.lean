@@ -86,27 +86,27 @@ structure CappedTree (α : ℕ → ℂ) (N : ℕ) (δ σ : ℝ) (𝒯 : Finset A
 
 /-- Lemma 10.1 with the constants `C₆` and `C`, stated on the stopped tree (9.2) with
 `B = σ²` (every tree as in (10.1) with `δ ≤ 1` is such a tree). -/
-def CoarseCount (p C₆ C : ℝ) : Prop :=
+def CoarseCount (C₆ C : ℝ) : Prop :=
   ∀ (α : ℕ → ℂ) (N : ℕ), (∀ j, ‖α j‖ < 1) → ∀ σ : ℝ, 1 ≤ σ →
     ∀ 𝒯 : Finset Arc, StoppedTree α N σ (σ ^ 2) 𝒯 →
     ∀ (n₁ : ℕ) (𝓛 : UnitAddCircle → Finset (ℕ × Arc)), BranchLists N n₁ 𝓛 →
       (∀ x, ∀ p ∈ 𝓛 x, p.2 ∈ 𝒯 ∧ σ / 4 ≤ dH (fwd α p.1 p.2.center)) →
       Separated (C₆ * (1 + Real.log σ)) 𝓛 →
       ∫⁻ x, ((𝓛 x).card : ℝ≥0∞) ∂mT ≤
-        ENNReal.ofReal (C * σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N)
+        ENNReal.ofReal (C * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N)
 
 /-- The integer `k = ⌈C₀(1 + log σ + log(1/θ))⌉` of Lemma 10.2. -/
 def narrowK (C₀ σ θ : ℝ) : ℕ := ⌈C₀ * (1 + Real.log σ + Real.log (1 / θ))⌉₊
 
 /-- Lemma 10.2 with the constants `δ`, `C₀` and `C`. -/
-def NarrowCount (p δ C₀ C : ℝ) : Prop :=
+def NarrowCount (δ C₀ C : ℝ) : Prop :=
   ∀ (α : ℕ → ℂ) (N : ℕ), (∀ j, ‖α j‖ < 1) → ∀ σ : ℝ, 1 ≤ σ → ∀ θ : ℝ, 0 < θ → θ ≤ 1 →
     ∀ 𝒯 : Finset Arc, CappedTree α N δ σ 𝒯 →
     ∀ (n₁ : ℕ) (𝓛 : UnitAddCircle → Finset (ℕ × Arc)), BranchLists N n₁ 𝓛 →
       (∀ x, ∀ p ∈ 𝓛 x, p.2 ∈ 𝒯 ∧ σ ≤ dH (fwd α p.1 p.2.center)) →
       Separated θ 𝓛 →
       ∫⁻ x, ((𝓛 x).card : ℝ≥0∞) ∂mT ≤
-        ENNReal.ofReal (C * σ ^ (-p) *
-          ((1 + σ ^ 2) ^ (2 * p + 3) + (narrowK C₀ σ θ / θ) ^ (p + 1)) * Ep p α N)
+        ENNReal.ofReal (C * σ⁻¹ *
+          ((1 + σ ^ 2) ^ 5 + (narrowK C₀ σ θ / θ) ^ 2) * entropy α N)
 
 end StrongCarleson

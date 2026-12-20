@@ -14,7 +14,7 @@ and an integer `l` such that `1024k/θ ≤ 2^l ≤ 2048k/θ`:
   the coarse count;
 * `narrow_small`: condition (10.4), `e^{-k} e^{2ϱ₀} σ² ≤ a/8` with `a = 2^{-l} σ / 102400`;
 * `narrow_active_bound`: the bound of Lemma 6.4 (II) is at most
-  `52 (1 + 2π)² 838860800^p σ^{-p} (k/θ)^{p+1} E_p`.
+  `52 (1 + 2π)² · 838860800 · σ^{-1} (k/θ)² 𝓔`.
 -/
 
 @[expose] public section
@@ -23,17 +23,17 @@ noncomputable section
 
 namespace StrongCarleson
 
-/-- The constant `C_{0,p}` of Lemma 10.2 for a given constant `C₆` of Lemma 10.1. -/
+/-- The constant `C_0` of Lemma 10.2 for a given constant `C₆` of Lemma 10.1. -/
 def narrowC0 (C₆ : ℝ) : ℝ := max 80 (C₆ / 1024)
 
 /-- The constant of the estimate of Lemma 10.2 for a given constant `C'` of Lemma 10.1. -/
-def narrowConst (p C' : ℝ) : ℝ := C' + 52 * chainConst⁻¹ * (838860800 : ℝ) ^ p
+def narrowConst (C' : ℝ) : ℝ := C' + 52 * chainConst⁻¹ * 838860800
 
 theorem narrowC0_ge (C₆ : ℝ) : 80 ≤ narrowC0 C₆ := le_max_left _ _
 
 theorem narrowC0_pos (C₆ : ℝ) : 0 < narrowC0 C₆ := lt_of_lt_of_le (by norm_num) (narrowC0_ge C₆)
 
-theorem narrowConst_pos {p C' : ℝ} (hC' : 0 < C') : 0 < narrowConst p C' := by
+theorem narrowConst_pos {C' : ℝ} (hC' : 0 < C') : 0 < narrowConst C' := by
   have := chainConst_pos
   unfold narrowConst
   positivity
@@ -151,25 +151,21 @@ theorem narrow_small {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) {k l : ℕ} (hk
     _ ≤ Real.exp (k : ℝ) * (((2 : ℝ) ^ l)⁻¹ * σ / 102400 / 8) := by gcongr
 
 /-- The bound of Lemma 6.4 (II) in the proof of Lemma 10.2, in terms of `σ`, `k/θ` and
-`E_p`. -/
-theorem narrow_active_bound {σ θ p : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hp : 1 ≤ p)
+`𝓔`. -/
+theorem narrow_active_bound {σ θ : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) (hθ1 : θ ≤ 1)
     {k l : ℕ} (hk : 1 ≤ k) (hl : (2 : ℝ) ^ l ≤ 2048 * k / θ) {E : ℝ} (hE : 0 ≤ E) :
-    chainConst⁻¹ * (2 * (1 + 12 * k / θ) *
-        ((obsGain l σ / 4) ^ (1 - p) * E / (obsGain l σ / 8))) ≤
-      52 * chainConst⁻¹ * (838860800 : ℝ) ^ p * σ ^ (-p) * ((k : ℝ) / θ) ^ (p + 1) * E := by
+    chainConst⁻¹ * (2 * (1 + 12 * k / θ) * (E / (obsGain l σ / 8))) ≤
+      52 * chainConst⁻¹ * 838860800 * σ⁻¹ * ((k : ℝ) / θ) ^ 2 * E := by
   have hc := chainConst_pos
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hkθ : 1 ≤ (k : ℝ) / θ := (one_le_div hθ).2 (hθ1.trans hk1)
-  have hkθ0 : 0 < (k : ℝ) / θ := lt_of_lt_of_le one_pos hkθ
-  have hp0 : 0 ≤ p := by linarith
   set Y := obsGain l σ / 4 with hY
   have hY0 : 0 < Y := by
     have := obsGain_pos l hσ
     positivity
-  have h1 : Y ^ (1 - p) * E / (obsGain l σ / 8) = 2 * Y⁻¹ ^ p * E := by
+  have h1 : E / (obsGain l σ / 8) = 2 * Y⁻¹ * E := by
     have hY8 : obsGain l σ / 8 = Y / 2 := by rw [hY]; ring
-    have hYp : 0 < Y ^ p := Real.rpow_pos_of_pos hY0 p
-    rw [hY8, Real.rpow_sub hY0, Real.rpow_one, Real.inv_rpow hY0.le]
+    rw [hY8]
     field_simp
   have h2 : Y⁻¹ ≤ 838860800 * ((k : ℝ) / θ) * σ⁻¹ := by
     have hYeq : Y⁻¹ = 409600 * (2 : ℝ) ^ l * σ⁻¹ := by
@@ -181,24 +177,13 @@ theorem narrow_active_bound {σ θ p : ℝ} (hσ : 0 < σ) (hθ : 0 < θ) (hθ1 
       have : (2048 : ℝ) * k / θ = 2048 * (k / θ) := by ring
       linarith
     exact mul_le_mul_of_nonneg_right this (inv_pos.2 hσ).le
-  have h3 : Y⁻¹ ^ p ≤ (838860800 : ℝ) ^ p * ((k : ℝ) / θ) ^ p * σ ^ (-p) := by
-    calc Y⁻¹ ^ p ≤ (838860800 * ((k : ℝ) / θ) * σ⁻¹) ^ p :=
-          Real.rpow_le_rpow (inv_pos.2 hY0).le h2 hp0
-      _ = (838860800 : ℝ) ^ p * ((k : ℝ) / θ) ^ p * σ ^ (-p) := by
-          rw [Real.mul_rpow (by positivity) (inv_pos.2 hσ).le,
-            Real.mul_rpow (by norm_num) hkθ0.le, Real.inv_rpow hσ.le, Real.rpow_neg hσ.le]
   have h4 : 2 * (1 + 12 * (k : ℝ) / θ) ≤ 26 * ((k : ℝ) / θ) := by
     have : 12 * (k : ℝ) / θ = 12 * ((k : ℝ) / θ) := by ring
     linarith
-  have h5 : ((k : ℝ) / θ) ^ (p + 1) = ((k : ℝ) / θ) ^ p * ((k : ℝ) / θ) :=
-    Real.rpow_add_one hkθ0.ne' p
-  have hσp : 0 < σ ^ (-p) := Real.rpow_pos_of_pos hσ _
-  have hkp : 0 < ((k : ℝ) / θ) ^ p := Real.rpow_pos_of_pos hkθ0 _
-  have hMp : 0 < (838860800 : ℝ) ^ p := Real.rpow_pos_of_pos (by norm_num) _
-  rw [h1, h5]
-  calc chainConst⁻¹ * (2 * (1 + 12 * (k : ℝ) / θ) * (2 * Y⁻¹ ^ p * E))
+  rw [h1]
+  calc chainConst⁻¹ * (2 * (1 + 12 * (k : ℝ) / θ) * (2 * Y⁻¹ * E))
       ≤ chainConst⁻¹ * (26 * ((k : ℝ) / θ) *
-          (2 * ((838860800 : ℝ) ^ p * ((k : ℝ) / θ) ^ p * σ ^ (-p)) * E)) := by
+          (2 * (838860800 * ((k : ℝ) / θ) * σ⁻¹) * E)) := by
         gcongr
     _ = _ := by ring
 

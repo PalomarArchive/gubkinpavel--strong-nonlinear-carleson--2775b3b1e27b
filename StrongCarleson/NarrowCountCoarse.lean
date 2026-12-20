@@ -75,13 +75,13 @@ theorem separated_ancList {θ D : ℝ} (hsep : Separated θ 𝓐) {l : ℕ} (hD 
 /-- Lemma 10.2, the count of the coarse pairs: if `d(u_b(z_U)) ≥ σ/4` at the ancestor
 `U = J.anc l` of every listed pair `(b, J)` and `C₆(1 + log σ) ≤ θ 2^l`, then Lemma 10.1
 applies to the pairs `(b, U)`. -/
-theorem narrow_coarse_count {p C₆ C' : ℝ} (h : CoarseCount p C₆ C')
+theorem narrow_coarse_count {C₆ C' : ℝ} (h : CoarseCount C₆ C')
     (hα : ∀ j, ‖α j‖ < 1) {σ θ : ℝ} (hσ : 1 ≤ σ) (hθ : 0 < θ) {𝒯 : Finset Arc}
     (h𝒯 : CappedTree α N ((2⁻¹ : ℝ) ^ 10) σ 𝒯) (h𝓐 : BranchLists N n₁ 𝓐) {l : ℕ}
     (hmem : ∀ x, ∀ q ∈ 𝓐 x, q.2 ∈ 𝒯 ∧ σ / 4 ≤ dH (fwd α q.1 (q.2.anc l).center))
     (hsep : Separated θ 𝓐) (hl : C₆ * (1 + Real.log σ) ≤ θ * 2 ^ l) :
     ∫⁻ x, ((𝓐 x).card : ℝ≥0∞) ∂mT ≤
-      ENNReal.ofReal (C' * σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N) := by
+      ENNReal.ofReal (C' * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N) := by
   have hσ0 : 0 < σ := lt_of_lt_of_le one_pos hσ
   have hst : StoppedTree α N σ (σ ^ 2) 𝒯 :=
     ⟨h𝒯.anc, fun J hJ => (h𝒯.G_le J hJ).trans

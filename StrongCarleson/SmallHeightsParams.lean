@@ -12,7 +12,7 @@ Elementary estimates for the parameters (9.4) of the manuscript used in the para
   and for `B ≤ 1` it does not depend on `B` (`AL_of_le_one`);
 * `AL_le`: `σ/q_ℓ ≤ 4𝖬₀²(𝖬₀+22)² · 4^ℓ (1+B)² (1+ℓ)²`;
 * `pstar_pow_mul_AL_rpow_le`: the general term of the series in (9.12) is dominated by
-  `(1/2)^ℓ (1+ℓ)^{2p+3}` when `p_* 4^{p+3/2} ≤ 1/2`;
+  `(1/2)^ℓ (1+ℓ)^5` when `p_* 4^{5/2} ≤ 1/2`;
 * `summable_geomWeight`: the series `∑ (1/2)^ℓ (1+ℓ)^s` converges;
 * `ThetaL_zero_le`: the second bound in (9.7), `Θ₀ ≲ 1 + log(1+B)`.
 -/
@@ -23,7 +23,7 @@ noncomputable section
 
 namespace StrongCarleson
 
-variable {M0 : ℕ} {σ B ϱ p pstar : ℝ} {ℓ : ℕ}
+variable {M0 : ℕ} {σ B ϱ pstar : ℝ} {ℓ : ℕ}
 
 /-- The ratio `A_ℓ = σ/q_ℓ = 4^{ℓ+1} 𝖬₀² (𝗺_ℓ+1)²` of (9.4). -/
 def AL (M0 : ℕ) (B : ℝ) (ℓ : ℕ) : ℝ :=
@@ -106,71 +106,58 @@ theorem AL_le (hB : 0 ≤ B) :
         gcongr
     _ = _ := by ring
 
-/-- The general term of the series in (9.12): if `p_* 4^{p+3/2} ≤ 1/2`, then
-`p_*^ℓ (σ/q_ℓ)^{p+3/2} ≤ a^{p+3/2} (1+B)^{2p+3} (1/2)^ℓ (1+ℓ)^{2p+3}`. -/
-theorem pstar_pow_mul_AL_rpow_le (hp : 1 ≤ p) (hps0 : 0 ≤ pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hM0 : 1 ≤ M0) (hB : 0 ≤ B) :
-    pstar ^ ℓ * AL M0 B ℓ ^ (p + 3 / 2 : ℝ) ≤
-      aConst M0 ^ (p + 3 / 2 : ℝ) * (1 + B) ^ (2 * p + 3) *
-        ((1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ (2 * p + 3)) := by
-  have hs : (0 : ℝ) ≤ p + 3 / 2 := by linarith
+/-- The general term of the series in (9.12): if `p_* 4^{5/2} ≤ 1/2`, then
+`p_*^ℓ (σ/q_ℓ)^{5/2} ≤ a^{5/2} (1+B)^5 (1/2)^ℓ (1+ℓ)^5`. -/
+theorem pstar_pow_mul_AL_rpow_le (hps0 : 0 ≤ pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hM0 : 1 ≤ M0) (hB : 0 ≤ B) :
+    pstar ^ ℓ * AL M0 B ℓ ^ (5 / 2 : ℝ) ≤
+      aConst M0 ^ (5 / 2 : ℝ) * (1 + B) ^ 5 * ((1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ 5) := by
+  have hs : (0 : ℝ) ≤ 5 / 2 := by norm_num
   have ha : 0 ≤ aConst M0 := by linarith [one_le_aConst hM0]
   have hu : (0 : ℝ) ≤ 1 + B := by linarith
   have hv : (0 : ℝ) ≤ 1 + (ℓ : ℝ) := by positivity
   have h4 : (0 : ℝ) ≤ 4 ^ ℓ := by positivity
-  have hsq : ∀ t : ℝ, 0 ≤ t → (t ^ 2) ^ (p + 3 / 2 : ℝ) = t ^ (2 * p + 3) := fun t ht => by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul ht]
-    congr 1
-    push_cast
-    ring
-  have h1 : AL M0 B ℓ ^ (p + 3 / 2 : ℝ) ≤
-      aConst M0 ^ (p + 3 / 2 : ℝ) * ((4 ^ (p + 3 / 2 : ℝ)) ^ ℓ *
-        ((1 + B) ^ (2 * p + 3) * (1 + (ℓ : ℝ)) ^ (2 * p + 3))) := by
+  have hsq : ∀ t : ℝ, 0 ≤ t → (t ^ 2) ^ (5 / 2 : ℝ) = t ^ 5 := fun t ht => by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul ht, ← Real.rpow_natCast t 5]
+    norm_num
+  have h1 : AL M0 B ℓ ^ (5 / 2 : ℝ) ≤
+      aConst M0 ^ (5 / 2 : ℝ) * ((4 ^ (5 / 2 : ℝ)) ^ ℓ * ((1 + B) ^ 5 * (1 + (ℓ : ℝ)) ^ 5)) := by
     refine (Real.rpow_le_rpow (AL_pos hM0).le (AL_le hB) hs).trans (le_of_eq ?_)
     rw [Real.mul_rpow ha (by positivity), Real.mul_rpow h4 (by positivity),
       Real.mul_rpow (by positivity) (by positivity), hsq _ hu, hsq _ hv,
       ← Real.rpow_natCast (4 : ℝ) ℓ, ← Real.rpow_mul (by norm_num),
-      ← Real.rpow_natCast (4 ^ (p + 3 / 2 : ℝ)) ℓ, ← Real.rpow_mul (by norm_num), mul_comm (ℓ : ℝ)]
-  have h2 : (pstar * 4 ^ (p + 3 / 2 : ℝ)) ^ ℓ ≤ (1 / 2 : ℝ) ^ ℓ :=
+      ← Real.rpow_natCast (4 ^ (5 / 2 : ℝ)) ℓ, ← Real.rpow_mul (by norm_num), mul_comm (ℓ : ℝ)]
+  have h2 : (pstar * 4 ^ (5 / 2 : ℝ)) ^ ℓ ≤ (1 / 2 : ℝ) ^ ℓ :=
     pow_le_pow_left₀ (by positivity) hps ℓ
-  have h3 : 0 ≤ aConst M0 ^ (p + 3 / 2 : ℝ) * (1 + B) ^ (2 * p + 3) *
-      (1 + (ℓ : ℝ)) ^ (2 * p + 3) := by positivity
-  calc pstar ^ ℓ * AL M0 B ℓ ^ (p + 3 / 2 : ℝ)
-      ≤ pstar ^ ℓ * (aConst M0 ^ (p + 3 / 2 : ℝ) * ((4 ^ (p + 3 / 2 : ℝ)) ^ ℓ *
-        ((1 + B) ^ (2 * p + 3) * (1 + (ℓ : ℝ)) ^ (2 * p + 3)))) :=
+  have h3 : 0 ≤ aConst M0 ^ (5 / 2 : ℝ) * (1 + B) ^ 5 * (1 + (ℓ : ℝ)) ^ 5 := by positivity
+  calc pstar ^ ℓ * AL M0 B ℓ ^ (5 / 2 : ℝ)
+      ≤ pstar ^ ℓ * (aConst M0 ^ (5 / 2 : ℝ) * ((4 ^ (5 / 2 : ℝ)) ^ ℓ *
+        ((1 + B) ^ 5 * (1 + (ℓ : ℝ)) ^ 5))) :=
         mul_le_mul_of_nonneg_left h1 (pow_nonneg hps0 ℓ)
-    _ = (pstar * 4 ^ (p + 3 / 2 : ℝ)) ^ ℓ * (aConst M0 ^ (p + 3 / 2 : ℝ) *
-        (1 + B) ^ (2 * p + 3) * (1 + (ℓ : ℝ)) ^ (2 * p + 3)) := by
+    _ = (pstar * 4 ^ (5 / 2 : ℝ)) ^ ℓ * (aConst M0 ^ (5 / 2 : ℝ) *
+        (1 + B) ^ 5 * (1 + (ℓ : ℝ)) ^ 5) := by
         rw [mul_pow]; ring
-    _ ≤ (1 / 2 : ℝ) ^ ℓ * (aConst M0 ^ (p + 3 / 2 : ℝ) *
-        (1 + B) ^ (2 * p + 3) * (1 + (ℓ : ℝ)) ^ (2 * p + 3)) :=
+    _ ≤ (1 / 2 : ℝ) ^ ℓ * (aConst M0 ^ (5 / 2 : ℝ) * (1 + B) ^ 5 * (1 + (ℓ : ℝ)) ^ 5) :=
         mul_le_mul_of_nonneg_right h2 h3
     _ = _ := by ring
 
 /-- The series `∑ (1/2)^ℓ (1+ℓ)^s` converges. -/
-theorem summable_geomWeight (s : ℝ) :
+theorem summable_geomWeight (s : ℕ) :
     Summable fun ℓ : ℕ => (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s := by
-  have h1 : Summable fun n : ℕ => ((n : ℝ) ^ ⌈s⌉₊ * (1 / 2 : ℝ) ^ n) :=
-    summable_pow_mul_geometric_of_norm_lt_one ⌈s⌉₊ (by norm_num)
+  have h1 : Summable fun n : ℕ => ((n : ℝ) ^ s * (1 / 2 : ℝ) ^ n) :=
+    summable_pow_mul_geometric_of_norm_lt_one s (by norm_num)
   have h2 := ((summable_nat_add_iff 1).2 h1).mul_left 2
-  refine Summable.of_nonneg_of_le (fun ℓ => by positivity) (fun ℓ => ?_) h2
-  have hb : (1 : ℝ) ≤ 1 + (ℓ : ℝ) := by linarith [(Nat.cast_nonneg ℓ : (0 : ℝ) ≤ ℓ)]
-  have h3 : (1 + (ℓ : ℝ)) ^ s ≤ (1 + (ℓ : ℝ)) ^ ⌈s⌉₊ := by
-    rw [← Real.rpow_natCast]
-    exact Real.rpow_le_rpow_of_exponent_le hb (Nat.le_ceil s)
-  calc (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s ≤ (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ ⌈s⌉₊ :=
-        mul_le_mul_of_nonneg_left h3 (by positivity)
-    _ = 2 * (((ℓ + 1 : ℕ) : ℝ) ^ ⌈s⌉₊ * (1 / 2 : ℝ) ^ (ℓ + 1)) := by
-        push_cast
-        ring
+  refine Summable.of_nonneg_of_le (fun ℓ => by positivity) (fun ℓ => le_of_eq ?_) h2
+  push_cast
+  ring
 
 /-- The sum `∑ (1/2)^ℓ (1+ℓ)^s`. -/
-def geomWeight (s : ℝ) : ℝ := ∑' ℓ : ℕ, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s
+def geomWeight (s : ℕ) : ℝ := ∑' ℓ : ℕ, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s
 
-theorem geomWeight_nonneg (s : ℝ) : 0 ≤ geomWeight s :=
+theorem geomWeight_nonneg (s : ℕ) : 0 ≤ geomWeight s :=
   tsum_nonneg fun ℓ => by positivity
 
-theorem sum_geomWeight_le (s : ℝ) (n : ℕ) :
+theorem sum_geomWeight_le (s : ℕ) (n : ℕ) :
     ∑ ℓ ∈ Finset.range n, (1 / 2 : ℝ) ^ ℓ * (1 + (ℓ : ℝ)) ^ s ≤ geomWeight s :=
   (summable_geomWeight s).sum_le_tsum _ fun ℓ _ => by positivity
 

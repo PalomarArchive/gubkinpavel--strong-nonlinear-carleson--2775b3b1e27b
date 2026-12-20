@@ -41,14 +41,14 @@ theorem lintegral_accCount_le (α : ℕ → ℂ) (N : ℕ) (𝒯 : Finset Arc) (
   exact ENNReal.ofReal_le_ofReal (sum_arcsUpTo_le_Lcount n₁)
 
 /-- **Lemma 10.1** (coarse count), from the recursion of Proposition 9.2. -/
-theorem coarseCount_of {p pstar ϱ C : ℝ} {M0 : ℕ} (hp : 1 ≤ p) (hpstar : 0 < pstar)
-    (hps : pstar * 4 ^ (p + 3 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0) (hϱ : rho0 ≤ ϱ)
+theorem coarseCount_of {pstar ϱ C : ℝ} {M0 : ℕ} (hpstar : 0 < pstar)
+    (hps : pstar * 4 ^ (5 / 2 : ℝ) ≤ 1 / 2) (hC : 0 < C) (hM0 : 1 ≤ M0) (hϱ : rho0 ≤ ϱ)
     (hR : RecursionStep pstar ϱ C M0) :
-    ∃ C₆ C', 0 < C₆ ∧ 0 < C' ∧ CoarseCount p C₆ C' := by
+    ∃ C₆ C', 0 < C₆ ∧ 0 < C' ∧ CoarseCount C₆ C' := by
   have hϱ0 : 0 ≤ ϱ := (Real.arsinh_nonneg_iff.2 Real.pi_pos.le).trans hϱ
   obtain ⟨C₂, hC₂, hΘ⟩ := ThetaL_zero_le hϱ0 hM0
-  have hlc : 0 ≤ lcConst p ϱ C M0 := lcConst_nonneg hC.le hM0
-  refine ⟨4 * C₂, lcConst p ϱ C M0 + 1, by positivity, by linarith, ?_⟩
+  have hlc : 0 ≤ lcConst ϱ C M0 := lcConst_nonneg hC.le hM0
+  refine ⟨4 * C₂, lcConst ϱ C M0 + 1, by positivity, by linarith, ?_⟩
   intro α N hα σ hσ 𝒯 h𝒯 n₁ 𝓛 hL hcross hsep
   have hσ0 : 0 < σ := by linarith
   have hB : σ ^ 2 = max σ (σ ^ 2) := (max_eq_right (by nlinarith)).symm
@@ -71,16 +71,15 @@ theorem coarseCount_of {p pstar ϱ C : ℝ} {M0 : ℕ} (hp : 1 ≤ p) (hpstar : 
       accCount (crossSet α N 𝒯 (sigL σ 0)) (ThetaL ϱ M0 σ (σ ^ 2) 0) n₁ x := fun x =>
     card_le_accCount_of_separated hΘ0 hD h𝒯.anc (hL.mem x)
       (fun q hq => by rw [hsig]; exact hcross x q hq) (hsep x)
-  have hE : 0 ≤ Ep p α N := Ep_nonneg (fun j _ => hα j) p
-  have hfin := Lcount_zero_le hp hpstar.le hps hC.le hM0 hR hα hσ0 hB h𝒯
+  have hE : 0 ≤ entropy α N := entropy_nonneg fun j _ => hα j
+  have hfin := Lcount_zero_le hpstar.le hps hC.le hM0 hR hα hσ0 hB h𝒯
   calc ∫⁻ x, ((𝓛 x).card : ℝ≥0∞) ∂mT
       ≤ ∫⁻ x, (accCount (crossSet α N 𝒯 (sigL σ 0)) (ThetaL ϱ M0 σ (σ ^ 2) 0) n₁ x : ℝ≥0∞)
           ∂mT := lintegral_mono fun x => by exact_mod_cast hpt x
     _ ≤ ENNReal.ofReal (Lcount α N 𝒯 ϱ M0 σ (σ ^ 2) 0) := lintegral_accCount_le _ _ _ _ _ _ _ _ _
-    _ ≤ ENNReal.ofReal ((lcConst p ϱ C M0 + 1) * σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) *
-          Ep p α N) := by
+    _ ≤ ENNReal.ofReal ((lcConst ϱ C M0 + 1) * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N) := by
         refine ENNReal.ofReal_le_ofReal (hfin.trans ?_)
-        have h0 : 0 ≤ σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N := by positivity
+        have h0 : 0 ≤ σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N := by positivity
         nlinarith
 
 end StrongCarleson

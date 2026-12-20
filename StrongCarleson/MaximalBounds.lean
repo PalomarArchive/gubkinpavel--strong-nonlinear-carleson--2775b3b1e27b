@@ -10,14 +10,14 @@ public import StrongCarleson.MainTheoremLayer
 Estimates (5.11) and (5.12) of the manuscript, in the form of the interfaces `WeakMaxBound` and
 `StrongMaxBound` of `StrongCarleson.MaximalDefs`:
 
-* (5.11) `m{g^* > λ} ≤ C₅ λ^{-p} E_p` (`weakMaxBound_arcConst`): Jensen's inequality gives
-  `g^p ≤ P[H_N^p]`, and Lemma 5.2 is applied at `I = 𝕋` with the threshold `λ^p`;
-* (5.12) `∫ (𝖦^*)^p dm ≤ C E_p` (`strongMaxBound_strongMaxConst`): for `x ∈ J` the nontangential
+* (5.11) `m{g^* > λ} ≤ C₅ λ^{-1} 𝓔` (`weakMaxBound_arcConst`): `g = P[H_N]` with
+  `g(0) = 𝓔`, and Lemma 5.2 is applied at `I = 𝕋` with the threshold `λ`;
+* (5.12) `∫ 𝖦^* dm ≤ C 𝓔` (`strongMaxBound_strongMaxConst`): for `x ∈ J` the nontangential
   estimate (F7) gives `𝖦(z_J) ≤ (C 𝖬[H_N^{3/4}](x))^{4/3}`, and the maximal theorem is applied
-  at the exponent `4p/3 > 1`.
+  at the exponent `4/3 > 1`.
 
-Only the coefficients `α_j`, `j < N`, enter `g`, `𝖦` and `E_p`; this is the first part of the
-file (`gfun_truncCoeff`, `Gfun_truncCoeff`, `Ep_truncCoeff`).
+Only the coefficients `α_j`, `j < N`, enter `g` and `𝖦`; this is the first part of the file
+(`gfun_truncCoeff`, `Gfun_truncCoeff`).
 -/
 
 @[expose] public section
@@ -61,10 +61,6 @@ theorem Gfun_truncCoeff (α : ℕ → ℂ) (N : ℕ) : Gfun (truncCoeff α N) N 
   funext z
   simp only [Gfun, gfun_truncCoeff]
 
-/-- The terminal moment `E_p` depends only on the first `N` coefficients. -/
-theorem Ep_truncCoeff (p : ℝ) (α : ℕ → ℂ) (N : ℕ) : Ep p (truncCoeff α N) N = Ep p α N := by
-  simp only [Ep, height_truncCoeff le_rfl]
-
 /-! ### The terminal height -/
 
 section
@@ -92,14 +88,8 @@ theorem poissonInt_height {z : ℂ} (hz : ‖z‖ < 1) :
   funext x
   exact (gfun_circ_eq_height hα x).symm
 
-theorem continuous_height_rpow {p : ℝ} (hp : 0 ≤ p) : Continuous fun x => height α N x ^ p :=
-  (continuous_height hα).rpow_const fun _ => Or.inr hp
-
-/-- Jensen's inequality: `g^p ≤ P[H_N^p]` in the open disk, for `p ≥ 1`. -/
-theorem gfun_rpow_le_poissonInt {p : ℝ} (hp : 1 ≤ p) {z : ℂ} (hz : ‖z‖ < 1) :
-    gfun α N z ^ p ≤ poissonInt (fun x => height α N x ^ p) z := by
-  rw [← poissonInt_height hα hz]
-  exact rpow_poissonInt_le_of_continuous hz hp (continuous_height hα) (height_nonneg hα)
+theorem continuous_height_rpow {s : ℝ} (hs : 0 ≤ s) : Continuous fun x => height α N x ^ s :=
+  (continuous_height hα).rpow_const fun _ => Or.inr hs
 
 /-- `𝖦` at the center of an arc is controlled by the maximal function of `H_N^{3/4}` at the
 points of the arc. -/
@@ -132,16 +122,12 @@ end
 
 /-! ### Estimate (5.11) -/
 
-/-- Estimate (5.11) of Lemma 5.3: `m{g^* > λ} ≤ C₅ λ^{-p} E_p` for `p ≥ 1`, with the constant
+/-- Estimate (5.11) of Lemma 5.3: `m{g^* > λ} ≤ C₅ λ^{-1} 𝓔`, with the constant
 `C₅ = arcConst` of Lemma 5.2. -/
-theorem weakMaxBound_arcConst {p : ℝ} (hp : 1 ≤ p) : WeakMaxBound p arcConst := by
+theorem weakMaxBound_arcConst : WeakMaxBound arcConst := by
   intro N α hα lam hlam
-  have hp0 : 0 ≤ p := by linarith
-  have hc := continuous_height_rpow hα hp0
-  have h0 : ∀ x, 0 ≤ height α N x ^ p := fun x => Real.rpow_nonneg (height_nonneg hα x) p
-  have hlp : 0 < lam ^ p := Real.rpow_pos_of_pos hlam p
   have hsub : {x | ENNReal.ofReal lam < dyadMax (gfun α N) x} ⊆
-      ⋃ Q ∈ {Q : Arc | lam ^ p ≤ poissonInt (fun x => height α N x ^ p) Q.center}, Q.set := by
+      ⋃ Q ∈ {Q : Arc | lam ≤ poissonInt (fun x => height α N x) Q.center}, Q.set := by
     intro x hx
     have hx' : ENNReal.ofReal lam < ⨆ n : ℕ, ENNReal.ofReal (gfun α N (arcOf n x).center) := hx
     obtain ⟨n, hn⟩ := lt_iSup_iff.mp hx'
@@ -149,68 +135,70 @@ theorem weakMaxBound_arcConst {p : ℝ} (hp : 1 ≤ p) : WeakMaxBound p arcConst
       by_contra hcon
       exact absurd hn (not_lt.mpr (ENNReal.ofReal_le_ofReal (not_lt.mp hcon)))
     refine mem_iUnion₂.mpr ⟨arcOf n x, ?_, mem_arcOf_set n x⟩
-    exact (Real.rpow_le_rpow hlam.le hlt.le hp0).trans
-      (gfun_rpow_le_poissonInt hα hp (Arc.norm_center_lt_one _))
-  have hm := (measure_mono hsub).trans
-    (measure_biUnion_arc_le hc h0 Arc.root hlp _ fun Q hQ => ⟨Q.le_root, hQ⟩)
-  rw [Arc.root_len, Arc.root_center, poissonInt_zero_center, mul_one] at hm
+    change lam ≤ poissonInt (fun x => height α N x) (arcOf n x).center
+    rw [poissonInt_height hα (Arc.norm_center_lt_one _)]
+    exact hlt.le
+  have hm := (measure_mono hsub).trans (measure_biUnion_arc_le (continuous_height hα)
+    (height_nonneg hα) Arc.root hlam _ fun Q hQ => ⟨Q.le_root, hQ⟩)
+  rw [Arc.root_len, Arc.root_center, poissonInt_zero_center, mul_one,
+    integral_height_eq_entropy' α N hα] at hm
   exact ENNReal.toReal_le_of_le_ofReal
-    (div_nonneg (mul_nonneg arcConst_pos.le (Ep_nonneg hα p)) hlp.le) hm
+    (div_nonneg (mul_nonneg arcConst_pos.le (entropy_nonneg hα)) hlam.le) hm
 
 /-- Estimate (5.11) of Lemma 5.3. -/
-theorem weakMaxBound {p : ℝ} (hp : 1 ≤ p) : ∃ C : ℝ, 0 < C ∧ WeakMaxBound p C :=
-  ⟨arcConst, arcConst_pos, weakMaxBound_arcConst hp⟩
+theorem weakMaxBound : ∃ C : ℝ, 0 < C ∧ WeakMaxBound C :=
+  ⟨arcConst, arcConst_pos, weakMaxBound_arcConst⟩
 
 /-! ### Estimate (5.12) -/
 
-/-- The constant of (5.12): `C_A^{4p/3} C_{4p/3}`, with `C_A` the constant of the
-nontangential estimate at `A = 1 + π` and `C_q` the constant of the maximal theorem. -/
-def strongMaxConst (p : ℝ) : ℝ :=
-  ntConst (1 + Real.pi) ^ (4 / 3 * p) * HLconst (4 / 3 * p)
+/-- The constant of (5.12): `C_A^{4/3} C_{4/3}`, with `C_A` the constant of the nontangential
+estimate at `A = 1 + π` and `C_q` the constant of the maximal theorem. -/
+def strongMaxConst : ℝ :=
+  ntConst (1 + Real.pi) ^ (4 / 3 : ℝ) * HLconst (4 / 3)
 
-theorem strongMaxConst_pos {p : ℝ} (hp : 1 ≤ p) : 0 < strongMaxConst p :=
-  mul_pos (Real.rpow_pos_of_pos (ntConst_pos (by positivity)) _) (HLconst_pos (by linarith))
+theorem strongMaxConst_pos : 0 < strongMaxConst :=
+  mul_pos (Real.rpow_pos_of_pos (ntConst_pos (by positivity)) _) (HLconst_pos (by norm_num))
 
-/-- Estimate (5.12) of Lemma 5.3: `∫ (𝖦^*)^p dm ≤ C E_p` for `p ≥ 1`. -/
-theorem strongMaxBound_strongMaxConst {p : ℝ} (hp : 1 ≤ p) :
-    StrongMaxBound p (strongMaxConst p) := by
+/-- Estimate (5.12) of Lemma 5.3: `∫ 𝖦^* dm ≤ C 𝓔`. -/
+theorem strongMaxBound_strongMaxConst : StrongMaxBound strongMaxConst := by
   intro N α hα
-  have hq : 1 < 4 / 3 * p := by linarith
+  have hq : (1 : ℝ) < 4 / 3 := by norm_num
   have hC := ntConst_pos (A := 1 + Real.pi) (by positivity)
   have hH := height_nonneg hα
   have hφm : AEMeasurable (fun y => height α N y ^ (3 / 4 : ℝ)) mT :=
     (continuous_height_rpow hα (by norm_num)).aemeasurable
-  have hpt : ∀ x, dyadMax (Gfun α N) x ^ p ≤ ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 * p)) *
-      HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 * p) := fun x => by
-    refine (ENNReal.rpow_le_rpow (dyadMax_Gfun_le hα x) (by linarith)).trans (le_of_eq ?_)
-    rw [← ENNReal.rpow_mul, ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+  have hpt : ∀ x, dyadMax (Gfun α N) x ≤
+      ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 : ℝ)) *
+        HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 : ℝ) := fun x => by
+    refine (dyadMax_Gfun_le hα x).trans (le_of_eq ?_)
+    rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
       ENNReal.ofReal_rpow_of_nonneg hC.le (by positivity)]
-  have hE : ∫⁻ x, ‖height α N x ^ (3 / 4 : ℝ)‖ₑ ^ (4 / 3 * p) ∂mT =
-      ENNReal.ofReal (Ep p α N) := by
-    rw [Ep, ofReal_integral_eq_lintegral_ofReal (integrable_height_rpow hα (by linarith))
-      (Filter.Eventually.of_forall fun x => Real.rpow_nonneg (hH x) p)]
+  have hE : ∫⁻ x, ‖height α N x ^ (3 / 4 : ℝ)‖ₑ ^ (4 / 3 : ℝ) ∂mT =
+      ENNReal.ofReal (entropy α N) := by
+    rw [← integral_height_eq_entropy' α N hα,
+      ofReal_integral_eq_lintegral_ofReal (integrable_height hα)
+        (Filter.Eventually.of_forall hH)]
     refine lintegral_congr fun x => ?_
     rw [Real.eNorm_of_nonneg (Real.rpow_nonneg (hH x) _),
       ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (hH x) _) (by positivity),
       ← Real.rpow_mul (hH x)]
-    congr 2
-    ring
-  calc ∫⁻ x, dyadMax (Gfun α N) x ^ p ∂mT
-      ≤ ∫⁻ x, ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 * p)) *
-          HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 * p) ∂mT := lintegral_mono hpt
-    _ = ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 * p)) *
-          ∫⁻ x, HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 * p) ∂mT :=
+    norm_num
+  calc ∫⁻ x, dyadMax (Gfun α N) x ∂mT
+      ≤ ∫⁻ x, ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 : ℝ)) *
+          HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 : ℝ) ∂mT := lintegral_mono hpt
+    _ = ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 : ℝ)) *
+          ∫⁻ x, HLmax (fun y => height α N y ^ (3 / 4 : ℝ)) x ^ (4 / 3 : ℝ) ∂mT :=
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    _ ≤ ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 * p)) *
-          (ENNReal.ofReal (HLconst (4 / 3 * p)) *
-            ∫⁻ x, ‖height α N x ^ (3 / 4 : ℝ)‖ₑ ^ (4 / 3 * p) ∂mT) :=
+    _ ≤ ENNReal.ofReal (ntConst (1 + Real.pi) ^ (4 / 3 : ℝ)) *
+          (ENNReal.ofReal (HLconst (4 / 3)) *
+            ∫⁻ x, ‖height α N x ^ (3 / 4 : ℝ)‖ₑ ^ (4 / 3 : ℝ) ∂mT) :=
         mul_le_mul' le_rfl (lintegral_HLmax_rpow_le hφm hq)
-    _ = ENNReal.ofReal (strongMaxConst p * Ep p α N) := by
+    _ = ENNReal.ofReal (strongMaxConst * entropy α N) := by
         rw [hE, ← ENNReal.ofReal_mul (HLconst_pos hq).le,
           ← ENNReal.ofReal_mul (by positivity), strongMaxConst, mul_assoc]
 
 /-- Estimate (5.12) of Lemma 5.3. -/
-theorem strongMaxBound {p : ℝ} (hp : 1 ≤ p) : ∃ C : ℝ, 0 < C ∧ StrongMaxBound p C :=
-  ⟨strongMaxConst p, strongMaxConst_pos hp, strongMaxBound_strongMaxConst hp⟩
+theorem strongMaxBound : ∃ C : ℝ, 0 < C ∧ StrongMaxBound C :=
+  ⟨strongMaxConst, strongMaxConst_pos, strongMaxBound_strongMaxConst⟩
 
 end StrongCarleson

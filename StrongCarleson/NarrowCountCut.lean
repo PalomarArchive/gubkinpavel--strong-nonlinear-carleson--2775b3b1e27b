@@ -15,7 +15,7 @@ outside `B`.
 * `gV_Ucut_compl_le`: the discarded family has `𝗀 = P[𝟙_{Bᶜ} H_N] ≤ c`;
 * `gainF_Ucut_ge`, `gainT_Ucut_ge`: a gain `a` for the full data leaves the gain `a/2 - c` for
   the restricted data (the conditional gains are nonnegative quadratic forms bounded by `𝗀`);
-* `setIntegral_height_le`: `𝗀(0) = ∫_B H_N dm ≤ c^{1-p} E_p` if `H_N ≥ c` on `B`.
+* `setIntegral_height_le`, `gV_Ucut_zero_le`: `𝗀(0) = ∫_B H_N dm ≤ 𝓔`.
 -/
 
 @[expose] public section
@@ -98,43 +98,17 @@ theorem gainT_Ucut_ge (hB : MeasurableSet B) {c a : ℝ} (hc : 0 ≤ c)
   have h3 := gV_Ucut_compl_le hα hB hc h (hz.trans hr)
   linarith
 
-/-- `∫_B H_N dm ≤ c^{1-p} E_p` if `H_N ≥ c > 0` on `B` and `p ≥ 1`. -/
-theorem setIntegral_height_le (hB : MeasurableSet B) {c : ℝ} (hc : 0 < c)
-    (h : ∀ x ∈ B, c ≤ height α N x) {p : ℝ} (hp : 1 ≤ p) :
-    ∫ x in B, height α N x ∂mT ≤ c ^ (1 - p) * Ep p α N := by
+/-- `∫_B H_N dm ≤ ∫_𝕋 H_N dm = 𝓔`. -/
+theorem setIntegral_height_le : ∫ x in B, height α N x ∂mT ≤ entropy α N := by
   have hα' : ∀ j < N, ‖α j‖ < 1 := fun j _ => hα j
-  have hint : Integrable (fun x => height α N x ^ p) mT :=
-    integrable_height_rpow hα' (by linarith)
-  rw [← integral_indicator hB, Ep, ← integral_const_mul]
-  refine integral_mono ((integrable_of_continuous (continuous_height hα')).indicator hB)
-    (hint.const_mul _) fun x => ?_
-  have h0 := height_nonneg hα' x
-  by_cases hx : x ∈ B
-  · have hcx := h x hx
-    have hx0 : 0 < height α N x := hc.trans_le hcx
-    have h1 : c ^ (p - 1) ≤ height α N x ^ (p - 1) :=
-      Real.rpow_le_rpow hc.le hcx (by linarith)
-    have h2 : height α N x ^ p = height α N x * height α N x ^ (p - 1) := by
-      rw [← Real.rpow_one_add' h0 (by linarith)]
-      congr 1
-      ring
-    have h3 : c ^ (1 - p) = (c ^ (p - 1))⁻¹ := by
-      rw [← Real.rpow_neg hc.le]
-      congr 1
-      ring
-    have h4 : 0 < c ^ (p - 1) := Real.rpow_pos_of_pos hc _
-    simp only [Set.indicator_of_mem hx]
-    rw [h2, h3, inv_mul_eq_div, le_div_iff₀ h4]
-    exact mul_le_mul_of_nonneg_left h1 h0
-  · simp only [Set.indicator_of_notMem hx]
-    exact mul_nonneg (Real.rpow_nonneg hc.le _) (Real.rpow_nonneg h0 _)
+  rw [← integral_height_eq_entropy' α N hα']
+  exact setIntegral_le_integral (integrable_height hα')
+    (Filter.Eventually.of_forall (height_nonneg hα'))
 
-/-- The restricted data: `𝗀(0) = ∫_B H_N dm ≤ c^{1-p} E_p` if `H_N ≥ c > 0` on `B`. -/
-theorem gV_Ucut_zero_le (hB : MeasurableSet B) {c : ℝ} (hc : 0 < c)
-    (h : ∀ x ∈ B, c ≤ height α N x) {p : ℝ} (hp : 1 ≤ p) :
-    gV (Ucut α N B hB) 0 ≤ c ^ (1 - p) * Ep p α N := by
+/-- The restricted data: `𝗀(0) = ∫_B H_N dm ≤ 𝓔`. -/
+theorem gV_Ucut_zero_le (hB : MeasurableSet B) : gV (Ucut α N B hB) 0 ≤ entropy α N := by
   rw [gV_Ucut_zero hα N hB]
-  exact setIntegral_height_le hα hB hc h hp
+  exact setIntegral_height_le hα
 
 end
 

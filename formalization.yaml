@@ -33,8 +33,11 @@ sources:
       estimate (X(c), xi, the circle R/Z with e(x), the energy
       E_I = -2 sum log rho_k, log|a| instead of log|a|^2, the oscillating product (1.4)
       with larger indices on the left). The moment estimate was then dropped from
-      Theorem 1.2; the moments are bounded only inside the proof, in (11.11). SHA-256
-      ead5f41201182239a1e15cd2e08e55d5d0315023274678a04fb7737a7a7a6306.
+      Theorem 1.2, and on 20 December 2026 the proof was specialized to p = 1: the
+      intermediate estimates are stated with the energy E instead of the p-th
+      moment, the constants are absolute, and (11.11) is the bound
+      int H^* dm <= C_12 E. Theorem statements and numbering did not change. SHA-256
+      e3f5407d00c0ab4dc44b073a781b8e91151ef524cd4fae18275219f4451bea17.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -50,8 +53,8 @@ status:
     Challenge states the well-posedness of the evolution G(t,xi) normalized at r
     (lineEvolution), Theorem 1.1 (estimate (1.2) for its upper left entry a(t,xi)),
     Theorem 1.2 (estimate (1.6) for two-sided finite sequences and for sequences of
-    finite energy). The library also proves identity (1.5), the moment estimate
-    (11.11) for one-sided products and every real 1 <= p < infinity, the one-sided estimates (12.1) and (12.2) for the
+    finite energy). The library also proves identity (1.5), estimate (11.11)
+    for one-sided products, the one-sided estimates (12.1) and (12.2) for the
     transfers G_{[s,t)} and the estimate for data normalized at minus infinity
     stated after Theorem 1.1. The manuscript contains no other results. All three
     theorems are proved in Solution and listed in comparator.json, with only the
@@ -95,8 +98,8 @@ fidelity:
     The proofs follow the manuscript with these changes, none of which affects a
     statement of Challenge. All implicit constants are explicit and several differ
     from the manuscript (for example K = 4 in Lemma 6.6, delta = 2^(-10) in
-    Lemma 10.2, p_* = 4^(-(p+2)) and c_* = 3/64 in Proposition 9.2, the factor 4/3
-    instead of 1/(1 - 4^(-p)) in (5.13) and in Proposition 9.1). Sub- and
+    Lemma 10.2, and the bound e^(-sigma) <= 1/sigma
+    on the tail range of the layer-cake formula in Section 11.5). Sub- and
     superharmonicity are replaced by Poisson mean inequalities; no Laplacian is
     used. Lemma 5.2 is proved for Poisson integrals of continuous nonnegative
     functions, which covers both applications. Conditional probabilities given

@@ -7,8 +7,8 @@ public import StrongCarleson.Entropy
 
 Preparations for Section 11.5 of the manuscript. For a finite product with coefficients in the
 disk the heights `H_n` are continuous and nonnegative on the circle, hence so is the maximal
-function `H^* = max_{0 ≤ n ≤ N} H_n`; in particular `H^*` and its powers are integrable and the
-terminal moment `E_p` is nonnegative, with `E_1 = E`.
+function `H^* = max_{0 ≤ n ≤ N} H_n`; in particular `H^*` and `H_N` are integrable, and the
+energy `𝓔 = ∫ H_N dm` is nonnegative.
 -/
 
 @[expose] public section
@@ -109,33 +109,14 @@ theorem measurable_maxHeight (hα : ∀ j < N, ‖α j‖ < 1) : Measurable (max
 theorem integrable_maxHeight (hα : ∀ j < N, ‖α j‖ < 1) : Integrable (maxHeight α N) mT :=
   (continuous_maxHeight hα).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-theorem continuous_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Continuous fun x => maxHeight α N x ^ p :=
-  (continuous_maxHeight hα).rpow_const fun _ => Or.inr hp
+/-! ### The energy -/
 
-theorem measurable_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) (p : ℝ) :
-    Measurable fun x => maxHeight α N x ^ p :=
-  (measurable_maxHeight hα).pow_const p
+theorem integrable_height (hα : ∀ j < N, ‖α j‖ < 1) : Integrable (fun x => height α N x) mT :=
+  (continuous_height hα).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-theorem integrable_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Integrable (fun x => maxHeight α N x ^ p) mT :=
-  (continuous_maxHeight_rpow hα hp).integrable_of_hasCompactSupport
-    (HasCompactSupport.of_compactSpace _)
-
-/-! ### The terminal moment -/
-
-theorem integrable_height_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Integrable (fun x => height α N x ^ p) mT :=
-  ((continuous_height hα).rpow_const fun _ => Or.inr hp).integrable_of_hasCompactSupport
-    (HasCompactSupport.of_compactSpace _)
-
-/-- The terminal moment `E_p` is nonnegative. -/
-theorem Ep_nonneg (hα : ∀ j < N, ‖α j‖ < 1) (p : ℝ) : 0 ≤ Ep p α N :=
-  integral_nonneg fun x => Real.rpow_nonneg (height_nonneg hα x) p
-
-/-- `E_1 = E`, by the Plancherel identity (1.5). -/
-theorem Ep_one (hα : ∀ j < N, ‖α j‖ < 1) : Ep 1 α N = entropy α N := by
-  rw [← integral_height_eq_entropy' α N hα, Ep]
-  simp only [Real.rpow_one]
+/-- The energy `𝓔 = ∫ H_N dm` is nonnegative. -/
+theorem entropy_nonneg (hα : ∀ j < N, ‖α j‖ < 1) : 0 ≤ entropy α N := by
+  rw [← integral_height_eq_entropy' α N hα]
+  exact integral_nonneg (height_nonneg hα)
 
 end StrongCarleson

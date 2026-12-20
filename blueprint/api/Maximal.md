@@ -8,15 +8,16 @@
 `HLMaximalLp, PoissonCircleJensen, DyadicGeometry ← MaximalNontangential`,
 `MaximalNontangential, CountDefs ← MaximalPositive`,
 `MaximalPositive, MismatchBounds, MainTheoremLayer ← MaximalBounds ← MaximalSum`.
-`MaximalDefs.lean` и `CountDefs.lean` не менялись. Все теоремы зависят только от `propext`,
+Интерфейсы `WeakMaxBound`, `StrongMaxBound` определены в `MaximalDefs.lean` (при `p = 1`,
+через `entropy α N`). Все теоремы зависят только от `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Константы (все явные):
 
 - `ntConst A = 8 (1 + A)²` — константа `C_A` в (F8c);
 - `arcConst = 24 (1 + π)² · ntConst (1 + π)` — константа `C₅` леммы 5.2 и оценки (5.11);
-- `strongMaxConst p = ntConst (1 + π) ^ (4p/3) · HLconst (4p/3)` — константа (5.12);
-- `4/3 · strongMaxConst p` — константа (5.13).
+- `strongMaxConst = ntConst (1 + π) ^ (4/3) · HLconst (4/3)` — константа (5.12);
+- `4/3 · strongMaxConst` — константа (5.13).
 
 Отличия от рукописи и от текста задания (формулировки интерфейсов не менялись).
 
@@ -33,8 +34,7 @@
   доказано сразу для произвольного множества дуг `𝒬 : Set Arc` (конечность не нужна), версия
   для `Finset` (`ArcWeakType`) — частный случай.
 - **[изменение]** В (5.13) сумма берётся только по порогам `T = 4^{-n}`, `n ≥ 0` (в рукописи —
-  по всем `n ∈ ℤ`; в предложении 9.1 используются только `n ≥ 0`), множитель `1/(1 − 4^{-p})`
-  заменён на `4/3`.
+  по всем `n ∈ ℤ`; в предложении 9.1 используются только `n ≥ 0`), множитель берётся `4/3`.
 
 ## `StrongCarleson/MaximalNontangential.lean` — (F8c)
 
@@ -165,10 +165,10 @@ theorem Dfwd_truncCoeff {n : ℕ} (h : n ≤ N) (z : ℂ) :
     Dfwd (truncCoeff α N) n z = Dfwd α n z
 theorem gfun_truncCoeff (α : ℕ → ℂ) (N : ℕ) : gfun (truncCoeff α N) N = gfun α N
 theorem Gfun_truncCoeff (α : ℕ → ℂ) (N : ℕ) : Gfun (truncCoeff α N) N = Gfun α N
-theorem Ep_truncCoeff (p : ℝ) (α : ℕ → ℂ) (N : ℕ) : Ep p (truncCoeff α N) N = Ep p α N
 ```
-`u_n`, `D_{[0,n)}` при `n ≤ N`, а также `g`, `𝖦`, `E_p` зависят только от `α_j`, `j < N`
-(равенства функций, без гипотез на `α`).
+`u_n`, `D_{[0,n)}` при `n ≤ N`, а также `g`, `𝖦` зависят только от `α_j`, `j < N`
+(равенства функций, без гипотез на `α`). Для энергии то же даёт
+`entropy_truncCoeff (h : n ≤ N) : entropy (truncCoeff α N) n = entropy α n`.
 
 Далее в секции `variable (hα : ∀ j < N, ‖α j‖ < 1)` — явный первый аргумент.
 
@@ -177,16 +177,10 @@ theorem gfun_circ_eq_height (x : UnitAddCircle) : gfun α N (circ x) = height α
 theorem gfun_nonneg_of_lt {z : ℂ} (hz : ‖z‖ ≤ 1) : 0 ≤ gfun α N z
 theorem poissonInt_height {z : ℂ} (hz : ‖z‖ < 1) :
     poissonInt (fun x => height α N x) z = gfun α N z
-theorem continuous_height_rpow {p : ℝ} (hp : 0 ≤ p) : Continuous fun x => height α N x ^ p
+theorem continuous_height_rpow {s : ℝ} (hs : 0 ≤ s) : Continuous fun x => height α N x ^ s
 ```
 Свойства `g` при гипотезе только на `j < N`: граничные значения, неотрицательность в замкнутом
-круге, `g = P[H_N]`, непрерывность `H_N^p`.
-
-```lean
-theorem gfun_rpow_le_poissonInt {p : ℝ} (hp : 1 ≤ p) {z : ℂ} (hz : ‖z‖ < 1) :
-    gfun α N z ^ p ≤ poissonInt (fun x => height α N x ^ p) z
-```
-Йенсен: `g^p ≤ P[H_N^p]`.
+круге, `g = P[H_N]`, непрерывность `H_N^s` (используется при `s = 3/4`).
 
 ```lean
 theorem ofReal_Gfun_center_le {J : Arc} {x : UnitAddCircle} (hx : x ∈ J.set) :
@@ -201,64 +195,65 @@ theorem dyadMax_Gfun_le (x : UnitAddCircle) :
 `𝖦(z_J) ≤ (C 𝖬[H_N^{3/4}](x))^{4/3}` при `x ∈ J`, и то же для `𝖦^*`.
 
 ```lean
-theorem weakMaxBound_arcConst {p : ℝ} (hp : 1 ≤ p) : WeakMaxBound p arcConst
-theorem weakMaxBound {p : ℝ} (hp : 1 ≤ p) : ∃ C : ℝ, 0 < C ∧ WeakMaxBound p C
+theorem weakMaxBound_arcConst : WeakMaxBound arcConst
+theorem weakMaxBound : ∃ C : ℝ, 0 < C ∧ WeakMaxBound C
 ```
-**(5.11)** — интерфейс `WeakMaxBound` из `MaximalDefs.lean`, константа `arcConst`.
+**(5.11)**, `m{𝖦^* > λ} ≤ C λ^{-1} 𝓔`, — интерфейс `WeakMaxBound` из `MaximalDefs.lean`,
+константа `arcConst`.
 
 ```lean
-def strongMaxConst (p : ℝ) : ℝ :=
-  ntConst (1 + Real.pi) ^ (4 / 3 * p) * HLconst (4 / 3 * p)
-theorem strongMaxConst_pos {p : ℝ} (hp : 1 ≤ p) : 0 < strongMaxConst p
-theorem strongMaxBound_strongMaxConst {p : ℝ} (hp : 1 ≤ p) :
-    StrongMaxBound p (strongMaxConst p)
-theorem strongMaxBound {p : ℝ} (hp : 1 ≤ p) : ∃ C : ℝ, 0 < C ∧ StrongMaxBound p C
+def strongMaxConst : ℝ :=
+  ntConst (1 + Real.pi) ^ (4 / 3 : ℝ) * HLconst (4 / 3)
+theorem strongMaxConst_pos : 0 < strongMaxConst
+theorem strongMaxBound_strongMaxConst : StrongMaxBound strongMaxConst
+theorem strongMaxBound : ∃ C : ℝ, 0 < C ∧ StrongMaxBound C
 ```
-**(5.12)** — интерфейс `StrongMaxBound` из `MaximalDefs.lean`.
+**(5.12)**, `∫ 𝖦^* dm ≤ C 𝓔`, — интерфейс `StrongMaxBound` из `MaximalDefs.lean`
+(Харди — Литтлвуд в `L^{4/3}` для `H_N^{3/4}` и тождество `∫ H_N dm = 𝓔`).
 
 ## `StrongCarleson/MaximalSum.lean` — (5.13)
 
 ```lean
-theorem sum_rpow_ite_le {p c g : ℝ} (hp : 1 ≤ p) (hc : 0 < c) (hg : 0 ≤ g) (M : ℕ) :
-    ∑ n ∈ Finset.range M, ((4 : ℝ)⁻¹ ^ n) ^ p * (if c * (4 : ℝ)⁻¹ ^ n < g then 1 else 0) ≤
-      4 / 3 * (g / c) ^ p
+theorem sum_ite_le {c g : ℝ} (hc : 0 < c) (hg : 0 ≤ g) (M : ℕ) :
+    ∑ n ∈ Finset.range M, (4 : ℝ)⁻¹ ^ n * (if c * (4 : ℝ)⁻¹ ^ n < g then 1 else 0) ≤
+      4 / 3 * (g / c)
 ```
-Сумма `T^p` по степеням четырёх `T = 4^{-n}` с `cT < g` (телескопирование `min(g/c, T)^p`).
+Сумма `T` по степеням четырёх `T = 4^{-n}` с `cT < g`.
 
 ```lean
-theorem sum_ofReal_ite_le {p c : ℝ} (hp : 1 ≤ p) (hc : 0 < c) (G : ℝ≥0∞) (M : ℕ) :
-    ∑ n ∈ Finset.range M, ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p) *
+theorem sum_ofReal_ite_le {c : ℝ} (hc : 0 < c) (G : ℝ≥0∞) (M : ℕ) :
+    ∑ n ∈ Finset.range M, ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) *
         (if ENNReal.ofReal (c * (4 : ℝ)⁻¹ ^ n) < G then 1 else 0) ≤
-      ENNReal.ofReal (4 / 3 * c ^ (-p)) * G ^ p
+      ENNReal.ofReal (4 / 3 * c⁻¹) * G
 ```
 То же для значения `G ∈ [0, ∞]`.
 
 ```lean
 theorem sum_meas_lt_le_lintegral {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    {F : X → ℝ≥0∞} (hF : Measurable F) {p c : ℝ} (hp : 1 ≤ p) (hc : 0 < c) (M : ℕ) :
-    ∑ n ∈ Finset.range M, ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p) *
+    {F : X → ℝ≥0∞} (hF : Measurable F) {c : ℝ} (hc : 0 < c) (M : ℕ) :
+    ∑ n ∈ Finset.range M, ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) *
         μ {x | ENNReal.ofReal (c * (4 : ℝ)⁻¹ ^ n) < F x} ≤
-      ENNReal.ofReal (4 / 3 * c ^ (-p)) * ∫⁻ x, F x ^ p ∂μ
+      ENNReal.ofReal (4 / 3 * c⁻¹) * ∫⁻ x, F x ∂μ
 ```
-Сумма слоёв по порогам `c·4^{-n}` оценивается `p`-м моментом (любое пространство с мерой).
+Сумма слоёв по порогам `c·4^{-n}` оценивается интегралом (любое пространство с мерой).
 
 ```lean
-theorem sum_meas_dyadMax_Gfun_le {p : ℝ} (hp : 1 ≤ p) (hα : ∀ j < N, ‖α j‖ < 1) {c : ℝ}
-    (hc : 0 < c) (M : ℕ) :
-    ∑ n ∈ Finset.range M, ((4 : ℝ)⁻¹ ^ n) ^ p *
+theorem sum_meas_dyadMax_Gfun_le (hα : ∀ j < N, ‖α j‖ < 1) {c : ℝ} (hc : 0 < c) (M : ℕ) :
+    ∑ n ∈ Finset.range M, (4 : ℝ)⁻¹ ^ n *
         (mT {x | ENNReal.ofReal (c * (4 : ℝ)⁻¹ ^ n) < dyadMax (Gfun α N) x}).toReal ≤
-      4 / 3 * strongMaxConst p * c ^ (-p) * Ep p α N
+      4 / 3 * strongMaxConst * c⁻¹ * entropy α N
 ```
 **(5.13)** с явной константой (`{α : ℕ → ℂ} {N : ℕ}` неявные).
 
 ```lean
-theorem smallMaxBound {p : ℝ} (hp : 1 ≤ p) :
+theorem smallMaxBound :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) → ∀ c : ℝ, 0 < c → ∀ M : ℕ,
-      ∑ n ∈ Finset.range M, ((4 : ℝ)⁻¹ ^ n) ^ p *
+      ∑ n ∈ Finset.range M, (4 : ℝ)⁻¹ ^ n *
           (mT {x | ENNReal.ofReal (c * (4 : ℝ)⁻¹ ^ n) < dyadMax (Gfun α N) x}).toReal ≤
-        C * c ^ (-p) * Ep p α N
+        C * c⁻¹ * entropy α N
 ```
-**(5.13)** в форме существования константы.
+**(5.13)** в форме существования константы (в основной цепочке не используется: предложение 9.1
+берёт прямо `StrongMaxBound`).
 
 ## Замечания для пользователей модуля
 

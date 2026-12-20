@@ -10,9 +10,9 @@ Two summation lemmas for the proof of Proposition 9.1 of the manuscript.
 * For `σ = B = T ≤ 1` the band `Bd_{ℓ,T}` is `{T a ≤ g ≤ T b}` with `a`, `b` independent of
   `T` and `b/a = 64 Ξ_ℓ²`. Each value of `g` lies in at most `1 + log₄(64 Ξ_ℓ²)` of the bands
   with `T = 4^{-n}` (`card_le_of_band`), hence
-  `∑_n ∫_{Bd_{ℓ,4^{-n}}} g^p ≤ (D + 1) E_p` when `64 Ξ_ℓ² ≤ 4^D` (`sum_setIntegral_band_le`),
+  `∑_n ∫_{Bd_{ℓ,4^{-n}}} g ≤ (D + 1) 𝓔` when `64 Ξ_ℓ² ≤ 4^D` (`sum_setIntegral_band_le`),
   and `D = D₀ + 6ℓ` is admissible (`exists_bandDepth`).
-* `sum_rpow_mul_measure_lt_le`: `∑_n T_n^p μ{f > T_n} ≤ (4/3) ∫ f^p`.
+* `sum_mul_measure_lt_le`: `∑_n T_n μ{f > T_n} ≤ (4/3) ∫ f`.
 -/
 
 @[expose] public section
@@ -77,7 +77,7 @@ theorem card_le_of_band {a b h : ℝ} {D : ℕ} (ha : 0 < a) (hab : b ≤ 4 ^ D 
 
 /-! ### The bands for `σ = B = T ≤ 1` -/
 
-variable {α : ℕ → ℂ} {N M0 ℓ : ℕ} {ϱ p T : ℝ}
+variable {α : ℕ → ℂ} {N M0 ℓ : ℕ} {ϱ T : ℝ}
 
 /-- `64 Ξ_ℓ² ≤ 4^{D₀ + 6ℓ}` for the parameters with `B ≤ 1`. -/
 theorem exists_bandDepth (ϱ : ℝ) (hM0 : 1 ≤ M0) :
@@ -140,18 +140,19 @@ theorem mem_band_qL (hT : 0 < T) (hT1 : T ≤ 1) {x : UnitAddCircle}
     rw [div_eq_mul_inv, div_eq_mul_inv]
     ring
 
-/-- `∑_n ∫_{Bd_{ℓ,4^{-n}}} g^p dm ≤ (D + 1) E_p` when `64 Ξ_ℓ² ≤ 4^D`. -/
-theorem sum_setIntegral_band_le (hα : ∀ j < N, ‖α j‖ < 1) (hp : 0 ≤ p) (hM0 : 1 ≤ M0) {D : ℕ}
+/-- `∑_n ∫_{Bd_{ℓ,4^{-n}}} g dm ≤ (D + 1) 𝓔` when `64 Ξ_ℓ² ≤ 4^D`. -/
+theorem sum_setIntegral_band_le (hα : ∀ j < N, ‖α j‖ < 1) (hM0 : 1 ≤ M0) {D : ℕ}
     (hD : 64 * (64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 ≤ 4 ^ D) (M : ℕ) :
     ∑ n ∈ Finset.range M,
         ∫ x in band α N ϱ (qL M0 ((4 : ℝ)⁻¹ ^ n) ((4 : ℝ)⁻¹ ^ n) ℓ) ((4 : ℝ)⁻¹ ^ n),
-          height α N x ^ p ∂mT ≤
-      ((D + 1 : ℕ) : ℝ) * Ep p α N := by
+          height α N x ∂mT ≤
+      ((D + 1 : ℕ) : ℝ) * entropy α N := by
   have hA0 : 0 < AL M0 1 ℓ := AL_pos hM0
+  rw [← integral_height_eq_entropy' α N hα]
   refine sum_setIntegral_le_of_card_le (Finset.range M)
     (fun n => band α N ϱ (qL M0 ((4 : ℝ)⁻¹ ^ n) ((4 : ℝ)⁻¹ ^ n) ℓ) ((4 : ℝ)⁻¹ ^ n))
-    (fun n _ => measurableSet_band hα _ _ _) (integrable_height_rpow hα hp)
-    (fun x => Real.rpow_nonneg (height_nonneg hα x) p) fun x t _ ht => ?_
+    (fun n _ => measurableSet_band hα _ _ _) (integrable_height hα)
+    (height_nonneg hα) fun x t _ ht => ?_
   refine card_le_of_band (a := (64 * AL M0 1 ℓ)⁻¹)
     (b := (64 * Real.exp (4 * (ϱ + 2)) * AL M0 1 ℓ ^ (3 / 2 : ℝ)) ^ 2 / AL M0 1 ℓ)
     (h := height α N x) (by positivity) ?_ t fun n hn =>
@@ -167,62 +168,52 @@ theorem sum_setIntegral_band_le (hα : ∀ j < N, ‖α j‖ < 1) (hp : 0 ≤ p)
 
 /-! ### The dyadic layer sum -/
 
-/-- `∑_n T_n^p 1_{T_n < y} ≤ (4/3) y^p` for `T_n = 4^{-n}`. -/
-theorem sum_rpow_ite_le_of_nonneg {y : ℝ} (hp : 1 ≤ p) (hy : 0 ≤ y) (M : ℕ) :
-    ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then ((4 : ℝ)⁻¹ ^ n) ^ p else 0) ≤
-      4 / 3 * y ^ p := by
-  have hp0 : 0 ≤ p := by linarith
-  set φ : ℕ → ℝ := fun n => (min y ((4 : ℝ)⁻¹ ^ n)) ^ p with hφ
-  have hφ0 : ∀ n, 0 ≤ φ n := fun n => Real.rpow_nonneg (le_min hy (by positivity)) p
-  have hstep : ∀ n, (if (4 : ℝ)⁻¹ ^ n < y then ((4 : ℝ)⁻¹ ^ n) ^ p else 0) ≤
+/-- `∑_n T_n 1_{T_n < y} ≤ (4/3) y` for `T_n = 4^{-n}`. -/
+theorem sum_ite_le_of_nonneg {y : ℝ} (hy : 0 ≤ y) (M : ℕ) :
+    ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then (4 : ℝ)⁻¹ ^ n else 0) ≤ 4 / 3 * y := by
+  set φ : ℕ → ℝ := fun n => min y ((4 : ℝ)⁻¹ ^ n) with hφ
+  have hφ0 : ∀ n, 0 ≤ φ n := fun n => le_min hy (by positivity)
+  have hstep : ∀ n, (if (4 : ℝ)⁻¹ ^ n < y then (4 : ℝ)⁻¹ ^ n else 0) ≤
       4 / 3 * (φ n - φ (n + 1)) := fun n => by
     have hT : (0 : ℝ) < (4 : ℝ)⁻¹ ^ n := by positivity
     have hT' : (4 : ℝ)⁻¹ ^ (n + 1) = 4⁻¹ * (4 : ℝ)⁻¹ ^ n := pow_succ' _ _
     split_ifs with h
-    · have h1 : φ n = ((4 : ℝ)⁻¹ ^ n) ^ p := by rw [hφ]; simp only; rw [min_eq_right h.le]
-      have h2 : φ (n + 1) = (4⁻¹ : ℝ) ^ p * ((4 : ℝ)⁻¹ ^ n) ^ p := by
-        rw [hφ]
-        simp only
-        rw [min_eq_right (by rw [hT']; nlinarith), hT', Real.mul_rpow (by norm_num) hT.le]
-      have h3 : (4⁻¹ : ℝ) ^ p ≤ 4⁻¹ := by
-        have := Real.rpow_le_rpow_of_exponent_ge (by norm_num : (0 : ℝ) < 4⁻¹) (by norm_num) hp
-        simpa using this
-      have h4 : 0 ≤ ((4 : ℝ)⁻¹ ^ n) ^ p := Real.rpow_nonneg hT.le p
+    · have h1 : φ n = (4 : ℝ)⁻¹ ^ n := min_eq_right h.le
+      have h2 : φ (n + 1) = 4⁻¹ * (4 : ℝ)⁻¹ ^ n := by
+        rw [← hT']
+        exact min_eq_right (by rw [hT']; linarith)
       rw [h1, h2]
-      nlinarith
-    · have h1 : φ (n + 1) ≤ φ n :=
-        Real.rpow_le_rpow (le_min hy (by positivity))
-          (min_le_min le_rfl (by rw [hT']; nlinarith)) hp0
       linarith
-  calc ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then ((4 : ℝ)⁻¹ ^ n) ^ p else 0)
+    · have h1 : φ (n + 1) ≤ φ n := min_le_min le_rfl (by rw [hT']; linarith)
+      linarith
+  calc ∑ n ∈ Finset.range M, (if (4 : ℝ)⁻¹ ^ n < y then (4 : ℝ)⁻¹ ^ n else 0)
       ≤ ∑ n ∈ Finset.range M, 4 / 3 * (φ n - φ (n + 1)) := Finset.sum_le_sum fun n _ => hstep n
     _ = 4 / 3 * (φ 0 - φ M) := by rw [← Finset.mul_sum, Finset.sum_range_sub']
-    _ ≤ 4 / 3 * y ^ p := by
-        have h0 : φ 0 ≤ y ^ p := Real.rpow_le_rpow (le_min hy (by positivity)) (min_le_left _ _) hp0
+    _ ≤ 4 / 3 * y := by
+        have h0 : φ 0 ≤ y := min_le_left _ _
         linarith [hφ0 M]
 
-/-- `∑_n T_n^p μ{f > T_n} ≤ (4/3) ∫ f^p` for `T_n = 4^{-n}`. -/
-theorem sum_rpow_mul_measure_lt_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] {f : X → ℝ≥0∞} (hf : Measurable f) {c : ℝ} (hp : 1 ≤ p) (hc : 0 ≤ c)
-    (hI : ∫⁻ x, f x ^ p ∂μ ≤ ENNReal.ofReal c) (M : ℕ) :
+/-- `∑_n T_n μ{f > T_n} ≤ (4/3) ∫ f` for `T_n = 4^{-n}`. -/
+theorem sum_mul_measure_lt_le {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [IsFiniteMeasure μ] {f : X → ℝ≥0∞} (hf : Measurable f) {c : ℝ} (hc : 0 ≤ c)
+    (hI : ∫⁻ x, f x ∂μ ≤ ENNReal.ofReal c) (M : ℕ) :
     ∑ n ∈ Finset.range M,
-        ((4 : ℝ)⁻¹ ^ n) ^ p * (μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).toReal ≤
+        (4 : ℝ)⁻¹ ^ n * (μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).toReal ≤
       4 / 3 * c := by
-  have hp0 : 0 < p := by linarith
   have hmeas : ∀ n : ℕ, MeasurableSet {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x} := fun n =>
     measurableSet_lt measurable_const hf
   have hpt : ∀ x, ∑ n ∈ Finset.range M, ({x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).indicator
-      (fun _ => ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p)) x ≤ ENNReal.ofReal (4 / 3) * f x ^ p := by
+      (fun _ => ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n)) x ≤ ENNReal.ofReal (4 / 3) * f x := by
     intro x
     by_cases htop : f x = ⊤
-    · rw [htop, ENNReal.top_rpow_of_pos hp0, ENNReal.mul_top (by simp)]
+    · rw [htop, ENNReal.mul_top (by simp)]
       exact le_top
     · have hy : 0 ≤ (f x).toReal := ENNReal.toReal_nonneg
       have hfx : f x = ENNReal.ofReal (f x).toReal := (ENNReal.ofReal_toReal htop).symm
-      have h1 := sum_rpow_ite_le_of_nonneg hp hy M
+      have h1 := sum_ite_le_of_nonneg hy M
       have h2 : ∀ n ∈ Finset.range M, ({x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).indicator
-          (fun _ => ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p)) x =
-          ENNReal.ofReal (if (4 : ℝ)⁻¹ ^ n < (f x).toReal then ((4 : ℝ)⁻¹ ^ n) ^ p else 0) := by
+          (fun _ => ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n)) x =
+          ENNReal.ofReal (if (4 : ℝ)⁻¹ ^ n < (f x).toReal then (4 : ℝ)⁻¹ ^ n else 0) := by
         intro n _
         have hiff : ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x ↔ (4 : ℝ)⁻¹ ^ n < (f x).toReal := by
           rw [hfx, ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity),
@@ -233,30 +224,29 @@ theorem sum_rpow_mul_measure_lt_le {X : Type*} [MeasurableSpace X] (μ : Measure
           simp
       rw [Finset.sum_congr rfl h2, ← ENNReal.ofReal_sum_of_nonneg fun n _ => by
         split_ifs
-        · exact Real.rpow_nonneg (by positivity) p
+        · positivity
         · exact le_rfl]
       calc ENNReal.ofReal (∑ n ∈ Finset.range M,
-            if (4 : ℝ)⁻¹ ^ n < (f x).toReal then ((4 : ℝ)⁻¹ ^ n) ^ p else 0)
-          ≤ ENNReal.ofReal (4 / 3 * (f x).toReal ^ p) := ENNReal.ofReal_le_ofReal h1
-        _ = ENNReal.ofReal (4 / 3) * f x ^ p := by
-          rw [ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_rpow_of_nonneg hy hp0.le, ← hfx]
-  have hE : ∑ n ∈ Finset.range M, ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p) *
+            if (4 : ℝ)⁻¹ ^ n < (f x).toReal then (4 : ℝ)⁻¹ ^ n else 0)
+          ≤ ENNReal.ofReal (4 / 3 * (f x).toReal) := ENNReal.ofReal_le_ofReal h1
+        _ = ENNReal.ofReal (4 / 3) * f x := by
+          rw [ENNReal.ofReal_mul (by norm_num), ← hfx]
+  have hE : ∑ n ∈ Finset.range M, ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) *
       μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x} ≤ ENNReal.ofReal (4 / 3 * c) := by
-    calc ∑ n ∈ Finset.range M, ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p) *
+    calc ∑ n ∈ Finset.range M, ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) *
           μ {x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}
         = ∫⁻ x, ∑ n ∈ Finset.range M, ({x | ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n) < f x}).indicator
-            (fun _ => ENNReal.ofReal (((4 : ℝ)⁻¹ ^ n) ^ p)) x ∂μ := by
+            (fun _ => ENNReal.ofReal ((4 : ℝ)⁻¹ ^ n)) x ∂μ := by
           rw [lintegral_finsetSum _ fun n _ => measurable_const.indicator (hmeas n)]
           exact Finset.sum_congr rfl fun n _ => (lintegral_indicator_const (hmeas n) _).symm
-      _ ≤ ∫⁻ x, ENNReal.ofReal (4 / 3) * f x ^ p ∂μ := lintegral_mono hpt
-      _ = ENNReal.ofReal (4 / 3) * ∫⁻ x, f x ^ p ∂μ :=
-          lintegral_const_mul _ (hf.pow_const p)
+      _ ≤ ∫⁻ x, ENNReal.ofReal (4 / 3) * f x ∂μ := lintegral_mono hpt
+      _ = ENNReal.ofReal (4 / 3) * ∫⁻ x, f x ∂μ := lintegral_const_mul _ hf
       _ ≤ ENNReal.ofReal (4 / 3) * ENNReal.ofReal c := mul_le_mul_right hI _
       _ = ENNReal.ofReal (4 / 3 * c) := (ENNReal.ofReal_mul (by norm_num)).symm
   have hR := ENNReal.toReal_mono ENNReal.ofReal_ne_top hE
   rw [ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_sum fun n _ =>
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)] at hR
   refine (le_of_eq (Finset.sum_congr rfl fun n _ => ?_)).trans hR
-  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.rpow_nonneg (by positivity) p)]
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
 
 end StrongCarleson

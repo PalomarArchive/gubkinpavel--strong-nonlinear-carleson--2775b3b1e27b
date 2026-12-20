@@ -18,7 +18,7 @@ list splits into
   (`narrow_active_count`).
 
 The result is `narrowCount_of`: Lemma 10.1 with the constants `C₆`, `C'` implies Lemma 10.2
-with `δ = 2^{-10}`, `C₀ = max(80, C₆/1024)` and `C = C' + 52 (1 + 2π)² 838860800^p`.
+with `δ = 2^{-10}`, `C₀ = max(80, C₆/1024)` and `C = C' + 52 (1 + 2π)² · 838860800`.
 -/
 
 @[expose] public section
@@ -32,9 +32,8 @@ open scoped ENNReal
 namespace StrongCarleson
 
 /-- Lemma 10.2 with explicit constants, from Lemma 10.1. -/
-theorem narrowCount_narrowC0 {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC' : 0 < C')
-    (h : CoarseCount p C₆ C') :
-    NarrowCount p ((2⁻¹ : ℝ) ^ 10) (narrowC0 C₆) (narrowConst p C') := by
+theorem narrowCount_narrowC0 {C₆ C' : ℝ} (hC' : 0 < C') (h : CoarseCount C₆ C') :
+    NarrowCount ((2⁻¹ : ℝ) ^ 10) (narrowC0 C₆) (narrowConst C') := by
   classical
   intro α N hα σ hσ θ hθ hθ1 𝒯 h𝒯 n₁ 𝓛 h𝓛 hmem hsep
   have hσ0 : 0 < σ := lt_of_lt_of_le one_pos hσ
@@ -73,31 +72,29 @@ theorem narrowCount_narrowC0 {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC' : 0 < C')
     (fun x q hq => ⟨(hmem x q (Finset.mem_filter.1 hq).1).1,
       not_le.1 (Finset.mem_filter.1 hq).2, (hmem x q (Finset.mem_filter.1 hq).1).2⟩)
     hsep𝓐 (narrow_small hσ0 hθ hk80
-      (div_le_exp_narrowK (by linarith [narrowC0_ge C₆]) hσ hθ hθ1) hl2') hp
-  have hE : 0 ≤ Ep p α N := Ep_nonneg (fun j _ => hα j) p
-  have hbound := narrow_active_bound hσ0 hθ hθ1 hp hk1 hl2' hE
+      (div_le_exp_narrowK (by linarith [narrowC0_ge C₆]) hσ hθ hθ1) hl2')
+  have hE : 0 ≤ entropy α N := entropy_nonneg (fun j _ => hα j)
+  have hbound := narrow_active_bound hσ0 hθ hθ1 hk1 hl2' hE
   -- the two counts add up
   have hcard : ∀ x, ((𝓛 x).card : ℝ≥0∞) = ((𝓒 x).card : ℝ≥0∞) + ((𝓐 x).card : ℝ≥0∞) :=
     fun x => by
       rw [← Nat.cast_add, Finset.card_filter_add_card_filter_not]
   have hmeas : Measurable fun x => ((𝓒 x).card : ℝ≥0∞) :=
     measurable_of_arcOf_const (n := n₁) fun x y hxy => by simp only [𝓒, h𝓛.const x y hxy]
-  have hS : 0 ≤ σ ^ (-p) := Real.rpow_nonneg hσ0.le _
-  have hX : 0 ≤ (1 + σ ^ 2) ^ (2 * p + 3) := Real.rpow_nonneg (by positivity) _
-  have hY : 0 ≤ ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ (p + 1) :=
-    Real.rpow_nonneg (by positivity) _
-  have hD : 0 ≤ 52 * chainConst⁻¹ * (838860800 : ℝ) ^ p := by
+  have hS : 0 ≤ σ⁻¹ := (inv_pos.2 hσ0).le
+  have hX : 0 ≤ (1 + σ ^ 2) ^ 5 := by positivity
+  have hY : 0 ≤ ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ 2 := by positivity
+  have hD : 0 ≤ 52 * chainConst⁻¹ * 838860800 := by
     have := chainConst_pos
     positivity
-  have h1 : 0 ≤ C' * σ ^ (-p) * (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N :=
+  have h1 : 0 ≤ C' * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N :=
     mul_nonneg (mul_nonneg (mul_nonneg hC'.le hS) hX) hE
-  have h2 : 0 ≤ 52 * chainConst⁻¹ * (838860800 : ℝ) ^ p * σ ^ (-p) *
-      ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ (p + 1) * Ep p α N :=
+  have h2 : 0 ≤ 52 * chainConst⁻¹ * 838860800 * σ⁻¹ *
+      ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ 2 * entropy α N :=
     mul_nonneg (mul_nonneg (mul_nonneg hD hS) hY) hE
-  have h3 : 0 ≤ C' * σ ^ (-p) * ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ (p + 1) * Ep p α N :=
+  have h3 : 0 ≤ C' * σ⁻¹ * ((narrowK (narrowC0 C₆) σ θ : ℝ) / θ) ^ 2 * entropy α N :=
     mul_nonneg (mul_nonneg (mul_nonneg hC'.le hS) hY) hE
-  have h4 : 0 ≤ 52 * chainConst⁻¹ * (838860800 : ℝ) ^ p * σ ^ (-p) *
-      (1 + σ ^ 2) ^ (2 * p + 3) * Ep p α N :=
+  have h4 : 0 ≤ 52 * chainConst⁻¹ * 838860800 * σ⁻¹ * (1 + σ ^ 2) ^ 5 * entropy α N :=
     mul_nonneg (mul_nonneg (mul_nonneg hD hS) hX) hE
   rw [lintegral_congr hcard, lintegral_add_left hmeas]
   refine (add_le_add hcoarse (hactive.trans (ENNReal.ofReal_le_ofReal hbound))).trans ?_
@@ -109,10 +106,9 @@ theorem narrowCount_narrowC0 {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC' : 0 < C')
 set_option linter.unusedVariables false in
 /-- **Lemma 10.2** (narrow count): Lemma 10.1 implies the narrow count with `δ = 2^{-10}`.
 The hypothesis `hC₆` is not used (`C₀ = max(80, C₆/1024)` is positive for every `C₆`). -/
-theorem narrowCount_of {p C₆ C' : ℝ} (hp : 1 ≤ p) (hC₆ : 0 < C₆) (hC' : 0 < C')
-    (h : CoarseCount p C₆ C') :
-    ∃ C₀ C : ℝ, 0 < C₀ ∧ 0 < C ∧ NarrowCount p ((2⁻¹ : ℝ) ^ 10) C₀ C :=
-  ⟨narrowC0 C₆, narrowConst p C', narrowC0_pos C₆, narrowConst_pos hC',
-    narrowCount_narrowC0 hp hC' h⟩
+theorem narrowCount_of {C₆ C' : ℝ} (hC₆ : 0 < C₆) (hC' : 0 < C') (h : CoarseCount C₆ C') :
+    ∃ C₀ C : ℝ, 0 < C₀ ∧ 0 < C ∧ NarrowCount ((2⁻¹ : ℝ) ^ 10) C₀ C :=
+  ⟨narrowC0 C₆, narrowConst C', narrowC0_pos C₆, narrowConst_pos hC',
+    narrowCount_narrowC0 hC' h⟩
 
 end StrongCarleson

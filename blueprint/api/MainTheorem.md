@@ -10,12 +10,16 @@
 `TailBound`, `WeakMaxBound`, `StrongMaxBound` из `MaximalDefs.lean`. Все теоремы ниже доказаны
 без `sorry`; аксиомы — `propext`, `Classical.choice`, `Quot.sound`.
 
+Итог — оценка (11.11), `∫ H^* dm ≤ C 𝓔` (рукопись доказывает её только для энергии `𝓔`,
+без общего показателя `p`); формула слоёв невзвешенная: `∫ H^* dm = ∫_0^∞ m{H^* > T} dT`.
+
 **[изменение]** (без изменения формулировок `Challenge.lean`): на диапазоне `T > K₁σ_*` вместо
-интегралов `∫ σ^{-p-1} dσ` и `∫ e^{-σ}σ^{-1} dσ` рукописи оба подынтегральных выражения
-оцениваются через `const · T^{-2}` (`e^{-σ} ≤ 1/σ`, `T^{-p-1} ≤ T^{-2}` при `T ≥ 1`); замена
-`T = K₁σ` не делается, `TailBound` применяется в точке `σ = T/K₁`. Нижняя граница хвоста —
-`A = max 1 (K₁σ_*)`, поэтому случай `K₁σ_* ≤ 1` отдельно не разбирается. Меняется только
-константа (`momentConst`).
+интегралов `∫ σ^{-2} dσ` и `∫ e^{-σ}σ^{-1} dσ` рукописи оба подынтегральных выражения
+оцениваются через `const · T^{-2}` (`e^{-σ} ≤ 1/σ`); замена `T = K₁σ` не делается, `TailBound`
+применяется в точке `σ = T/K₁`. Нижняя граница хвоста — `A = max 1 (K₁σ_*)`, поэтому случай
+`K₁σ_* ≤ 1` отдельно не разбирается. Диапазон `(0,1]` даёт множитель `3` (в рукописи — та же
+оценка `3 Σ_{n≥1} 4^{-n} m{H^* > 4^{-n}}`), диапазон `(1,A]` — множитель `A − 1`. Меняется
+только константа (`strongConst`).
 
 Замечание об именах: в `StrongCarleson/MeshHeight.lean` (пространство имён
 `StrongCarleson.Sec13`) есть одноимённые леммы `height_zero`, `continuous_height`,
@@ -54,22 +58,14 @@ theorem exists_height_eq_maxHeight (α : ℕ → ℂ) (N : ℕ) (x : UnitAddCirc
 theorem continuous_maxHeight (hα : ∀ j < N, ‖α j‖ < 1) : Continuous (maxHeight α N)
 theorem measurable_maxHeight (hα : ∀ j < N, ‖α j‖ < 1) : Measurable (maxHeight α N)
 theorem integrable_maxHeight (hα : ∀ j < N, ‖α j‖ < 1) : Integrable (maxHeight α N) mT
-theorem continuous_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Continuous fun x => maxHeight α N x ^ p
-theorem measurable_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) (p : ℝ) :
-    Measurable fun x => maxHeight α N x ^ p
-theorem integrable_maxHeight_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Integrable (fun x => maxHeight α N x ^ p) mT
 ```
-Непрерывность, измеримость, интегрируемость `H^*` и её степеней (`Real.rpow`, `p ≥ 0`).
+Непрерывность, измеримость, интегрируемость `H^*`.
 
 ```lean
-theorem integrable_height_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp : 0 ≤ p) :
-    Integrable (fun x => height α N x ^ p) mT
-theorem Ep_nonneg (hα : ∀ j < N, ‖α j‖ < 1) (p : ℝ) : 0 ≤ Ep p α N
-theorem Ep_one (hα : ∀ j < N, ‖α j‖ < 1) : Ep 1 α N = entropy α N
+theorem integrable_height (hα : ∀ j < N, ‖α j‖ < 1) : Integrable (fun x => height α N x) mT
+theorem entropy_nonneg (hα : ∀ j < N, ‖α j‖ < 1) : 0 ≤ entropy α N
 ```
-Терминальный момент: интегрируемость подынтегральной функции, `E_p ≥ 0`, `E_1 = E`.
+Интегрируемость `H_N` и `𝓔 ≥ 0` (из `∫ H_N dm = 𝓔`, `integral_height_eq_entropy'`).
 
 ## `StrongCarleson/MainTheoremLayer.lean`
 
@@ -77,36 +73,32 @@ theorem Ep_one (hα : ∀ j < N, ‖α j‖ < 1) : Ep 1 α N = entropy α N
 ещё `variable (μ : Measure X) [IsFiniteMeasure μ] {H : X → ℝ}` (`μ` — явный аргумент).
 
 ```lean
-theorem lintegral_meas_lt_mul_le (μ : Measure X) {M : X → ℝ≥0∞} (hM : Measurable M) {p c : ℝ}
-    (hp : 0 < p) (hc : 0 < c) :
-    ∫⁻ t in Ioi (0 : ℝ), μ {x | ENNReal.ofReal (c * t) < M x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      ENNReal.ofReal (p * c ^ p)⁻¹ * ∫⁻ x, M x ^ p ∂μ
+theorem lintegral_meas_lt_mul_le (μ : Measure X) {M : X → ℝ≥0∞} (hM : Measurable M) {c : ℝ}
+    (hc : 0 < c) :
+    ∫⁻ t in Ioi (0 : ℝ), μ {x | ENNReal.ofReal (c * t) < M x} ≤
+      ENNReal.ofReal c⁻¹ * ∫⁻ x, M x ∂μ
 ```
-Неравенство слоёв с масштабом `c` для функции со значениями в `ℝ≥0∞` (обратное к
-`lintegral_rpow_le_lintegral_meas_lt_mul` из `HLMaximalLp`); `μ` произвольная.
+Формула слоёв с масштабом `c` для функции со значениями в `ℝ≥0∞`; `μ` произвольная.
 
 ```lean
-theorem setLIntegral_Ioc_meas_lt_le {p a b : ℝ} (hp : 1 ≤ p) (ha : 0 ≤ a) (hab : a ≤ b) :
-    ∫⁻ t in Ioc a b, μ {x | t < H x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      ENNReal.ofReal (b ^ p * (μ {x | a < H x}).toReal)
+theorem setLIntegral_Ioc_meas_lt_le {a b : ℝ} (hab : a ≤ b) :
+    ∫⁻ t in Ioc a b, μ {x | t < H x} ≤ ENNReal.ofReal ((b - a) * (μ {x | a < H x}).toReal)
 ```
 Вклад отрезка `(a,b]` в интеграл слоёв.
 
 ```lean
-theorem lintegral_Ioc_meas_lt_le_small {p B : ℝ} (hp : 1 ≤ p)
+theorem lintegral_Ioc_meas_lt_le_small {B : ℝ}
     (h : ∀ M : ℕ, ∑ n ∈ Finset.range M,
-      ((4 : ℝ)⁻¹ ^ n) ^ p * (μ {x | (4 : ℝ)⁻¹ ^ n < H x}).toReal ≤ B) :
-    ∫⁻ t in Ioc (0 : ℝ) 1, μ {x | t < H x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      ENNReal.ofReal (4 ^ p * B)
+      (4 : ℝ)⁻¹ ^ n * (μ {x | (4 : ℝ)⁻¹ ^ n < H x}).toReal ≤ B) :
+    ∫⁻ t in Ioc (0 : ℝ) 1, μ {x | t < H x} ≤ ENNReal.ofReal (3 * B)
 ```
 Диапазон `0 < T ≤ 1`: оценка через диадическую сумму по порогам `4^{-n}` (гипотеза в форме
-`SmallHeights`).
+`SmallHeights`); отрезок `(4^{-n-1}, 4^{-n}]` даёт `3·4^{-n-1} m{H > 4^{-n-1}}`.
 
 ```lean
-theorem lintegral_Ioc_meas_lt_le_middle {p A B : ℝ} (hp : 1 ≤ p) (hA : 1 ≤ A)
+theorem lintegral_Ioc_meas_lt_le_middle {A B : ℝ} (hA : 1 ≤ A)
     (h : (μ {x | 1 < H x}).toReal ≤ B) :
-    ∫⁻ t in Ioc (1 : ℝ) A, μ {x | t < H x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      ENNReal.ofReal (A ^ p * B)
+    ∫⁻ t in Ioc (1 : ℝ) A, μ {x | t < H x} ≤ ENNReal.ofReal ((A - 1) * B)
 ```
 Диапазон `1 < T ≤ A`.
 
@@ -124,10 +116,10 @@ theorem measurable_dyadMax (h : ℂ → ℝ) : Measurable (dyadMax h)
 ## `StrongCarleson/MainTheoremTail.lean`
 
 ```lean
-theorem tail_weak_term {p K T : ℝ} (hp : 1 ≤ p) (hK : 0 < K) (hT : 1 ≤ T) :
-    1 / ((T / K) ^ 2) ^ p * T ^ (p - 1) ≤ (K ^ p) ^ 2 * T ^ (-2 : ℝ)
-theorem tail_exp_term {p K T : ℝ} (hK : 0 < K) (hT : 1 ≤ T) :
-    Real.exp (-(T / K)) / (T / K) ^ p * T ^ (p - 1) ≤ K ^ p * K * T ^ (-2 : ℝ)
+theorem tail_weak_term {K T : ℝ} (hK : 0 < K) (hT : 1 ≤ T) :
+    1 / (T / K) ^ 2 = K ^ 2 * T ^ (-2 : ℝ)
+theorem tail_exp_term {K T : ℝ} (hK : 0 < K) (hT : 1 ≤ T) :
+    Real.exp (-(T / K)) / (T / K) ≤ K ^ 2 * T ^ (-2 : ℝ)
 ```
 Вещественные оценки члена (5.11) с `λ = σ²` и экспоненциального члена при `σ = T/K`.
 
@@ -135,32 +127,30 @@ theorem tail_exp_term {p K T : ℝ} (hK : 0 < K) (hT : 1 ≤ T) :
 {H : X → ℝ} {G g : X → ℝ≥0∞}`.
 
 ```lean
-theorem tail_pointwise {p δ σs K E C₂ C₃ t : ℝ} (hp : 1 ≤ p) (hK : 0 < K) (hE : 0 ≤ E)
+theorem tail_pointwise {δ σs K E C₂ C₃ t : ℝ} (hK : 0 < K) (hE : 0 ≤ E)
     (h2 : 0 ≤ C₂) (h3 : 0 ≤ C₃)
     (hT : ∀ σ : ℝ, σs ≤ σ → (μ {x | K * σ < H x}).toReal ≤
       (μ {x | ENNReal.ofReal (δ * σ) < G x}).toReal +
-        (μ {x | ENNReal.ofReal (σ ^ 2) < g x}).toReal + C₂ * Real.exp (-σ) * E / σ ^ p)
-    (hW : ∀ lam : ℝ, 0 < lam → (μ {x | ENNReal.ofReal lam < g x}).toReal ≤ C₃ * E / lam ^ p)
+        (μ {x | ENNReal.ofReal (σ ^ 2) < g x}).toReal + C₂ * Real.exp (-σ) * E / σ)
+    (hW : ∀ lam : ℝ, 0 < lam → (μ {x | ENNReal.ofReal lam < g x}).toReal ≤ C₃ * E / lam)
     (ht1 : 1 ≤ t) (htσ : K * σs ≤ t) :
-    μ {x | t < H x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      μ {x | ENNReal.ofReal (δ / K * t) < G x} * ENNReal.ofReal (t ^ (p - 1)) +
-        ENNReal.ofReal ((C₃ * (K ^ p) ^ 2 + C₂ * (K ^ p * K)) * E) *
-          ENNReal.ofReal (t ^ (-2 : ℝ))
+    μ {x | t < H x} ≤
+      μ {x | ENNReal.ofReal (δ / K * t) < G x} +
+        ENNReal.ofReal ((C₃ + C₂) * K ^ 2 * E) * ENNReal.ofReal (t ^ (-2 : ℝ))
 ```
 Поточечная (по `t`) форма оценки хвоста.
 
 ```lean
-theorem lintegral_Ioi_meas_lt_le_tail (hG : Measurable G) {p δ σs K A E C₂ C₃ C₄ : ℝ}
-    (hp : 1 ≤ p) (hδ : 0 < δ) (hK : 0 < K) (hA : 1 ≤ A) (hAσ : K * σs ≤ A) (hE : 0 ≤ E)
+theorem lintegral_Ioi_meas_lt_le_tail (hG : Measurable G) {δ σs K A E C₂ C₃ C₄ : ℝ}
+    (hδ : 0 < δ) (hK : 0 < K) (hA : 1 ≤ A) (hAσ : K * σs ≤ A) (hE : 0 ≤ E)
     (h2 : 0 ≤ C₂) (h3 : 0 ≤ C₃) (h4 : 0 ≤ C₄)
     (hT : ∀ σ : ℝ, σs ≤ σ → (μ {x | K * σ < H x}).toReal ≤
       (μ {x | ENNReal.ofReal (δ * σ) < G x}).toReal +
-        (μ {x | ENNReal.ofReal (σ ^ 2) < g x}).toReal + C₂ * Real.exp (-σ) * E / σ ^ p)
-    (hW : ∀ lam : ℝ, 0 < lam → (μ {x | ENNReal.ofReal lam < g x}).toReal ≤ C₃ * E / lam ^ p)
-    (hS : ∫⁻ x, G x ^ p ∂μ ≤ ENNReal.ofReal (C₄ * E)) :
-    ∫⁻ t in Ioi A, μ {x | t < H x} * ENNReal.ofReal (t ^ (p - 1)) ≤
-      ENNReal.ofReal (((p * (δ / K) ^ p)⁻¹ * C₄ +
-        (C₃ * (K ^ p) ^ 2 + C₂ * (K ^ p * K))) * E)
+        (μ {x | ENNReal.ofReal (σ ^ 2) < g x}).toReal + C₂ * Real.exp (-σ) * E / σ)
+    (hW : ∀ lam : ℝ, 0 < lam → (μ {x | ENNReal.ofReal lam < g x}).toReal ≤ C₃ * E / lam)
+    (hS : ∫⁻ x, G x ∂μ ≤ ENNReal.ofReal (C₄ * E)) :
+    ∫⁻ t in Ioi A, μ {x | t < H x} ≤
+      ENNReal.ofReal (((δ / K)⁻¹ * C₄ + (C₃ + C₂) * K ^ 2) * E)
 ```
 Диапазон `T > A ≥ max(1, Kσ_*)`: три гипотезы имеют форму `TailBound`, `WeakMaxBound`,
 `StrongMaxBound` для фиксированных `N`, `α`.
@@ -168,47 +158,43 @@ theorem lintegral_Ioi_meas_lt_le_tail (hG : Measurable G) {p δ σs K A E C₂ C
 ## `StrongCarleson/MainTheorem.lean`
 
 ```lean
-theorem SmallHeights.mono {p C C' : ℝ} (h : SmallHeights p C) (hC : C ≤ C') :
-    SmallHeights p C'
-theorem TailBound.mono {p δ σs K₁ C C' : ℝ} (hσ : 0 ≤ σs) (h : TailBound p δ σs K₁ C)
-    (hC : C ≤ C') : TailBound p δ σs K₁ C'
-theorem WeakMaxBound.mono {p C C' : ℝ} (h : WeakMaxBound p C) (hC : C ≤ C') :
-    WeakMaxBound p C'
-theorem StrongMaxBound.mono {p C C' : ℝ} (h : StrongMaxBound p C) (hC : C ≤ C') :
-    StrongMaxBound p C'
+theorem SmallHeights.mono {C C' : ℝ} (h : SmallHeights C) (hC : C ≤ C') : SmallHeights C'
+theorem TailBound.mono {δ σs K₁ C C' : ℝ} (hσ : 0 ≤ σs) (h : TailBound δ σs K₁ C)
+    (hC : C ≤ C') : TailBound δ σs K₁ C'
+theorem WeakMaxBound.mono {C C' : ℝ} (h : WeakMaxBound C) (hC : C ≤ C') : WeakMaxBound C'
+theorem StrongMaxBound.mono {C C' : ℝ} (h : StrongMaxBound C) (hC : C ≤ C') :
+    StrongMaxBound C'
 ```
-Интерфейсы монотонны по константе (так как `E_p ≥ 0`); поэтому знак констант в гипотезах
+Интерфейсы монотонны по константе (так как `𝓔 ≥ 0`); поэтому знак констант в гипотезах
 основной теоремы не нужен.
 
 ```lean
-def momentConst (p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ) : ℝ :=
-  p * (4 ^ p * C₁ + max 1 (K₁ * σs) ^ p * C₁ +
-    ((p * (δ / K₁) ^ p)⁻¹ * C₄ + (C₃ * (K₁ ^ p) ^ 2 + C₂ * (K₁ ^ p * K₁))))
-theorem momentConst_nonneg {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 0 ≤ p) (hδ : 0 ≤ δ) (hK : 0 ≤ K₁)
+def strongConst (δ σs K₁ C₁ C₂ C₃ C₄ : ℝ) : ℝ :=
+  3 * C₁ + (max 1 (K₁ * σs) - 1) * C₁ + ((δ / K₁)⁻¹ * C₄ + (C₃ + C₂) * K₁ ^ 2)
+theorem strongConst_nonneg {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 ≤ δ) (hK : 0 ≤ K₁)
     (h1 : 0 ≤ C₁) (h2 : 0 ≤ C₂) (h3 : 0 ≤ C₃) (h4 : 0 ≤ C₄) :
-    0 ≤ momentConst p δ σs K₁ C₁ C₂ C₃ C₄
+    0 ≤ strongConst δ σs K₁ C₁ C₂ C₃ C₄
 ```
-Явная константа оценки (11.11).
+Явная константа оценки (11.11): три диапазона `(0,1]`, `(1,A]`, `(A,∞)`.
 
 ```lean
-theorem integral_maxHeight_rpow_le {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p) (hδ : 0 < δ)
+theorem integral_maxHeight_le {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 < δ)
     (hK : 0 < K₁) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hC₃ : 0 ≤ C₃) (hC₄ : 0 ≤ C₄)
-    (h1 : SmallHeights p C₁) (h2 : TailBound p δ σs K₁ C₂) (h3 : WeakMaxBound p C₃)
-    (h4 : StrongMaxBound p C₄) {N : ℕ} {α : ℕ → ℂ} (hα : ∀ j < N, ‖α j‖ < 1) :
-    ∫ x, maxHeight α N x ^ p ∂mT ≤ momentConst p δ σs K₁ C₁ C₂ C₃ C₄ * Ep p α N
+    (h1 : SmallHeights C₁) (h2 : TailBound δ σs K₁ C₂) (h3 : WeakMaxBound C₃)
+    (h4 : StrongMaxBound C₄) {N : ℕ} {α : ℕ → ℂ} (hα : ∀ j < N, ‖α j‖ < 1) :
+    ∫ x, maxHeight α N x ∂mT ≤ strongConst δ σs K₁ C₁ C₂ C₃ C₄ * entropy α N
 ```
-Раздел 11.5 с неотрицательными константами и явной константой (гипотеза `1 ≤ σ_*` здесь не
-нужна).
+**Оценка (11.11)**, `∫ H^* dm ≤ C 𝓔`, с неотрицательными константами и явной константой
+(гипотеза `1 ≤ σ_*` здесь не нужна).
 
 ```lean
-theorem moment_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p) (hδ : 0 < δ) (hσ : 1 ≤ σs)
-    (hK : 0 < K₁) (h1 : SmallHeights p C₁) (h2 : TailBound p δ σs K₁ C₂)
-    (h3 : WeakMaxBound p C₃) (h4 : StrongMaxBound p C₄) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
-      ∫ x, maxHeight α N x ^ p ∂mT ≤ C * Ep p α N
+theorem strongEstimate_of_interfaces {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 < δ) (hσ : 1 ≤ σs)
+    (hK : 0 < K₁) (h1 : SmallHeights C₁) (h2 : TailBound δ σs K₁ C₂)
+    (h3 : WeakMaxBound C₃) (h4 : StrongMaxBound C₄) :
+    ∃ C : ℝ, 0 < C ∧ StrongEstimate C
 ```
-**Оценка (11.11)** из интерфейсов. Константа:
-`momentConst p δ σs K₁ (max C₁ 0) (max C₂ 0) (max C₃ 0) (max C₄ 0) + 1`.
+(11.11) из интерфейсов в форме интерфейса `StrongEstimate C` (раздел 12). Константа:
+`strongConst δ σs K₁ (max C₁ 0) (max C₂ 0) (max C₃ 0) (max C₄ 0) + 1`.
 
 ```lean
 theorem neg_log_one_sub_sq_nonneg {a : ℂ} (ha : ‖a‖ < 1) : 0 ≤ -Real.log (1 - ‖a‖ ^ 2)
@@ -219,40 +205,20 @@ theorem iSup_ofReal_height (α : ℕ → ℂ) (x : UnitAddCircle) :
 усечений.
 
 ```lean
-theorem strong_of_moment {C : ℝ} (hC : 0 < C)
-    (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
-      ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) :
+theorem strong_of_finite {C : ℝ} (hC : 0 < C) (hfin : StrongEstimate C) :
     (∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ∂mT ≤ C * entropy α N) ∧
     ∀ α : ℕ → ℂ, (∀ j, ‖α j‖ < 1) →
       ∫⁻ x, ⨆ n : ℕ, ENNReal.ofReal (height α n x) ∂mT ≤
         ENNReal.ofReal C * ∑' j : ℕ, ENNReal.ofReal (-Real.log (1 - ‖α j‖ ^ 2))
 ```
-**Теорема 1.2 при `M = 0`, оценка (1.6)** из случая `p = 1` оценки (11.11): конечный случай и бесконечные
+**Теорема 1.2 при `M = 0`, оценка (1.6)** из (11.11): конечный случай и бесконечные
 последовательности (монотонная сходимость), с той же константой.
 
 ```lean
-theorem strongEstimate_of_moment {C : ℝ} (hC : 0 < C)
-    (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
-      ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) : StrongEstimate C
-```
-Интерфейс `StrongEstimate C` для раздела 12.
-
-```lean
-theorem momentMaximalEstimate_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p)
-    (hδ : 0 < δ) (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights p C₁)
-    (h2 : TailBound p δ σs K₁ C₂) (h3 : WeakMaxBound p C₃) (h4 : StrongMaxBound p C₄) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
-      ∫ x, maxHeight α N x ^ p ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
-        C * ∫ x, height α N x ^ p ∂(AddCircle.haarAddCircle : Measure UnitAddCircle)
-```
-Заключение дословно совпадает с `momentMaximalEstimate` из `Challenge.lean` (при фиксированном
-`p`).
-
-```lean
 theorem strongMaximalEstimate_of_interfaces {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 < δ)
-    (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights 1 C₁) (h2 : TailBound 1 δ σs K₁ C₂)
-    (h3 : WeakMaxBound 1 C₃) (h4 : StrongMaxBound 1 C₄) :
+    (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights C₁) (h2 : TailBound δ σs K₁ C₂)
+    (h3 : WeakMaxBound C₃) (h4 : StrongMaxBound C₄) :
     ∃ C : ℝ, 0 < C ∧
       (∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
         ∫ x, maxHeight α N x ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
@@ -262,5 +228,4 @@ theorem strongMaximalEstimate_of_interfaces {δ σs K₁ C₁ C₂ C₃ C₄ : �
             ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
           ENNReal.ofReal C * ∑' j : ℕ, ENNReal.ofReal (-Real.log (1 - ‖α j‖ ^ 2))
 ```
-Заключение дословно совпадает с `strongMaximalEstimate` из `Challenge.lean`; интерфейсы нужны
-только при `p = 1`.
+Заключение дословно совпадает с `strongMaximalEstimate` из `Challenge.lean`.

@@ -203,12 +203,6 @@ theorem poissonInt_rpow_inv_le_of_memLp {w : ℂ} (hw : ‖w‖ < 1) {s t : ℝ}
 
 /-! ### The same inequalities for continuous functions -/
 
-theorem rpow_poissonInt_le_of_continuous {w : ℂ} (hw : ‖w‖ < 1) {p : ℝ} (hp : 1 ≤ p)
-    {φ : UnitAddCircle → ℝ} (hc : Continuous φ) (h0 : ∀ x, 0 ≤ φ x) :
-    poissonInt φ w ^ p ≤ poissonInt (fun x => φ x ^ p) w :=
-  rpow_poissonInt_le hw hp (ae_of_all _ h0)
-    (integrable_of_continuous (hc.rpow_const fun _ => Or.inr (zero_le_one.trans hp)))
-
 theorem poissonInt_sqrt_sq_le_of_continuous {w : ℂ} (hw : ‖w‖ < 1) {φ : UnitAddCircle → ℝ}
     (hc : Continuous φ) (h0 : ∀ x, 0 ≤ φ x) :
     poissonInt (fun x => Real.sqrt (φ x)) w ^ 2 ≤
