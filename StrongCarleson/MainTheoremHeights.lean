@@ -133,7 +133,7 @@ theorem integrable_height_rpow (hα : ∀ j < N, ‖α j‖ < 1) {p : ℝ} (hp :
 theorem Ep_nonneg (hα : ∀ j < N, ‖α j‖ < 1) (p : ℝ) : 0 ≤ Ep p α N :=
   integral_nonneg fun x => Real.rpow_nonneg (height_nonneg hα x) p
 
-/-- `E_1 = E`, by the entropy identity (1.4). -/
+/-- `E_1 = E`, by the entropy identity (1.7). -/
 theorem Ep_one (hα : ∀ j < N, ‖α j‖ < 1) : Ep 1 α N = entropy α N := by
   rw [← integral_height_eq_entropy' α N hα, Ep]
   simp only [Real.rpow_one]

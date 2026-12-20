@@ -125,7 +125,7 @@ For an ordered product of $\SU$ matrices with complex Schur parameters $\alpha_0
 \]
 The constant is absolute. The sum on the right equals the integral of the terminal height $\log|a_N|^2$. At each cut of the product we decompose the harmonic extension of this height into two Bessonov--Denisov entropy functions, one for each side of the cut, and a nonnegative remainder. As the cut moves, one entropy increases and the other decreases. The remainder is the squared norm of a vector with harmonic coordinates, and this allows us to restrict the boundary data to a range of amplitudes. At large heights a positive harmonic function gives exponential decay after a suitable selection of degrees.
 
-Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable parameters and a fixed left endpoint we obtain almost everywhere convergence of the Schur approximants $b_n/\ol{a_n}$ and decay of the Schur iterates. For every probability measure in the Szeg\H{o} class with density $w$ of its absolutely continuous part, the orthonormal polynomials satisfy $|\varphi_n|^2\to 1/w$ almost everywhere. Reversing a construction of Denisov gives everywhere divergence of the projective ratios for symmetric truncations of two-sided data. We also derive higher moment bounds and the continuous maximal inequality on the line with one endpoint fixed.
+Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable parameters and a fixed left endpoint we obtain almost everywhere convergence of the Schur approximants $b_n/\ol{a_n}$ and decay of the Schur iterates. For every probability measure in the Szeg\H{o} class with density $w$ of its absolutely continuous part, the orthonormal polynomials satisfy $|\varphi_n|^2\to 1/w$ almost everywhere. Reversing a construction of Denisov gives everywhere divergence of the projective ratios for symmetric truncations of two-sided data. We also derive higher moment bounds and the continuous maximal inequality on the line with one endpoint of the interval fixed; for data whose support is bounded on the left this is the strong estimate conjectured by Muscalu, Tao and Thiele.
 \end{abstract}
 
 \maketitle
@@ -136,21 +136,50 @@ Linearization gives the $L^2$ Carleson--Hunt inequality. For square-summable par
 \vspace*{-14pt}
 \newpage
 
-\section{Introduction}\label{s1}
+\section{Introduction and main results}\label{s1}
 
-\subsection{From Fourier series to products of matrices}\label{ss1.1}
-Let $\D=\{z\in\CC:|z|<1\}$ be the unit disk, $\T=\partial\D$ the unit circle, and $m$ normalized arc length on $\T$, so that $m(\T)=1$. One of the central theorems of harmonic analysis, due to Carleson \cite{Car66} (see also Hunt \cite{Hun68}), asserts that the Fourier series of a square-integrable function converges almost everywhere. In particular, if $(c_j)_{j\ge0}$ is a square-summable sequence of complex numbers, then the partial sums
+One of the central theorems of harmonic analysis, due to Carleson \cite{Car66} (see also Hunt \cite{Hun68}), asserts that the Fourier series of a square-integrable function converges almost everywhere. Its maximal form bounds the largest partial sum in $L^2$ by the $L^2$ norm of the function. This paper is about what remains of Carleson's theorem when sums are replaced by ordered products of $\SU$ matrices, that is, for the $\SU$ nonlinear Fourier transform. We state the result on the real line first and then its discrete counterpart on the integer lattice, from which it is derived. All logarithms are natural.
+
+\subsection{The nonlinear Fourier transform on the real line}\label{ss1.1}
+Scattering for the defocusing Dirac system, in the spectral normalization of \cite[(2)--(3)]{MTT03a}, defines a nonlinear analogue of the Fourier transform with values in $\SU$. For $k\in\R$, real numbers $s\le t$ and a function $F$ integrable on $[s,t]$, let $G_{[s,t)}(k)$ be the value at $t$ of the absolutely continuous solution of
 \begin{equation}\label{e1.1}
+\begin{gathered}
+\partial_xG(x,k)=\cW(x,k)G(x,k)\quad(s\le x\le t),\qquad G(s,k)=I,\\
+\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix},
+\end{gathered}
+\end{equation}
+and let $a_{[s,t)}(k)$ be its upper left entry. The solution exists and is unique. Later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$. The matrices $G_{[s,t)}(k)$ lie in $\SU$ (Section~\ref{s13}), so $|a_{[s,t)}(k)|\ge1$ and the \emph{height} $\log|a_{[s,t)}(k)|^2$ is nonnegative. By the scattering Plancherel identity (see \cite{MTT03a,TT12}), its integral over $k\in\R$ is a constant multiple of the energy $\int_s^t|F|^2\,dx$. Muscalu, Tao and Thiele formulated a strong and a weak maximal version of this identity \cite[Conjectures 1.2 and 1.3]{MTT03a}. Our first result is the strong maximal estimate when one endpoint of the interval is fixed.
+
+\begin{theorem}[Continuous maximal inequality]\label{t1.1}
+There is an absolute constant $C$ such that for every $s\in\R$ and every $F\in L^2(s,\infty)$,
+\begin{equation}\label{e1.2}
+\int_{\R}\sup_{t>s}\log|a_{[s,t)}(k)|^2\,dk\le C\int_s^\infty|F(x)|^2\,dx,
+\end{equation}
+and for every $t\in\R$ and every $F\in L^2(-\infty,t)$,
+\begin{equation}\label{e1.3}
+\int_{\R}\sup_{s<t}\log|a_{[s,t)}(k)|^2\,dk\le C\int_{-\infty}^t|F(x)|^2\,dx.
+\end{equation}
+\end{theorem}
+
+In \eqref{e1.2} the left endpoint is fixed and the right one is free; in \eqref{e1.3} it is the other way round. Let $F\in L^2(\R)$ vanish on $(-\infty,s)$. Then $G_{[r,t)}(k)=G_{[s,t)}(k)$ for $r\le s\le t$, so $a_{[s,t)}(k)$ is the entry $a(t,k)$ of the solution normalized by $G(-\infty,k)=I$, as in \cite[(2)--(3)]{MTT03a}, and \eqref{e1.2} reads
+\[
+\int_{\R}\sup_{t\in\R}\log|a(t,k)|^2\,dk\le C\int_{\R}|F(x)|^2\,dx.
+\]
+This is the strong estimate of \cite[Conjecture 1.2]{MTT03a} for data whose support is bounded on the left, in particular for compactly supported data, with a constant that does not depend on the support. The weak estimate of \cite[Conjecture 1.3]{MTT03a} for such data follows by Chebyshev's inequality. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution, and Theorem~\ref{t1.1} does not control the supremum over intervals in which both endpoints move. Theorem~\ref{t1.1} follows from its discrete counterpart, Theorem~\ref{t1.3}, by a mesh approximation (Section~\ref{s13}); one can take for $C$ in \eqref{e1.2} and \eqref{e1.3} $\pi$ times the constant of Theorem~\ref{t1.3}.
+
+\subsection{The nonlinear Fourier transform on the integer lattice}\label{ss1.2}
+Let $\D=\{z\in\CC:|z|<1\}$ be the unit disk, $\T=\partial\D$ the unit circle, and $m$ normalized arc length on $\T$, so that $m(\T)=1$. If $(c_j)_{j\ge0}$ is a square-summable sequence of complex numbers, then by Carleson's theorem the partial sums
+\begin{equation}\label{e1.4}
 S_n(\zeta)=\sum_{j=0}^{n-1}c_j\zeta^j
 \end{equation}
 converge for $m$-almost every $\zeta\in\T$. The maximal inequality bounds $\|\sup_n|S_n|\|_{L^2(m)}$ by a constant times $\|(c_j)\|_{\ell^2}$. It allows one to choose the cut-off $n$ separately at each point of the circle.
 
-This paper is about what remains of Carleson's theorem when sums are replaced by products of matrices. All logarithms are natural. Fix $N\ge1$ and $\alpha_0,\dots,\alpha_{N-1}\in\D$, and set
+On the lattice the sums are replaced by products of matrices as follows. Fix $N\ge1$ and $\alpha_0,\dots,\alpha_{N-1}\in\D$, and set
 \[
 \rho_j=(1-|\alpha_j|^2)^{1/2},\qquad E_{[a,b)}=\sum_{j=a}^{b-1}-\log(1-|\alpha_j|^2),\qquad E=E_{[0,N)}.
 \]
 We call $E_{[a,b)}$ the \emph{entropy} of the block $[a,b)$. Since $t\le-\log(1-t)$, we have $\sum|\alpha_j|^2\le E$, and $E\le2\sum|\alpha_j|^2$ when all $|\alpha_j|^2\le1/2$. Thus for small parameters the entropy is comparable to the squared $\ell^2$ norm. The \emph{discrete} $\SU$ \emph{nonlinear Fourier transform} of the sequence is the family of ordered products
-\begin{equation}\label{e1.2}
+\begin{equation}\label{e1.5}
 G_n(\zeta)=\prod_{j=0}^{n-1}\rho_j^{-1}\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix}=\begin{pmatrix}a_n&b_n\\ \ol{b_n}&\ol{a_n}\end{pmatrix},\qquad\zeta\in\T,\quad0\le n\le N.
 \end{equation}
 Factors are ordered by increasing $j$ from left to right, and empty products are identities. Each factor has the displayed conjugation symmetry and determinant one. Such matrices form the group $\SU$, so $G_n$ has the displayed form and
@@ -158,73 +187,72 @@ Factors are ordered by increasing $j$ from left to right, and empty products are
 |a_n|^2-|b_n|^2=1.
 \]
 
-\emph{Linearization.} In \eqref{e1.2} put $\alpha_j=\delta c_j$, where $N$ and the $c_j$ are fixed and $\delta$ is real. The off-diagonal entries are odd in $\delta$ and the diagonal entries are even. Expanding at $\delta=0$ gives, uniformly in $\zeta$ and $0\le n\le N$,
-\begin{equation}\label{e1.3}
+\emph{Linearization.} In \eqref{e1.5} put $\alpha_j=\delta c_j$, where $N$ and the $c_j$ are fixed and $\delta$ is real. The off-diagonal entries are odd in $\delta$ and the diagonal entries are even. Expanding at $\delta=0$ gives, uniformly in $\zeta$ and $0\le n\le N$,
+\begin{equation}\label{e1.6}
 b_n=\delta S_n+O_{N,c}(\delta^3),\qquad H_n:=\log|a_n|^2=\log(1+|b_n|^2)=\delta^2|S_n|^2+O_{N,c}(\delta^4).
 \end{equation}
 Thus $H_n$ is a nonnegative nonlinear counterpart of $|S_n|^2$. Section~\ref{s12} relates these matrices to the Szeg\H{o} recurrence with Verblunsky coefficients $\alpha_j$ \cite{Sim05}.
 
 \emph{The nonlinear Plancherel identity.} Parseval's identity $\int|S_n|^2\,dm=\sum_{j<n}|c_j|^2$ has an exact nonlinear counterpart,
-\begin{equation}\label{e1.4}
+\begin{equation}\label{e1.7}
 \int_{\T}H_n\,dm=E_{[0,n)},
 \end{equation}
 proved in Section~\ref{s3}; the reason is that $H_n$ is the boundary value of a harmonic function whose value at the origin is $E_{[0,n)}$. So each single $H_n$ is controlled in $L^1(m)$ by the entropy.
 
-\begin{example}[One and two factors]\label{t1.1}
+\begin{example}[One and two factors]\label{t1.2}
 For $N=1$ we have $a_1=\rho_0^{-1}$, so $H_1=E$ at every point of the circle. For $N=2$, multiplying two factors gives $a_2=\rho_0^{-1}\rho_1^{-1}(1+\alpha_0\ol{\alpha_1}\zeta^{-1})$, hence
 \[
 H_2(\zeta)=E+\log\bigl|1+\alpha_0\ol{\alpha_1}\bar\zeta\bigr|^2.
 \]
-The second term has mean zero on $\T$, in agreement with \eqref{e1.4}. If both coefficients are nonzero, the height is largest when $\alpha_0\ol{\alpha_1}\bar\zeta$ is positive real and smallest at the antipodal point. With many factors the location of a maximum can vary with the degree.
+The second term has mean zero on $\T$, in agreement with \eqref{e1.7}. If both coefficients are nonzero, the height is largest when $\alpha_0\ol{\alpha_1}\bar\zeta$ is positive real and smallest at the antipodal point. With many factors the location of a maximum can vary with the degree.
 \end{example}
 
-\subsection{The question and the main theorem}\label{ss1.2}
-The identity \eqref{e1.4} controls each degree $n$ separately. The question is whether one may choose the degree \emph{separately at each point of the circle}:
+\emph{The question and the main theorem.} The identity \eqref{e1.7} controls each degree $n$ separately. The question is whether one may choose the degree \emph{separately at each point of the circle}:
 \begin{quote}
 \emph{Is the maximal function $H^*(\zeta)=\max_{0\le n\le N}\log|a_n(\zeta)|^2$ controlled by the entropy $E$, uniformly in $N$?}
 \end{quote}
-For Fourier sums the answer is the Carleson--Hunt theorem. For the continuous scattering transform, Muscalu, Tao and Thiele formulated both a strong and a weak estimate \cite[Conjectures 1.2 and 1.3]{MTT03a}. We first prove the discrete strong estimate.
+For Fourier sums the answer is the Carleson--Hunt theorem. The following theorem is the discrete counterpart of the strong estimate of \cite[Conjecture 1.2]{MTT03a}, and the main result of the paper.
 
-\begin{theorem}[Maximal inequality]\label{t1.2}
+\begin{theorem}[Maximal inequality]\label{t1.3}
 There is an absolute constant $C$ such that for every $N\ge1$ and every $\alpha_0,\dots,\alpha_{N-1}\in\D$,
-\begin{equation}\label{e1.5}
+\begin{equation}\label{e1.8}
 \int_{\T}\max_{0\le n\le N}\log|a_n(\zeta)|^2\,dm(\zeta)\ \le\ C\,E.
 \end{equation}
 The same holds, with the same constant, for an infinite sequence $(\alpha_j)_{j\ge0}$ in $\D$ of finite entropy, with the maximum replaced by the supremum over all $n\ge0$.
 
 More generally, for finite products and every $1\le p<\infty$ we have
-\begin{equation}\label{e1.6}
+\begin{equation}\label{e1.9}
 \int_{\T}(H^*)^p\,dm\le C_pE_p,\qquad H^*=\max_{0\le n\le N}H_n,\qquad E_p=\int_{\T}H_N^p\,dm.
 \end{equation}
 Here $C_p$ depends only on $p$, and $E_1=E$.
 \end{theorem}
 
-For example, with $p=2$ the mean square of the largest height seen along the product is controlled by the mean square of the terminal height. For $p>1$ the right side involves the full distribution of $H_N$. At $p=1$ the identity \eqref{e1.4} identifies $E_p$ with the additive entropy of the coefficients. Three features of the endpoint estimate \eqref{e1.5} should be kept in mind.
+For example, with $p=2$ the mean square of the largest height seen along the product is controlled by the mean square of the terminal height. For $p>1$ the right side involves the full distribution of $H_N$. At $p=1$ the identity \eqref{e1.7} identifies $E_p$ with the additive entropy of the coefficients. Three features of the endpoint estimate \eqref{e1.8} should be kept in mind.
 \begin{itemize}
-\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} Since $\int_{\T}\log|a_N|^2\,dm=E$ by \eqref{e1.4}, the left side of \eqref{e1.5} is at least $E$. So the maximal function over all degrees has the same size in $L^1(m)$ as the single terminal function $H_N$.
-\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_j|$, and the constant does not depend on $N$. Already for $N=1$, $H_1=E$ everywhere, so replacing $E$ by $\sum|\alpha_j|^2$ would fail as $|\alpha_0|\to1$ (Example~\ref{t1.1}).
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} Since $\int_{\T}\log|a_N|^2\,dm=E$ by \eqref{e1.7}, the left side of \eqref{e1.8} is at least $E$. So the maximal function over all degrees has the same size in $L^1(m)$ as the single terminal function $H_N$.
+\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_j|$, and the constant does not depend on $N$. Already for $N=1$, $H_1=E$ everywhere, so replacing $E$ by $\sum|\alpha_j|^2$ would fail as $|\alpha_0|\to1$ (Example~\ref{t1.2}).
 \item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|^2$, equivalently $-\log(1-|b_n/\ol{a_n}|^2)$. The phase can diverge everywhere, as discussed in Section~\ref{ss1.4}.
 \end{itemize}
-By Chebyshev's inequality, \eqref{e1.5} contains the weak-type estimate.
+By Chebyshev's inequality, \eqref{e1.8} contains the weak-type estimate.
 
-\begin{corollary}[Weak maximal inequality]\label{t1.3}
-With the constant $C$ of Theorem~\ref{t1.2}, for every $T>0$,
-\begin{equation}\label{e1.7}
+\begin{corollary}[Weak maximal inequality]\label{t1.4}
+With the constant $C$ of Theorem~\ref{t1.3}, for every $T>0$,
+\begin{equation}\label{e1.10}
 m\left\{\zeta\in\T:\max_{0\le n\le N}\log|a_n(\zeta)|^2>T\right\}\le\frac{CE}{T},
 \end{equation}
 and equivalently, for every $0<r<1$,
-\begin{equation}\label{e1.8}
+\begin{equation}\label{e1.11}
 m\left\{\max_{0\le n\le N}\left|\frac{b_n}{\ol{a_n}}\right|>r\right\}\le\frac{CE}{-\log(1-r^2)}.
 \end{equation}
 \end{corollary}
 
-The equivalence of \eqref{e1.7} and \eqref{e1.8} follows from $|a_n|^2-|b_n|^2=1$, which gives $H_n=-\log(1-|b_n/\ol{a_n}|^2)$. In terms of the amplitude $(\log|a_n|)^{1/2}$, \eqref{e1.7} says that the maximal amplitude lies in weak $L^2$ with quasi-norm at most $(CE/2)^{1/2}$. This is the discrete analogue of \cite[Conjecture 1.3]{MTT03a}. For $E>0$, the integral of $CE/T$ diverges logarithmically at both $0$ and $\infty$. The proof of Theorem~\ref{t1.2} obtains separate gains at small and large thresholds (Section~\ref{ss1.5}).
+The equivalence of \eqref{e1.10} and \eqref{e1.11} follows from $|a_n|^2-|b_n|^2=1$, which gives $H_n=-\log(1-|b_n/\ol{a_n}|^2)$. In terms of the amplitude $(\log|a_n|)^{1/2}$, \eqref{e1.10} says that the maximal amplitude lies in weak $L^2$ with quasi-norm at most $(CE/2)^{1/2}$. This is the discrete analogue of \cite[Conjecture 1.3]{MTT03a}. For $E>0$, the integral of $CE/T$ diverges logarithmically at both $0$ and $\infty$. The proof of Theorem~\ref{t1.3} obtains separate gains at small and large thresholds (Section~\ref{ss1.5}).
 
 \subsection{Three consequences}\label{ss1.3}
-\emph{Carleson's theorem.} By \eqref{e1.3}, replacing $\alpha_j$ by $\delta c_j$ and letting $\delta\to0$ turns Theorem~\ref{t1.2} into a statement about Fourier sums.
+\emph{Carleson's theorem.} By \eqref{e1.6}, replacing $\alpha_j$ by $\delta c_j$ and letting $\delta\to0$ turns Theorem~\ref{t1.3} into a statement about Fourier sums.
 
-\begin{corollary}[Carleson--Hunt maximal inequality in $L^2$]\label{t1.4}
-With the constant $C$ of Theorem~\ref{t1.2}, for every $N\ge1$ and every $c_0,\dots,c_{N-1}\in\CC$,
+\begin{corollary}[Carleson--Hunt maximal inequality in $L^2$]\label{t1.5}
+With the constant $C$ of Theorem~\ref{t1.3}, for every $N\ge1$ and every $c_0,\dots,c_{N-1}\in\CC$,
 \[
 \int_{\T}\max_{1\le n\le N}\Bigl|\sum_{j=0}^{n-1}c_j\zeta^j\Bigr|^2dm(\zeta)\le C\sum_{j=0}^{N-1}|c_j|^2.
 \]
@@ -233,45 +261,45 @@ With the constant $C$ of Theorem~\ref{t1.2}, for every $N\ge1$ and every $c_0,\d
 The scaling argument is given at the end of Section~\ref{s11}. The corollary concerns one-sided sums, and Carleson's theorem follows from it in the usual way. For $f\in L^2(\T)$ apply the corollary to the part of $f$ with nonnegative frequencies and to the complex conjugate of the part with negative frequencies. By the triangle inequality and Parseval's identity, and letting $N\to\infty$, the maximal function of the symmetric partial sums of $f$ is bounded in $L^2$ by a constant times $\|f\|_2$. For trigonometric polynomials the partial sums are eventually constant. Applying the maximal inequality to the difference of $f$ and an approximating polynomial shows that the oscillation of the partial sums of $f$ vanishes almost everywhere.
 
 \emph{Schur functions.} For $a\in\D$ define the disk automorphism $\phi_a(v)=(v+a)/(1+\bar av)$. Given an infinite sequence $(\alpha_j)_{j\ge0}$ in $\D$, there is a unique analytic $f:\D\to\ol{\D}$ (its \emph{Schur function}) and analytic $f^{(j)}:\D\to\ol{\D}$ (its \emph{Schur iterates}) with
-\begin{equation}\label{e1.9}
+\begin{equation}\label{e1.12}
 f^{(j)}(z)=\phi_{\alpha_j}\bigl(zf^{(j+1)}(z)\bigr),\qquad f^{(j)}(0)=\alpha_j,\qquad f=f^{(0)};
 \end{equation}
-this is the Schur algorithm \cite{Sch17}, see \cite[Section 1.3]{Sim05}. Write $f_{[a,b)}$ for the finite recursion started at $a$ and terminated with the zero function at $b$, that is $f_{[b,b)}=0$ and $f_{[j,b)}=\phi_{\alpha_j}(zf_{[j+1,b)})$ for $a\le j<b$. In particular $f_n=f_{[0,n)}$ is the $n$th \emph{finite Schur approximant}. We distinguish these finite approximants $f_n$ from the infinite iterates $f^{(n)}$, and use the same symbols for almost everywhere radial boundary values. It will be shown in \eqref{e12.2} that $f_n=b_n/\ol{a_n}$ on $\T$: the ratio in \eqref{e1.8} is the $n$th Schur approximant.
+this is the Schur algorithm \cite{Sch17}, see \cite[Section 1.3]{Sim05}. Write $f_{[a,b)}$ for the finite recursion started at $a$ and terminated with the zero function at $b$, that is $f_{[b,b)}=0$ and $f_{[j,b)}=\phi_{\alpha_j}(zf_{[j+1,b)})$ for $a\le j<b$. In particular $f_n=f_{[0,n)}$ is the $n$th \emph{finite Schur approximant}. We distinguish these finite approximants $f_n$ from the infinite iterates $f^{(n)}$, and use the same symbols for almost everywhere radial boundary values. It will be shown in \eqref{e12.2} that $f_n=b_n/\ol{a_n}$ on $\T$: the ratio in \eqref{e1.11} is the $n$th Schur approximant.
 
-\begin{theorem}[Pointwise consequences]\label{t1.5}
+\begin{theorem}[Pointwise consequences]\label{t1.6}
 Suppose $\alpha_j\in\D$ for all $j$ and $\sum_{j\ge0}|\alpha_j|^2<\infty$. Then for $m$-almost every $\zeta\in\T$,
-\begin{equation}\label{e1.10}
+\begin{equation}\label{e1.13}
 \begin{aligned}
 f_n(\zeta)=b_n(\zeta)/\ol{a_n(\zeta)}&\longrightarrow f(\zeta)\in\D, &\qquad f^{(n)}(\zeta)&\longrightarrow0,\\
 |a_n(\zeta)|&\longrightarrow(1-|f(\zeta)|^2)^{-1/2}, &\qquad |b_n(\zeta)|&\longrightarrow\frac{|f(\zeta)|}{\sqrt{1-|f(\zeta)|^2}}.
 \end{aligned}
 \end{equation}
 If $d\mu=w\,dm+d\mu_{\mathrm s}$ is a probability measure on $\T$ with $\mu_{\mathrm s}\perp m$ and $\int\log w\,dm>-\infty$, then its orthonormal polynomials $\varphi_n$ with positive leading coefficients satisfy
-\begin{equation}\label{e1.11}
+\begin{equation}\label{e1.14}
 |\varphi_n(\zeta)|^2\longrightarrow w(\zeta)^{-1}\qquad\text{for $m$-almost every $\zeta$.}
 \end{equation}
 In particular $\sup_n|\varphi_n(\zeta)|<\infty$ for $m$-almost every $\zeta$.
 \end{theorem}
 
-The condition $\int\log w\,dm>-\infty$ defines the \emph{Szeg\H{o} class}. For probability measures of infinite support, the theorems of Verblunsky and Szeg\H{o} make this condition equivalent to square summability of the Verblunsky coefficients. Theorem~\ref{t1.5} concerns $b_n/\ol{a_n}$ and moduli. It asserts no convergence of the individual phases of $a_n$, $b_n$ or $\varphi_n^*$. Its proof needs only Corollary~\ref{t1.3}.
+The condition $\int\log w\,dm>-\infty$ defines the \emph{Szeg\H{o} class}. For probability measures of infinite support, the theorems of Verblunsky and Szeg\H{o} make this condition equivalent to square summability of the Verblunsky coefficients. Theorem~\ref{t1.6} concerns $b_n/\ol{a_n}$ and moduli. It asserts no convergence of the individual phases of $a_n$, $b_n$ or $\varphi_n^*$. Its proof needs only Corollary~\ref{t1.4}.
 
 \subsection{Phase and the choice of endpoint}\label{ss1.4}
-Denisov \cite[Theorem 1.1 and the remark after it]{Den26b} constructed square-summable data supported on the nonnegative integers for which both $a_n$ and $b_n$ diverge at every point of $\T$. He also constructed a continuous positive weight, uniformly close to $1$, for which $\varphi_n^*$ diverges everywhere \cite[Theorems 1.2 and 3.1]{Den26b}. See \cite{Den26a} for the continuous setting and \cite{Den25} for related quantitative questions. Our convention in \eqref{e1.2} gives $G_n=\widetilde X_{n-1}^{\mathrm t}$ in \cite[(1.3)]{Den26b} for $F_j=\alpha_j$ on $0\le j<n$ and zero elsewhere. Transposition reverses the order and puts $F_j\zeta^j$ in the upper right entry before normalization.
+Denisov \cite[Theorem 1.1 and the remark after it]{Den26b} constructed square-summable data supported on the nonnegative integers for which both $a_n$ and $b_n$ diverge at every point of $\T$. He also constructed a continuous positive weight, uniformly close to $1$, for which $\varphi_n^*$ diverges everywhere \cite[Theorems 1.2 and 3.1]{Den26b}. See \cite{Den26a} for the continuous setting and \cite{Den25} for related quantitative questions. Our convention in \eqref{e1.5} gives $G_n=\widetilde X_{n-1}^{\mathrm t}$ in \cite[(1.3)]{Den26b} for $F_j=\alpha_j$ on $0\le j<n$ and zero elsewhere. Transposition reverses the order and puts $F_j\zeta^j$ in the upper right entry before normalization.
 
 \emph{How a phase can diverge.} In the construction of \cite[Section 2]{Den26b}, a daisy consists of pieces with reflection data concentrated on successive arcs. For two consecutive blocks the upper left entry of their product is $a^{(1)}a^{(2)}+b^{(1)}\ol{b^{(2)}}$. Controlling the cross term makes these entries approximately multiplicative at the ends of the pieces. For $\nu$ pieces of amplitude $\delta$, with sufficiently small approximation errors, the heights there can stay of order $O(\delta^2)$ while the accumulated phase reaches order $\delta^2\log\nu$. Here phase means a continuous lift, obtained for $\ol{a_n}$ from the analytic logarithm of the zero-free polynomial $D_{[0,n)}$ that is real at the origin (Section~\ref{s3}). The imaginary part of that logarithm is the harmonic conjugate of $\frac12h_n$. Contributions from different arcs can add in this conjugate even where the height is small.
 
-\emph{What the example rules out, and what it does not.} Theorem~\ref{t1.5} cannot in general be strengthened to convergence of $a_n$, $b_n$ or $\varphi_n^*$. Accordingly, the proof of \eqref{e1.5} contains no maximal estimate for the lifted phase of $a_n$. This does not mean that phases are absent from the proof: relative phases matter. Indeed, by \eqref{e3.3} the forward response satisfies on $\T$
+\emph{What the example rules out, and what it does not.} Theorem~\ref{t1.6} cannot in general be strengthened to convergence of $a_n$, $b_n$ or $\varphi_n^*$. Accordingly, the proof of \eqref{e1.8} contains no maximal estimate for the lifted phase of $a_n$. This does not mean that phases are absent from the proof: relative phases matter. Indeed, by \eqref{e3.3} the forward response satisfies on $\T$
 \[
 u_n(\zeta)=\zeta^n\,\frac{\ol{b_n}}{\ol{a_n}}=\zeta^n\,\ol{f_n}\,\frac{a_n}{\ol{a_n}},
 \]
 so it carries twice the phase of $a_n$ relative to that of the Schur approximant. What the argument keeps is the complex interaction $1+u_js_j$ of the two responses at a cut, including the cancellation in its modulus (Lemma~\ref{t4.1}). The proof never sums absolute values of phase changes. In Section~\ref{s6} we count separated cuts using a compensated sum over intervals of cuts. The total expected cost of the selections is bounded by $E$ or, after restriction, by the part of $E$ carried by the chosen amplitude band.
 
-\emph{Why our statements avoid the phase.} The quotient $b_n/\ol{a_n}$ cancels a common phase in the second column of $G_n$. Similarly, $\varphi_n^*=D_{[0,n)}(1-\zeta f_n)$ on $\T$ by \eqref{e12.6}, so only $|D_{[0,n)}|$ enters the modulus of the polynomial. This is why Theorems~\ref{t1.2} and~\ref{t1.5} are compatible with the examples above.
+\emph{Why our statements avoid the phase.} The quotient $b_n/\ol{a_n}$ cancels a common phase in the second column of $G_n$. Similarly, $\varphi_n^*=D_{[0,n)}(1-\zeta f_n)$ on $\T$ by \eqref{e12.6}, so only $|D_{[0,n)}|$ enters the modulus of the polynomial. This is why Theorems~\ref{t1.3} and~\ref{t1.6} are compatible with the examples above.
 
-\emph{The left endpoint.} Theorem~\ref{t1.5} concerns products with a fixed left endpoint. Question $\mathrm{Q2}_{\Z}$ in \cite[Section 1.1]{Den26b} asks about the projective ratio when the two endpoints move symmetrically. For such truncations the cancellation of the phase is lost: we show in Section~\ref{ss12.3} that reflecting the example just described gives everywhere divergence, and hence a negative answer.
+\emph{The left endpoint.} Theorem~\ref{t1.6} concerns products with a fixed left endpoint. Question $\mathrm{Q2}_{\Z}$ in \cite[Section 1.1]{Den26b} asks about the projective ratio when the two endpoints move symmetrically. For such truncations the cancellation of the phase is lost: we show in Section~\ref{ss12.3} that reflecting the example just described gives everywhere divergence, and hence a negative answer.
 
 \subsection{How the proof works}\label{ss1.5}
-The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Here is a guided tour. It is written so that it can be read before, and again after, the proofs.
+The proof of Theorem~\ref{t1.3} occupies Sections~\ref{s3}--\ref{s11}. Here is a guided tour. It is written so that it can be read before, and again after, the proofs.
 
 \emph{The layer-cake formula and two regimes.} We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_n\log|a_n|^2$ we have
 \[
@@ -456,20 +484,20 @@ Thus the conjugate of the forward response gives a Poisson-smoothed, demodulated
 The treatment of large heights (Section~\ref{s11}) has no linear counterpart: in the linear regime all heights are small. We make no use of this dictionary in the proofs, but it is the best guide to them.
 
 \subsection{Relation to previous work}\label{ss1.8}
-\emph{Carleson's theorem.} Carleson \cite{Car66} proved almost everywhere convergence for Fourier series of $L^2$ functions. Hunt \cite{Hun68} obtained the maximal theorem for $1<p<\infty$. See also Fefferman \cite{Fef73} and Lacey and Thiele \cite{LT00}. The proof of Corollary~\ref{t1.4} below uses orthogonality in $L^2(\omega_z)$. In that space one centers the positive and nonpositive Fourier parts separately by subtracting their respective means under harmonic measure (Lemma~\ref{t6.2}).
+\emph{Carleson's theorem.} Carleson \cite{Car66} proved almost everywhere convergence for Fourier series of $L^2$ functions. Hunt \cite{Hun68} obtained the maximal theorem for $1<p<\infty$. See also Fefferman \cite{Fef73} and Lacey and Thiele \cite{LT00}. The proof of Corollary~\ref{t1.5} below uses orthogonality in $L^2(\omega_z)$. In that space one centers the positive and nonpositive Fourier parts separately by subtracting their respective means under harmonic measure (Lemma~\ref{t6.2}).
 
 \emph{Nonlinear Fourier analysis below the endpoint.} For background on the $\SU$ nonlinear Fourier transform we refer to the lecture notes of Tao and Thiele \cite{TT12}. Christ and Kiselev \cite{CK01a,CK01b} proved maximal inequalities associated with filtrations and deduced almost everywhere convergence results for potentials in $L^p$, $1\le p<2$, the nonlinear analogue of the Menshov--Paley--Zygmund theorem. Oberlin, Seeger, Tao, Thiele and Wright \cite[Appendices B and C]{OSTTW12} gave a variational argument in this range using a variational Menshov--Paley--Zygmund theorem and an estimate of Lyons type. The multilinear expansion used by Christ and Kiselev encounters an obstruction at $p=2$. Muscalu, Tao and Thiele \cite{MTT03b} gave counterexamples to the requisite endpoint bounds for individual terms.
 
-\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.2} and Corollary~\ref{t1.3} are their discrete counterparts. Section~\ref{s13} gives the passage to the continuous maximal estimate on the line, with one endpoint of the interval fixed. For data whose support is bounded on the left, in particular for compactly supported data, this is the strong estimate of \cite[Conjecture 1.2]{MTT03a}. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials.
+\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.3} and Corollary~\ref{t1.4} are their discrete counterparts. Theorem~\ref{t1.1} is the continuous maximal estimate on the line with one endpoint of the interval fixed. For data whose support is bounded on the left, in particular for compactly supported data, it is the strong estimate of \cite[Conjecture 1.2]{MTT03a}. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials.
 
-\emph{Orthogonal polynomials on the unit circle.} By the theorems of Verblunsky, Geronimus and Szeg\H{o} \cite{Ver36,Ger44,Sze20}, \cite[Chapters 1--3]{Sim05}, measures in the Szeg\H{o} class correspond exactly to square-summable parameter sequences. In this class the reversed polynomials $\varphi_n^*$ converge locally uniformly in the open disk to the reciprocal of the Szeg\H{o} function \cite[Chapter 2]{Sim05}; the question is what happens on the circle. M\'at\'e, Nevai and Totik \cite{MNT91} proved the almost everywhere asymptotics of the Christoffel function, $\frac1n\sum_{k<n}|\varphi_k|^2\to1/w$, which is a Ces\`aro form of \eqref{e1.11}. Khrushchev \cite{Khr01} proved that $\int_{\T}|f^{(n)}|^2dm\to0$ if and only if $w>0$ almost everywhere; the second limit in \eqref{e1.10} upgrades this, within the Szeg\H{o} class, from convergence in mean to convergence almost everywhere. Bessonov and Denisov \cite{BD21} proved that almost everywhere convergence of $|\varphi_n|$ in the Szeg\H{o} class is equivalent to a condition on the zeros of $\varphi_n$ and related it to the behaviour of the Schur iterates. Their main tool is the entropy function of a measure, introduced in \cite{BD20} for canonical systems on the line and in \cite{BD21} for measures on the circle (see also \cite{Bes21}). Our functions $F_j$ and $g-R_j$ are exactly the entropy functions of the measures specified in Proposition~\ref{t4.4}. Sections~\ref{ss1.6} and~\ref{ss4.3} explain this connection. We rederive the relevant finite identities from the product. The proof of the maximal estimate uses Lemma~\ref{t4.1} directly and is independent of the interpretation in terms of measures.
+\emph{Orthogonal polynomials on the unit circle.} By the theorems of Verblunsky, Geronimus and Szeg\H{o} \cite{Ver36,Ger44,Sze20}, \cite[Chapters 1--3]{Sim05}, measures in the Szeg\H{o} class correspond exactly to square-summable parameter sequences. In this class the reversed polynomials $\varphi_n^*$ converge locally uniformly in the open disk to the reciprocal of the Szeg\H{o} function \cite[Chapter 2]{Sim05}; the question is what happens on the circle. M\'at\'e, Nevai and Totik \cite{MNT91} proved the almost everywhere asymptotics of the Christoffel function, $\frac1n\sum_{k<n}|\varphi_k|^2\to1/w$, which is a Ces\`aro form of \eqref{e1.14}. Khrushchev \cite{Khr01} proved that $\int_{\T}|f^{(n)}|^2dm\to0$ if and only if $w>0$ almost everywhere; the second limit in \eqref{e1.13} upgrades this, within the Szeg\H{o} class, from convergence in mean to convergence almost everywhere. Bessonov and Denisov \cite{BD21} proved that almost everywhere convergence of $|\varphi_n|$ in the Szeg\H{o} class is equivalent to a condition on the zeros of $\varphi_n$ and related it to the behaviour of the Schur iterates. Their main tool is the entropy function of a measure, introduced in \cite{BD20} for canonical systems on the line and in \cite{BD21} for measures on the circle (see also \cite{Bes21}). Our functions $F_j$ and $g-R_j$ are exactly the entropy functions of the measures specified in Proposition~\ref{t4.4}. Sections~\ref{ss1.6} and~\ref{ss4.3} explain this connection. We rederive the relevant finite identities from the product. The proof of the maximal estimate uses Lemma~\ref{t4.1} directly and is independent of the interpretation in terms of measures.
 
 \emph{Related methods.} The organization by first crossings is related to the stopping arguments in \cite{Car66,Fef73}. The kernel $-\log(1-v\bar w)$ is the classical reproducing kernel of the Dirichlet space normalized at zero. Suragan \cite[Sections 2--3]{Sur26} uses the same Hilbert space representation and affine unitary action in the nonlinear Hausdorff--Young problem. Here the difference of two embedded responses evolves linearly, which permits localization in the boundary variable before taking Fourier projections. The use of a Poisson integral and the maximum principle in Lemma~\ref{t8.1} has a probabilistic antecedent in \cite{BGS71}.
 
 \subsection{Organization, prerequisites and conventions}\label{ss1.9}
 \emph{Prerequisites.} Section~\ref{s2} records the standard facts about harmonic and subharmonic functions, disk maps and maximal functions used below. We also use orthogonal Fourier projections in $L^2(\T,\ell^2)$, applied coordinate by coordinate. The Poisson chain is a finite sequence of points on concentric circles. Each expectation can be read as an iterated integral. For the application to orthogonal polynomials we use the classical results collected in \cite{Sim05}.
 
-\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} identifies $F_j$ and $g-R_j$ with Bessonov--Denisov entropy functions and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof. Section~\ref{s12} proves Theorem~\ref{t1.5} and examines symmetric truncations. Section~\ref{s13} passes to the continuous model. Section~\ref{s14} lists open problems.
+\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} identifies $F_j$ and $g-R_j$ with Bessonov--Denisov entropy functions and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof. Section~\ref{s12} proves Theorem~\ref{t1.6} and examines symmetric truncations. Section~\ref{s13} passes to the continuous model and proves Theorem~\ref{t1.1}. Section~\ref{s14} lists open problems.
 
 \emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
 \begin{figure}[t]
@@ -487,9 +515,9 @@ The treatment of large heights (Section~\ref{s11}) has no linear counterpart: in
   \node[box] (P91) at (-3.61,-4.72) {Propositions~\ref{t9.1}, \ref{t9.2}\\ small heights, recursion};
   \node[box] (L101) at (1.16,-4.72) {Lemmas~\ref{t10.1}, \ref{t10.2}\\ narrow separation};
   \node[box] (P111) at (4.99,-4.72) {Proposition~\ref{t11.1}\\ large heights};
-  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\max_n\log|a_n|^2\,dm\le CE$};
-  \node[box] (C13) at (-4.39,-7.71) {Corollaries~\ref{t1.3}, \ref{t1.4}\\ weak bound, Carleson--Hunt};
-  \node[box] (T15) at (3.99,-7.71) {Theorem~\ref{t1.5}\\ Schur functions, OPUC};
+  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.3}\\ $\int\max_n\log|a_n|^2\,dm\le CE$};
+  \node[box] (C13) at (-4.39,-7.71) {Corollaries~\ref{t1.4}, \ref{t1.5}\\ weak bound, Carleson--Hunt};
+  \node[box] (T15) at (3.99,-7.71) {Theorem~\ref{t1.6}\\ Schur functions, OPUC};
   \draw[->] (L51) -- (S6);
   \draw[->] (L41.200) -- (S6.north east);
   \draw[->] (L41) -- (L71);
@@ -623,7 +651,7 @@ For $z\in\ol{\D}$ let
 \begin{equation}\label{e3.1}
 W_j(z)=\rho_j^{-1}\begin{pmatrix}z&\alpha_j\\ z\ol{\alpha_j}&1\end{pmatrix},\qquad W_I(z)=\prod_{j\in I}W_j(z)=\begin{pmatrix}A_I&B_I\\ C_I&D_I\end{pmatrix},\quad I=[a,b),
 \end{equation}
-with factors in increasing order from left to right. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(z,1)$. Then $W_j(z)=W_j(1)Q(z)$, and since $Q(\zeta)^jW_j(1)Q(\zeta)^{-j}$ is exactly the $j$th factor of \eqref{e1.2} when $|\zeta|=1$, moving each diagonal factor to the right gives
+with factors in increasing order from left to right. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(z,1)$. Then $W_j(z)=W_j(1)Q(z)$, and since $Q(\zeta)^jW_j(1)Q(\zeta)^{-j}$ is exactly the $j$th factor of \eqref{e1.5} when $|\zeta|=1$, moving each diagonal factor to the right gives
 \begin{equation}\label{e3.2}
 W_{[0,n)}(\zeta)=\Bigl(\prod_{j=0}^{n-1}Q(\zeta)^jW_j(1)Q(\zeta)^{-j}\Bigr)Q(\zeta)^n=G_n(\zeta)Q(\zeta)^n,\qquad\zeta\in\T.
 \end{equation}
@@ -661,7 +689,7 @@ are continuous on $\ol{\D}$, and each $h_I$ is harmonic in $\D$. By \eqref{e3.4}
 \begin{equation}\label{e3.7}
 h_I(0)=E_I=\int_{\T}h_I\,dm
 \end{equation}
-by the mean value property. By \eqref{e3.3}, $h_n|_{\T}=H_n$, so \eqref{e3.7} contains \eqref{e1.4}. Also $g(0)=E$. Finally, the row relation in \eqref{e3.4} gives $1-|u_j|^2=|D_{[0,j)}|^{-2}$ on $\T$, that is, the boundary identity
+by the mean value property. By \eqref{e3.3}, $h_n|_{\T}=H_n$, so \eqref{e3.7} contains \eqref{e1.7}. Also $g(0)=E$. Finally, the row relation in \eqref{e3.4} gives $1-|u_j|^2=|D_{[0,j)}|^{-2}$ on $\T$, that is, the boundary identity
 \begin{equation}\label{e3.8}
 d(u_j(\zeta))=h_j(\zeta)=H_j(\zeta),\qquad\zeta\in\T.
 \end{equation}
@@ -740,7 +768,7 @@ Thus $R_j$ stays fixed while $F_j$ approaches it as $j$ grows past the scale $1/
 \end{example}
 
 \subsection{The entropy function of Bessonov and Denisov}\label{ss4.2}
-We identify $F_j$ and $g-R_j$ with entropy functions of measures associated with the cut $j$. This gives an interpretation of Lemma~\ref{t4.1} in the language of orthogonal polynomials. It is not a step of the proof of Theorem~\ref{t1.2}, which uses the product identities of that lemma directly; a reader interested only in the proof may pass to Section~\ref{ss4.5}.
+We identify $F_j$ and $g-R_j$ with entropy functions of measures associated with the cut $j$. This gives an interpretation of Lemma~\ref{t4.1} in the language of orthogonal polynomials. It is not a step of the proof of Theorem~\ref{t1.3}, which uses the product identities of that lemma directly; a reader interested only in the proof may pass to Section~\ref{ss4.5}.
 
 Let $\mu=w\,dm+\mu_{\mathrm s}$ be a probability measure on $\T$ in the Szeg\H{o} class, that is, $\mu_{\mathrm s}\perp m$ and $\log w\in L^1(m)$. Its \emph{entropy function} is \cite[(3)]{BD21}
 \begin{equation}\label{e4.7}
@@ -782,7 +810,7 @@ g=\cK\bigl(\widetilde\mu_{[0,j)},z\bigr)+\cK\bigl(\mu_{[j+1,N)},z\bigr)+\cD_j,\q
 \end{proposition}
 
 \begin{proof}
-By Geronimus' theorem \cite{Ger44}, \cite[Section 3.1]{Sim05}, the Schur function of a measure is the function whose Schur parameters in \eqref{e1.9} are the Verblunsky coefficients of the measure.
+By Geronimus' theorem \cite{Ger44}, \cite[Section 3.1]{Sim05}, the Schur function of a measure is the function whose Schur parameters in \eqref{e1.12} are the Verblunsky coefficients of the measure.
 
 \emph{The suffix.} By \eqref{e3.5}, $s_N=0$ and $s_i=\phi_{\alpha_i}(zs_{i+1})$. So $s_i$ is the Schur function of $\mu_{[i,N)}$. By the column relation in \eqref{e3.4}, $d(s_i)=h_{[i,N)}$ on $\T$, and $h_{[i,N)}$ is harmonic in $\D$ and continuous on $\ol{\D}$, so $P[d(s_i)]=h_{[i,N)}$. Lemma~\ref{t4.3} and \eqref{e4.6} give
 \[
@@ -1838,7 +1866,7 @@ Choose $\sigma_*>K_1$ large enough also for the estimate on children. For each d
 Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. By \eqref{e3.8} and continuity there is a first arc $Q$ through $x$ with $\max_id(u_i(z_Q))>K_1\sigma$. On every strict ancestor all forward heights are at most $K_1\sigma<\sigma^2$. Thus this first arc is retained as soon as the depth limit reaches its generation. Taking the increasing limit in \eqref{e11.10} proves \eqref{e11.2}.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{t1.2}}\label{ss11.5}
+\subsection{Proof of Theorem \ref{t1.3}}\label{ss11.5}
 For a finite product write
 \[
 \int_{\T}(H^*)^p\,dm=p\int_0^\infty T^{p-1}m\{H^*>T\}\,dT.
@@ -1851,16 +1879,16 @@ by Proposition~\ref{t9.1}. On $[1,K_1\sigma_*]$ use its $T=1$ term and the fact 
 \[
 \int_{\sigma_*}^\infty\sigma^{p-1}m\{\sG^*>\delta\sigma\}\,d\sigma+E_p\int_{\sigma_*}^\infty\left(\sigma^{-p-1}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
 \]
-The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression by $C_pE_p$. This proves \eqref{e1.6}.
+The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression by $C_pE_p$. This proves \eqref{e1.9}.
 
-At $p=1$ this gives \eqref{e1.5} since $E_1=E$. For an infinite sequence, each truncation has entropy at most $E$ and leaves its prefix products unchanged. The truncated maxima increase to the full supremum, so monotone convergence finishes the proof.\qed
-
-\begin{proof}[Proof of Corollary~\ref{t1.3}]
-Chebyshev's inequality and \eqref{e1.5} give \eqref{e1.7}. The equivalence with \eqref{e1.8} was explained after the statement.
-\end{proof}
+At $p=1$ this gives \eqref{e1.8} since $E_1=E$. For an infinite sequence, each truncation has entropy at most $E$ and leaves its prefix products unchanged. The truncated maxima increase to the full supremum, so monotone convergence finishes the proof.\qed
 
 \begin{proof}[Proof of Corollary~\ref{t1.4}]
-Let $S_n(\zeta)=\sum_{j<n}c_j\zeta^j$ and apply Theorem~\ref{t1.2} to $\alpha_j=\delta c_j$ with $\delta>0$ small. The remainders below may depend on $N$ and the $c_j$. Expanding the finite product \eqref{e1.2}, the terms of first order in $\delta$ are off-diagonal and those of second order are diagonal, so $b_n=\delta S_n+O(\delta^3)$ uniformly on $\T$ and in $n\le N$. Hence $H_n=\log(1+|b_n|^2)=\delta^2|S_n|^2+O(\delta^4)$ uniformly, and $E=\delta^2\sum|c_j|^2+O(\delta^4)$. By \eqref{e1.5},
+Chebyshev's inequality and \eqref{e1.8} give \eqref{e1.10}. The equivalence with \eqref{e1.11} was explained after the statement.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{t1.5}]
+Let $S_n(\zeta)=\sum_{j<n}c_j\zeta^j$ and apply Theorem~\ref{t1.3} to $\alpha_j=\delta c_j$ with $\delta>0$ small. The remainders below may depend on $N$ and the $c_j$. Expanding the finite product \eqref{e1.5}, the terms of first order in $\delta$ are off-diagonal and those of second order are diagonal, so $b_n=\delta S_n+O(\delta^3)$ uniformly on $\T$ and in $n\le N$. Hence $H_n=\log(1+|b_n|^2)=\delta^2|S_n|^2+O(\delta^4)$ uniformly, and $E=\delta^2\sum|c_j|^2+O(\delta^4)$. By \eqref{e1.8},
 \[
 \delta^2\int_{\T}\max_{1\le n\le N}|S_n|^2\,dm\le\int_{\T}\max_nH_n\,dm+O(\delta^4)\le C\delta^2\sum_{j<N}|c_j|^2+O(\delta^4).
 \]
@@ -1884,7 +1912,7 @@ d\bigl(f_{[a,b)}(\zeta)\bigr)=h_{[a,b)}(\zeta),\qquad\beta\bigl(f_n(\zeta),f_m(\
 \end{equation}
 The first identity is \eqref{e12.1} with the column relation in \eqref{e3.4}: $1-|B_I/D_I|^2=|D_I|^{-2}$ on $\T$. For the second, $f_n=W_{[0,n)}\cdot0$ and $f_m=W_{[0,n)}\cdot f_{[n,m)}$; remove the common isometry $W_{[0,n)}(\zeta)$. The third is \eqref{e12.1} with \eqref{e3.3}.
 
-\begin{proof}[Proof of Theorem~\ref{t1.5}, Schur assertions]
+\begin{proof}[Proof of Theorem~\ref{t1.6}, Schur assertions]
 Let $(\alpha_j)_{j\ge0}$ be square-summable. Then $E_{[0,\infty)}=\sum_j-\log(1-|\alpha_j|^2)<\infty$, since $-\log(1-t)\le2t$ for $0\le t\le1/2$ and only finitely many $|\alpha_j|^2$ exceed $1/2$. In particular the tails $E_{[n_0,\infty)}$ tend to zero as $n_0\to\infty$.
 
 \emph{Step 1. A maximal inequality for the oscillation.} Fix integers $0\le n_0<n_1$ and $\lambda>0$, and consider the set
@@ -1895,7 +1923,7 @@ If $\beta(f_n,f_m)>2\lambda$ at a point, then by the triangle inequality one of 
 \[
 \sA(n_0,n_1,\lambda)\subset\Bigl\{\max_{n_0\le j\le n_1}h_{[n_0,j)}>2\log\cosh\lambda\Bigr\}.
 \]
-Now the matrix $W_{[n_0,j)}$ depends only on the ordered list $\alpha_{n_0},\dots,\alpha_{j-1}$. So $h_{[n_0,j)}$, restricted to $\T$, is the function $H_{j-n_0}$ of the finite sequence $\alpha_{n_0},\dots,\alpha_{n_1-1}$, by \eqref{e3.3} applied to that sequence. Corollary~\ref{t1.3} for this sequence, with threshold $T=2\log\cosh\lambda$, gives
+Now the matrix $W_{[n_0,j)}$ depends only on the ordered list $\alpha_{n_0},\dots,\alpha_{j-1}$. So $h_{[n_0,j)}$, restricted to $\T$, is the function $H_{j-n_0}$ of the finite sequence $\alpha_{n_0},\dots,\alpha_{n_1-1}$, by \eqref{e3.3} applied to that sequence. Corollary~\ref{t1.4} for this sequence, with threshold $T=2\log\cosh\lambda$, gives
 \[
 m\bigl(\sA(n_0,n_1,\lambda)\bigr)\le\frac{CE_{[n_0,n_1)}}{2\log\cosh\lambda}\le\frac{CE_{[n_0,\infty)}}{2\log\cosh\lambda}.
 \]
@@ -1903,7 +1931,7 @@ The sets $\sA(n_0,n_1,\lambda)$ increase with $n_1$. Their union over $n_1$ is t
 \begin{equation}\label{e12.3}
 m\left\{\sup_{m\ge n\ge n_0}\beta(f_n,f_m)>2\lambda\right\}\le\frac{CE_{[n_0,\infty)}}{2\log\cosh\lambda}\qquad(\lambda>0).
 \end{equation}
-The uniformity of Corollary~\ref{t1.3} in the length of the sequence is essential here.
+The uniformity of Corollary~\ref{t1.4} in the length of the sequence is essential here.
 
 \emph{Step 2. The Cauchy property almost everywhere.} Fix $\lambda>0$. The sets on the left of \eqref{e12.3} decrease as $n_0$ increases, and their measures tend to zero. So their intersection $\sZ_\lambda$ over all $n_0$ is a null set, and for $\zeta\notin\sZ_\lambda$ there is $n_0$ with $\beta(f_n(\zeta),f_m(\zeta))\le2\lambda$ for all $m\ge n\ge n_0$. Apply this with $\lambda=1/i$, $i=1,2,\ldots$: outside the null set $\bigcup_i\sZ_{1/i}$ the sequence $f_n(\zeta)$ is a Cauchy sequence for the metric $\beta$. The disk is complete for $\beta$: a Cauchy sequence stays at bounded $\beta$-distance from $0$, hence in a disk $\{|v|\le r\}$ with $r<1$, on which $\beta$ is comparable to the Euclidean metric. Thus
 \[
@@ -1911,7 +1939,7 @@ f_n(\zeta)\longrightarrow f_\infty(\zeta)\in\D\qquad\text{for almost every }\zet
 \]
 Note that the limit lies in the \emph{open} disk; this is where the hyperbolic metric gives more than the Euclidean one.
 
-\emph{Step 3. Identification of the limit.} Fix $z\in\D$. By \eqref{e1.9}, $f(z)$ is obtained from $f^{(n)}(z)$, and $f_n(z)$ from $0$, by the same $n$ maps $v\mapsto\phi_{\alpha_j}(zv)$, $j=n-1,\dots,0$. The first of them, with $j=n-1$, sends $f^{(n)}(z)$ and $0$ to two points at distance $\beta(zf^{(n)}(z),0)\le\artanh|z|$. Each of the remaining $n-1$ maps contracts hyperbolic distances by a factor at most $|z|$ (Lemma~\ref{t2.1}(ii)). Hence
+\emph{Step 3. Identification of the limit.} Fix $z\in\D$. By \eqref{e1.12}, $f(z)$ is obtained from $f^{(n)}(z)$, and $f_n(z)$ from $0$, by the same $n$ maps $v\mapsto\phi_{\alpha_j}(zv)$, $j=n-1,\dots,0$. The first of them, with $j=n-1$, sends $f^{(n)}(z)$ and $0$ to two points at distance $\beta(zf^{(n)}(z),0)\le\artanh|z|$. Each of the remaining $n-1$ maps contracts hyperbolic distances by a factor at most $|z|$ (Lemma~\ref{t2.1}(ii)). Hence
 \[
 \beta(f_n(z),f(z))\le|z|^{n-1}\artanh|z|\longrightarrow0.
 \]
@@ -1919,9 +1947,9 @@ Now each $f_n$ is analytic on a neighbourhood of $\ol{\D}$, so by (F1) $f_n(z)=\
 \[
 f(z)=\lim_nf_n(z)=\int f_\infty\,d\omega_z\qquad(z\in\D).
 \]
-That is, $f$ is the Poisson integral of the bounded function $f_\infty$. By Fatou's theorem (F5) the radial limits of $f$ equal $f_\infty$ almost everywhere. With the convention that $f$ also denotes its boundary function, this is the first limit in \eqref{e1.10}; in particular $|f|<1$ almost everywhere on $\T$.
+That is, $f$ is the Poisson integral of the bounded function $f_\infty$. By Fatou's theorem (F5) the radial limits of $f$ equal $f_\infty$ almost everywhere. With the convention that $f$ also denotes its boundary function, this is the first limit in \eqref{e1.13}; in particular $|f|<1$ almost everywhere on $\T$.
 
-\emph{Step 4. The iterates.} The bounded analytic functions $f^{(n)}$, $n\ge0$, have radial limits on a common set of full measure, by (F5) applied countably many times. Intersect it with the set where $f_n\to f\in\D$, and fix a point $\zeta$ of the intersection. For $|z|<1$, unwinding \eqref{e1.9} as in Step~3 gives
+\emph{Step 4. The iterates.} The bounded analytic functions $f^{(n)}$, $n\ge0$, have radial limits on a common set of full measure, by (F5) applied countably many times. Intersect it with the set where $f_n\to f\in\D$, and fix a point $\zeta$ of the intersection. For $|z|<1$, unwinding \eqref{e1.12} as in Step~3 gives
 \[
 f(z)=W_{[0,n)}(z)\cdot f^{(n)}(z)
 \]
@@ -1933,19 +1961,19 @@ The matrix $W_{[0,n)}(\zeta)$ acts as a disk automorphism, which maps $\T$ onto 
 \[
 \beta\bigl(0,f^{(n)}(\zeta)\bigr)=\beta\bigl(f_n(\zeta),f(\zeta)\bigr)\longrightarrow0,
 \]
-which is the second limit in \eqref{e1.10}.
+which is the second limit in \eqref{e1.13}.
 
 \emph{Step 5. The moduli.} On $\T$, $f_n=b_n/\ol{a_n}$ and $|a_n|^2-|b_n|^2=1$, so $|a_n|^2=(1-|f_n|^2)^{-1}$ and $|b_n|=|a_n||f_n|$. Since $f_n(\zeta)\to f(\zeta)$ with $|f(\zeta)|<1$, both moduli converge to the stated limits.
 \end{proof}
 
 \subsection{The modulus in the Szeg\H{o} class}\label{ss12.2}
 
-\begin{proof}[Proof of Theorem~\ref{t1.5}, orthogonal polynomial assertion]
+\begin{proof}[Proof of Theorem~\ref{t1.6}, orthogonal polynomial assertion]
 Let $\mu$ be as in the theorem. Its Schur function $f$ is defined by
 \begin{equation}\label{e12.4}
 \int_{\T}\frac{\xi+z}{\xi-z}\,d\mu(\xi)=\frac{1+zf(z)}{1-zf(z)}\qquad(z\in\D).
 \end{equation}
-The left side is the Carath\'eodory function of $\mu$; it is analytic in $\D$ with positive real part and equals $1$ at the origin, and \eqref{e12.4} defines an analytic function $f:\D\to\ol{\D}$. We use three classical facts in the conventions of \cite[Sections 1.3, 1.5, 2.3 and 3.1]{Sim05}. First, since $\int\log w\,dm>-\infty$, $\mu$ has infinite support and its Verblunsky coefficients $(\alpha_n)_{n\ge0}$ are defined. Second, by Geronimus' theorem \cite{Ger44}, the Schur parameters of $f$ in \eqref{e1.9} are the Verblunsky coefficients of $\mu$. Third, by the theorems of Verblunsky and Szeg\H{o} \cite{Ver36,Sze20},
+The left side is the Carath\'eodory function of $\mu$; it is analytic in $\D$ with positive real part and equals $1$ at the origin, and \eqref{e12.4} defines an analytic function $f:\D\to\ol{\D}$. We use three classical facts in the conventions of \cite[Sections 1.3, 1.5, 2.3 and 3.1]{Sim05}. First, since $\int\log w\,dm>-\infty$, $\mu$ has infinite support and its Verblunsky coefficients $(\alpha_n)_{n\ge0}$ are defined. Second, by Geronimus' theorem \cite{Ger44}, the Schur parameters of $f$ in \eqref{e1.12} are the Verblunsky coefficients of $\mu$. Third, by the theorems of Verblunsky and Szeg\H{o} \cite{Ver36,Sze20},
 \[
 \sum_{j\ge0}-\log(1-|\alpha_j|^2)=-\int_{\T}\log w\,dm<\infty,
 \]
@@ -1969,26 +1997,26 @@ We now compute the real parts of the two sides of \eqref{e12.4}. On the left, $\
 \[
 w(\zeta)=\frac{1-|f(\zeta)|^2}{|1-\zeta f(\zeta)|^2}\qquad\text{for almost every }\zeta.
 \]
-Now \eqref{e1.10} and \eqref{e12.7} give \eqref{e1.11}, the limit being finite because $|f(\zeta)|<1$.
+Now \eqref{e1.13} and \eqref{e12.7} give \eqref{e1.14}, the limit being finite because $|f(\zeta)|<1$.
 \end{proof}
 
 \subsection{Why the left endpoint matters}\label{ss12.3}
-The proof of \eqref{e12.3} cancels a common initial product, and this is possible only because all the products $G_n$ start at the same index. We now show that the conclusion fails when the left endpoint moves. Extend \eqref{e1.2} to integer indices, still multiplying in increasing order. For a sequence $F$ on $\Z$ with values in $\D$ let $G^F_{[-N,N]}$ be the product over $-N\le j\le N$ with $\alpha_j=F_j$. As for $G_n$, its \emph{projective ratio} is the upper right entry divided by the lower right entry. By transposition this is the ratio in \cite[(1.3) and Question $\mathrm{Q2}_{\Z}$]{Den26b}.
+The proof of \eqref{e12.3} cancels a common initial product, and this is possible only because all the products $G_n$ start at the same index. We now show that the conclusion fails when the left endpoint moves. Extend \eqref{e1.5} to integer indices, still multiplying in increasing order. For a sequence $F$ on $\Z$ with values in $\D$ let $G^F_{[-N,N]}$ be the product over $-N\le j\le N$ with $\alpha_j=F_j$. As for $G_n$, its \emph{projective ratio} is the upper right entry divided by the lower right entry. By transposition this is the ratio in \cite[(1.3) and Question $\mathrm{Q2}_{\Z}$]{Den26b}.
 
 \begin{corollary}[Symmetric truncations]\label{t12.1}
 There are square-summable parameters $F$ supported on the nonpositive integers for which the projective ratios of $G^F_{[-N,N]}$ diverge, as $N\to\infty$, at every point of $\T$.
 \end{corollary}
 
 \begin{proof}
-\emph{Step 1. A one-sided example.} We use the construction in \cite[Lemma 2.11, proof of Theorem 1.1 and (2.56)--(2.59)]{Den26b}. In our convention it provides square-summable parameters $\alpha_1,\alpha_2,\dots$ with the following properties. Let $(\mathring a_n,\mathring b_n)$ be the first row of the product \eqref{e1.2} taken over the indices $1\le j<n$, and put $\mathring f_n=\mathring b_n/\ol{\mathring a_n}$. Then the sequence $\mathring a_n$ diverges at every point of $\T$, and $\mathring f_n$ converges uniformly on $\T$ to a function $\mathring f$ with $\|\mathring f\|_\infty<1/4$. The last bound is obtained by taking the parameter $n_*$ of that construction large enough.
+\emph{Step 1. A one-sided example.} We use the construction in \cite[Lemma 2.11, proof of Theorem 1.1 and (2.56)--(2.59)]{Den26b}. In our convention it provides square-summable parameters $\alpha_1,\alpha_2,\dots$ with the following properties. Let $(\mathring a_n,\mathring b_n)$ be the first row of the product \eqref{e1.5} taken over the indices $1\le j<n$, and put $\mathring f_n=\mathring b_n/\ol{\mathring a_n}$. Then the sequence $\mathring a_n$ diverges at every point of $\T$, and $\mathring f_n$ converges uniformly on $\T$ to a function $\mathring f$ with $\|\mathring f\|_\infty<1/4$. The last bound is obtained by taking the parameter $n_*$ of that construction large enough.
 
-Now put $\alpha_0=1/2$. The prefix $G_n$ of \eqref{e1.2} is the factor with index $0$ times the product over $1\le j<n$. Multiplying out, for $n\ge1$,
+Now put $\alpha_0=1/2$. The prefix $G_n$ of \eqref{e1.5} is the factor with index $0$ times the product over $1\le j<n$. Multiplying out, for $n\ge1$,
 \[
 \ol{a_n}=\rho_0^{-1}\,\ol{\mathring a_n}\,\bigl(1+\alpha_0\mathring f_n\bigr),\qquad f_n=\frac{b_n}{\ol{a_n}}=\phi_{\alpha_0}(\mathring f_n).
 \]
-The multiplier of $\ol{\mathring a_n}$ converges uniformly to a function without zeros, so $a_n$ still diverges at every point. At every point $f_n$ tends to $\phi_{1/2}(\mathring f)\in\D\setminus\{0\}$, and therefore $|a_n|=(1-|f_n|^2)^{-1/2}$ has a finite positive limit. Thus at every point the modulus of $a_n$ converges and its phase does not. (This step does not use Theorem~\ref{t1.5}.)
+The multiplier of $\ol{\mathring a_n}$ converges uniformly to a function without zeros, so $a_n$ still diverges at every point. At every point $f_n$ tends to $\phi_{1/2}(\mathring f)\in\D\setminus\{0\}$, and therefore $|a_n|=(1-|f_n|^2)^{-1/2}$ has a finite positive limit. Thus at every point the modulus of $a_n$ converges and its phase does not. (This step does not use Theorem~\ref{t1.6}.)
 
-\emph{Step 2. Reflection.} Set $F_{-j}=\alpha_j$ for $j\ge0$ and $F_j=0$ for $j>0$. Then $G^F_{[-N,N]}(\zeta)$ is the product of the same factors as $G_{N+1}(\bar\zeta)$, in the opposite order. Each factor of \eqref{e1.2} is a Hermitian matrix. Writing $\dagger$ for the conjugate transpose, we get
+\emph{Step 2. Reflection.} Set $F_{-j}=\alpha_j$ for $j\ge0$ and $F_j=0$ for $j>0$. Then $G^F_{[-N,N]}(\zeta)$ is the product of the same factors as $G_{N+1}(\bar\zeta)$, in the opposite order. Each factor of \eqref{e1.5} is a Hermitian matrix. Writing $\dagger$ for the conjugate transpose, we get
 \[
 G^F_{[-N,N]}(\zeta)=G_{N+1}(\bar\zeta)^\dagger=\begin{pmatrix}\ol{a_{N+1}}&b_{N+1}\\ \ol{b_{N+1}}&a_{N+1}\end{pmatrix}(\bar\zeta),
 \]
@@ -2007,22 +2035,11 @@ uniformly on $\T$, because $|b_n/a_n|<1$ and $\alpha_n\to0$. So the differences 
 
 \section{The continuous maximal estimate}\label{s13}
 
-We pass from products to an ordinary differential equation, in the spectral normalization of \cite[(2)--(3)]{MTT03a}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the initial intervals. In this section $N$ denotes the number of mesh cells.
+We prove Theorem~\ref{t1.1}, passing from products to the ordinary differential equation \eqref{e1.1}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the initial intervals. In this section $N$ denotes the number of mesh cells.
 
-For $k\in\R$, $s\le t$ and $F$ integrable on $[s,t]$ let $G_{[s,t)}(k)$ be the value at $t$ of the absolutely continuous solution of
-\[
-\partial_xG(x,k)=\cW(x,k)G(x,k)\quad(s\le x\le t),\qquad G(s,k)=I,\qquad\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix},
-\]
-and let $a_{[s,t)}(k)$ be its upper left entry. Later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$.
+We use the notation $\cW$, $G_{[s,t)}$ and $a_{[s,t)}$ of Section~\ref{ss1.1}. Let $C$ denote the constant of Theorem~\ref{t1.3}. We prove \eqref{e1.2} and \eqref{e1.3} with the constant $\pi C$ in place of $C$.
 
-\begin{corollary}\label{t13.1}
-Let $s\in\R$ and $F\in L^2(s,\infty)$. Then, with the constant $C$ of Theorem~\ref{t1.2},
-\[
-\int_{\R}\sup_{t>s}\log|a_{[s,t)}(k)|^2\,dk\le\pi C\int_s^\infty|F(x)|^2\,dx.
-\]
-\end{corollary}
-
-\begin{proof}
+\begin{proof}[Proof of \eqref{e1.2}]
 \emph{Step 0. Reduction to $s=0$.} Put $F_s(y)=F(s+y)$ and $D=\operatorname{diag}(e^{iks},e^{-iks})$. Since $D^{-1}\cW(s+y,k)D$ is the generator of $F_s$ at the point $y$, the function $y\mapsto D^{-1}G_{[s,s+y)}(k)D$ solves the equation for $F_s$ with the value $I$ at $y=0$. Conjugation by $D$ does not change the upper left entry, so $a_{[s,t)}(k)$ for $F$ equals $a_{[0,t-s)}(k)$ for $F_s$, and $\int_s^\infty|F|^2\,dx=\int_0^\infty|F_s|^2\,dy$. We may therefore assume $s=0$. Write $Y(x,k)=G_{[0,x)}(k)$ for $x\ge0$, so that $Y_{11}(x,k)=a_{[0,x)}(k)$ and $Y$ solves $\partial_xY=\cW(x,k)Y$, $Y(0,k)=I$ on $[0,\infty)$. The claim reads
 \[
 \int_{\R}\sup_{x\ge0}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^\infty|F(x)|^2\,dx.
@@ -2038,7 +2055,7 @@ because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwa
 \[
 \exp(\tau\cW_\tau)=\cosh|c_j|\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix},
 \]
-which is the $j$th factor of \eqref{e1.2}, since $\rho_j^{-1}=\cosh|c_j|$. In the differential equation later factors multiply from the left, and the factors are Hermitian, so $Y_\tau(n\tau,k)=G_n(\zeta)^\dagger$ and $|(Y_\tau)_{11}(n\tau,k)|=|a_n(\zeta)|$. As $k$ runs over one period $(-\pi/(2\tau),\pi/(2\tau))$, the point $\zeta$ runs once over $\T$ and $dm=(\tau/\pi)\,dk$. Theorem~\ref{t1.2} and Step~1 give
+which is the $j$th factor of \eqref{e1.5}, since $\rho_j^{-1}=\cosh|c_j|$. In the differential equation later factors multiply from the left, and the factors are Hermitian, so $Y_\tau(n\tau,k)=G_n(\zeta)^\dagger$ and $|(Y_\tau)_{11}(n\tau,k)|=|a_n(\zeta)|$. As $k$ runs over one period $(-\pi/(2\tau),\pi/(2\tau))$, the point $\zeta$ runs once over $\T$ and $dm=(\tau/\pi)\,dk$. Theorem~\ref{t1.3} and Step~1 give
 \begin{equation}\label{e13.1}
 \int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|(Y_\tau)_{11}(n\tau,k)|^2\,dk\le\frac{\pi C}{\tau}\,E_\tau\le\pi C\int_0^{\sR}|F|^2\,dx.
 \end{equation}
@@ -2055,20 +2072,12 @@ For any fraction $s\in[0,1]$ of a cell, the exponential formula of Step~2 with $
 \emph{Step 4.} Let $\sR\to\infty$ and use monotone convergence.
 \end{proof}
 
-\begin{remark}[Data on the line]\label{t13.2}
-Let $F\in L^2(\R)$ vanish on $(-\infty,s)$. Then $G_{[r,t)}(k)=G_{[s,t)}(k)$ for $r\le s\le t$, so $a_{[s,t)}(k)$ is the entry $a(t,k)$ of the solution normalized by $G(-\infty,k)=I$, as in \cite[(2)--(3)]{MTT03a}. Corollary~\ref{t13.1} gives
-\[
-\int_{\R}\sup_{t\in\R}\log|a(t,k)|^2\,dk\le\pi C\int_{\R}|F(x)|^2\,dx.
-\]
-This is the strong estimate of \cite[Conjecture 1.2]{MTT03a} for data whose support is bounded on the left, in particular for compactly supported data, with a constant that does not depend on the support. The weak estimate of \cite[Conjecture 1.3]{MTT03a} follows by Chebyshev's inequality.
+\begin{proof}[Proof of \eqref{e1.3}]
+We fix the right endpoint $t$ instead of the left one. Put $F^\natural(y)=-F(-y)$ and denote its transfers by $G^\natural$, with entries $a^\natural$. The function $V(x)=G^\natural_{[-t,-x)}(-k)$, $x\le t$, solves $\partial_xV=\cW(x,k)V$ with $V(t)=I$. Since $x\mapsto V(x)V(s)^{-1}$ solves the equation with the value $I$ at $s$, we get $G_{[s,t)}(k)=V(s)^{-1}=G^\natural_{[-t,-s)}(-k)^{-1}$. By Steps~3 and~0 of the proof of \eqref{e1.2} all transfers lie in $\SU$, and the inverse of $\begin{pmatrix}a&b\\ \ol b&\ol a\end{pmatrix}\in\SU$ has upper left entry $\ol a$. Hence $|a_{[s,t)}(k)|=|a^\natural_{[-t,-s)}(-k)|$. Apply \eqref{e1.2} to $F^\natural$ with the left endpoint $-t$ and substitute $k\mapsto-k$.
+\end{proof}
 
-The right endpoint can be fixed instead of the left one: for $t\in\R$ and $F\in L^2(-\infty,t)$,
-\[
-\int_{\R}\sup_{s<t}\log|a_{[s,t)}(k)|^2\,dk\le\pi C\int_{-\infty}^t|F(x)|^2\,dx.
-\]
-Indeed, put $F^\natural(y)=-F(-y)$ and denote its transfers by $G^\natural$, with entries $a^\natural$. The function $V(x)=G^\natural_{[-t,-x)}(-k)$, $x\le t$, solves $\partial_xV=\cW(x,k)V$ with $V(t)=I$. Since $x\mapsto V(x)V(s)^{-1}$ solves the equation with the value $I$ at $s$, we get $G_{[s,t)}(k)=V(s)^{-1}=G^\natural_{[-t,-s)}(-k)^{-1}$. By Step~3 and Step~0 all transfers lie in $\SU$, and the inverse of $\begin{pmatrix}a&b\\ \ol b&\ol a\end{pmatrix}\in\SU$ has upper left entry $\ol a$. Hence $|a_{[s,t)}(k)|=|a^\natural_{[-t,-s)}(-k)|$. Apply Corollary~\ref{t13.1} to $F^\natural$ with the left endpoint $-t$ and substitute $k\mapsto-k$.
-
-For $F\in L^2(\R)$ and the solution $Y$ on $\R$ with $Y(r,k)=I$ we have $Y(x,k)=G_{[r,x)}(k)$ for $x\ge r$ and $Y(x,k)=G_{[x,r)}(k)^{-1}$ for $x\le r$. Adding the two estimates at the point $r$ gives $\int_{\R}\sup_{x\in\R}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_{\R}|F|^2\,dx$, since the heights are nonnegative. In all these estimates one endpoint of the interval is fixed. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
+\begin{remark}[Normalization at an interior point]\label{t13.1}
+For $F\in L^2(\R)$ and the solution $Y$ on $\R$ with $Y(r,k)=I$ we have $Y(x,k)=G_{[r,x)}(k)$ for $x\ge r$ and $Y(x,k)=G_{[x,r)}(k)^{-1}$ for $x\le r$. Adding \eqref{e1.2} and \eqref{e1.3} at the point $r$ gives $\int_{\R}\sup_{x\in\R}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_{\R}|F|^2\,dx$, since the heights are nonnegative. In all these estimates one endpoint of the interval is fixed. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
 \end{remark}
 
 \section{Open problems}\label{s14}
@@ -2081,7 +2090,7 @@ hold uniformly in $\lambda$, the coefficients and $N$?
 
 A pointwise bound depending only on $E$ and $\lambda$ cannot hold. Take $M^2$ equal coefficients $\alpha=\sqrt{1-e^{-1/M^2}}$, so $E=1$. At $\zeta=1$ each block of $M$ steps has displacement $M\artanh\alpha\ge1$, by the addition formula for $\tanh$ and $2\log\cosh t\le t^2$. Thus $N_{1/2}\ge M$ on an open arc by continuity. What $r$-variation estimates hold for $r>2$? Compare \cite{OSTTW12}.
 
-\emph{Sharp constants.} What is the optimal constant in \eqref{e1.5}? Is it approached in the linear regime? What is the best exponential rate in Proposition~\ref{t11.1} for a fixed choice of the thresholds?
+\emph{Sharp constants.} What is the optimal constant in \eqref{e1.8}? Is it approached in the linear regime? What is the best exponential rate in Proposition~\ref{t11.1} for a fixed choice of the thresholds?
 
 \begin{thebibliography}{OSTTW12}
 

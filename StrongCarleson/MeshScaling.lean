@@ -5,11 +5,11 @@ public import StrongCarleson.MeshHeight
 /-!
 # From the circle to the line: the mesh estimate (13.1)
 
-Section 13, Step 2 of the proof of Corollary 13.1. The grid phase `ζ = e^{2ikτ}` is the point
-`kτ/π mod 1` of the circle. As `k` runs over one period, `ζ` runs once over the circle and
-`dm = (τ/π) dk`. Together with estimate (1.5) and the bound for the entropy of the mesh
-parameters this gives (13.1): the integral over one period of the grid maximum of the heights
-is at most `πC ∫_0^𝖱 |F|²` (`lintegral_gridMax_le`).
+Section 13, Step 2 of the proof of estimate (1.2) of Theorem 1.1. The grid phase `ζ = e^{2ikτ}` is
+the point `kτ/π mod 1` of the circle. As `k` runs over one period, `ζ` runs once over the circle and
+`dm = (τ/π) dk`. Together with estimate (1.8) and the bound for the entropy of the mesh parameters
+this gives (13.1): the integral over one period of the grid maximum of the heights is at most `πC
+∫_0^𝖱 |F|²` (`lintegral_gridMax_le`).
 -/
 
 @[expose] public section

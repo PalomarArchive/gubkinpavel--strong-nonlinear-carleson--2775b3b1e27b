@@ -11,7 +11,7 @@ public import StrongCarleson.ArcDefs
 * `Gfun α N` is the function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.18);
 * `SmallHeights`, `TailBound`, `WeakMaxBound`, `StrongMaxBound` are the statements of
   Proposition 9.1, Proposition 11.1 and of (5.11), (5.12) in Lemma 5.3, with explicit
-  constants. Theorem 1.2 is derived from them in Section 11.5.
+  constants. Theorem 1.3 is derived from them in Section 11.5.
 -/
 
 @[expose] public section

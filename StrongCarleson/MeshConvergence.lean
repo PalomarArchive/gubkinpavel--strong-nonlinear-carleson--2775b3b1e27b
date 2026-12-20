@@ -5,10 +5,10 @@ public import StrongCarleson.MeshAverages
 /-!
 # The mesh generators converge in `L¹`, and the mesh solutions converge uniformly
 
-Section 13, Step 3 of the proof of Corollary 13.1. With `ζ = e^{2ikτ}` the mesh generator on the
-cell `j` is `X((c_j/τ) e^{2ik·jτ})`, while the generator of Section 13 is `X(f(v) e^{2ikv})`.
-Their difference is at most `|avg f − f| + 2|k|τ |f|`, which tends to zero in `L¹(0,𝖱)`. By the
-stability of evolutions (Grönwall), the mesh solutions on the meshes `τ_N = 𝖱/(N+1)` converge
+Section 13, Step 3 of the proof of estimate (1.2) of Theorem 1.1. With `ζ = e^{2ikτ}` the mesh
+generator on the cell `j` is `X((c_j/τ) e^{2ik·jτ})`, while the generator of Section 13 is `X(f(v)
+e^{2ikv})`. Their difference is at most `|avg f − f| + 2|k|τ |f|`, which tends to zero in `L¹(0,𝖱)`.
+By the stability of evolutions (Grönwall), the mesh solutions on the meshes `τ_N = 𝖱/(N+1)` converge
 uniformly on `[0,𝖱]` to a solution of the equation of Section 13 (`exists_mesh_limit`).
 -/
 
@@ -165,7 +165,7 @@ theorem meshStep_mul (R : ℝ) (N : ℕ) : ((N + 1 : ℕ) : ℝ) * meshStep R N 
 
 /-- **The mesh limit.** For a potential integrable on `[0,𝖱]` the mesh solutions `H N` on the
 meshes `τ_N = 𝖱/(N+1)` converge uniformly on `[0,𝖱]` to a solution `G` of the equation of
-Section 13. At the grid points `H N` is the adjoint of the product (1.2). The mesh solutions
+Section 13. At the grid points `H N` is the adjoint of the product (1.5). The mesh solutions
 preserve `J = diag(1, −1)`, hence so does `G` (Step 3: `G` takes values in `SU(1,1)`). -/
 theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     (hf : IntervalIntegrable f volume 0 R) (k : ℝ) :

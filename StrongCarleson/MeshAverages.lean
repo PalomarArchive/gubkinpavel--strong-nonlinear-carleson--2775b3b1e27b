@@ -5,10 +5,10 @@ public import StrongCarleson.MeshEvolution
 /-!
 # Cell averages converge in `L¹`
 
-Section 13, Step 3 of the proof of Corollary 13.1. For a potential integrable on `[0,𝖱]` and
-meshes `τ_n → 0` for which `𝖱` is a grid point, the cell averages `c_j/τ` converge to `f` in
-`L¹(0,𝖱)`. The proof compares with a compactly supported continuous `g`: on each cell
-`∫ |avg f − f| ≤ 2 ∫ |f − g| + τ ω_g(τ)`.
+Section 13, Step 3 of the proof of estimate (1.2) of Theorem 1.1. For a potential integrable on
+`[0,𝖱]` and meshes `τ_n → 0` for which `𝖱` is a grid point, the cell averages `c_j/τ` converge to
+`f` in `L¹(0,𝖱)`. The proof compares with a compactly supported continuous `g`: on each cell `∫ |avg
+f − f| ≤ 2 ∫ |f − g| + τ ω_g(τ)`.
 -/
 
 @[expose] public section

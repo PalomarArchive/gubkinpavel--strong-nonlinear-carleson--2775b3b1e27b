@@ -4,8 +4,9 @@ project:
   name: "The strong nonlinear Carleson inequality"
   description: >-
     Lean formalization of the strong maximal estimate for the SU(1,1) nonlinear
-    Fourier transform (Theorem 1.2 of the source, estimates (1.5) and (1.6)) and of
-    its continuous half-line and line versions (Corollary 13.1, Remark 13.2).
+    Fourier transform on the real line with one endpoint of the interval fixed
+    (Theorem 1.1 of the source, estimates (1.2) and (1.3)) and of its discrete
+    counterpart (Theorem 1.3, estimates (1.8) and (1.9)).
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
@@ -20,11 +21,13 @@ sources:
     relationship: "formalizes"
     note: >-
       Research draft dated 14 December 2026 (originally NLFT-Part-3.tex), version of
-      19 December 2026: Corollary 13.1 and Remark 13.2 are restated for the upper left
-      entry a_{[s,t)} of the transfer over [s,t) instead of the solution Y. SHA-256
-      e3afddef50cd672a474d1934558730b851263ec26cad66baa4951218517d5fc1.
+      20 December 2026: the continuous estimate (formerly Corollary 13.1 and Remark
+      13.2) is restated for the upper left entry a_{[s,t)} of the transfer over [s,t)
+      instead of the solution Y and moved to the introduction as Theorem 1.1; the
+      numbers in Section 1 shifted accordingly. SHA-256
+      b29109ea6cab33d2ede8cba56c975205aa1b868d14eb9b2ffa839e3076ece9f5.
       The author field is blank. The manuscript was written by AI; its results were
-      obtained by Sergey Denisov through interaction with AI models. Only Theorem 1.2, identity (1.4), Corollary 13.1 and Remark 13.2 are in scope.
+      obtained by Sergey Denisov through interaction with AI models. Only Theorems 1.1 and 1.3 and identity (1.7) are in scope.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
@@ -35,12 +38,13 @@ sources:
     note: "Conjecture 1.2 states the strong maximal estimate for the continuous model."
 status:
   scope: >-
-    Challenge states identity (1.4), Theorem 1.2 (estimate (1.5) for finite and
-    infinite sequences, estimate (1.6) for real 1 <= p < infinity), the
-    well-posedness of the transfer G_{[s,t)} of Section 13 (lineTransfer), Corollary
-    13.1 (left endpoint fixed) and Remark 13.2 (right endpoint fixed), both for the
-    upper left entry a_{[s,t)}. The library proves the remaining parts of Remark 13.2
-    for solutions Y on the line. Corollaries 1.3 and 1.4, Theorem 1.5, Corollary 12.1
+    Challenge states the well-posedness of the transfer G_{[s,t)} of Section 1.1
+    (lineTransfer), Theorem 1.1 (estimate (1.2), left endpoint fixed, and estimate
+    (1.3), right endpoint fixed, both for the upper left entry a_{[s,t)}), Theorem
+    1.3 (estimate (1.8) for finite and infinite sequences, estimate (1.9) for real
+    1 <= p < infinity) and identity (1.7). The library also proves, for solutions Y
+    on the line, the estimate for data normalized at minus infinity stated after
+    Theorem 1.1 and Remark 13.1. Corollaries 1.4 and 1.5, Theorem 1.6, Corollary 12.1
     and Sections 4.2-4.4 are out of scope. All six theorems are proved in Solution
     and listed in comparator.json, with only the axioms propext, Classical.choice
     and Quot.sound. The library and Solution contain no sorry; the proof stubs of
@@ -59,13 +63,14 @@ automation:
 fidelity:
   divergences: >-
     The circle is the additive unit circle with normalized Haar measure. The
-    infinite case of (1.5) is stated in extended nonnegative reals without the
+    infinite case of (1.8) is stated in extended nonnegative reals without the
     finite-entropy hypothesis (it is trivial for infinite entropy). N = 0 is
     allowed. The continuous equation is stated in integral form
     (IsScattering), and lineTransfer F s t k is its value at t for the initial value
     I at s (the identity if no solution exists, which lineTransfer_wellPosed excludes
-    for F integrable on [s,t]). Corollary 13.1 and Remark 13.2 have their own
-    existential constant instead of pi*C with C of Theorem 1.2. The suprema of
+    for F integrable on [s,t]). Theorem 1.1 is stated, as in the source, with its
+    own existential constant; the source and the library take pi*C with C of
+    Theorem 1.3. The suprema of
     log |a_{[s,t)}|^2 are taken in extended nonnegative reals; they are nonnegative
     since |a| >= 1. The modules in WeakCarleson are copied unchanged from
     the project "weak nonlinear Carleson" (repository gubkinpavel/weak-nonlinear-carleson).
@@ -97,32 +102,32 @@ review:
 alignment:
   namespace: "StrongCarleson"
   statements:
-    - source: "Identity (1.4)"
+    - source: "Identity (1.7)"
       lean: "StrongCarleson.integral_height_eq_entropy"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.2, estimate (1.5), finite and infinite case"
+    - source: "Theorem 1.3, estimate (1.8), finite and infinite case"
       lean: "StrongCarleson.strongMaximalEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.2, estimate (1.6)"
+    - source: "Theorem 1.3, estimate (1.9)"
       lean: "StrongCarleson.momentMaximalEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Section 13, the transfer G_{[s,t)}"
+    - source: "Section 1.1, the transfer G_{[s,t)}"
       lean: "StrongCarleson.lineTransfer_wellPosed"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Corollary 13.1"
+    - source: "Theorem 1.1, estimate (1.2)"
       lean: "StrongCarleson.lineStrongMaximalEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Remark 13.2, right endpoint fixed"
+    - source: "Theorem 1.1, estimate (1.3)"
       lean: "StrongCarleson.lineStrongMaximalEstimate_leftEndpoint"
       module: "Challenge"
       status: "proved"

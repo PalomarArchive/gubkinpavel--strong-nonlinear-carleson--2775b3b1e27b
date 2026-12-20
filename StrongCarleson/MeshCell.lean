@@ -6,8 +6,8 @@ public import WeakCarleson.EvolutionGlue
 /-!
 # Cell matrices: evolutions with a constant generator
 
-Section 13, Step 2 of the proof of Corollary 13.1. For `X(w) = potMatrix w = [[0, w], [w̄, 0]]`
-we have `X(w)² = |w|² I`, so
+Section 13, Step 2 of the proof of estimate (1.2) of Theorem 1.1. For `X(w) = potMatrix w = [[0, w],
+[w̄, 0]]` we have `X(w)² = |w|² I`, so
 `cellMatrix w s = cosh(|w| s) I + (sinh(|w| s) / |w|) X(w) = exp(s X(w))`
 solves `G' = X(w) G`, `G(0) = I`, and `‖cellMatrix w s‖ ≤ e^{|w| s}` for `s ≥ 0`.
 

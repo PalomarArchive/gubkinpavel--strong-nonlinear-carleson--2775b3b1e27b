@@ -25,11 +25,11 @@ abbrev circ (x : UnitAddCircle) : ℂ := ((AddCircle.toCircle x : Circle) : ℂ)
 /-- `ρ = √(1 − |a|²)` for a parameter `a` in the unit disk. -/
 def rho (a : ℂ) : ℝ := Real.sqrt (1 - ‖a‖ ^ 2)
 
-/-- The `j`th factor of (1.2): `ρ_j⁻¹ [[1, α_j ζ^j], [conj α_j · ζ^{−j}, 1]]`. -/
+/-- The `j`th factor of (1.5): `ρ_j⁻¹ [[1, α_j ζ^j], [conj α_j · ζ^{−j}, 1]]`. -/
 def nlftFactor (α : ℕ → ℂ) (j : ℕ) (ζ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((rho (α j) : ℂ)⁻¹) • !![1, α j * ζ ^ j; starRingEnd ℂ (α j) * (ζ ^ j)⁻¹, 1]
 
-/-- The ordered product `G_n(ζ)` of (1.2): the factors `0, …, n − 1`, ordered by increasing
+/-- The ordered product `G_n(ζ)` of (1.5): the factors `0, …, n − 1`, ordered by increasing
 index from left to right. The empty product is the identity. -/
 def nlft (α : ℕ → ℂ) (n : ℕ) (ζ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((List.range n).map fun j => nlftFactor α j ζ).prod

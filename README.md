@@ -40,21 +40,21 @@ The same bound holds with $`\sup_{n\ge0}`$ for infinite sequences. For $`1\le p\
 \int_{𝕋}\Bigl(\max_{0\le n\le N}\log|a_n(e(x))|^2\Bigr)^p\,dm(x)\le C_p\int_{𝕋}\bigl(\log|a_N(e(x))|^2\bigr)^p\,dm(x).
 ```
 
-The source is the manuscript [The theory of NLFT: Part III, maximal bounds and a.e. convergence](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026, with Section 13 restated in terms of $`a_{[s,t)}`$ on 19 December 2026). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
+The source is the manuscript [The theory of NLFT: Part III, maximal bounds and a.e. convergence](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the continuous estimate was restated in terms of $`a_{[s,t)}`$ and moved to the introduction as Theorem 1.1). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
 
 ## Formalized statements
 
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
-| Corollary 13.1 | `lineStrongMaximalEstimate`, with `lineTransfer_wellPosed` for the definition of the transfer |
-| Remark 13.2, right endpoint fixed | `lineStrongMaximalEstimate_leftEndpoint` |
-| Theorem 1.2, estimate (1.5), finite and infinite sequences | `strongMaximalEstimate` |
-| Theorem 1.2, estimate (1.6), $`1\le p\lt\infty`$ | `momentMaximalEstimate` |
-| Identity (1.4) | `integral_height_eq_entropy` |
+| Theorem 1.1, estimate (1.2) | `lineStrongMaximalEstimate`, with `lineTransfer_wellPosed` for the definition of the transfer |
+| Theorem 1.1, estimate (1.3) | `lineStrongMaximalEstimate_leftEndpoint` |
+| Theorem 1.3, estimate (1.8), finite and infinite sequences | `strongMaximalEstimate` |
+| Theorem 1.3, estimate (1.9), $`1\le p\lt\infty`$ | `momentMaximalEstimate` |
+| Identity (1.7) | `integral_height_eq_entropy` |
 
 All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same six statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
 
-The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in the infinite case of (1.5) and in Section 13 are integrated as functions with values in `ℝ≥0∞`. Corollaries 1.3 and 1.4, Theorem 1.5, Corollary 12.1 and Sections 4.2–4.4 of the manuscript are not formalized.
+The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorem 1.1 and in the infinite case of (1.8) are integrated as functions with values in `ℝ≥0∞`. Corollaries 1.4 and 1.5, Theorem 1.6, Corollary 12.1 and Sections 4.2–4.4 of the manuscript are not formalized.
 
 ## AI statement
 

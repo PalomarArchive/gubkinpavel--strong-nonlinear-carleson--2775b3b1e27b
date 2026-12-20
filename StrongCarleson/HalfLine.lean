@@ -4,10 +4,10 @@ public import StrongCarleson.MeshScaling
 public import StrongCarleson.ScatteringWellPosed
 
 /-!
-# Corollary 13.1: the strong maximal estimate on the half-line
+# Estimate (1.2) of Theorem 1.1 on the half-line `[0,∞)`
 
-Section 13, Steps 3–4 of the proof of Corollary 13.1, with estimate (1.5) of Theorem 1.2 as the
-hypothesis `StrongEstimate C`.
+Section 13, Steps 3–4 of the proof of estimate (1.2) of Theorem 1.1, with estimate (1.8) of
+Theorem 1.3 as the hypothesis `StrongEstimate C`.
 
 * Step 3 (`hgt_le_liminf_gridMax`): for fixed `k` the mesh solutions converge uniformly on
   `[0,𝖱]` to the solution `Y(·,k)`, so the height of `Y₁₁(x,k)` at any `x ∈ [0,𝖱]` is at most
@@ -110,9 +110,9 @@ theorem intervalIntegrable_of_memLp_Ioi {F : ℝ → ℂ} (hF : MemLp F 2 (volum
 end Sec13
 
 open Sec13 in
-/-- **Corollary 13.1** with the constant `πC`, where `C` is a constant in estimate (1.5) of
-Theorem 1.2: for `F ∈ L²(0,∞)` and the solutions `Y(·,k)` of `∂ₓY = 𝒲(x,k)Y`, `Y(0,k) = I` on
-`[0,∞)`, `∫_ℝ sup_{x≥0} log|Y₁₁(x,k)|² dk ≤ πC ∫_0^∞ |F|²`. -/
+/-- **Theorem 1.1, estimate (1.2)**, for `s = 0`, with the constant `πC`, where `C` is a constant in
+estimate (1.8) of Theorem 1.3: for `F ∈ L²(0,∞)` and the solutions `Y(·,k)` of `∂ₓY = 𝒲(x,k)Y`,
+`Y(0,k) = I` on `[0,∞)`, `∫_ℝ sup_{x≥0} log|Y₁₁(x,k)|² dk ≤ πC ∫_0^∞ |F|²`. -/
 theorem halfLine_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 (volume.restrict (Set.Ioi 0)) →
       ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 (Set.Ici 0) (Y k)) →

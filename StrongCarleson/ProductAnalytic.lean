@@ -8,7 +8,7 @@ public import StrongCarleson.CircleBridge
 
 Section 3.2 of the manuscript: the responses and the transfer entries are analytic at every
 point of the closed disk, the heights are harmonic there, `h_j(0)` is the partial entropy
-(3.7), and the mean value theorem gives the entropy identity (1.4).
+(3.7), and the mean value theorem gives the entropy identity (1.7).
 -/
 
 @[expose] public section
@@ -160,7 +160,7 @@ theorem entropy_truncCoeff {N n : ℕ} (h : n ≤ N) :
   have hj' : j < N := lt_of_lt_of_le (Finset.mem_range.mp hj) h
   simp [truncCoeff, hj']
 
-/-- The entropy identity (1.4). -/
+/-- The entropy identity (1.7). -/
 theorem integral_height_eq_entropy' (α : ℕ → ℂ) (n : ℕ) (hα : ∀ j < n, ‖α j‖ < 1) :
     ∫ x, height α n x ∂mT = entropy α n := by
   have h := norm_truncCoeff_lt_one hα

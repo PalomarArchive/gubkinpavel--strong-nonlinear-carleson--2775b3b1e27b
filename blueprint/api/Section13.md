@@ -6,7 +6,7 @@ ScatteringWellPosed} → HalfLine → Line`. Для итоговых теоре�
 `public import StrongCarleson.Line`.
 
 Зависимости: `StrongCarleson.Interfaces` (`StrongEstimate`, `mT`), `WeakCarleson.EvolutionGlue`
-(`IsEvolution`, Гронуолл, склейка). Теорема 1.2 используется только как гипотеза
+(`IsEvolution`, Гронуолл, склейка). Теорема 1.3 используется только как гипотеза
 `StrongEstimate C`. Других модулей `StrongCarleson` раздел не импортирует.
 
 Итоговые формулировки Challenge выражены через перенос `lineTransfer F s t k = G_{[s,t)}(k)`
@@ -14,8 +14,8 @@ ScatteringWellPosed} → HalfLine → Line`. Для итоговых теоре�
 `lineTransfer_wellPosed'`; `signJ_of_isEvolution` (решения лежат в `SU(1,1)`, через предел
 сеточных решений, `exists_mesh_limit` теперь даёт и `J`-унитарность);
 `norm_lineTransfer_reflect` (`|a_{[s,t)}(k)| = |a♮_{[−t,−s)}(−k)|` для `F♮(x) = −F(−x)`);
-`lineStrong_of_strongEstimate` (следствие 13.1 при любом `s`) и
-`lineStrongLeft_of_strongEstimate` (замечание 13.2, правый конец фиксирован). Теоремы ниже
+`lineStrong_of_strongEstimate` (теорема 1.1, оценка (1.2)) и
+`lineStrongLeft_of_strongEstimate` (теорема 1.1, оценка (1.3)). Теоремы ниже
 в терминах решения `Y` остаются библиотечными леммами.
 
 Пространства имён. Четыре итоговые теоремы и леммы `IsScattering.*` лежат в `StrongCarleson`.
@@ -30,14 +30,14 @@ theorem scattering_wellPosed' (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (hS
     (h₀ : x₀ ∈ S) (hF : ∀ x ∈ S, IntervalIntegrable F volume x₀ x) :
     ∃ Y, IsScattering F k x₀ S Y ∧ ∀ Z, IsScattering F k x₀ S Z → ∀ x ∈ S, Z x = Y x
 
--- HalfLine.lean; следствие 13.1 с константой πC
+-- HalfLine.lean; оценка (1.2) при s = 0 с константой πC
 theorem halfLine_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 (volume.restrict (Set.Ioi 0)) →
       ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 (Set.Ici 0) (Y k)) →
         ∫⁻ k : ℝ, ⨆ x : ℝ, ⨆ _ : 0 ≤ x, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
           ENNReal.ofReal (Real.pi * C * ∫ x in Set.Ioi 0, ‖F x‖ ^ 2)
 
--- Line.lean; замечание 13.2, первая часть
+-- Line.lean; комментарий после теоремы 1.1: нормировка на −∞
 theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →
       ∀ x₀ : ℝ, (∀ᵐ x ∂volume, x < x₀ → F x = 0) →
@@ -45,7 +45,7 @@ theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstima
           ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
             ENNReal.ofReal (Real.pi * C * ∫ x, ‖F x‖ ^ 2)
 
--- Line.lean; замечание 13.2, вторая часть
+-- Line.lean; замечание 13.1
 theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →
       ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 Set.univ (Y k)) →
@@ -65,10 +65,10 @@ theorem IsScattering.mono (h : IsScattering F k x₀ S Y) (hTS : T ⊆ S) : IsSc
 -- решение на S ⊇ [x₀,b] есть эволюция на [x₀,b]
 theorem IsScattering.isEvolution (h : IsScattering F k x₀ S Y) {b : ℝ} (hb : Icc x₀ b ⊆ S) :
     WeakCarleson.IsEvolution (scatGen F k) x₀ b Y
--- отражение (замечание 13.2)
+-- отражение (доказательство (1.3))
 theorem IsScattering.reflect (h : IsScattering F k x₀ S Y) :
     IsScattering (fun s => -F (-s)) (-k) (-x₀) (Neg.neg ⁻¹' S) (fun s => Y (-s))
--- сдвиг начальной точки: сопряжение диагональной унитарной матрицей (замечание 13.2)
+-- сдвиг начальной точки: сопряжение диагональной унитарной матрицей (шаг 0 доказательства (1.2))
 theorem IsScattering.shift (h : IsScattering F k x₀ S Y) (hS : S.OrdConnected) (h₀ : x₀ ∈ S)
     (hF : ∀ x ∈ S, IntervalIntegrable F volume x₀ x) :
     IsScattering (fun s => F (x₀ + s)) k 0 ((fun s => x₀ + s) ⁻¹' S)
@@ -103,7 +103,7 @@ theorem isEvolution_cellMatrix (w : ℂ) (a b : ℝ) :
     IsEvolution (fun _ => potMatrix w) a b (fun u => cellMatrix w (u - a))
 ```
 
-### `MeshAlpha.lean` — параметры сетки и множители (1.2)
+### `MeshAlpha.lean` — параметры сетки и множители (1.5)
 
 ```lean
 def meshAlpha (c : ℂ) : ℂ := if c = 0 then 0 else (c / (‖c‖ : ℂ)) * (Real.tanh ‖c‖ : ℂ)
@@ -114,7 +114,7 @@ theorem rho_meshAlpha (c : ℂ) : rho (meshAlpha c) = (Real.cosh ‖c‖)⁻¹
 theorem neg_log_one_sub_meshAlpha_le (c : ℂ) : -Real.log (1 - ‖meshAlpha c‖ ^ 2) ≤ ‖c‖ ^ 2
 theorem nlftFactor_eq (α : ℕ → ℂ) (j : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     nlftFactor α j ζ = ((rho (α j) : ℂ)⁻¹) • (1 + potMatrix (α j * ζ ^ j))
--- матрица клетки есть j-й множитель (1.2)
+-- матрица клетки есть j-й множитель (1.5)
 theorem cellMatrix_eq_nlftFactor {α : ℕ → ℂ} {c ζ : ℂ} (hζ : ‖ζ‖ = 1) {τ : ℝ} (hτ : 0 < τ)
     {j : ℕ} (hα : α j = meshAlpha c) :
     cellMatrix ((c / (τ : ℂ)) * ζ ^ j) τ = nlftFactor α j ζ
@@ -141,7 +141,7 @@ def meshSeq (f : ℝ → ℂ) (τ : ℝ) (j : ℕ) : ℂ := meshAlpha (cellInt f
 def meshGen (f : ℝ → ℂ) (τ : ℝ) (ζ : ℂ) (v : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   potMatrix ((cellInt f τ ⌊v / τ⌋₊ / (τ : ℂ)) * ζ ^ ⌊v / τ⌋₊)
 theorem meshSeq_in_disk (f : ℝ → ℂ) (τ : ℝ) (j : ℕ) : ‖meshSeq f τ j‖ < 1
--- сеточное решение Y_τ на [0, mτ]: значения в узлах — сопряжённые к произведениям (1.2)
+-- сеточное решение Y_τ на [0, mτ]: значения в узлах — сопряжённые к произведениям (1.5)
 theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) (m : ℕ) :
     ∃ H : ℝ → Matrix (Fin 2) (Fin 2) ℂ,
       IsEvolution (meshGen f τ ζ) 0 ((m : ℝ) * τ) H ∧
@@ -314,11 +314,11 @@ theorem measurable_iSup_nonneg {F : ℝ → ℂ} (hF : ∀ R : ℝ, IntervalInte
   принимает значения в `SU(1,1)`: функция `hgt y = ofReal (log |y|²)` непрерывна по `y` (в том
   числе в нуле), поэтому достаточно равномерной сходимости `Y_τ → Y` и полунепрерывности
   снизу. Значения сеточного решения внутри клеток не нужны: используются только узлы.
-- **[уточнение]** Измеримость по `k` в шаге 4 и в замечании 13.2: `Y(x,k)` непрерывна по `k`
+- **[уточнение]** Измеримость по `k` в шаге 4, в комментарии после теоремы 1.1 и в замечании 13.1: `Y(x,k)` непрерывна по `k`
   при фиксированном `x` (Гронуолл, `continuous_param`), поэтому супремум по `x`
   полунепрерывен снизу. В шаге 3 измеримость предельной функции не нужна (`lintegral_mono`
   и лемма Фату для измеримых сеточных функций).
-- **[уточнение]** Вторая часть замечания 13.2: «сложить две оценки» требует аддитивности
+- **[уточнение]** Замечание 13.1: «сложить две оценки» требует аддитивности
   нижнего интеграла, то есть измеримости одного из слагаемых; она получена тем же способом.
   Сумма констант: `∫_{x>0}|F|² + ∫_{x≤0}|F|² = ∫|F|²`, константа остаётся `πC`.
 - Период по `k`: `(−π/(2τ), π/(2τ)]` (полуоткрытый, `periodSet`).

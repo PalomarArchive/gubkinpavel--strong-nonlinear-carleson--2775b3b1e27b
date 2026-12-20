@@ -6,7 +6,7 @@ public import StrongCarleson.MainTheoremHeights
 /-!
 # Layer cake estimates for Section 11.5
 
-The proof of Theorem 1.2 writes `∫ (H^*)^p dm = p ∫_0^∞ T^{p-1} m{H^* > T} dT` and splits the
+The proof of Theorem 1.3 writes `∫ (H^*)^p dm = p ∫_0^∞ T^{p-1} m{H^* > T} dT` and splits the
 range of `T`. This file contains the measure theoretic part of the three ranges for a general
 function `H` on a finite measure space:
 

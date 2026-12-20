@@ -3,10 +3,11 @@ module
 public import StrongCarleson.HalfLine
 
 /-!
-# Remark 13.2: data on the line
+# Data on the line: the comment after Theorem 1.1 and Remark 13.1
 
-Both parts of Remark 13.2, with estimate (1.5) of Theorem 1.2 as the hypothesis
-`StrongEstimate C` and with the constant `πC`.
+The estimate for data on the line normalized at `−∞` (the comment after Theorem 1.1) and
+Remark 13.1, with estimate (1.8) of Theorem 1.3 as the hypothesis `StrongEstimate C` and with the
+constant `πC`.
 
 * `leftSupported_of_strongEstimate`: `F ∈ L²(ℝ)` vanishes to the left of `x₀` and the equation
   starts at `x₀`. To the left of `x₀` the solution is the identity. Translating `x₀` to the
@@ -59,9 +60,10 @@ theorem measurable_iSup_nonneg {F : ℝ → ℂ} (hF : ∀ R : ℝ, IntervalInte
 end Sec13
 
 open Sec13 in
-/-- **Remark 13.2**, first part, with the constant `πC`, where `C` is a constant in estimate
-(1.5): if `F ∈ L²(ℝ)` vanishes almost everywhere to the left of `x₀` and `Y(·,k)` solves the
-equation on `ℝ` with `Y(x₀,k) = I`, then `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC ∫_ℝ |F|²`. -/
+/-- **The comment after Theorem 1.1**, data normalized at `−∞`, with the constant `πC`, where `C` is
+a constant in estimate (1.8): if `F ∈ L²(ℝ)` vanishes almost everywhere to the left of `x₀` and
+`Y(·,k)` solves the equation on `ℝ` with `Y(x₀,k) = I`, then `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC
+∫_ℝ |F|²`. -/
 theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →
       ∀ x₀ : ℝ, (∀ᵐ x ∂volume, x < x₀ → F x = 0) →
@@ -95,8 +97,8 @@ theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstima
     simp
 
 open Sec13 in
-/-- **Remark 13.2**, second part, with the constant `πC`, where `C` is a constant in estimate
-(1.5): for `F ∈ L²(ℝ)` and the solutions on `ℝ` with `Y(0,k) = I`,
+/-- **Remark 13.1**, with the constant `πC`, where `C` is a constant in estimate
+(1.8): for `F ∈ L²(ℝ)` and the solutions on `ℝ` with `Y(0,k) = I`,
 `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC ∫_ℝ |F|²`. -/
 theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →
