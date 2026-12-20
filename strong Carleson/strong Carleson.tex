@@ -108,149 +108,118 @@
 \newcommand{\arcosh}{\operatorname{arcosh}}
 \newcommand{\artanh}{\operatorname{arctanh}}
 \newcommand{\tr}{\mathsf{t}}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\1}{\mathbf{1}}
 
 \begin{document}
 
-\title[The theory of NLFT, Part III: maximal bounds]{The theory of NLFT: Part III,\\ maximal bounds}
+\title{The strong nonlinear Carleson conjecture holds}
 
-\date{December 14, 2026}
 \subjclass[2020]{Primary 42A20, 42C05; Secondary 30J10, 31A05, 34L25}
-\keywords{Nonlinear Fourier transform, Carleson's theorem, maximal functions, hyperbolic geometry, subharmonic functions}
+\keywords{Nonlinear Fourier transform, nonlinear Carleson conjecture, Dirac scattering, maximal functions, hyperbolic geometry}
 
 \begin{abstract}
-For an ordered product of $\SU$ matrices with complex Schur parameters $\alpha_0,\dots,\alpha_{N-1}$, let $a_n$ denote the upper left entry of the first $n$ factors. We prove the maximal estimate
-\[
-\int_{\T}\max_{0\le n\le N}\log|a_n|^2\,dm\le C\sum_{j<N}-\log(1-|\alpha_j|^2).
-\]
-The constant is absolute. The sum on the right equals the integral of the terminal height $\log|a_N|^2$. At each cut of the product we decompose the harmonic extension of this height into two entropy functions, one for each side of the cut, and a nonnegative remainder. As the cut moves, one entropy increases and the other decreases. The remainder is the squared norm of a vector with harmonic coordinates, and this allows us to restrict the boundary data to a range of amplitudes. At large heights a positive harmonic function gives exponential decay after a suitable selection of degrees.
+We prove the strong $L^2$ maximal estimate for the $\SU$ nonlinear Fourier transform on the real line for the evolution normalized at an arbitrary point, that is, uniformly over the truncation intervals with one fixed endpoint. For potentials whose support is bounded on the left, this proves Conjecture~1.2 in~\cite{MTT03a} by Muscalu, Tao and Thiele. The estimate follows from the analogous result on the integer lattice, which we prove together with bounds for the higher moments of the maximal function.
 
-We also derive higher moment bounds and the continuous maximal inequality on the line with one endpoint of the interval fixed; for data whose support is bounded on the left this is the strong estimate conjectured by Muscalu, Tao and Thiele.
+This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. The arguments in the paper have not been verified by a human.
 \end{abstract}
 
 \maketitle
-\markboth{THE THEORY OF NLFT, PART III: MAXIMAL BOUNDS}{THE THEORY OF NLFT, PART III: MAXIMAL BOUNDS}
-
-\vspace*{25.81pt}
-\tableofcontents
-\vspace*{-14pt}
-\newpage
+\markboth{THE STRONG NONLINEAR CARLESON CONJECTURE HOLDS}{THE STRONG NONLINEAR CARLESON CONJECTURE HOLDS}
 
 \section{Introduction and main results}\label{s1}
 
-One of the central theorems of harmonic analysis, due to Carleson \cite{Car66} (see also Hunt \cite{Hun68}), asserts that the Fourier series of a square-integrable function converges almost everywhere. Its maximal form bounds the largest partial sum in $L^2$ by the $L^2$ norm of the function. This paper is about what remains of Carleson's theorem when sums are replaced by ordered products of $\SU$ matrices, that is, for the $\SU$ nonlinear Fourier transform. We state the result on the real line first and then its discrete counterpart on the integer lattice, from which it is derived. All logarithms are natural.
-
 \subsection{The nonlinear Fourier transform on the real line}\label{ss1.1}
-Scattering for the defocusing Dirac system, in the spectral normalization of \cite[(2)--(3)]{MTT03a}, defines a nonlinear analogue of the Fourier transform with values in $\SU$. For $k\in\R$, real numbers $s\le t$ and a function $F$ integrable on $[s,t]$, let $G_{[s,t)}(k)$ be the value at $t$ of the absolutely continuous solution of
-\begin{equation}\label{e1.1}
-\begin{gathered}
-\partial_xG(x,k)=\cW(x,k)G(x,k)\quad(s\le x\le t),\qquad G(s,k)=I,\\
-\cW(x,k)=\begin{pmatrix}0&F(x)e^{2ikx}\\ \ol{F(x)}e^{-2ikx}&0\end{pmatrix},
-\end{gathered}
-\end{equation}
-and let $a_{[s,t)}(k)$ be its upper left entry. The solution exists and is unique. Later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$. The matrices $G_{[s,t)}(k)$ lie in $\SU$ (Section~\ref{s12}), so $|a_{[s,t)}(k)|\ge1$ and the \emph{height} $\log|a_{[s,t)}(k)|^2$ is nonnegative. By the scattering Plancherel identity (see \cite{MTT03a,TT12}), its integral over $k\in\R$ is a constant multiple of the energy $\int_s^t|F|^2\,dx$. Muscalu, Tao and Thiele formulated a strong and a weak maximal version of this identity \cite[Conjectures 1.2 and 1.3]{MTT03a}. Our first result is the strong maximal estimate when one endpoint of the interval is fixed.
 
-\begin{theorem}[Continuous maximal inequality]\label{t1.1}
-There is an absolute constant $C$ such that for every $s\in\R$ and every $F\in L^2(s,\infty)$,
+Scattering for the defocusing Dirac system defines a nonlinear analogue of the Fourier transform with values in $\SU$. The scattering Plancherel identity (Theorem~1.1 in~\cite{MTT03a}) identifies the integral of the logarithm of the modulus of the transmission coefficient with a constant multiple of the $L^2$ energy of the potential. Muscalu, Tao and Thiele formulated a strong and a weak $L^2$ maximal version of this identity for the continuous scattering equation as Conjectures~1.2 and~1.3 in~\cite{MTT03a}. Their linear counterpart is the theorem of Carleson~\cite{Car66} and Hunt~\cite{Hun68} on the maximal function of the partial Fourier integrals.
+
+For $c\in\CC$, set $X(c)=\left(\begin{smallmatrix}0&c\\\bar c&0\end{smallmatrix}\right)$. Let $F$ be integrable on bounded intervals. For a bounded interval $[s,t)$ and a real spectral parameter $\xi$, let $G_{[s,t)}(\xi)$ be the value at the right endpoint of the evolution for $F\1_{[s,t)}$:
+\begin{equation}\label{e1.1}
+\partial_uG(u,\xi)=X\bigl(F(u)\1_{[s,t)}(u)e^{2\ii\xi u}\bigr)G(u,\xi),\qquad G(-\infty,\xi)=\Id.
+\end{equation}
+Thus $G=\Id$ to the left of the truncation interval, and $G_{[s,t)}(\xi)$ is the value at $t$ of the absolutely continuous solution of $\partial_uG=X(F(u)e^{2\ii\xi u})G$ on $[s,t]$ with $G(s,\xi)=\Id$. The solution exists and is unique, and later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$. The evolution matrices belong to $\SU$ (Section~\ref{s12}). We write their entries as $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ and denote the entries of $G_{[s,t)}$ by $a_{[s,t)}$ and $b_{[s,t)}$. Then $|a|^2-|b|^2=1$, so that $\log|a_{[s,t)}|\ge0$.
+
+Now let $F\in L^2(\R)$ and fix $r\in\R$. Let $G(t,\xi)$, $t\in\R$, be the evolution normalized at $r$, that is, the solution of $\partial_tG(t,\xi)=X(F(t)e^{2\ii\xi t})G(t,\xi)$ with $G(r,\xi)=\Id$, and let $a(t,\xi)$ be its upper left entry. By the composition rule,
+\[
+G(t,\xi)=G_{[r,t)}(\xi)\quad(t\ge r),\qquad G(t,\xi)=G_{[t,r)}(\xi)^{-1}\quad(t\le r).
+\]
+
+\begin{theorem}\label{t1.1}
+There is an absolute constant $C$ such that for every $F\in L^2(\R)$ and every $r\in\R$,
 \begin{equation}\label{e1.2}
-\int_{\R}\sup_{t>s}\log|a_{[s,t)}(k)|^2\,dk\le C\int_s^\infty|F(x)|^2\,dx,
+\int_{\R}\sup_{t\in\R}\log|a(t,\xi)|\,d\xi\le C\|F\|_{L^2(\R)}^2,
 \end{equation}
-and for every $t\in\R$ and every $F\in L^2(-\infty,t)$,
-\begin{equation}\label{e1.3}
-\int_{\R}\sup_{s<t}\log|a_{[s,t)}(k)|^2\,dk\le C\int_{-\infty}^t|F(x)|^2\,dx.
-\end{equation}
+where $a(t,\xi)$ is the upper left entry of the evolution $G(t,\xi)$ normalized by $G(r,\xi)=\Id$.
 \end{theorem}
 
-In \eqref{e1.2} the left endpoint is fixed and the right one is free; in \eqref{e1.3} it is the other way round. Let $F\in L^2(\R)$ vanish on $(-\infty,s)$. Then $G_{[r,t)}(k)=G_{[s,t)}(k)$ for $r\le s\le t$, so $a_{[s,t)}(k)$ is the entry $a(t,k)$ of the solution normalized by $G(-\infty,k)=I$, as in \cite[(2)--(3)]{MTT03a}, and \eqref{e1.2} reads
-\[
-\int_{\R}\sup_{t\in\R}\log|a(t,k)|^2\,dk\le C\int_{\R}|F(x)|^2\,dx.
-\]
-This is the strong estimate of \cite[Conjecture 1.2]{MTT03a} for data whose support is bounded on the left, in particular for compactly supported data, with a constant that does not depend on the support. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution, and Theorem~\ref{t1.1} does not control the supremum over intervals in which both endpoints move. Theorem~\ref{t1.1} follows from its discrete counterpart, Theorem~\ref{t1.3}, by a mesh approximation (Section~\ref{s12}); one can take for $C$ in \eqref{e1.2} and \eqref{e1.3} $\pi$ times the constant of Theorem~\ref{t1.3}.
+The inverse of a matrix in $\SU$ has the conjugate upper left entry. Hence $|a(t,\xi)|=|a_{[r,t)}(\xi)|$ for $t\ge r$ and $|a(t,\xi)|=|a_{[t,r)}(\xi)|$ for $t\le r$, so \eqref{e1.2} controls the supremum over all truncation intervals with one endpoint at $r$. If the support of $F$ is bounded on the left, take $r$ to the left of the support. Then $G(t,\xi)=\Id$ for $t\le r$, so $G$ is the evolution normalized by $G(-\infty,\xi)=\Id$ as in~\cite{MTT03a}, and \eqref{e1.2} reads
+\begin{equation}\label{e1.3}
+\Bigl\|\sup_{t\in\R}\sqrt{\log|a(t,\xi)|}\Bigr\|_{L^2(\R,d\xi)}\le C^{1/2}\|F\|_{L^2(\R)},
+\end{equation}
+which is the form of Conjecture~1.2 in~\cite{MTT03a}. The constant does not depend on the support. Normalization at $-\infty$ for general potentials in $L^2(\R)$ requires a separate construction of the evolution, and Theorem~\ref{t1.1} does not control the supremum over intervals in which both endpoints move. Theorem~\ref{t1.1} follows from its lattice counterpart, Theorem~\ref{t1.2}, by a mesh approximation (Section~\ref{s12}); one can take for $C$ in \eqref{e1.2} $\pi$ times the constant of Theorem~\ref{t1.2}.
+
+Denisov constructed square-summable data on the lattice and the line for which the complex coefficients $a$ and $b$ of the truncated transforms fail to converge at every spectral parameter (Theorems~1.1 and~1.4 in~\cite{Den26b}). He also showed that the maximal function of the argument of the transmission coefficient can be unbounded~\cite{Den26a}. The estimates of this paper therefore concern the moduli. In the continuous setting Mnatsakanyan~\cite{Mna25} obtained a lacunary estimate for integrable potentials.
 
 \subsection{The nonlinear Fourier transform on the integer lattice}\label{ss1.2}
-Let $\D=\{z\in\CC:|z|<1\}$ be the unit disk, $\T=\partial\D$ the unit circle, and $m$ normalized arc length on $\T$, so that $m(\T)=1$. If $(c_j)_{j\ge0}$ is a square-summable sequence of complex numbers, then by Carleson's theorem the partial sums
+
+We write $\T=\R/\Z$ as $[0,1)$ with addition modulo $1$, and denote its normalized Lebesgue measure by $m$. The point $x\in[0,1)$ corresponds to $e(x)=\exp(2\pi\ii x)$ on the unit circle. Let $\D=\{z\in\CC:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\Z}$ with $\alpha_k\in\D$. For a finite interval $I$ of integers put
+\[
+\rho_k=(1-|\alpha_k|^2)^{1/2},\qquad\En_I=-2\sum_{k\in I}\log\rho_k,
+\]
+and write $\En=\En_{\Z}$ for the sum of the energies over all sites. For integers $s\le t$ and $|z|=1$ define the oscillating product
 \begin{equation}\label{e1.4}
-S_n(\zeta)=\sum_{j=0}^{n-1}c_j\zeta^j
+G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix}=\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\ \ol{b_{[s,t)}(z)}&\ol{a_{[s,t)}(z)}\end{pmatrix},
 \end{equation}
-converge for $m$-almost every $\zeta\in\T$. The maximal inequality bounds $\|\sup_n|S_n|\|_{L^2(m)}$ by a constant times $\|(c_j)\|_{\ell^2}$. It allows one to choose the cut-off $n$ separately at each point of the circle.
-
-On the lattice the sums are replaced by products of matrices as follows. Fix $N\ge1$ and $\alpha_0,\dots,\alpha_{N-1}\in\D$, and set
-\[
-\rho_j=(1-|\alpha_j|^2)^{1/2},\qquad E_{[a,b)}=\sum_{j=a}^{b-1}-\log(1-|\alpha_j|^2),\qquad E=E_{[0,N)}.
-\]
-We call $E_{[a,b)}$ the \emph{entropy} of the block $[a,b)$. Since $t\le-\log(1-t)$, we have $\sum|\alpha_j|^2\le E$, and $E\le2\sum|\alpha_j|^2$ when all $|\alpha_j|^2\le1/2$. Thus for small parameters the entropy is comparable to the squared $\ell^2$ norm. The \emph{discrete} $\SU$ \emph{nonlinear Fourier transform} of the sequence is the family of ordered products
+with $G_{[s,s)}=\Id$. Larger indices appear on the left, so that $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$, as on the line. Each factor has determinant one and the conjugation symmetry of $\SU$, so the product has the displayed form and $|a_{[s,t)}|^2-|b_{[s,t)}|^2=1$. Section~\ref{s12} shows how \eqref{e1.4} arises from \eqref{e1.1} by a mesh approximation. The discrete Plancherel identity reads
 \begin{equation}\label{e1.5}
-G_n(\zeta)=\prod_{j=0}^{n-1}\rho_j^{-1}\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix}=\begin{pmatrix}a_n&b_n\\ \ol{b_n}&\ol{a_n}\end{pmatrix},\qquad\zeta\in\T,\quad0\le n\le N.
+\int_{\T}\log|a_{[s,t)}(e(x))|\,dm(x)=\tfrac12\En_{[s,t)}
 \end{equation}
-Factors are ordered by increasing $j$ from left to right, and empty products are identities. Each factor has the displayed conjugation symmetry and determinant one. Such matrices form the group $\SU$, so $G_n$ has the displayed form and
-\[
-|a_n|^2-|b_n|^2=1.
-\]
+(Section~\ref{s3}). For small parameters, $b_{[0,n)}(z)=-\sum_{k<n}\alpha_kz^{k+1}$ up to terms of third order, and $2\log|a_{[0,n)}|=\log(1+|b_{[0,n)}|^2)$. So $\log|a_{[0,n)}|$ is a nonlinear counterpart of the squared modulus of a partial Fourier sum, and \eqref{e1.5} is the counterpart of Parseval's identity.
 
-\emph{Linearization.} In \eqref{e1.5} put $\alpha_j=\delta c_j$, where $N$ and the $c_j$ are fixed and $\delta$ is real. The off-diagonal entries are odd in $\delta$ and the diagonal entries are even. Expanding at $\delta=0$ gives, uniformly in $\zeta$ and $0\le n\le N$,
+As on the line, we normalize at an interior point. Let $G_n(z)=G_{[0,n)}(z)$ for $n\ge0$ and $G_n(z)=G_{[n,0)}(z)^{-1}$ for $n<0$. This is the discrete evolution with $G_0=\Id$, in which the factor with index $n$ acts from the left at the step from $n$ to $n+1$. Let $a_n$ be its upper left entry. Then $|a_n|=|a_{[0,n)}|$ for $n\ge0$ and $|a_n|=|a_{[n,0)}|$ for $n<0$.
+
+\begin{theorem}\label{t1.2}
+There is an absolute constant $C$ such that for all integers $M,N\ge0$ and every sequence $\alpha$ with $\alpha_k=0$ for $k\notin[-M,N)$,
 \begin{equation}\label{e1.6}
-b_n=\delta S_n+O_{N,c}(\delta^3),\qquad H_n:=\log|a_n|^2=\log(1+|b_n|^2)=\delta^2|S_n|^2+O_{N,c}(\delta^4).
+\int_{\T}\max_{-M\le n\le N}\log|a_n(e(x))|\,dm(x)\le C\En.
 \end{equation}
-Thus $H_n$ is a nonnegative nonlinear counterpart of $|S_n|^2$.
-
-\emph{The nonlinear Plancherel identity.} Parseval's identity $\int|S_n|^2\,dm=\sum_{j<n}|c_j|^2$ has an exact nonlinear counterpart,
+If $\En<\infty$, the same holds for every sequence $\alpha$, with the maximum replaced by the supremum over all $n\in\Z$. Moreover, for every $1\le p<\infty$ there is a constant $C_p$ depending only on $p$ such that, for $\alpha$ supported in $[-M,N)$,
 \begin{equation}\label{e1.7}
-\int_{\T}H_n\,dm=E_{[0,n)},
+\int_{\T}\Bigl(\max_{-M\le n\le N}\log|a_n(e(x))|\Bigr)^p\,dm(x)\le C_p\int_{\T}\Bigl(\bigl(\log|a_N(e(x))|\bigr)^p+\bigl(\log|a_{-M}(e(x))|\bigr)^p\Bigr)\,dm(x).
 \end{equation}
-proved in Section~\ref{s3}; the reason is that $H_n$ is the boundary value of a harmonic function whose value at the origin is $E_{[0,n)}$. So each single $H_n$ is controlled in $L^1(m)$ by the entropy.
-
-\begin{example}[One and two factors]\label{t1.2}
-For $N=1$ we have $a_1=\rho_0^{-1}$, so $H_1=E$ at every point of the circle. For $N=2$, multiplying two factors gives $a_2=\rho_0^{-1}\rho_1^{-1}(1+\alpha_0\ol{\alpha_1}\zeta^{-1})$, hence
-\[
-H_2(\zeta)=E+\log\bigl|1+\alpha_0\ol{\alpha_1}\bar\zeta\bigr|^2.
-\]
-The second term has mean zero on $\T$, in agreement with \eqref{e1.7}. If both coefficients are nonzero, the height is largest when $\alpha_0\ol{\alpha_1}\bar\zeta$ is positive real and smallest at the antipodal point. With many factors the location of a maximum can vary with the degree.
-\end{example}
-
-\emph{The question and the main theorem.} The identity \eqref{e1.7} controls each degree $n$ separately. The question is whether one may choose the degree \emph{separately at each point of the circle}:
-\begin{quote}
-\emph{Is the maximal function $H^*(\zeta)=\max_{0\le n\le N}\log|a_n(\zeta)|^2$ controlled by the entropy $E$, uniformly in $N$?}
-\end{quote}
-For Fourier sums the answer is the Carleson--Hunt theorem. The following theorem is the discrete counterpart of the strong estimate of \cite[Conjecture 1.2]{MTT03a}, and the main result of the paper.
-
-\begin{theorem}[Maximal inequality]\label{t1.3}
-There is an absolute constant $C$ such that for every $N\ge1$ and every $\alpha_0,\dots,\alpha_{N-1}\in\D$,
-\begin{equation}\label{e1.8}
-\int_{\T}\max_{0\le n\le N}\log|a_n(\zeta)|^2\,dm(\zeta)\ \le\ C\,E.
-\end{equation}
-The same holds, with the same constant, for an infinite sequence $(\alpha_j)_{j\ge0}$ in $\D$ of finite entropy, with the maximum replaced by the supremum over all $n\ge0$.
-
-More generally, for finite products and every $1\le p<\infty$ we have
-\begin{equation}\label{e1.9}
-\int_{\T}(H^*)^p\,dm\le C_pE_p,\qquad H^*=\max_{0\le n\le N}H_n,\qquad E_p=\int_{\T}H_N^p\,dm.
-\end{equation}
-Here $C_p$ depends only on $p$, and $E_1=E$.
 \end{theorem}
 
-For example, with $p=2$ the mean square of the largest height seen along the product is controlled by the mean square of the terminal height. For $p>1$ the right side involves the full distribution of $H_N$. At $p=1$ the identity \eqref{e1.7} identifies $E_p$ with the additive entropy of the coefficients. Three features of the endpoint estimate \eqref{e1.8} should be kept in mind.
+For $M=0$ the products $G_n$ are the transfers from $0$ normalized at $-\infty$, and \eqref{e1.6} reads
+\[
+\int_{\T}\max_{0\le t\le N}\log|a_{[0,t)}(e(x))|\,dm(x)\le C\En.
+\]
+This case, in which all products start at the same index, is the heart of the matter. The general case reduces to it by a reflection (Section~\ref{ss11.6}). Theorem~\ref{t1.2} is the lattice counterpart of Conjecture~1.2 in~\cite{MTT03a} for intervals with one fixed endpoint. Three features of \eqref{e1.6} should be kept in mind.
 \begin{itemize}
-\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} Since $\int_{\T}\log|a_N|^2\,dm=E$ by \eqref{e1.7}, the left side of \eqref{e1.8} is at least $E$. So the maximal function over all degrees has the same size in $L^1(m)$ as the single terminal function $H_N$.
-\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_j|$, and the constant does not depend on $N$. Already for $N=1$, $H_1=E$ everywhere, so replacing $E$ by $\sum|\alpha_j|^2$ would fail as $|\alpha_0|\to1$ (Example~\ref{t1.2}).
-\item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|^2$, equivalently $-\log(1-|b_n/\ol{a_n}|^2)$, and not $a_n$ itself: for some square-summable parameters $a_n$ diverges at every point of $\T$ \cite[Theorem 1.1]{Den26b}.
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5} the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $\En/2$, so the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the two terminal functions. For $p>1$ the right side of \eqref{e1.7} involves their full distributions.
+\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_k|$, and the constant does not depend on $M$ and $N$. For a single nonzero coefficient $\alpha_0$, $\log|a_1|=\En/2$ at every point, so $\En$ cannot be replaced by $\sum|\alpha_k|^2$ as $|\alpha_0|\to1$.
+\item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|$, equivalently $-\frac12\log(1-|b_n/a_n|^2)$, and not $a_n$ itself.
 \end{itemize}
 
-\subsection{How the proof works}\label{ss1.3}
-The proof of Theorem~\ref{t1.3} occupies Sections~\ref{s3}--\ref{s11}. Here is a guided tour. It is written so that it can be read before, and again after, the proofs.
+\subsection{Outline of the proof}\label{ss1.3}
+The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Up to Section~\ref{ss11.5} we treat the case $M=0$; Section~\ref{ss11.6} reduces the general case to it. Here is a guided tour of the case $M=0$. It is written so that it can be read before, and again after, the proofs. We fix $N$ and $\alpha_0,\dots,\alpha_{N-1}$, write $\En=\En_{[0,N)}$, identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle, and work with the \emph{heights} $H_n=2\log|a_{[0,n)}|=\log|a_{[0,n)}|^2$, $0\le n\le N$.
 
-\emph{The layer-cake formula and two regimes.} We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_n\log|a_n|^2$ we have
+\emph{The layer-cake formula and two regimes.} We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_nH_n$ we have
 \[
 \int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
 \]
-For $E>0$, a bound of the form $m\{H^*>T\}\le CE/T$ would not be integrable at either end of this integral. We treat the two ranges separately.
+For $\En>0$, a bound of the form $m\{H^*>T\}\le C\En/T$ would not be integrable at either end of this integral. We treat the two ranges separately.
 \begin{itemize}
-\item for \emph{small heights}, $T\le1$, we prove $\sum_{n\ge0}4^{-n}\,m\{H^*>4^{-n}\}\lesssim E$ (Proposition~\ref{t9.1}). The gain comes from restricting the entropy to a band of values of the terminal height $g$. The band varies with $T$, and we estimate its overlap over the thresholds.
+\item for \emph{small heights}, $T\le1$, we prove $\sum_{n\ge0}4^{-n}\,m\{H^*>4^{-n}\}\lesssim \En$ (Proposition~\ref{t9.1}). The gain comes from restricting the energy to a band of values of the terminal height $g$. The band varies with $T$, and we estimate its overlap over the thresholds.
 \item for \emph{large heights} the estimate is
 \[
-m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+Ce^{-\sigma}E/\sigma
+m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+Ce^{-\sigma}\En/\sigma
 \]
 for $\sigma\ge\sigma_*$ (Proposition~\ref{t11.1}). The gain is exponential, and comes from a positive harmonic function attached to each cut.
 \end{itemize}
 
-\emph{Step 0. Analytic normalization.} The second column of $G_n$ extends polynomially into the disk. The first one does so after multiplication by $\zeta^n$. In particular $\ol{a_n}$ extends to a zero-free polynomial $D_{[0,n)}$, so $H_n$ extends to the nonnegative harmonic function $h_n=\log|D_{[0,n)}|^2$, the \emph{height}. Let $g=h_N$ be the terminal height. We observe all objects at the \emph{centers} $z_J$ of dyadic arcs $J\subset\T$, where $z_J$ lies at depth $1-|z_J|=|J|$ below the midpoint of $J$ (Figure~\ref{f1.1}). Moving from an arc to one of its halves means looking at the same place of the circle at twice the resolution. A point $x\in\T$ is thus approached along the \emph{branch} of dyadic arcs containing it.
+\emph{Step 0. Analytic normalization.} The entry $a_{[0,n)}$ is the restriction to the circle of a polynomial $D_{[0,n)}$ without zeros in the closed disk (Section~\ref{s3}), so $H_n$ extends to the nonnegative harmonic function $h_n=\log|D_{[0,n)}|^2$, the \emph{height}. Let $g=h_N$ be the terminal height. We observe all objects at the \emph{centers} $z_J$ of dyadic arcs $J\subset\T$, where $z_J$ lies at depth $1-|z_J|=|J|$ below the midpoint of $J$ (Figure~\ref{f1.1}). Moving from an arc to one of its halves means looking at the same place of the circle at twice the resolution. A point $x\in\T$ is thus approached along the \emph{branch} of dyadic arcs containing it.
 
 \begin{figure}[ht]
 \centering
@@ -328,7 +297,7 @@ The first part depends only on the prefix $[0,j)$ and the second only on the suf
 \[
 \cD_j(z)\le\bigl(P[\sqrt g](z)\bigr)^2\le\sG(z):=\bigl(P[g^{3/4}](z)\bigr)^{4/3}\qquad\text{for all $j$,}
 \]
-and the dyadic maximal function $\sG^*$ of $\sG$ is integrable with $\int\sG^*\,dm\lesssim E$. Second, the boundary values of $\sU_j$ can be restricted to any subset of the circle, and the restricted vectors still obey the same evolution in $j$. This allows localization to a band of amplitudes.
+and the dyadic maximal function $\sG^*$ of $\sG$ is integrable with $\int\sG^*\,dm\lesssim \En$. Second, the boundary values of $\sU_j$ can be restricted to any subset of the circle, and the restricted vectors still obey the same evolution in $j$. This allows localization to a band of amplitudes.
 
 \emph{Step 3. Tests.} Fix a cost $q>0$. A cut $j$ \emph{passes the test} at an arc $J$ if $\cD_j\le q$ on the hyperbolic ball of fixed radius $\varrho+2$ about $z_J$, and \emph{fails} otherwise. To estimate the motion of the responses on a passing ball, observe that
 \[
@@ -340,7 +309,7 @@ is harmonic for fixed $\fp,\fv\in\D$. Taking the two responses at $z_J$ as refer
 \[
 C_\varrho\,\Xi\,q^{-1}\int_{\{q/64\le g\le\Xi^2q\}}g\,dm,\qquad\Xi=64e^{4(\varrho+2)}(T/q)^{3/2}.
 \]
-After restricting the boundary data to this band, we follow the cuts along a Poisson chain. The selection rule uses only the points already observed. The conditional expected increase of the compensated sum is at least $q/32$ per selection. At the last interior observation its expectation is at most the entropy in the band. The factor $\Xi$ accounts for the probability of observing a failure. The list of pairs to be counted may depend on the entire branch.
+After restricting the boundary data to this band, we follow the cuts along a Poisson chain. The selection rule uses only the points already observed. The conditional expected increase of the compensated sum is at least $q/32$ per selection. At the last interior observation its expectation is at most the energy in the band. The factor $\Xi$ accounts for the probability of observing a failure. The list of pairs to be counted may depend on the entire branch.
 
 \begin{figure}[ht]
 \centering
@@ -377,9 +346,9 @@ After restricting the boundary data to this band, we follow the cuts along a Poi
 \[
 L_\ell\le C\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,T}}g\,dm+p_*L_{\ell+1},
 \]
-where $\Bd_{\ell,T}$ is the band of amplitudes belonging to level $\ell$ and threshold $T$. As $T$ runs over the powers of four in $(0,1]$, each value of $g$ lies in only $O(\ell+1)$ bands $\Bd_{\ell,T}$. Iterating in $\ell$ and summing over these $T$ gives $\sum_TT\,m\{H^*>T\}\lesssim E$.
+where $\Bd_{\ell,T}$ is the band of amplitudes belonging to level $\ell$ and threshold $T$. As $T$ runs over the powers of four in $(0,1]$, each value of $g$ lies in only $O(\ell+1)$ bands $\Bd_{\ell,T}$. Iterating in $\ell$ and summing over these $T$ gives $\sum_TT\,m\{H^*>T\}\lesssim \En$.
 
-\emph{Step 7. Large heights} (Sections~\ref{s10} and~\ref{s11}). Keep the arcs on which $g\le\sigma^2$ and $\sG\le\delta\sigma$ along the branch, stopping at the first forward height of size $\sigma^2$. The same recursion as in Step~6 now waits longer before transferring a displacement. It counts crossings at widely separated cuts. To handle separations as small as $e^{-C\sigma}$ times the resolution, we compare a crossing with a coarser ancestor. Either the height was already large there or a single observation gives a simultaneous gain for both responses. Lemma~\ref{t10.2} bounds the integrated count by $Ce^{C\sigma}E/\sigma$.
+\emph{Step 7. Large heights} (Sections~\ref{s10} and~\ref{s11}). Keep the arcs on which $g\le\sigma^2$ and $\sG\le\delta\sigma$ along the branch, stopping at the first forward height of size $\sigma^2$. The same recursion as in Step~6 now waits longer before transferring a displacement. It counts crossings at widely separated cuts. To handle separations as small as $e^{-C\sigma}$ times the resolution, we compare a crossing with a coarser ancestor. Either the height was already large there or a single observation gives a simultaneous gain for both responses. Lemma~\ref{t10.2} bounds the integrated count by $Ce^{C\sigma}\En/\sigma$.
 
 For each fixed cut $j$ we have the two bounds
 \[
@@ -394,18 +363,18 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
 
 \emph{Nonlinear Fourier analysis below the endpoint.} For background on the $\SU$ nonlinear Fourier transform we refer to the lecture notes of Tao and Thiele \cite{TT12}. Christ and Kiselev \cite{CK01a,CK01b} proved maximal inequalities associated with filtrations and deduced almost everywhere convergence results for potentials in $L^p$, $1\le p<2$, the nonlinear analogue of the Menshov--Paley--Zygmund theorem. Oberlin, Seeger, Tao, Thiele and Wright \cite[Appendices B and C]{OSTTW12} gave a variational argument in this range using a variational Menshov--Paley--Zygmund theorem and an estimate of Lyons type. The multilinear expansion used by Christ and Kiselev encounters an obstruction at $p=2$. Muscalu, Tao and Thiele \cite{MTT03b} gave counterexamples to the requisite endpoint bounds for individual terms.
 
-\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model. Their Conjectures 1.2 and 1.3 concern the strong and weak bounds, respectively, for the continuous Fourier model. Theorem~\ref{t1.3} is the discrete counterpart of the strong bound. Theorem~\ref{t1.1} is the continuous maximal estimate on the line with one endpoint of the interval fixed. For data whose support is bounded on the left, in particular for compactly supported data, it is the strong estimate of \cite[Conjecture 1.2]{MTT03a}. In the continuous setting Mnatsakanyan \cite{Mna25} obtained a lacunary estimate for integrable potentials. Denisov constructed square-summable data on the nonnegative integers for which $a_n$ and $b_n$ diverge at every point of $\T$ \cite[Theorem 1.1]{Den26b}; see \cite{Den26a} for the continuous setting and \cite{Den25} for related quantitative questions.
+\emph{The endpoint conjectures.} Muscalu, Tao and Thiele \cite{MTT03a} proved an endpoint weak estimate for a Cantor group model (Theorem~1.4 in~\cite{MTT03a}). Theorem~\ref{t1.2} is the lattice counterpart of their strong bound for truncation intervals with one fixed endpoint, and Theorem~\ref{t1.1} is its continuous form.
 
 \emph{Entropy functions.} Bessonov and Denisov \cite{BD21} introduced the entropy function of a probability measure on $\T$ and used it to study almost everywhere convergence of orthogonal polynomials. The functions $F_j$ and $g-R_j$ below can be interpreted as entropy functions of measures attached to the two sides of a cut. We do not use this interpretation: the proof uses the product identities of Lemma~\ref{t4.1} directly.
 
 \emph{Related methods.} The organization by first crossings is related to the stopping arguments in \cite{Car66,Fef73}. The kernel $-\log(1-v\bar w)$ is the classical reproducing kernel of the Dirichlet space normalized at zero. Suragan \cite[Sections 2--3]{Sur26} uses the same Hilbert space representation and affine unitary action in the nonlinear Hausdorff--Young problem. Here the difference of two embedded responses evolves linearly, which permits localization in the boundary variable before taking Fourier projections. The use of a Poisson integral and the maximum principle in Lemma~\ref{t8.1} has a probabilistic antecedent in \cite{BGS71}.
 
-\subsection{Organization, prerequisites and conventions}\label{ss1.5}
+\subsection{Structure of the paper}\label{ss1.5}
 \emph{Prerequisites.} Section~\ref{s2} records the standard facts about harmonic and subharmonic functions, disk maps and maximal functions used below. We also use orthogonal Fourier projections in $L^2(\T,\ell^2)$, applied coordinate by coordinate. The Poisson chain is a finite sequence of points on concentric circles. Each expectation can be read as an iterated integral.
 
-\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} proves the entropy identities and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof. Section~\ref{s12} passes to the continuous model and proves Theorem~\ref{t1.1}.
+\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} proves the entropy identities and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof for $M=0$, and Section~\ref{ss11.6} passes to two-sided products. Section~\ref{s12} passes to the continuous model and proves Theorem~\ref{t1.1}.
 
-\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
+\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. From Section~\ref{s2} on we identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle $\partial\D$, so that functions on $\T$ are functions on the circle and $m$ is normalized arc length; we also write $\T$ for the circle. In Sections~\ref{s3}--\ref{ss11.5} we assume $M=0$ and use the notation of Section~\ref{ss1.3}: $\En=\En_{[0,N)}$, $H_n=\log|a_{[0,n)}|^2$, $H^*=\max_{0\le n\le N}H_n$, and $\En_p=\int_{\T}H_N^p\,dm$ for $1\le p<\infty$. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.7mm]},font=\scriptsize,
@@ -421,7 +390,7 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
   \node[box] (P91) at (-3.61,-4.72) {Propositions~\ref{t9.1}, \ref{t9.2}\\ small heights, recursion};
   \node[box] (L101) at (1.16,-4.72) {Lemmas~\ref{t10.1}, \ref{t10.2}\\ narrow separation};
   \node[box] (P111) at (4.99,-4.72) {Proposition~\ref{t11.1}\\ large heights};
-  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.3}\\ $\int\max_n\log|a_n|^2\,dm\le CE$};
+  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\max_n\log|a_n|\,dm\le C\En$};
   \node[box] (T11) at (0,-7.71) {Theorem~\ref{t1.1}\\ continuous maximal inequality};
   \draw[->] (L51) -- (S6);
   \draw[->] (L41.200) -- (S6.north east);
@@ -447,16 +416,16 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
 \centering\small
 \begin{tabular}{@{}ll@{}}
 \toprule
-$E_{[a,b)}$, $E$ & entropy of a block of parameters, total entropy\\
+$\En_{[a,b)}$, $\En$ & energy of a block of parameters, total energy\\
 $H_n=\log|a_n|^2$, $H^*$ & boundary heights and their maximal function\\
-$W_I$; $A_I,B_I,C_I,D_I$ & analytic transfer matrix of the block $I$ and its entries \eqref{e3.1}\\
+$W_I$; $A_I,B_I,C_I,D_I$ & analytic transfer matrix of the block $I$ and its entries \eqref{e3.2}\\
 $h_I=\log|D_I|^2$, $h_j$, $g$ & heights; $h_j=h_{[0,j)}$, $g=h_N$\\
 $u_j$, $v_j$, $s_j$ & forward responses and backward response \eqref{e3.5}\\
 $\beta(p,q)$, $d(p,q)$, $d(q)$ & hyperbolic distance and $d=2\log\cosh\beta$; $d(q)=d(0,q)$\\
 $\Psi(t)=\sqrt t+t$, $\fr$ & comparison function; inverse of $x\mapsto2\log\cosh x$\\
 $F_j$, $R_j$, $\cD_j=R_j-F_j$ & monotone functions of the cut and their gap\\
 $\mu_i$, $\nu_i$ & increments of $F$ and $R$ in the degree\\
-$E_p=\int_{\T}H_N^p\,dm$ & terminal moment, $1\le p<\infty$\\
+$\En_p=\int_{\T}H_N^p\,dm$ & terminal moment, $1\le p<\infty$ (for $M=0$)\\
 $\Upsilon$, $\sT_a$, $\sU_j$ & embedding of $\D$ in $\ell^2$, its unitaries, the mismatch vector \eqref{e4.10}\\
 $\sG=(P[g^{3/4}])^{4/3}$ & common majorant of all mismatches \eqref{e4.13}\\
 $J$, $|J|$, $\Lambda_J=|J|^{-1}$ & dyadic arc, its normalized length, its resolution\\
@@ -546,26 +515,31 @@ Since $\Psi(\lambda t)\le\max(\lambda,\sqrt\lambda)\Psi(t)$ and $\Psi$ is increa
 
 \section{The product inside the disk}\label{s3}
 
-Only the second column of $G_n$ is polynomial in general. Multiplying the first column by $\zeta^n$ puts both on the same footing. This lets us follow each of the two responses in the disk.
+On the circle the oscillating products differ from polynomial transfer matrices by diagonal unitary factors. The transfers extend to the closed disk, and this lets us follow two responses in the disk.
 
 \subsection{Analytic factors and boundary normalization}\label{ss3.1}
-For $z\in\ol{\D}$ let
-\begin{equation}\label{e3.1}
-W_j(z)=\rho_j^{-1}\begin{pmatrix}z&\alpha_j\\ z\ol{\alpha_j}&1\end{pmatrix},\qquad W_I(z)=\prod_{j\in I}W_j(z)=\begin{pmatrix}A_I&B_I\\ C_I&D_I\end{pmatrix},\quad I=[a,b),
-\end{equation}
-with factors in increasing order from left to right. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(z,1)$. Then $W_j(z)=W_j(1)Q(z)$, and since $Q(\zeta)^jW_j(1)Q(\zeta)^{-j}$ is exactly the $j$th factor of \eqref{e1.5} when $|\zeta|=1$, moving each diagonal factor to the right gives
-\begin{equation}\label{e3.2}
-W_{[0,n)}(\zeta)=\Bigl(\prod_{j=0}^{n-1}Q(\zeta)^jW_j(1)Q(\zeta)^{-j}\Bigr)Q(\zeta)^n=G_n(\zeta)Q(\zeta)^n,\qquad\zeta\in\T.
-\end{equation}
-Hence on $\T$
-\begin{equation}\label{e3.3}
-A_{[0,n)}=a_n\zeta^n,\qquad B_{[0,n)}=b_n,\qquad C_{[0,n)}=\ol{b_n}\zeta^n,\qquad D_{[0,n)}=\ol{a_n}.
-\end{equation}
-For $I=[a,b)$ write $G_I$ for the product with the original indices and $\widetilde G_{b-a}$ for the product with the indices restarted at zero. The same telescoping gives, on $\T$,
+For $z\in\ol{\D}$ and a site $j$ let
 \[
-W_I=Q^{-a}G_IQ^b=\widetilde G_{b-a}Q^{b-a}.
+T_j(z)=\rho_j^{-1}\begin{pmatrix}1&-\alpha_jz\\-\ol{\alpha_j}&z\end{pmatrix},\qquad T_I(z)=\prod_{j\in I}{}^{\leftarrow}T_j(z),
 \]
-Since $\widetilde G_{b-a}\in\SU$ and $Q^{b-a}$ only multiplies the first column by a unimodular scalar there,
+with larger indices on the left and $T_\emptyset=\Id$. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(1,z)$. Then $T_j(z)=T_j(1)Q(z)$, and for $|\zeta|=1$ the matrix $Q(\zeta)^{-j-1}T_j(1)Q(\zeta)^{j+1}$ is exactly the $j$th factor of \eqref{e1.4}. Moving each diagonal factor to the left gives
+\begin{equation}\label{e3.1}
+T_{[a,b)}(\zeta)=Q(\zeta)^b\,G_{[a,b)}(\zeta)\,Q(\zeta)^{-a},\qquad\zeta\in\T.
+\end{equation}
+
+For the proofs it is convenient to reflect the transfers. Define the entries $A_I,B_I,C_I,D_I$ by
+\[
+T_I(z)=\begin{pmatrix}D_I(z)&-zB_I(z)\\-z^{-1}C_I(z)&A_I(z)\end{pmatrix},\qquad W_I=\begin{pmatrix}A_I&B_I\\ C_I&D_I\end{pmatrix}.
+\]
+For $z\ne0$ the map $W\mapsto\bigl(\begin{smallmatrix}D&-zB\\-z^{-1}C&A\end{smallmatrix}\bigr)$ is conjugation by $P\,\diag(1,z^{-1})\diag(1,-1)$, where $P$ exchanges the two coordinates, followed by transposition. So it reverses the order of products, and it sends the matrix $W_j$ below to $T_j$. Hence, for $z\in\ol{\D}$ (at $z=0$ by continuity),
+\begin{equation}\label{e3.2}
+W_j(z)=\rho_j^{-1}\begin{pmatrix}z&\alpha_j\\ z\ol{\alpha_j}&1\end{pmatrix},\qquad W_I(z)=\prod_{j\in I}W_j(z)=\begin{pmatrix}A_I&B_I\\ C_I&D_I\end{pmatrix},
+\end{equation}
+with factors in increasing order from left to right. The entries of $W_I$ are polynomials in $z$. By \eqref{e3.1}, on $\T$
+\begin{equation}\label{e3.3}
+A_{[0,n)}=\zeta^n\,\ol{a_{[0,n)}},\qquad B_{[0,n)}=-\ol\zeta\,b_{[0,n)},\qquad C_{[0,n)}=-\zeta^{n+1}\,\ol{b_{[0,n)}},\qquad D_{[0,n)}=a_{[0,n)}.
+\end{equation}
+For a general block $I$, \eqref{e3.1} shows that on $\T$ the entries of $T_I$ and $G_I$ differ by unimodular factors. Since $G_I\in\SU$, we get $|D_I|=|a_I|$ and $|B_I|=|C_I|=|b_I|$ there, and
 \begin{equation}\label{e3.4}
 |D_I|^2-|C_I|^2=|D_I|^2-|B_I|^2=1.
 \end{equation}
@@ -589,17 +563,17 @@ h_I=\log|D_I|^2,\qquad h_j=h_{[0,j)},\qquad g=h_N
 \]
 are continuous on $\ol{\D}$, and each $h_I$ is harmonic in $\D$. By \eqref{e3.4}, $h_I\ge0$ on $\T$, hence $h_I\ge0$ on $\ol{\D}$ by the minimum principle. At $z=0$ all forward ratios vanish, so \eqref{e3.6} gives $D_I(0)=\prod_{j\in I}\rho_j^{-1}$ and
 \begin{equation}\label{e3.7}
-h_I(0)=E_I=\int_{\T}h_I\,dm
+h_I(0)=\En_I=\int_{\T}h_I\,dm
 \end{equation}
-by the mean value property. By \eqref{e3.3}, $h_n|_{\T}=H_n$, so \eqref{e3.7} contains \eqref{e1.7}. Also $g(0)=E$. Finally, the row relation in \eqref{e3.4} gives $1-|u_j|^2=|D_{[0,j)}|^{-2}$ on $\T$, that is, the boundary identity
+by the mean value property. On $\T$ we have $h_I=\log|a_I|^2=2\log|a_I|$, so \eqref{e3.7} is \eqref{e1.5} for blocks in $[0,N)$; a shift of the indices conjugates \eqref{e1.4} by a diagonal unitary matrix and gives \eqref{e1.5} in general. In particular $h_n|_{\T}=H_n$. Also $g(0)=\En$. Finally, the row relation in \eqref{e3.4} gives $1-|u_j|^2=|D_{[0,j)}|^{-2}$ on $\T$, that is, the boundary identity
 \begin{equation}\label{e3.8}
 d(u_j(\zeta))=h_j(\zeta)=H_j(\zeta),\qquad\zeta\in\T.
 \end{equation}
 
 \begin{example}[One nonzero coefficient]\label{t3.1}
-Let $\alpha_0=\alpha\ne0$ and $\alpha_j=0$ for $1\le j<N$. Then $W_j(z)=Q(z)$ for $j\ge1$, so for $j\ge1$
+Let $\alpha_0=\alpha\ne0$ and $\alpha_j=0$ for $1\le j<N$. Then $W_j(z)=\diag(z,1)$ for $j\ge1$, so for $j\ge1$
 \[
-W_{[0,j)}(z)=W_0(z)Q(z)^{j-1}=\rho_0^{-1}\begin{pmatrix}z^j&\alpha\\ \ol{\alpha}z^j&1\end{pmatrix},\qquad W_{[j,N)}(z)=Q(z)^{N-j}.
+W_{[0,j)}(z)=W_0(z)\diag(z^{j-1},1)=\rho_0^{-1}\begin{pmatrix}z^j&\alpha\\ \ol{\alpha}z^j&1\end{pmatrix},\qquad W_{[j,N)}(z)=\diag(z^{N-j},1).
 \]
 Hence $D_{[0,j)}=\rho_0^{-1}$ and $h_j=-\log(1-|\alpha|^2)=d(\alpha)$ for all $j\ge1$. In particular $g=d(\alpha)$ is constant. The responses are
 \[
@@ -893,9 +867,9 @@ If $\lambda\le2C\sP(z_I)$ the claim follows from the size of $I$. Otherwise use 
 \begin{lemma}[Maximal functions]\label{t5.3}
 For $1\le p<\infty$, $\lambda>0$ and $c>0$,
 \begin{align}
-m\{g^*>\lambda\}&\lesssim\lambda^{-p}E_p,\label{e5.11}\\
-\int_{\T}(\sG^*)^p\,dm&\lesssim_pE_p,\label{e5.12}\\
-\sum_{T\in\{4^n:\,n\in\Z\}}T^p\,m\{\sG^*>cT\}&\lesssim_pc^{-p}E_p.\label{e5.13}
+m\{g^*>\lambda\}&\lesssim\lambda^{-p}\En_p,\label{e5.11}\\
+\int_{\T}(\sG^*)^p\,dm&\lesssim_p\En_p,\label{e5.12}\\
+\sum_{T\in\{4^n:\,n\in\Z\}}T^p\,m\{\sG^*>cT\}&\lesssim_pc^{-p}\En_p.\label{e5.13}
 \end{align}
 \end{lemma}
 
@@ -907,7 +881,7 @@ Thus capping $\sG^*$ at $T$ costs an exceptional set whose measure, multiplied b
 
 \section{Packing}\label{s6}
 
-The task is to count separated cuts where a test fails along the branch of a typical point. Two weighted orthogonal projections show that distant cuts share very little entropy, even after restricting the boundary data to a measurable set. This lets us pay for failures using only the entropy in the relevant range of amplitudes.
+The task is to count separated cuts where a test fails along the branch of a typical point. Two weighted orthogonal projections show that distant cuts share very little energy, even after restricting the boundary data to a measurable set. This lets us pay for failures using only the entropy in the relevant range of amplitudes.
 
 \subsection{Fourier splitting and restriction to a boundary set}\label{ss6.1}
 The key to decoupling distant cuts is a projection identity in $L^2(\omega_z;\ell^2)$. The evolution between cuts $a$ and $b$ is unitary on the circle, but on analytic functions evaluated at $z$ its norm is at most $|z|^{b-a}$. We use this fact for the full boundary data and for their restrictions. We first isolate the three properties of $(F_j,R_j,g)$ that the counting arguments use: the behaviour under averaging in $z$, the monotonicity in the cut, and the decoupling of distant cuts.
@@ -1072,7 +1046,7 @@ Let $q>0$. A cut $j$ \emph{passes the test of cost $q$ at the arc $J$} if
 Otherwise $j$ \emph{fails} at $J$, and a point $\xi\in\BB_J$ with $\cD_j(\xi)>q$ is called a \emph{witness}.
 \end{definition}
 
-So a test asks that the part of the entropy that is undecided at the cut $j$ be small everywhere near $z_J$. There is no window in this definition. Windows enter through the separation of the cuts.
+So a test asks that the part of the energy that is undecided at the cut $j$ be small everywhere near $z_J$. There is no window in this definition. Windows enter through the separation of the cuts.
 
 \subsection{Packing of failures in a band of amplitudes}\label{ss6.4}
 Let $0<q\le T$ and put
@@ -1096,7 +1070,7 @@ Assume that the arcs in all lists have generation at most some $n_1$ and that $x
 \end{equation}
 \end{lemma}
 
-The important point is that only the entropy carried by the band appears on the right. We will see the failure after discarding the two tails of the boundary data and observing a fixed number of generations later.
+The important point is that only the energy carried by the band appears on the right. We will see the failure after discarding the two tails of the boundary data and observing a fixed number of generations later.
 
 \begin{proof}
 We use the packing triple of Lemma~\ref{t6.2} for the truncated family $V_j=\mathbf 1_{\Bd}\sU_j|_{\T}$. Its function $\sg=P[\mathbf 1_{\Bd}g]$ is at most $\Xi^2q$. First we show that $P[V_j]$ remains large at a witness. The Poisson chain detects this a fixed number of generations later with probability at least $c_\varrho/\Xi$. Lemma~\ref{t6.4} then bounds the count.
@@ -1261,7 +1235,7 @@ With the choice of constants in Remark~\ref{t8.2}, we first prove the following 
 \begin{proposition}[Small heights]\label{t9.1}
 For $H^*=\max_{0\le n\le N}H_n$,
 \begin{equation}\label{e9.1}
-\sum_{T\in\{4^{-n}:\,n\ge0\}}T^p\,m\{H^*>T\}\le C_pE_p.
+\sum_{T\in\{4^{-n}:\,n\ge0\}}T^p\,m\{H^*>T\}\le C_p\En_p.
 \end{equation}
 \end{proposition}
 
@@ -1315,7 +1289,7 @@ L_\ell\le C_p\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm+p_*L_{\ell+1
 \end{equation}
 In particular,
 \begin{equation}\label{e9.7}
-L_0\le C_p\,\sigma^{-p}(1+B)^{2p+3}E_p,\qquad\Theta_0\lesssim_p1+\log(1+B).
+L_0\le C_p\,\sigma^{-p}(1+B)^{2p+3}\En_p,\qquad\Theta_0\lesssim_p1+\log(1+B).
 \end{equation}
 \end{proposition}
 
@@ -1420,7 +1394,7 @@ Together with the bound on failures this proves \eqref{e9.6}. Here $\sM_0$ is ta
 \begin{equation}\label{e9.12}
 \sigma^pL_0\le C_p\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{\sigma}{q_\ell}\Bigr)^{p+3/2}\int_{\Bd_{\ell,\sigma}}g^p\,dm.
 \end{equation}
-By \eqref{e9.4}, $\sigma/q_\ell\lesssim_p4^\ell(1+B)^2(1+\ell)^2$. Bounding each integral by $E_p$ and using
+By \eqref{e9.4}, $\sigma/q_\ell\lesssim_p4^\ell(1+B)^2(1+\ell)^2$. Bounding each integral by $\En_p$ and using
 \[
 \sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+3}<\infty
 \]
@@ -1443,9 +1417,9 @@ For fixed $\ell$ put $A_\ell=T/q_\ell$. Both $A_\ell$ and $\Xi_\ell$ are indepen
 \[
 [q_\ell/64,\ \Xi_\ell^2q_\ell]=T\left[\frac1{64A_\ell},\ 64^2e^{8(\varrho+2)}A_\ell^2\right].
 \]
-Each positive boundary value of $g$ lies in at most $1+\log_4(64\Xi_\ell^2)\lesssim_p1+\ell$ of these bands. Thus $\sum_T\int_{\Bd_{\ell,T}}g^p\,dm\lesssim_p(1+\ell)E_p$. Summing \eqref{e9.13} and using \eqref{e5.13}, we find
+Each positive boundary value of $g$ lies in at most $1+\log_4(64\Xi_\ell^2)\lesssim_p1+\ell$ of these bands. Thus $\sum_T\int_{\Bd_{\ell,T}}g^p\,dm\lesssim_p(1+\ell)\En_p$. Summing \eqref{e9.13} and using \eqref{e5.13}, we find
 \[
-\sum_TT^pm\{H^*>T\}\lesssim_pE_p+E_p\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+4}\lesssim_pE_p.
+\sum_TT^pm\{H^*>T\}\lesssim_p\En_p+\En_p\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+4}\lesssim_p\En_p.
 \]
 This proves \eqref{e9.1}.\qed
 
@@ -1469,7 +1443,7 @@ There is a constant $C_{6,p}$ such that if $d(u_b(z_J))\ge\sigma/4$ for every li
 \]
 then
 \[
-\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}(1+\sigma^2)^{2p+3}E_p.
+\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}(1+\sigma^2)^{2p+3}\En_p.
 \]
 \end{lemma}
 
@@ -1491,7 +1465,7 @@ k=\bigl\lceil C_{0,p}(1+\log\sigma+\log(1/\theta))\bigr\rceil,\qquad l=\bigl\lce
 \]
 For $\delta$ sufficiently small and $C_{0,p}$ sufficiently large,
 \[
-\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}\bigl((1+\sigma^2)^{2p+3}+(k/\theta)^{p+1}\bigr)E_p.
+\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}\bigl((1+\sigma^2)^{2p+3}+(k/\theta)^{p+1}\bigr)\En_p.
 \]
 \end{lemma}
 
@@ -1525,7 +1499,7 @@ Q(V)\ge\tfrac12Q(\sU|_{\T})-Q(W)\ge a/4.
 \]
 The lower bound $a$ in \eqref{e10.3} is independent of the observed arc, the cut and the history. Thus one fixed restriction $V$ works simultaneously at every active cut on every branch. From now on use the triple of this $V$. It satisfies $\sg\le g$ and
 \[
-\sg(0)=\int_{\{g\ge a/4\}}g\,dm\le(4/a)^{p-1}E_p.
+\sg(0)=\int_{\{g\ge a/4\}}g\,dm\le(4/a)^{p-1}\En_p.
 \]
 
 \emph{Selecting active cuts.} Put $\gamma=e^{-k}$. Enlarge $C_{0,p}$ so that
@@ -1534,7 +1508,7 @@ The lower bound $a$ in \eqref{e10.3} is independent of the observed arc, the cut
 \end{equation}
 Indeed $2^l\le2048k/\theta$ and $\gamma C_H\sigma^2/a\lesssim ke^{-k}\sigma/\theta\le ke^{-(1-1/C_{0,p})k}$, with $k\ge C_{0,p}$. At step $n$ take as candidates all active cuts at the observed arc if it belongs to $\cT$, and none otherwise. There are no active cuts at the root. These choices use only the current observation. By \eqref{e5.3}, \eqref{e10.1} and \eqref{e10.4}, $\gamma\sg(Z_n)\le a/8$ at each candidate. Both conditional gains for the restricted family are at least $a/4$. Thus Lemma~\ref{t6.4}(II) applies with $n_*=n_1$, $\kappa=a/8$, $d=0$, $\lambda=\theta$ and $\eta=(1+2\pi)^{-2}$ by \eqref{e5.9}. It bounds the integrated count of the remaining pairs by
 \[
-C\,\frac k\theta\,\frac{\sg(0)}{a}\lesssim_p\frac k\theta\left(\frac{2^l}{\sigma}\right)^pE_p\lesssim_p\sigma^{-p}(k/\theta)^{p+1}E_p.
+C\,\frac k\theta\,\frac{\sg(0)}{a}\lesssim_p\frac k\theta\left(\frac{2^l}{\sigma}\right)^p\En_p\lesssim_p\sigma^{-p}(k/\theta)^{p+1}\En_p.
 \]
 Combining this with the coarse count proves the lemma.
 \end{proof}
@@ -1550,7 +1524,7 @@ with a large absolute constant $C_7$ chosen below. We work on a finite tree $\cT
 \begin{proposition}[Tail]\label{t11.1}
 There are constants $\sigma_*$ and $K_1$ depending only on $p$ such that for $\sigma\ge\sigma_*$
 \begin{equation}\label{e11.2}
-m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+C_p\,e^{-\sigma}\frac{E_p}{\sigma^p}.
+m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+C_p\,e^{-\sigma}\frac{\En_p}{\sigma^p}.
 \end{equation}
 \end{proposition}
 
@@ -1627,7 +1601,7 @@ A \emph{birth} $(j,I)$ records a new representative and its birth arc. All branc
 
 \emph{Root births.} When a root representative $b$ is born at $Q$, no representative lies within $\theta\Lambda_Q$ of $b$. So on each branch the root births $(b,Q)$ satisfy \eqref{e10.2}, and $d(u_b(z_Q))\ge\sigma$. Lemma~\ref{t10.2} applies with $\theta=e^{-10C_7\sigma}$, so $k\lesssim_p\sigma$. Consequently
 \begin{equation}\label{e11.8}
-\sum_{\text{root births }(b,Q)}|Q|\lesssim_p\bigl((1+\sigma^2)^{2p+3}+\sigma^{p+1}e^{10(p+1)C_7\sigma}\bigr)\frac{E_p}{\sigma^p}\lesssim_pe^{C_{11,p}\sigma}\frac{E_p}{\sigma^p}.
+\sum_{\text{root births }(b,Q)}|Q|\lesssim_p\bigl((1+\sigma^2)^{2p+3}+\sigma^{p+1}e^{10(p+1)C_7\sigma}\bigr)\frac{\En_p}{\sigma^p}\lesssim_pe^{C_{11,p}\sigma}\frac{\En_p}{\sigma^p}.
 \end{equation}
 The exponent $C_{11,p}$ is fixed before choosing $K_1$.
 
@@ -1638,7 +1612,7 @@ The exponent $C_{11,p}$ is fixed before choosing $K_1$.
 \end{align*}
 for $\sigma_*$ large. The factor two allows one child on each side. Summing the resulting geometric series over generations of representatives and using \eqref{e11.8} gives
 \begin{equation}\label{e11.9}
-\sum_{\text{all births }(j,I)}|I|\lesssim_pe^{C_{11,p}\sigma}\frac{E_p}{\sigma^p}.
+\sum_{\text{all births }(j,I)}|I|\lesssim_pe^{C_{11,p}\sigma}\frac{\En_p}{\sigma^p}.
 \end{equation}
 
 \subsection{The high tail}\label{ss11.4}
@@ -1648,7 +1622,7 @@ d(u_j(z_Q))\ge d(u_i(z_Q))-C_9\sL>(K_1-10C_9)\sigma.
 \]
 So $Q$ is contained in the set of Lemma~\ref{t11.2} for the birth $(j,I)$ and $t=(K_1-10C_9)\sigma$. By \eqref{e11.5} and \eqref{e11.9},
 \begin{equation}\label{e11.10}
-m\bigl(\bigcup\bigl\{Q\in\cT:\ \max_id(u_i(z_Q))>K_1\sigma\bigr\}\bigr)\le C_8e^{(2-K_1+10C_9)\sigma}\sum_{\text{births}}|I|\lesssim_pe^{-\sigma}\frac{E_p}{\sigma^p}.
+m\bigl(\bigcup\bigl\{Q\in\cT:\ \max_id(u_i(z_Q))>K_1\sigma\bigr\}\bigr)\le C_8e^{(2-K_1+10C_9)\sigma}\sum_{\text{births}}|I|\lesssim_pe^{-\sigma}\frac{\En_p}{\sigma^p}.
 \end{equation}
 Here we sum only over births, regardless of the number of cuts they cover.
 
@@ -1658,73 +1632,133 @@ Choose $\sigma_*>K_1$ large enough also for the estimate on children. For each d
 Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. By \eqref{e3.8} and continuity there is a first arc $Q$ through $x$ with $\max_id(u_i(z_Q))>K_1\sigma$. On every strict ancestor all forward heights are at most $K_1\sigma<\sigma^2$. Thus this first arc is retained as soon as the depth limit reaches its generation. Taking the increasing limit in \eqref{e11.10} proves \eqref{e11.2}.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{t1.3}}\label{ss11.5}
+\subsection{Proof of Theorem \ref{t1.2} for $M=0$}\label{ss11.5}
 For a finite product write
 \[
 \int_{\T}(H^*)^p\,dm=p\int_0^\infty T^{p-1}m\{H^*>T\}\,dT.
 \]
 Over $0<T\le1$, monotonicity on each interval $[4^{-n},4^{1-n}]$ bounds this integral, including the factor $p$, by
 \[
-(4^p-1)\sum_{n\ge1}4^{-np}m\{H^*>4^{-n}\}\lesssim_pE_p
+(4^p-1)\sum_{n\ge1}4^{-np}m\{H^*>4^{-n}\}\lesssim_p\En_p
 \]
 by Proposition~\ref{t9.1}. On $[1,K_1\sigma_*]$ use its $T=1$ term and the fact that $K_1,\sigma_*$ depend only on $p$. For the remaining range substitute $T=K_1\sigma$ and apply Proposition~\ref{t11.1} and \eqref{e5.11}. The contribution is bounded by a constant depending only on $p$ times
 \[
-\int_{\sigma_*}^\infty\sigma^{p-1}m\{\sG^*>\delta\sigma\}\,d\sigma+E_p\int_{\sigma_*}^\infty\left(\sigma^{-p-1}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
+\int_{\sigma_*}^\infty\sigma^{p-1}m\{\sG^*>\delta\sigma\}\,d\sigma+\En_p\int_{\sigma_*}^\infty\left(\sigma^{-p-1}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
 \]
-The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression by $C_pE_p$. This proves \eqref{e1.9}.
+The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression, and
+\begin{equation}\label{e11.11}
+\int_{\T}(H^*)^p\,dm\le C_p\En_p.
+\end{equation}
+Since $H_n=2\log|a_n|$ for $0\le n\le N$ and $\log|a_0|=0$, dividing by $2^p$ gives \eqref{e1.7} for $M=0$.
 
-At $p=1$ this gives \eqref{e1.8} since $E_1=E$. For an infinite sequence, each truncation has entropy at most $E$ and leaves its prefix products unchanged. The truncated maxima increase to the full supremum, so monotone convergence finishes the proof.\qed
+At $p=1$ we have $\En_1=\int_{\T}H_N\,dm=\En$ by \eqref{e1.5}, so \eqref{e11.11} gives \eqref{e1.6} for $M=0$, with $C_1/2$ in place of $C$. For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
+\begin{equation}\label{e11.12}
+\int_{\T}\sup_{n\ge0}\log|a_{[0,n)}(e(x))|\,dm(x)\le C\,\En_{[0,\infty)}.
+\end{equation}
+\qed
 
 \begin{remark}[Where the gains come from]\label{t11.4}
 At small heights, localization to amplitude bands makes the sum over first crossings finite. At large heights we pay an exponential cost to count representatives at height $\sigma$ and recover it from \eqref{e11.5} at a larger multiple of $\sigma$. The quadratic threshold for $g^*$ makes its weak bound integrable in this range.
 \end{remark}
 
+\subsection{Two-sided products}\label{ss11.6}
+Negative indices reduce to nonnegative ones by reversing the order of the factors. Write $M_k(z)$ for the factor with index $k$ in \eqref{e1.4}, so that $G_{[s,t)}=M_{t-1}\cdots M_s$.
+
+\begin{lemma}[Reflection]\label{t11.5}
+Let $L\ge0$ and $\alpha_k\in\D$ for $-L\le k<0$, and put $\beta_l=\alpha_{-1-l}$ for $0\le l<L$. Let $a^\beta_{[0,i)}$ denote the upper left entries of the products \eqref{e1.4} formed with the parameters $\beta_0,\dots,\beta_{L-1}$. Then for $0\le i\le L$ and $|\zeta|=1$,
+\[
+|a_{[-i,0)}(\zeta)|=|a^\beta_{[0,i)}(\ol\zeta)|.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\zeta$ with $|\zeta|=1$, put $\omega=\ol\zeta$ and $D=\diag(\omega,1)$, and let $M^\beta_l$ be the factors of \eqref{e1.4} formed with $\beta$. For $0\le l<i$ the off-diagonal entries of $M_{-1-l}(\zeta)$ are $-\rho_{-1-l}^{-1}\alpha_{-1-l}\zeta^{-l}=-\rho_{-1-l}^{-1}\beta_l\,\omega^{l}$ and $-\rho_{-1-l}^{-1}\ol{\beta_l}\,\omega^{-l}$. Conjugation by $D$ multiplies the upper right entry by $\omega$ and the lower left entry by $\omega^{-1}$. Hence
+\[
+DM_{-1-l}(\zeta)D^{-1}=M^\beta_l(\omega),\qquad 0\le l<i.
+\]
+On the circle each factor of \eqref{e1.4} is Hermitian, and $D$ is unitary. Since $G_{[-i,0)}(\zeta)=M_{-1}(\zeta)M_{-2}(\zeta)\cdots M_{-i}(\zeta)$, we obtain
+\[
+D\,G_{[-i,0)}(\zeta)^\dagger D^{-1}=DM_{-i}(\zeta)\cdots M_{-1}(\zeta)D^{-1}=M^\beta_{i-1}(\omega)\cdots M^\beta_0(\omega)=G^\beta_{[0,i)}(\omega).
+\]
+Conjugation by a diagonal matrix does not change the upper left entry, and the upper left entry of $G^\dagger$ is the conjugate of that of $G$. So $|a_{[-i,0)}(\zeta)|=|a^\beta_{[0,i)}(\omega)|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t1.2}]
+Let $M,N\ge0$ and let $\alpha$ be supported in $[-M,N)$. Put $\beta_l=\alpha_{-1-l}$ for $0\le l<M$. For $0\le n\le N$ we have $a_n=a_{[0,n)}$, which depends only on $\alpha_0,\dots,\alpha_{N-1}$. For $-M\le n\le0$ we have $|a_n|=|a_{[n,0)}|$, and Lemma~\ref{t11.5} with $L=M$ gives $|a_n(\zeta)|=|a^\beta_{[0,-n)}(\ol\zeta)|$. Put
+\[
+\sM_+(\zeta)=\max_{0\le n\le N}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\max_{0\le i\le M}\log|a^\beta_{[0,i)}(\ol\zeta)|.
+\]
+The maximum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so
+\[
+\Bigl(\max_{-M\le n\le N}\log|a_n|\Bigr)^p\le\sM_+^p+\sM_-^p.
+\]
+Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e1.7} for $M=0$ to the two one-sided sequences $\alpha_0,\dots,\alpha_{N-1}$ and $\beta_0,\dots,\beta_{M-1}$. Since $|a^\beta_{[0,M)}(\ol\zeta)|=|a_{-M}(\zeta)|$, this gives \eqref{e1.7}. For $p=1$ apply \eqref{e1.6} for $M=0$ to the two sequences instead. This gives the bound $C(\En_{[0,N)}+\En^\beta_{[0,M)})=C(\En_{[0,N)}+\En_{[-M,0)})=C\En$, which is \eqref{e1.6}.
+
+For a two-sided sequence of finite energy, apply \eqref{e11.12} in the same way to $(\alpha_k)_{k\ge0}$ and to $(\alpha_{-1-l})_{l\ge0}$, using that $\sup_{n\in\Z}\log|a_n|\le\sup_{n\ge0}\log|a_n|+\sup_{n\le0}\log|a_n|$ and that Lemma~\ref{t11.5} applies to each finite truncation.
+\end{proof}
+
 \section{The continuous maximal estimate}\label{s12}
 
-We prove Theorem~\ref{t1.1}, passing from products to the ordinary differential equation \eqref{e1.1}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the initial intervals. In this section $N$ denotes the number of mesh cells.
+We prove Theorem~\ref{t1.1}, passing from the products \eqref{e1.4} to the differential equation \eqref{e1.1}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the truncation intervals. In this section $N$ denotes the number of mesh cells.
 
-We use the notation $\cW$, $G_{[s,t)}$ and $a_{[s,t)}$ of Section~\ref{ss1.1}. Let $C$ denote the constant of Theorem~\ref{t1.3}. We prove \eqref{e1.2} and \eqref{e1.3} with the constant $\pi C$ in place of $C$.
+We use the notation $X(c)$, $G_{[s,t)}$ and $a_{[s,t)}$ of Section~\ref{ss1.1}, and write $\cW(u,\xi)=X(F(u)e^{2\ii\xi u})$ for the generator. Let $C$ denote the constant in \eqref{e1.6}. We first prove two estimates in which one endpoint of the interval is fixed and $F$ is given on a half-line: for every $s\in\R$ and every $F\in L^2(s,\infty)$,
+\begin{equation}\label{e12.1}
+\int_{\R}\sup_{t>s}\log|a_{[s,t)}(\xi)|\,d\xi\le\pi C\int_s^\infty|F(u)|^2\,du,
+\end{equation}
+and for every $t\in\R$ and every $F\in L^2(-\infty,t)$,
+\begin{equation}\label{e12.2}
+\int_{\R}\sup_{s<t}\log|a_{[s,t)}(\xi)|\,d\xi\le\pi C\int_{-\infty}^t|F(u)|^2\,du.
+\end{equation}
+Then we deduce \eqref{e1.2} with the constant $\pi C$ in place of $C$.
 
-\begin{proof}[Proof of \eqref{e1.2}]
-\emph{Step 0. Reduction to $s=0$.} Put $F_s(y)=F(s+y)$ and $D=\operatorname{diag}(e^{iks},e^{-iks})$. Since $D^{-1}\cW(s+y,k)D$ is the generator of $F_s$ at the point $y$, the function $y\mapsto D^{-1}G_{[s,s+y)}(k)D$ solves the equation for $F_s$ with the value $I$ at $y=0$. Conjugation by $D$ does not change the upper left entry, so $a_{[s,t)}(k)$ for $F$ equals $a_{[0,t-s)}(k)$ for $F_s$, and $\int_s^\infty|F|^2\,dx=\int_0^\infty|F_s|^2\,dy$. We may therefore assume $s=0$. Write $Y(x,k)=G_{[0,x)}(k)$ for $x\ge0$, so that $Y_{11}(x,k)=a_{[0,x)}(k)$ and $Y$ solves $\partial_xY=\cW(x,k)Y$, $Y(0,k)=I$ on $[0,\infty)$. The claim reads
+\begin{proof}[Proof of \eqref{e12.1}]
+\emph{Step 0. Reduction to $s=0$.} Put $F_s(y)=F(s+y)$ and $D=\diag(e^{\ii\xi s},e^{-\ii\xi s})$. Since $DX(c)D^{-1}=X(ce^{2\ii\xi s})$, the matrix $D^{-1}\cW(s+y,\xi)D$ is the generator of $F_s$ at the point $y$. So $y\mapsto D^{-1}G_{[s,s+y)}(\xi)D$ solves the equation for $F_s$ with the value $\Id$ at $y=0$. Conjugation by $D$ does not change the upper left entry, so $a_{[s,t)}(\xi)$ for $F$ equals $a_{[0,t-s)}(\xi)$ for $F_s$, and $\int_s^\infty|F|^2\,du=\int_0^\infty|F_s|^2\,dy$. We may therefore assume $s=0$. Write $Y(u,\xi)=G_{[0,u)}(\xi)$ for $u\ge0$. Then $Y$ solves $\partial_uY=\cW(u,\xi)Y$ on $[0,\infty)$ with $Y(0,\xi)=\Id$, and its upper left entry is $a_{[0,u)}(\xi)$. The claim reads
 \[
-\int_{\R}\sup_{x\ge0}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^\infty|F(x)|^2\,dx.
+\int_{\R}\sup_{u\ge0}\log|a_{[0,u)}(\xi)|\,d\xi\le\pi C\int_0^\infty|F(u)|^2\,du.
 \]
 
-\emph{Step 1. A mesh and its parameters.} Fix $\sR>0$ and an integer $N\ge1$, let $\tau=\sR/N$ be the mesh size, and set $c_j=\int_{j\tau}^{(j+1)\tau}F(x)\,dx$ for $0\le j<N$. Take $\alpha_j=(c_j/|c_j|)\tanh|c_j|$ when $c_j\ne0$, and $\alpha_j=0$ otherwise. The entropy of these parameters is
+\emph{Step 1. A mesh and its parameters.} Fix $\sR>0$ and an integer $N\ge1$, let $\tau=\sR/N$ be the mesh size, and set $c_k=\int_{k\tau}^{(k+1)\tau}F(u)\,du$ for $0\le k<N$. Take $\alpha_k=-(c_k/|c_k|)\tanh|c_k|$ when $c_k\ne0$, and $\alpha_k=0$ otherwise. Then $\rho_k^{-1}=\cosh|c_k|$, and the energy of these parameters is
 \[
-E_\tau=\sum_{j<N}2\log\cosh|c_j|\le\sum_{j<N}|c_j|^2\le\tau\int_0^{\sR}|F|^2\,dx,
+\En_\tau=\sum_{k<N}2\log\cosh|c_k|\le\sum_{k<N}|c_k|^2\le\tau\int_0^{\sR}|F|^2\,du,
 \]
 because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwarz inequality.
 
-\emph{Step 2. The mesh equation is a product.} On each mesh interval $[j\tau,(j+1)\tau)$ replace $F$ by its average $c_j/\tau$ and freeze the phase at $x=j\tau$. Denote the resulting generator and solution by $\cW_\tau$ and $Y_\tau$. On that interval $\tau\cW_\tau$ is a constant matrix with $(\tau\cW_\tau)^2=|c_j|^2I$, so with $\zeta=e^{2ik\tau}$
+\emph{Step 2. The mesh equation is a product.} On each mesh cell $[k\tau,(k+1)\tau)$ replace $F$ by its average $c_k/\tau$ and freeze the phase at the right endpoint $u=(k+1)\tau$. Denote the resulting generator and solution by $\cW_\tau$ and $Y_\tau$, and let $a^\tau(u,\xi)$ be the upper left entry of $Y_\tau(u,\xi)$. Put $z=e^{2\ii\xi\tau}$. On the cell, $\tau\cW_\tau=X(c_kz^{k+1})$ is constant, and $X(c)^2=|c|^2\Id$, so for $c_k\ne0$
 \[
-\exp(\tau\cW_\tau)=\cosh|c_j|\begin{pmatrix}1&\alpha_j\zeta^j\\ \ol{\alpha_j}\zeta^{-j}&1\end{pmatrix},
+\exp\bigl(X(c_kz^{k+1})\bigr)=\cosh|c_k|\,\Id+\sinh|c_k|\,X\Bigl(\frac{c_k}{|c_k|}z^{k+1}\Bigr)=\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix},
 \]
-which is the $j$th factor of \eqref{e1.5}, since $\rho_j^{-1}=\cosh|c_j|$. In the differential equation later factors multiply from the left, and the factors are Hermitian, so $Y_\tau(n\tau,k)=G_n(\zeta)^\dagger$ and $|(Y_\tau)_{11}(n\tau,k)|=|a_n(\zeta)|$. As $k$ runs over one period $(-\pi/(2\tau),\pi/(2\tau))$, the point $\zeta$ runs once over $\T$ and $dm=(\tau/\pi)\,dk$. Theorem~\ref{t1.3} and Step~1 give
-\begin{equation}\label{e12.1}
-\int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|(Y_\tau)_{11}(n\tau,k)|^2\,dk\le\frac{\pi C}{\tau}\,E_\tau\le\pi C\int_0^{\sR}|F|^2\,dx.
+which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Theorem~\ref{t1.2} with $M=0$ and Step~1 give
+\begin{equation}\label{e12.3}
+\int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|a^\tau(n\tau,\xi)|\,d\xi\le\frac{\pi C}{\tau}\,\En_\tau\le\pi C\int_0^{\sR}|F|^2\,du.
 \end{equation}
 
-\emph{Step 3. The limit $N\to\infty$.} Fix $k$. The generators converge in $L^1(0,\sR)$: the cell averages of $F$ converge to $F$ in $L^1$ (by density of continuous functions and contractivity of averaging), and freezing the phase changes the generator by at most $2|k|\tau\|F\|_{L^1(0,\sR)}$ in $L^1$. With the operator norm on matrices, the integral equations and Gronwall's inequality give
+\emph{Step 3. The limit $N\to\infty$.} Fix $\xi$. The generators converge in $L^1(0,\sR)$: the cell averages of $F$ converge to $F$ in $L^1$ (by density of continuous functions and contractivity of averaging), and freezing the phase changes the generator by at most $2|\xi|\tau\|F\|_{L^1(0,\sR)}$ in $L^1$. With the operator norm on matrices, the integral equations and Gronwall's inequality give
 \[
-\sup_{0\le x\le\sR}\|Y_\tau(x,k)-Y(x,k)\|\le\exp\bigl(\|\cW_\tau\|_1+\|\cW\|_1\bigr)\,\|\cW_\tau-\cW\|_1\longrightarrow0.
+\sup_{0\le u\le\sR}\|Y_\tau(u,\xi)-Y(u,\xi)\|\le\exp\bigl(\|\cW_\tau\|_1+\|\cW\|_1\bigr)\,\|\cW_\tau-\cW\|_1\longrightarrow0.
 \]
-For any fraction $s\in[0,1]$ of a cell, the exponential formula of Step~2 with $c_j$ replaced by $sc_j$ gives a matrix in $\SU$. Hence $Y_\tau$ takes values in $\SU$ throughout each cell, as does its uniform limit $Y$ on $[0,\sR]$. The heights are nonnegative and converge uniformly there since $|Y_{11}|,|(Y_\tau)_{11}|\ge1$. By continuity of the limiting height and the vanishing mesh size, the maxima over the grid in \eqref{e12.1} tend to $\max_{0\le x\le\sR}\log|Y_{11}(x,k)|^2$. Each grid maximum is continuous in $k$, so the limit is measurable. Extend the integrands in \eqref{e12.1} by zero outside their periods, which exhaust $\R$, and apply Fatou's lemma:
+For any fraction $\lambda\in[0,1]$ of a cell, the exponential formula of Step~2 with $c_k$ replaced by $\lambda c_k$ gives a matrix in $\SU$. Hence $Y_\tau$ takes values in $\SU$ throughout each cell, as does its uniform limit $Y$ on $[0,\sR]$. The functions $\log|a^\tau|$ and $\log|a_{[0,u)}|$ are nonnegative, and the former converge to the latter uniformly on $[0,\sR]$, since $|a^\tau|,|a_{[0,u)}|\ge1$. By continuity of the limit in $u$ and the vanishing mesh size, the maxima over the grid in \eqref{e12.3} tend to $\max_{0\le u\le\sR}\log|a_{[0,u)}(\xi)|$. Each grid maximum is continuous in $\xi$, so the limit is measurable. Extend the integrands in \eqref{e12.3} by zero outside their periods, which exhaust $\R$, and apply Fatou's lemma:
 \[
-\int_{\R}\max_{0\le x\le\sR}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_0^{\sR}|F|^2\,dx.
+\int_{\R}\max_{0\le u\le\sR}\log|a_{[0,u)}(\xi)|\,d\xi\le\pi C\int_0^{\sR}|F|^2\,du.
 \]
 
 \emph{Step 4.} Let $\sR\to\infty$ and use monotone convergence.
 \end{proof}
 
-\begin{proof}[Proof of \eqref{e1.3}]
-We fix the right endpoint $t$ instead of the left one. Put $F^\natural(y)=-F(-y)$ and denote its transfers by $G^\natural$, with entries $a^\natural$. The function $V(x)=G^\natural_{[-t,-x)}(-k)$, $x\le t$, solves $\partial_xV=\cW(x,k)V$ with $V(t)=I$. Since $x\mapsto V(x)V(s)^{-1}$ solves the equation with the value $I$ at $s$, we get $G_{[s,t)}(k)=V(s)^{-1}=G^\natural_{[-t,-s)}(-k)^{-1}$. By Steps~3 and~0 of the proof of \eqref{e1.2} all transfers lie in $\SU$, and the inverse of $\begin{pmatrix}a&b\\ \ol b&\ol a\end{pmatrix}\in\SU$ has upper left entry $\ol a$. Hence $|a_{[s,t)}(k)|=|a^\natural_{[-t,-s)}(-k)|$. Apply \eqref{e1.2} to $F^\natural$ with the left endpoint $-t$ and substitute $k\mapsto-k$.
+\begin{proof}[Proof of \eqref{e12.2}]
+We fix the right endpoint $t$ instead of the left one. Put $F^\natural(y)=-F(-y)$ and denote its evolutions by $G^\natural$, with entries $a^\natural$. Since $X$ is real linear, the function $V(u)=G^\natural_{[-t,-u)}(-\xi)$, $u\le t$, solves $\partial_uV=\cW(u,\xi)V$ with $V(t)=\Id$. Since $u\mapsto V(u)V(s)^{-1}$ solves the same equation with the value $\Id$ at $s$, we get $G_{[s,t)}(\xi)=V(s)^{-1}=G^\natural_{[-t,-s)}(-\xi)^{-1}$. By Steps~3 and~0 of the proof of \eqref{e12.1} all evolutions lie in $\SU$, and the inverse of $\left(\begin{smallmatrix}a&b\\ \ol b&\ol a\end{smallmatrix}\right)\in\SU$ has upper left entry $\ol a$. Hence $|a_{[s,t)}(\xi)|=|a^\natural_{[-t,-s)}(-\xi)|$. Apply \eqref{e12.1} to $F^\natural$ with the left endpoint $-t$ and substitute $\xi\mapsto-\xi$.
 \end{proof}
 
-\begin{remark}[Normalization at an interior point]\label{t12.1}
-For $F\in L^2(\R)$ and the solution $Y$ on $\R$ with $Y(r,k)=I$ we have $Y(x,k)=G_{[r,x)}(k)$ for $x\ge r$ and $Y(x,k)=G_{[x,r)}(k)^{-1}$ for $x\le r$. Adding \eqref{e1.2} and \eqref{e1.3} at the point $r$ gives $\int_{\R}\sup_{x\in\R}\log|Y_{11}(x,k)|^2\,dk\le\pi C\int_{\R}|F|^2\,dx$, since the heights are nonnegative. In all these estimates one endpoint of the interval is fixed. Normalization at $-\infty$ for general $L^2$ data would require a separate construction of the solution.
-\end{remark}
+\begin{proof}[Proof of Theorem~\ref{t1.1}]
+Let $F\in L^2(\R)$ and $r\in\R$, and let $G(t,\xi)$ and $a(t,\xi)$ be as in Theorem~\ref{t1.1}. As explained there, $G(t,\xi)=G_{[r,t)}(\xi)$ for $t\ge r$ and $G(t,\xi)=G_{[t,r)}(\xi)^{-1}$ for $t\le r$. All evolutions lie in $\SU$ (Step~3 of the proof of \eqref{e12.1}), so $|a(t,\xi)|=|a_{[r,t)}(\xi)|$ for $t\ge r$, $|a(t,\xi)|=|a_{[t,r)}(\xi)|$ for $t\le r$, and $\log|a(r,\xi)|=0$. These quantities are nonnegative, hence
+\[
+\sup_{t\in\R}\log|a(t,\xi)|\le\sup_{t>r}\log|a_{[r,t)}(\xi)|+\sup_{s<r}\log|a_{[s,r)}(\xi)|.
+\]
+Integrate in $\xi$ and apply \eqref{e12.1} with $s=r$ and \eqref{e12.2} with $t=r$ to the restrictions of $F$ to the two half-lines. This gives
+\[
+\int_{\R}\sup_{t\in\R}\log|a(t,\xi)|\,d\xi\le\pi C\int_r^\infty|F|^2\,du+\pi C\int_{-\infty}^r|F|^2\,du=\pi C\|F\|_{L^2(\R)}^2,
+\]
+which is \eqref{e1.2}.
+\end{proof}
 
 \begin{thebibliography}{OSTTW12}
 
