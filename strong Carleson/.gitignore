@@ -7,3 +7,4 @@
 *.synctex.gz
 *.brf
 *.toc
+!strong Carleson.pdf
