@@ -5,7 +5,7 @@ public import StrongCarleson.MeshAlpha
 /-!
 # The mesh equation is a product
 
-Section 13, Step 2 of the proof of estimate (1.2) of Theorem 1.1. On the mesh `τℕ` replace the
+Section 12, Step 2 of the proof of estimate (1.2) of Theorem 1.1. On the mesh `τℕ` replace the
 potential on the cell `[jτ,(j+1)τ)` by its average `c_j/τ` and freeze the phase at `ζ^j`, `ζ =
 e^{2ikτ}`. The resulting piecewise constant generator `meshGen` has an evolution `Y_τ` on `[0, mτ]`
 which is a product of cell matrices; at the grid point `nτ` it equals `G_n(ζ)ᴴ`, where `G_n` is the

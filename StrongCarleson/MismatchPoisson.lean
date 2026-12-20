@@ -6,7 +6,7 @@ public import StrongCarleson.PoissonCircleJensen
 /-!
 # The Poisson formula for the mismatch vector
 
-Lemma 4.8 (i) of the manuscript. An `ℓ²`-valued function that is continuous on the closed
+Lemma 4.4 (i) of the manuscript. An `ℓ²`-valued function that is continuous on the closed
 unit disk and whose coordinates are harmonic in a neighbourhood of it satisfies the Poisson
 formula on every circle `|z| = r ≤ 1` (`circleAverage_poissonKernel_smul_of_coord`), and the
 square of its norm satisfies the sub-mean value inequality
@@ -162,11 +162,11 @@ theorem harmonicOnNhd_Ups_neg_conj_bwd_apply (N j l : ℕ) :
   harmonicAt_Ups_neg_conj_comp_apply (analyticAt_bwd hα N j (mem_closedBall_zero_iff.mp hz))
     (norm_bwd_lt_one hα N j (mem_closedBall_zero_iff.mp hz)) l
 
-/-- Lemma 4.8 (i): the mismatch vector is continuous on the closed disk. -/
+/-- Lemma 4.4 (i): the mismatch vector is continuous on the closed disk. -/
 theorem continuousOn_Umis (N j : ℕ) : ContinuousOn (Umis α N j) (closedBall 0 1) :=
   (continuousOn_Ups_fwd hα j).sub (continuousOn_Ups_neg_conj_bwd hα N j)
 
-/-- Lemma 4.8 (i): the coordinates of the mismatch vector are harmonic in a neighbourhood of
+/-- Lemma 4.4 (i): the coordinates of the mismatch vector are harmonic in a neighbourhood of
 the closed disk. -/
 theorem harmonicOnNhd_Umis_apply (N j l : ℕ) :
     HarmonicOnNhd (fun z => (Umis α N j z) l) (closedBall 0 1) :=
@@ -196,14 +196,14 @@ theorem poissonInt_Ups_neg_conj_bwd (N j : ℕ) {w : ℂ} (hw : ‖w‖ < 1) :
   poissonInt_of_coord (continuousOn_Ups_neg_conj_bwd hα N j)
     (harmonicOnNhd_Ups_neg_conj_bwd_apply hα N j) hw
 
-/-- Lemma 4.8 (i): the Poisson formula for the mismatch vector on the circles
+/-- Lemma 4.4 (i): the Poisson formula for the mismatch vector on the circles
 `|z| = r ≤ 1`. -/
 theorem circleAverage_poissonKernel_smul_Umis (N j : ℕ) {r : ℝ} (hr : r ≤ 1) {w : ℂ}
     (hw : ‖w‖ < r) : Real.circleAverage (poissonKernel 0 w • Umis α N j) 0 r = Umis α N j w :=
   circleAverage_poissonKernel_smul_of_coord (continuousOn_Umis hα N j)
     (harmonicOnNhd_Umis_apply hα N j) hr hw
 
-/-- Lemma 4.8 (i): the mismatch vector is the Poisson integral of its boundary values. -/
+/-- Lemma 4.4 (i): the mismatch vector is the Poisson integral of its boundary values. -/
 theorem poissonInt_Umis (N j : ℕ) {w : ℂ} (hw : ‖w‖ < 1) :
     poissonInt (fun x => Umis α N j (circ x)) w = Umis α N j w :=
   poissonInt_of_coord (continuousOn_Umis hα N j) (harmonicOnNhd_Umis_apply hα N j) hw

@@ -7,7 +7,7 @@ public import StrongCarleson.DyadicGeometry
 /-!
 # The nontangential estimate for Poisson integrals
 
-Fact (F8) of Section 2.1 of the manuscript, third part: for each `A` there is `C_A` with
+Fact (F7) of Section 2.1 of the manuscript, third part: for each `A` there is `C_A` with
 `P[|φ|](z) ≤ C_A · 𝖬φ(x)` whenever `|z - x| ≤ A (1 - |z|)`. Here `C_A = 8 (1 + A)²`
 (`ntConst A`), and no measurability of `φ` is needed.
 
@@ -27,7 +27,7 @@ open scoped ENNReal
 
 namespace StrongCarleson
 
-/-- The constant `C_A = 8 (1 + A)²` of the nontangential estimate (F8). -/
+/-- The constant `C_A = 8 (1 + A)²` of the nontangential estimate (F7). -/
 def ntConst (A : ℝ) : ℝ := 8 * (1 + A) ^ 2
 
 theorem ntConst_pos {A : ℝ} (hA : 0 ≤ A) : 0 < ntConst A := by
@@ -134,7 +134,7 @@ theorem setLIntegral_annulus_le_HLmax {A : ℝ} (hA : 0 ≤ A) (φ : UnitAddCirc
     have h2 : (0 : ℝ) ≤ (1 / 2) ^ (k + 1) := by positivity
     nlinarith
 
-/-- The nontangential estimate (F8) in `lintegral` form: if `|z - x| ≤ A (1 - |z|)`, then
+/-- The nontangential estimate (F7) in `lintegral` form: if `|z - x| ≤ A (1 - |z|)`, then
 `∫ P(z, y) |φ(y)| dm(y) ≤ 8 (1 + A)² · 𝖬φ(x)`. -/
 theorem lintegral_poissonKernel_mul_le_HLmax {A : ℝ} (hA : 0 ≤ A) (φ : UnitAddCircle → ℝ)
     {z : ℂ} (hz : ‖z‖ < 1) {x : UnitAddCircle} (hx : ‖z - circ x‖ ≤ A * (1 - ‖z‖)) :
@@ -165,7 +165,7 @@ theorem lintegral_poissonKernel_mul_le_HLmax {A : ℝ} (hA : 0 ≤ A) (φ : Unit
         tsum_le_tsum fun k => setLIntegral_annulus_le_HLmax hA φ hz hx k
     _ = ENNReal.ofReal (ntConst A) * HLmax φ x := by rw [ENNReal.tsum_mul_right, hsum]
 
-/-- The nontangential estimate (F8): `P[|φ|](z) ≤ C_A · 𝖬φ(x)` whenever
+/-- The nontangential estimate (F7): `P[|φ|](z) ≤ C_A · 𝖬φ(x)` whenever
 `|z - x| ≤ A (1 - |z|)`, with `C_A = 8 (1 + A)²`. -/
 theorem ofReal_poissonInt_abs_le_HLmax {A : ℝ} (hA : 0 ≤ A) (φ : UnitAddCircle → ℝ) {z : ℂ}
     (hz : ‖z‖ < 1) {x : UnitAddCircle} (hx : ‖z - circ x‖ ≤ A * (1 - ‖z‖)) :
@@ -182,7 +182,7 @@ theorem ofReal_poissonInt_abs_le_HLmax {A : ℝ} (hA : 0 ≤ A) (φ : UnitAddCir
     rw [integral_undef hint]
     simp
 
-/-- The nontangential estimate (F8) for a nonnegative function. -/
+/-- The nontangential estimate (F7) for a nonnegative function. -/
 theorem ofReal_poissonInt_le_HLmax {A : ℝ} (hA : 0 ≤ A) {φ : UnitAddCircle → ℝ}
     (h0 : ∀ y, 0 ≤ φ y) {z : ℂ} (hz : ‖z‖ < 1) {x : UnitAddCircle}
     (hx : ‖z - circ x‖ ≤ A * (1 - ‖z‖)) :

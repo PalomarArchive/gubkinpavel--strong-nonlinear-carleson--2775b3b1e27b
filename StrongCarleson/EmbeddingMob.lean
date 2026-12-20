@@ -6,14 +6,14 @@ public import StrongCarleson.IsometryExtend
 /-!
 # The embedding `Υ : 𝔻 → ℓ²`: totality and the isometries `𝖳_a`
 
-Lemma 4.7 (ii) of the manuscript.
+Lemma 4.3 (ii) of the manuscript.
 
 * `eq_zero_of_forall_inner_Ups_eq_zero`: a vector of `ℓ²` orthogonal to every `Υ(v)` is zero
   (uniqueness of the coefficients of a power series);
 * `span_Ups_topologicalClosure`: the linear span of `{Υ(v)}` is dense in `ℓ²`;
 * `Tmob a` is `𝖳_a`, a linear isometry of `ℓ²` with
-  `Tmob a (Ups v) = Ups (mob a v) - Ups a`, formula (4.14) (`Tmob_Ups`);
-* `Tmob_unique`: `𝖳_a` is determined by (4.14);
+  `Tmob a (Ups v) = Ups (mob a v) - Ups a`, formula (4.9) (`Tmob_Ups`);
+* `Tmob_unique`: `𝖳_a` is determined by (4.9);
 * `Tmob_neg_comp`, `Tmob_surjective`: `𝖳_{-a} 𝖳_a = 1`, so `𝖳_a` is unitary.
 -/
 
@@ -58,7 +58,7 @@ theorem eq_zero_of_forall_hasSum_pow_succ {b : ℕ → ℂ}
   simpa [a] using h1
 
 /-- If `c ∈ ℓ²` is orthogonal to every `Υ(v)`, `v ∈ 𝔻`, then `c = 0`
-(proof of Lemma 4.7 (ii)). -/
+(proof of Lemma 4.3 (ii)). -/
 theorem eq_zero_of_forall_inner_Ups_eq_zero {c : L2}
     (h : ∀ v : ℂ, ‖v‖ < 1 → ⟪Ups v, c⟫_ℂ = 0) : c = 0 := by
   have hb : (fun l : ℕ => c l / ((Real.sqrt ((l : ℝ) + 1) : ℝ) : ℂ)) = 0 := by
@@ -74,7 +74,7 @@ theorem eq_zero_of_forall_inner_Ups_eq_zero {c : L2}
     Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (by positivity))
   simpa [hne] using h1
 
-/-- The family `Υ(v)` is total in `ℓ²` (proof of Lemma 4.7 (ii)). -/
+/-- The family `Υ(v)` is total in `ℓ²` (proof of Lemma 4.3 (ii)). -/
 theorem span_Ups_topologicalClosure :
     (Submodule.span ℂ (Set.range Ups)).topologicalClosure = ⊤ := by
   rw [Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
@@ -111,12 +111,12 @@ theorem exists_Tmob {a : ℂ} (ha : ‖a‖ < 1) :
     ∃ T : L2 →ₗᵢ[ℂ] L2, ∀ v, T (Ups v) = mobTarget a v :=
   exists_linearIsometry_of_inner_eq (inner_mobTarget ha) span_Ups_topologicalClosure
 
-/-- The operator `𝖳_a` of Lemma 4.7 (ii): a linear isometry of `ℓ²` with
+/-- The operator `𝖳_a` of Lemma 4.3 (ii): a linear isometry of `ℓ²` with
 `𝖳_a Υ(v) = Υ(φ_a(v)) - Υ(a)`. For `‖a‖ ≥ 1` it is the identity. -/
 def Tmob (a : ℂ) : L2 →ₗᵢ[ℂ] L2 :=
   if ha : ‖a‖ < 1 then Classical.choose (exists_Tmob ha) else LinearIsometry.id
 
-/-- Formula (4.14): `𝖳_a Υ(v) = Υ(φ_a(v)) - Υ(a)`. -/
+/-- Formula (4.9): `𝖳_a Υ(v) = Υ(φ_a(v)) - Υ(a)`. -/
 theorem Tmob_Ups {a v : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) :
     Tmob a (Ups v) = Ups (mob a v) - Ups a := by
   have h := Classical.choose_spec (exists_Tmob ha) v
@@ -130,7 +130,7 @@ theorem Tmob_Ups_sub {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) (hw : �
 
 theorem norm_Tmob (a : ℂ) (c : L2) : ‖Tmob a c‖ = ‖c‖ := (Tmob a).norm_map c
 
-/-- `𝖳_a` is the only continuous linear map satisfying (4.14). -/
+/-- `𝖳_a` is the only continuous linear map satisfying (4.9). -/
 theorem Tmob_unique {a : ℂ} (ha : ‖a‖ < 1) {S : L2 →L[ℂ] L2}
     (hS : ∀ v : ℂ, ‖v‖ < 1 → S (Ups v) = Ups (mob a v) - Ups a) :
     S = (Tmob a).toContinuousLinearMap := by
@@ -166,7 +166,7 @@ theorem Tmob_neg_comp {a : ℂ} (ha : ‖a‖ < 1) :
     simp
   · simp [Ups_of_one_le (not_lt.1 hv)]
 
-/-- `𝖳_a` is surjective, hence unitary (Lemma 4.7 (ii)). -/
+/-- `𝖳_a` is surjective, hence unitary (Lemma 4.3 (ii)). -/
 theorem Tmob_surjective {a : ℂ} (ha : ‖a‖ < 1) : Function.Surjective (Tmob a) := by
   intro c
   have hna : ‖-a‖ < 1 := by simpa using ha

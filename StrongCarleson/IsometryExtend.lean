@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # Extension of an isometry from a total family
 
-Abstract step in the proof of Lemma 4.7 (ii) of the manuscript: a map `f i ↦ g i` between
+Abstract step in the proof of Lemma 4.3 (ii) of the manuscript: a map `f i ↦ g i` between
 two families of vectors which preserves inner products extends, "by linearity and
 continuity", to a linear isometry of the closed linear span of the family `f`. Here the span
 of `f` is assumed dense, so the isometry is defined on the whole space.
@@ -45,7 +45,7 @@ theorem norm_linearCombination_eq_of_inner_eq {f : ι → H} {g : ι → K}
     rw [← inner_self_eq_norm_sq (𝕜 := ℂ), ← inner_self_eq_norm_sq (𝕜 := ℂ), h]
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h2
 
-/-- **Extension of an isometry from a total family** (used for Lemma 4.7 (ii)). If
+/-- **Extension of an isometry from a total family** (used for Lemma 4.3 (ii)). If
 `⟪g i, g j⟫ = ⟪f i, f j⟫` for all `i, j` and the linear span of the family `f` is dense in
 `H`, then there is a linear isometry `T : H →ₗᵢ[ℂ] K` with `T (f i) = g i`. -/
 theorem exists_linearIsometry_of_inner_eq [CompleteSpace K] {f : ι → H} {g : ι → K}

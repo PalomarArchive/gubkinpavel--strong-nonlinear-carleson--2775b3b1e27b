@@ -5,7 +5,7 @@ public import StrongCarleson.MeshConvergence
 /-!
 # Heights on the mesh and the entropy of the mesh parameters
 
-Section 13, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1.
+Section 12, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1.
 
 * `hgt y = ENNReal.ofReal (log |y|²)` is the height of a matrix entry as an extended
   nonnegative number. It is continuous in `y` (also at `y = 0`), which makes all limiting

@@ -74,7 +74,7 @@ theorem UpsBwd_ae (N j : ℕ) :
   toH0_ae ((continuousOn_Ups_neg_conj_bwd hα N j).comp_continuous continuous_circ
     fun x => by simp).neg
 
-/-- By (4.17) the family (6.1) of the full boundary data is `V_j = 𝖴_j|_𝕋`. -/
+/-- By (4.12) the family (6.1) of the full boundary data is `V_j = 𝖴_j|_𝕋`. -/
 theorem famV_Ufull_ae {N j : ℕ} (hj : j ≤ N) :
     famV α (Ufull α N) j =ᵐ[mT] fun x => Umis α N j (circ x) := by
   induction j with

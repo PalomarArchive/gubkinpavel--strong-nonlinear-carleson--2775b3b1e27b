@@ -3,7 +3,7 @@ module
 public import StrongCarleson.ScatteringExist
 
 /-!
-# Well-posedness of the equation of Section 13
+# Well-posedness of the equation of Section 12
 
 On an interval `S ∋ x₀`, for a potential integrable on every bounded subinterval, the equation
 `∂ₓY = 𝒲(x,k) Y`, `Y(x₀) = I` in integral form has exactly one solution on `S`
@@ -174,7 +174,7 @@ theorem _root_.StrongCarleson.IsScattering.unique {F : ℝ → ℂ} {k x₀ : �
 end Sec13
 
 open Sec13 in
-/-- Well-posedness of the equation of Section 13 in integral form: on an interval `S`
+/-- Well-posedness of the equation of Section 12 in integral form: on an interval `S`
 containing the initial point `x₀`, for a potential that is integrable on every bounded
 subinterval, the solution exists and is unique on `S`. -/
 theorem scattering_wellPosed' (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (hS : S.OrdConnected)

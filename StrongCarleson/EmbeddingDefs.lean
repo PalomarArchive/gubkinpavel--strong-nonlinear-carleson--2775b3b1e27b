@@ -5,7 +5,7 @@ public import StrongCarleson.HypDefs
 /-!
 # The embedding `Υ : 𝔻 → ℓ²`: definitions
 
-Section 4.5 of the manuscript. The Hilbert space `ℓ²` of the manuscript is
+Section 4.2 of the manuscript. The Hilbert space `ℓ²` of the manuscript is
 `L2 = lp (fun _ : ℕ => ℂ) 2`; the coordinate `l : ℕ` corresponds to the index `l + 1` of the
 manuscript.
 
@@ -66,7 +66,7 @@ theorem memℓp_upsCoord {v : ℂ} (hv : ‖v‖ < 1) : Memℓp (E := fun _ : �
       (summable_geometric_of_lt_one (by positivity) (by nlinarith [norm_nonneg v]))
   exact memℓp_two_of_le hs (norm_upsCoord_sq_le v)
 
-/-- The embedding `Υ : 𝔻 → ℓ²`, `Υ(v) = (v^l / √l)_{l ≥ 1}` (Section 4.5), extended by `0`
+/-- The embedding `Υ : 𝔻 → ℓ²`, `Υ(v) = (v^l / √l)_{l ≥ 1}` (Section 4.2), extended by `0`
 outside the open unit disk. -/
 def Ups (v : ℂ) : L2 := if hv : ‖v‖ < 1 then ⟨upsCoord v, memℓp_upsCoord hv⟩ else 0
 

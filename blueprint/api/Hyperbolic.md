@@ -514,18 +514,18 @@ theorem pdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
     pdist (f p) (f q) ≤ pdist p q
 ```
-Schwarz–Pick lemma (F6) for the pseudo-hyperbolic distance.
+Schwarz–Pick lemma (F5) for the pseudo-hyperbolic distance.
 
 ```lean
 theorem hdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
     hdist (f p) (f q) ≤ hdist p q
 ```
-Schwarz–Pick lemma (F6): an analytic self-map of the disk does not increase the hyperbolic distance.
+Schwarz–Pick lemma (F5): an analytic self-map of the disk does not increase the hyperbolic distance.
 
 ```lean
 theorem dd_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
     dd (f p) (f q) ≤ dd p q
 ```
-Schwarz–Pick lemma (F6) for `d(·,·)`.
+Schwarz–Pick lemma (F5) for `d(·,·)`.

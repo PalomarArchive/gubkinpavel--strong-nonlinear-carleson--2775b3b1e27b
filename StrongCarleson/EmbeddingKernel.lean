@@ -5,12 +5,12 @@ public import StrongCarleson.EmbeddingDefs
 /-!
 # The embedding `Υ : 𝔻 → ℓ²`: the logarithmic kernel
 
-Lemma 4.7 (i) of the manuscript and the kernel identity behind Lemma 4.7 (ii).
+Lemma 4.3 (i) of the manuscript and the kernel identity behind Lemma 4.3 (ii).
 
-* `inner_Ups`: `⟪Υ(w), Υ(v)⟫ = -log (1 - v * conj w)`, formula (4.12) (principal branch;
+* `inner_Ups`: `⟪Υ(w), Υ(v)⟫ = -log (1 - v * conj w)`, formula (4.7) (principal branch;
   the Mathlib inner product is conjugate-linear in the first argument);
 * `norm_Ups_sq`, `norm_Ups_sub_sq`: `‖Υ(v)‖² = d(v)` and `‖Υ(v) - Υ(w)‖² = d(v,w)`;
-* `sqrt_dd_triangle`: the triangle inequality (4.13) for `√d`;
+* `sqrt_dd_triangle`: the triangle inequality (4.8) for `√d`;
 * `continuousOn_Ups`, `continuousOn_Ups_closedBall`: continuity of `Υ` in the disk;
 * `log_one_sub_mob_mul_conj_mob`: the logarithm of
   `1 - φ_a(v) * conj φ_a(w) = (1 - |a|²)(1 - v w̄) / ((1 + ā v)(1 + a w̄))` splits without a
@@ -38,7 +38,7 @@ theorem conj_upsCoord_mul (v w : ℂ) (l : ℕ) :
   simp only [upsCoord, map_div₀, map_pow, Complex.conj_ofReal]
   rw [div_mul_div_comm, hs, mul_pow, mul_comm]
 
-/-- Formula (4.12): `⟪Υ(w), Υ(v)⟫ = -log (1 - v * conj w)` with the principal branch. -/
+/-- Formula (4.7): `⟪Υ(w), Υ(v)⟫ = -log (1 - v * conj w)` with the principal branch. -/
 theorem inner_Ups {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ⟪Ups w, Ups v⟫_ℂ = -Complex.log (1 - v * conj w) := by
   have ht : ‖v * conj w‖ < 1 := by
@@ -70,7 +70,7 @@ theorem re_inner_Ups {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     (⟪Ups v, Ups w⟫_ℂ).re = -Real.log ‖1 - conj v * w‖ := by
   rw [inner_Ups hw hv, Complex.neg_re, Complex.log_re, mul_comm]
 
-/-- Formula (4.12): `‖Υ(v) - Υ(w)‖² = d(v,w)`. -/
+/-- Formula (4.7): `‖Υ(v) - Υ(w)‖² = d(v,w)`. -/
 theorem norm_Ups_sub_sq {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ‖Ups v - Ups w‖ ^ 2 = dd v w := by
   rw [norm_sub_sq (𝕜 := ℂ), norm_Ups_sq hv, norm_Ups_sq hw]
@@ -83,7 +83,7 @@ theorem norm_Ups_sub {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ‖Ups v - Ups w‖ = Real.sqrt (dd v w) := by
   rw [← norm_Ups_sub_sq hv hw, Real.sqrt_sq (norm_nonneg _)]
 
-/-- The triangle inequality (4.13) for `√d`. -/
+/-- The triangle inequality (4.8) for `√d`. -/
 theorem sqrt_dd_triangle {p q v : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) (hv : ‖v‖ < 1) :
     Real.sqrt (dd p q) ≤ Real.sqrt (dd p v) + Real.sqrt (dd v q) := by
   rw [← norm_Ups_sub hp hq, ← norm_Ups_sub hp hv, ← norm_Ups_sub hv hq]
@@ -191,7 +191,7 @@ theorem one_sub_mob_mul_conj_mob {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ 
   ring
 
 /-- Splitting of the principal logarithm of `1 - φ_a(v) conj φ_a(w)`; all the factors have
-positive real part, so there is no `2πi` correction (proof of Lemma 4.7 (ii)). -/
+positive real part, so there is no `2πi` correction (proof of Lemma 4.3 (ii)). -/
 theorem log_one_sub_mob_mul_conj_mob {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     Complex.log (1 - mob a v * conj (mob a w)) =
       (Real.log (1 - ‖a‖ ^ 2) : ℂ) + Complex.log (1 - v * conj w)
@@ -217,7 +217,7 @@ theorem log_one_sub_mob_mul_conj_mob {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v
 
 theorem mob_zero_right' (a : ℂ) : mob a 0 = a := by simp [mob]
 
-/-- The kernel identity of Lemma 4.7 (ii):
+/-- The kernel identity of Lemma 4.3 (ii):
 `⟪Υ(φ_a w) - Υ(a), Υ(φ_a v) - Υ(a)⟫ = ⟪Υ(w), Υ(v)⟫`. -/
 theorem inner_Ups_mob_sub {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ⟪Ups (mob a w) - Ups a, Ups (mob a v) - Ups a⟫_ℂ = ⟪Ups w, Ups v⟫_ℂ := by

@@ -183,7 +183,7 @@ section
 variable (hα : ∀ j, ‖α j‖ < 1)
 include hα
 
-/-- Consequence of (4.16): `d(s_j) ≤ 2 d(u_j) + 2 𝒟_j`. -/
+/-- Consequence of (4.11): `d(s_j) ≤ 2 d(u_j) + 2 𝒟_j`. -/
 theorem dH_bwd_le_two_mul {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     dH (bwd α N j z) ≤ 2 * dH (fwd α j z) + 2 * Dmis α N j z := by
   have h := dH_bwd_le_sq hα hj hz

@@ -205,7 +205,7 @@ theorem le_add_of_rr_le {a s r : ℝ} (ha : 0 ≤ a) (hs : 0 ≤ s) (hr : 0 ≤ 
 theorem dH_bwd_le_two_mul {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     dH (bwd α N j z) ≤ 2 * dH (fwd α j z) + 2 * Dmis α N j z
 ```
-**[hα]** Следствие (4.16): `d(s_j) ≤ 2d(u_j) + 2𝒟_j`.
+**[hα]** Следствие (4.11): `d(s_j) ≤ 2d(u_j) + 2𝒟_j`.
 
 ```lean
 theorem dH_fwd_le_of_hdist_le {i j : ℕ} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1) {S E : ℝ}

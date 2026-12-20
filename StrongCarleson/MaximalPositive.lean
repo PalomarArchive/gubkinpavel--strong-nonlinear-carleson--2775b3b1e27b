@@ -12,7 +12,7 @@ arc `I` and `λ > 0`, the union of the dyadic arcs `Q ⊆ I` with `𝖯(z_Q) ≥
 
 The proof follows the manuscript. For `Q ⊆ I` the kernels satisfy
 `p_{z_Q} ≤ 4 p_{z_I} + 4 (1 + π)² |I| p_{z_Q} p_{z_I}` (`poissonKernel_center_le`); integrating
-against `h` and using the nontangential estimate (F8) at the points of `Q` gives
+against `h` and using the nontangential estimate (F7) at the points of `Q` gives
 `𝖯(z_Q) ≤ 4 𝖯(z_I) + 4 (1 + π)² |I| C 𝖬(h p_{z_I})(x)` for `x ∈ Q`. If `λ ≤ 8 𝖯(z_I)` the
 claim follows from the size of `I`, otherwise from the weak type `(1,1)` of `𝖬`.
 -/

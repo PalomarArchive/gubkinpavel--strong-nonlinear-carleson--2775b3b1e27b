@@ -1,13 +1,13 @@
 # API: `StrongCarleson.Embedding*`
 
-Вложение `Υ : 𝔻 → ℓ²` и операторы `𝖳_a`, `𝖲(ζ)` (раздел 4.5 рукописи, лемма 4.7).
+Вложение `Υ : 𝔻 → ℓ²` и операторы `𝖳_a`, `𝖲(ζ)` (раздел 4.2 рукописи, лемма 4.3).
 Пространство имён `StrongCarleson`. Четыре модуля:
 
 | Модуль | Файл | Импорт | Содержание |
 |---|---|---|---|
 | `StrongCarleson.EmbeddingDefs` | `StrongCarleson/EmbeddingDefs.lean` | `HypDefs` | `L2`, `Ups`, координаты, хвосты |
-| `StrongCarleson.EmbeddingKernel` | `StrongCarleson/EmbeddingKernel.lean` | `EmbeddingDefs` | (4.12), (4.13), непрерывность, тождество ядер |
-| `StrongCarleson.EmbeddingMob` | `StrongCarleson/EmbeddingMob.lean` | `EmbeddingKernel`, `IsometryExtend` | тотальность, `Tmob`, (4.14) |
+| `StrongCarleson.EmbeddingKernel` | `StrongCarleson/EmbeddingKernel.lean` | `EmbeddingDefs` | (4.7), (4.8), непрерывность, тождество ядер |
+| `StrongCarleson.EmbeddingMob` | `StrongCarleson/EmbeddingMob.lean` | `EmbeddingKernel`, `IsometryExtend` | тотальность, `Tmob`, (4.9) |
 | `StrongCarleson.EmbeddingDiag` | `StrongCarleson/EmbeddingDiag.lean` | `EmbeddingDefs` | `Sdiag`, `SdiagIso` |
 
 Соглашения. `L2 = lp (fun _ : ℕ => ℂ) 2`; координата `l : ℕ` отвечает индексу `l + 1`
@@ -89,7 +89,7 @@ theorem conj_upsCoord_mul (v w : ℂ) (l : ℕ) :
 theorem inner_Ups {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ⟪Ups w, Ups v⟫_ℂ = -Complex.log (1 - v * conj w)
 ```
-(4.12), главная ветвь логарифма.
+(4.7), главная ветвь логарифма.
 
 ```lean
 theorem ofReal_one_sub_norm_sq' (a : ℂ) : ((1 - ‖a‖ ^ 2 : ℝ) : ℂ) = 1 - a * conj a
@@ -101,13 +101,13 @@ theorem norm_Ups_sub_sq {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
 theorem norm_Ups_sub {v w : ℂ} (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ‖Ups v - Ups w‖ = Real.sqrt (dd v w)
 ```
-`‖Υ(v)‖² = d(v)`, `‖Υ(v) − Υ(w)‖² = d(v,w)` (вторая половина (4.12)).
+`‖Υ(v)‖² = d(v)`, `‖Υ(v) − Υ(w)‖² = d(v,w)` (вторая половина (4.7)).
 
 ```lean
 theorem sqrt_dd_triangle {p q v : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) (hv : ‖v‖ < 1) :
     Real.sqrt (dd p q) ≤ Real.sqrt (dd p v) + Real.sqrt (dd v q)
 ```
-(4.13): неравенство треугольника для `√d`.
+(4.8): неравенство треугольника для `√d`.
 
 ```lean
 theorem tendsto_dd_self {v : ℂ} (hv : ‖v‖ < 1) :
@@ -149,7 +149,7 @@ theorem mob_zero_right' (a : ℂ) : mob a 0 = a
 theorem inner_Ups_mob_sub {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) (hw : ‖w‖ < 1) :
     ⟪Ups (mob a w) - Ups a, Ups (mob a v) - Ups a⟫_ℂ = ⟪Ups w, Ups v⟫_ℂ
 ```
-Тождество ядер леммы 4.7 (ii).
+Тождество ядер леммы 4.3 (ii).
 
 ## `EmbeddingMob`
 
@@ -195,14 +195,14 @@ theorem Tmob_Ups_sub {a v w : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) (hw : �
     Tmob a (Ups v - Ups w) = Ups (mob a v) - Ups (mob a w)
 theorem norm_Tmob (a : ℂ) (c : L2) : ‖Tmob a c‖ = ‖c‖
 ```
-(4.14); вариант для разности (сдвиг `Υ(a)` сокращается); изометричность.
+(4.9); вариант для разности (сдвиг `Υ(a)` сокращается); изометричность.
 
 ```lean
 theorem Tmob_unique {a : ℂ} (ha : ‖a‖ < 1) {S : L2 →L[ℂ] L2}
     (hS : ∀ v : ℂ, ‖v‖ < 1 → S (Ups v) = Ups (mob a v) - Ups a) :
     S = (Tmob a).toContinuousLinearMap
 ```
-Единственность: (4.14) определяет `𝖳_a`.
+Единственность: (4.9) определяет `𝖳_a`.
 
 ```lean
 theorem mob_neg_mob' {a v : ℂ} (ha : ‖a‖ < 1) (hv : ‖v‖ < 1) : mob (-a) (mob a v) = v
@@ -261,7 +261,7 @@ theorem Sdiag_mul {ζ ξ : ℂ} (hζ : ‖ζ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (c
 
 - `Sdiag_Ups` требует `‖v‖ < 1`: при `‖v‖ ≥ 1` левая часть равна `0`, а `Ups (ζ * v)` может
   быть ненулевым.
-- Для леммы 4.8 (iii): `Tmob_Ups_sub` и `map_sub` вместе с `Sdiag_Ups` дают
+- Для леммы 4.4 (iii): `Tmob_Ups_sub` и `map_sub` вместе с `Sdiag_Ups` дают
   `Sdiag ζ (Tmob a (Ups v - Ups w)) = Ups (ζ * mob a v) - Ups (ζ * mob a w)`.
-- Для леммы 4.8 (i): равномерная сходимость координатного ряда — `tsum_norm_Ups_tail_le`,
+- Для леммы 4.4 (i): равномерная сходимость координатного ряда — `tsum_norm_Ups_tail_le`,
   аналитичность координат — `analyticOnNhd_Ups_coord` (или `Ups_apply`).

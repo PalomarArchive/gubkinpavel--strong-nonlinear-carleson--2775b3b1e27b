@@ -6,7 +6,7 @@ public import StrongCarleson.MaximalDefs
 /-!
 # The pointwise bounds for the mismatch
 
-Lemma 4.8 (iv) of the manuscript, formula (4.18): for `z` in the open disk and `j ≤ N`
+Lemma 4.4 (iv) of the manuscript, formula (4.13): for `z` in the open disk and `j ≤ N`
 
 `𝒟_j(z) ≤ (P[√g](z))² ≤ 𝖦(z) ≤ g(z)`, where `𝖦 = (P[g^{3/4}])^{4/3}`.
 
@@ -54,7 +54,7 @@ theorem poissonInt_gfun (N : ℕ) {w : ℂ} (hw : ‖w‖ < 1) :
     poissonInt (fun x => gfun α N (circ x)) w = gfun α N w :=
   poissonInt_harmonic (harmonicOnNhd_hfwd hα N) hw
 
-/-- The first inequality in (4.18): `𝒟_j ≤ (P[√g])²`. -/
+/-- The first inequality in (4.13): `𝒟_j ≤ (P[√g])²`. -/
 theorem Dmis_le_poissonInt_sqrt_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ < 1) :
     Dmis α N j z ≤ (poissonInt (fun x => Real.sqrt (gfun α N (circ x))) z) ^ 2 := by
   have h1 := norm_poissonInt_le hz (fun x => Umis α N j (circ x))
@@ -65,12 +65,12 @@ theorem Dmis_le_poissonInt_sqrt_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : �
   rw [← norm_Umis_sq hα hj hz.le]
   exact pow_le_pow_left₀ (norm_nonneg _) h1 2
 
-/-- The second inequality in (4.18): `(P[√g])² ≤ 𝖦`. -/
+/-- The second inequality in (4.13): `(P[√g])² ≤ 𝖦`. -/
 theorem poissonInt_sqrt_gfun_sq_le_Gfun (N : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     (poissonInt (fun x => Real.sqrt (gfun α N (circ x))) z) ^ 2 ≤ Gfun α N z :=
   poissonInt_sqrt_sq_le_of_continuous hz (continuous_gfun_circ hα N) (gfun_circ_nonneg hα N)
 
-/-- The third inequality in (4.18): `𝖦 ≤ g`. -/
+/-- The third inequality in (4.13): `𝖦 ≤ g`. -/
 theorem Gfun_le_gfun (N : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : Gfun α N z ≤ gfun α N z := by
   rw [← poissonInt_gfun hα N hz]
   exact poissonInt_rpow_three_quarters_le_of_continuous hz (continuous_gfun_circ hα N)
@@ -84,7 +84,7 @@ theorem Dmis_le_Gfun {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ < 1) :
     Dmis α N j z ≤ Gfun α N z :=
   (Dmis_le_poissonInt_sqrt_sq hα hj hz).trans (poissonInt_sqrt_gfun_sq_le_Gfun hα N hz)
 
-/-- Lemma 4.8 (iv), formula (4.18): `𝒟_j ≤ 𝖦 ≤ g` in the open disk. -/
+/-- Lemma 4.4 (iv), formula (4.13): `𝒟_j ≤ 𝖦 ≤ g` in the open disk. -/
 theorem Dmis_le_Gfun_le_gfun {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ < 1) :
     Dmis α N j z ≤ Gfun α N z ∧ Gfun α N z ≤ gfun α N z :=
   ⟨Dmis_le_Gfun hα hj hz, Gfun_le_gfun hα N hz⟩

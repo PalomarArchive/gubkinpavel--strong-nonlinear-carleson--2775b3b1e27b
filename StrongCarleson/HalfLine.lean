@@ -6,13 +6,13 @@ public import StrongCarleson.ScatteringWellPosed
 /-!
 # Estimate (1.2) of Theorem 1.1 on the half-line `[0,∞)`
 
-Section 13, Steps 3–4 of the proof of estimate (1.2) of Theorem 1.1, with estimate (1.8) of
+Section 12, Steps 3–4 of the proof of estimate (1.2) of Theorem 1.1, with estimate (1.8) of
 Theorem 1.3 as the hypothesis `StrongEstimate C`.
 
 * Step 3 (`hgt_le_liminf_gridMax`): for fixed `k` the mesh solutions converge uniformly on
   `[0,𝖱]` to the solution `Y(·,k)`, so the height of `Y₁₁(x,k)` at any `x ∈ [0,𝖱]` is at most
   the lower limit of the grid maxima (extended by zero outside their periods). Fatou's lemma
-  and (13.1) give the estimate on `[0,𝖱]` (`lintegral_iSup_Icc_le`).
+  and (12.1) give the estimate on `[0,𝖱]` (`lintegral_iSup_Icc_le`).
 * Step 4: `𝖱 → ∞` by monotone convergence. The functions `k ↦ sup_{x ≤ 𝖱} log |Y₁₁(x,k)|²` are
   lower semicontinuous, hence measurable, because `Y(x,k)` is continuous in `k`.
 

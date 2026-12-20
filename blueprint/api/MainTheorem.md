@@ -236,7 +236,7 @@ theorem strongEstimate_of_moment {C : ℝ} (hC : 0 < C)
     (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) : StrongEstimate C
 ```
-Интерфейс `StrongEstimate C` для раздела 13.
+Интерфейс `StrongEstimate C` для раздела 12.
 
 ```lean
 theorem momentMaximalEstimate_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p)

@@ -6,7 +6,7 @@
 гармонична в окрестности замкнутого круга, на окружности равна `height α N`), `Entropy.lean`
 (`gfun_nonneg`), `StrongCarleson/CountDefs.lean` (интерфейс `ArcWeakType` — не менять),
 `StrongCarleson/MaximalDefs.lean` (`dyadMax`, `Gfun`, `WeakMaxBound`, `StrongMaxBound`),
-`MainTheorem.md` (свойства `height`, `Ep`). Рукопись: (F8) (строка 560), раздел 5.4
+`MainTheorem.md` (свойства `height`, `Ep`). Рукопись: (F7), раздел 5.4
 (строки 1045–1085). Блупринт: `blueprint/s05.md`, раздел 5.4.
 
 Файлы (имена начинаются с `Maximal`): `MaximalNontangential.lean`, `MaximalPositive.lean`,

@@ -6,7 +6,7 @@ public import StrongCarleson.Defs
 # Interfaces between the parts of the proof
 
 `StrongEstimate C` is estimate (1.8) of Theorem 1.3 with the constant `C`. The continuous
-results of Section 13 are derived from it. `Ep p α N` is the terminal moment
+results of Section 12 are derived from it. `Ep p α N` is the terminal moment
 `E_p = ∫ H_N^p dm`.
 -/
 

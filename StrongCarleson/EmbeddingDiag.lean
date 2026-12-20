@@ -5,7 +5,7 @@ public import StrongCarleson.EmbeddingDefs
 /-!
 # The diagonal operators `𝖲(ζ)` on `ℓ²`
 
-Section 4.5 of the manuscript: `𝖲(ζ)` multiplies the coordinate with index `l` of the
+Section 4.2 of the manuscript: `𝖲(ζ)` multiplies the coordinate with index `l` of the
 manuscript by `ζ^l`. With the shifted indexing of `L2` this is `(Sdiag ζ c) l = ζ^(l+1) * c l`.
 
 * `Sdiag ζ : L2 →L[ℂ] L2` is `𝖲(ζ)` for `‖ζ‖ ≤ 1` and `0` for `‖ζ‖ > 1`;
@@ -59,7 +59,7 @@ theorem norm_SdiagLin_le (ζ : ℂ) (hζ : ‖ζ‖ ≤ 1) (c : L2) : ‖SdiagLi
     exact hasSum_le (fun l => norm_pow_succ_mul_sq_le hζ (c l) l) h1 h2
   exact le_of_sq_le_sq h3 (by positivity)
 
-/-- The operator `𝖲(ζ)` of Section 4.5: `(𝖲(ζ) c)_l = ζ^(l+1) c_l` for `‖ζ‖ ≤ 1`
+/-- The operator `𝖲(ζ)` of Section 4.2: `(𝖲(ζ) c)_l = ζ^(l+1) c_l` for `‖ζ‖ ≤ 1`
 (shifted indexing). For `‖ζ‖ > 1` it is `0`. -/
 def Sdiag (ζ : ℂ) : L2 →L[ℂ] L2 :=
   if hζ : ‖ζ‖ ≤ 1 then (SdiagLin ζ hζ).mkContinuous ‖ζ‖ (norm_SdiagLin_le ζ hζ) else 0

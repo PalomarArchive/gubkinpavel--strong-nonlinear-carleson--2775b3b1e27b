@@ -5,7 +5,7 @@ public import StrongCarleson.Line
 /-!
 # The transfer `G_{[s,t)}` on the line
 
-Section 13 in terms of the transfer `G_{[s,t)}(k) = lineTransfer F s t k` and its upper left
+Section 12 in terms of the transfer `G_{[s,t)}(k) = lineTransfer F s t k` and its upper left
 entry `a_{[s,t)}(k)`.
 
 * `lineTransfer_eq`, `lineTransfer_wellPosed'`: `lineTransfer F s t k` is the value at `t` of

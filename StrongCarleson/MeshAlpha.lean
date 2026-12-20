@@ -5,7 +5,7 @@ public import StrongCarleson.MeshCell
 /-!
 # From cell integrals to the parameters of the product (1.5)
 
-Section 13, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1. A cell with integral `c` gets
+Section 12, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1. A cell with integral `c` gets
 the parameter `α = (c/|c|) tanh |c|` (`meshAlpha c`). Then `ρ⁻¹ = cosh |c|`, the entropy of the cell
 is `−log(1 − |α|²) = 2 log cosh |c| ≤ |c|²`, and the cell matrix `exp(τ X((c/τ) ζ^j))` is the `j`th
 factor of (1.5). On the circle the factors are Hermitian and preserve the form `J = diag(1, −1)`;

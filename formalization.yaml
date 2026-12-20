@@ -15,7 +15,7 @@ classification:
   arxiv: ["math.CA"]
   msc2020: ["42A20", "42C05", "68V15"]
 sources:
-  - title: "The theory of NLFT: Part III, maximal bounds and a.e. convergence"
+  - title: "The theory of NLFT: Part III, maximal bounds"
     type: "research draft"
     location: "strong Carleson/strong Carleson.tex"
     relationship: "formalizes"
@@ -24,10 +24,15 @@ sources:
       20 December 2026: the continuous estimate (formerly Corollary 13.1 and Remark
       13.2) is restated for the upper left entry a_{[s,t)} of the transfer over [s,t)
       instead of the solution Y and moved to the introduction as Theorem 1.1; the
-      numbers in Section 1 shifted accordingly. SHA-256
-      b29109ea6cab33d2ede8cba56c975205aa1b868d14eb9b2ffa839e3076ece9f5.
+      numbers in Section 1 shifted accordingly. In the same version everything that is
+      not formalized was removed (the weak-type bound, the Carleson-Hunt corollary,
+      Schur convergence and orthogonal polynomials, symmetric truncations, the
+      Bessonov-Denisov interpretation, the linear dictionary and the open problems);
+      the continuous estimate is now proved in Section 12 and the title no longer
+      mentions a.e. convergence. SHA-256
+      4c201cf318cb58b83754e747a524908f196185fc44906f1911de0d49fe3da767.
       The author field is blank. The manuscript was written by AI; its results were
-      obtained by Sergey Denisov through interaction with AI models. Only Theorems 1.1 and 1.3 and identity (1.7) are in scope.
+      obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
@@ -44,8 +49,7 @@ status:
     1.3 (estimate (1.8) for finite and infinite sequences, estimate (1.9) for real
     1 <= p < infinity) and identity (1.7). The library also proves, for solutions Y
     on the line, the estimate for data normalized at minus infinity stated after
-    Theorem 1.1 and Remark 13.1. Corollaries 1.4 and 1.5, Theorem 1.6, Corollary 12.1
-    and Sections 4.2-4.4 are out of scope. All six theorems are proved in Solution
+    Theorem 1.1 and Remark 12.1. The manuscript contains no other results. All six theorems are proved in Solution
     and listed in comparator.json, with only the axioms propext, Classical.choice
     and Quot.sound. The library and Solution contain no sorry; the proof stubs of
     Challenge are the only placeholders and are not counted below.
@@ -87,7 +91,7 @@ fidelity:
     replace the sets of the counting lemmas. The maximum principle of Lemma 8.1 is
     used for functions harmonic in a neighbourhood of the closure. In Lemma 6.2 the
     space L^2(omega_z; l^2) is realized in L^2(m; l^2) by multiplication with the
-    square root of the Poisson kernel. In Section 13 the constant is pi*C, and the
+    square root of the Poisson kernel. In Section 12 the constant is pi*C, and the
     transfers lie in SU(1,1) by the mesh limit (exists_mesh_limit), as in Step 3. The
     full list is in blueprint/gaps.md and in the decision log of PLAN.md.
 review:

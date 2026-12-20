@@ -8,7 +8,7 @@ the data» (строки 1697–1708). Блупринт: `blueprint/s06.md`, р�
 `HilbertSplit.md` (абстрактная часть: `SplitStep`, `.comp`, `.seq_decouple`,
 `.seq_norm_starProjection₀_le`, …), `PoissonCircle.md` (полугруппа
 `circleAverage_poissonKernel_smul_poissonInt`, `subMean_norm_poissonInt_sq`,
-`continuousOn_poissonInt`, …), `Mismatch.md` (`Umis`, `Umis_succ_circle` (4.17),
+`continuousOn_poissonInt`, …), `Mismatch.md` (`Umis`, `Umis_succ_circle` (4.12),
 `norm_Umis_sq_circle`, `poissonInt_Ups_fwd`, `poissonInt_Ups_neg_conj_bwd`, `Ffun_eq_sub_norm_sq`,
 `Rfun_eq_add_norm_sq`, `poissonInt_gfun`, непрерывности), `StrongCarleson/PackingDefs.lean`
 (`PackingTriple` — не менять). Файлы: `StrongCarleson/Packing*.lean`, кроме `PackingDefs.lean`

@@ -40,7 +40,7 @@ The same bound holds with $`\sup_{n\ge0}`$ for infinite sequences. For $`1\le p\
 \int_{𝕋}\Bigl(\max_{0\le n\le N}\log|a_n(e(x))|^2\Bigr)^p\,dm(x)\le C_p\int_{𝕋}\bigl(\log|a_N(e(x))|^2\bigr)^p\,dm(x).
 ```
 
-The source is the manuscript [The theory of NLFT: Part III, maximal bounds and a.e. convergence](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the continuous estimate was restated in terms of $`a_{[s,t)}`$ and moved to the introduction as Theorem 1.1). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
+The source is the manuscript [The theory of NLFT: Part III, maximal bounds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the continuous estimate was restated in terms of $`a_{[s,t)}`$ and moved to the introduction as Theorem 1.1, and the parts of the draft that are not formalized were removed). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
 
 ## Formalized statements
 
@@ -54,7 +54,7 @@ The source is the manuscript [The theory of NLFT: Part III, maximal bounds and a
 
 All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same six statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
 
-The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorem 1.1 and in the infinite case of (1.8) are integrated as functions with values in `ℝ≥0∞`. Corollaries 1.4 and 1.5, Theorem 1.6, Corollary 12.1 and Sections 4.2–4.4 of the manuscript are not formalized.
+The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorem 1.1 and in the infinite case of (1.8) are integrated as functions with values in `ℝ≥0∞`. The earlier draft also contained the weak-type bound, the $`L^2`$ Carleson–Hunt inequality, almost everywhere convergence of Schur approximants and orthogonal polynomials, and divergence for symmetric truncations. These consequences are not formalized and were removed from the manuscript.
 
 ## AI statement
 

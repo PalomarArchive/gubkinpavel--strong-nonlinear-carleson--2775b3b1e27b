@@ -2,7 +2,7 @@
 
 Рукопись: `strong Carleson/strong Carleson.tex`, раздел 11 (строки 1722–1835). Блупринт: `blueprint/s11.md`,
 `blueprint/constants.md`. Готовые зависимости (API в `blueprint/api/`): `Mismatch.md`
-((4.16): `dH_bwd_le_sq`, `Dmis_le_two_mul`; (4.18): `Dmis_le_Gfun`; `continuousOn_fwd`,
+((4.11): `dH_bwd_le_sq`, `Dmis_le_two_mul`; (4.13): `Dmis_le_Gfun`; `continuousOn_fwd`,
 `continuousOn_bwd`), `Motion.md` (`propagation_fwd`, `propagation_bwd`,
 `abs_hdist_fwd_sub_hdist_bwd`), `Dyadic.md` (`Arc.norm_center_sub_center_le`,
 `Arc.hdist_center_parent_center_le`, `Arc.norm_center_sub_circ_le`, …), `Hyperbolic.md`
@@ -65,7 +65,7 @@ theorem grouping_step : ∃ C₉ : ℝ, 0 < C₉ ∧ ∃ C₇ : ℝ, 0 < C₇ �
 
 Доказательство (рукопись, лемма 11.3; `𝖫 = 10σ`, `w = z_W`, `z = z_Q`, `y = 1 − ‖w‖ = W.len`):
 при `i = j` тривиально; иначе `1 ≤ |i − j| ≤ θ 2^{gen}`, значит `y ≤ θ` и `|i − j| y ≤ θ`.
-Высоты `dH (fwd α r w) ≤ H₀ := (1 + C₉)𝖫 + 2ϱ₀` и (из (4.16), `Dmis ≤ Gfun ≤ δσ ≤ σ`)
+Высоты `dH (fwd α r w) ≤ H₀ := (1 + C₉)𝖫 + 2ϱ₀` и (из (4.11), `Dmis ≤ Gfun ≤ δσ ≤ σ`)
 `dH (bwd α N r w) ≤ 2H₀ + 2σ` для `r` между `i` и `j`; `H := C₁₀𝖫` мажорирует оба.
 `C₇` такое, что при `𝖫 ≥ 10`: `2θ ≤ e^{−H}/2` и `2√2·A·θ·√H·e^H ≤ 1` (`A = 1 + π`,
 `‖z − w‖ ≤ (1+π)(W.len − Q.len) ≤ A y`). Лемма 7.1 даёт `𝘅_i ≤ 𝘅_j + 1` при `i > j`

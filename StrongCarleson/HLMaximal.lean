@@ -5,7 +5,7 @@ public import StrongCarleson.Interfaces
 /-!
 # The Hardy–Littlewood maximal function on the circle
 
-Fact (F8) of Section 2.1 of the manuscript, first part. `HLmax φ x` is the supremum of the
+Fact (F7) of Section 2.1 of the manuscript, first part. `HLmax φ x` is the supremum of the
 averages of `|φ|` over the arcs containing `x`; an arc is an open ball of the metric of
 `UnitAddCircle`. This file contains
 
@@ -80,7 +80,7 @@ theorem ball_eq_ball_min_one (y : UnitAddCircle) (r : ℝ) : ball y r = ball y (
       linarith
     rw [huniv r h, huniv 1 le_rfl]
 
-/-- Hardy–Littlewood maximal function on the circle, fact (F8) of the manuscript: the supremum of
+/-- Hardy–Littlewood maximal function on the circle, fact (F7) of the manuscript: the supremum of
 the averages of `|φ|` over the arcs (open balls) containing the point. -/
 def HLmax (φ : UnitAddCircle → ℝ) (x : UnitAddCircle) : ℝ≥0∞ :=
   ⨆ (y : UnitAddCircle) (r : ℝ) (_ : 0 < r) (_ : x ∈ ball y r),
@@ -193,7 +193,7 @@ theorem measure_lt_HLmax_le_aux (φ : UnitAddCircle → ℝ) (c : ℝ≥0∞) {�
         gcongr
         exact Measure.restrict_le_self
 
-/-- **Weak type `(1,1)`** of the Hardy–Littlewood maximal function, fact (F8) of the manuscript,
+/-- **Weak type `(1,1)`** of the Hardy–Littlewood maximal function, fact (F7) of the manuscript,
 with the constant `3`; no measurability of `φ` is needed. -/
 theorem measure_lt_HLmax_le (φ : UnitAddCircle → ℝ) (c : ℝ≥0∞) :
     mT {x | c < HLmax φ x} ≤ 3 * ((∫⁻ x, ‖φ x‖ₑ ∂mT) / c) := by

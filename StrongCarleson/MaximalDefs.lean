@@ -8,7 +8,7 @@ public import StrongCarleson.ArcDefs
 # Dyadic maximal functions and the interfaces of the main argument
 
 * `dyadMax h` is the dyadic maximal function `h^*(x) = sup_{J ∋ x} h(z_J)` of Section 5.4;
-* `Gfun α N` is the function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.18);
+* `Gfun α N` is the function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.13);
 * `SmallHeights`, `TailBound`, `WeakMaxBound`, `StrongMaxBound` are the statements of
   Proposition 9.1, Proposition 11.1 and of (5.11), (5.12) in Lemma 5.3, with explicit
   constants. Theorem 1.3 is derived from them in Section 11.5.
@@ -27,7 +27,7 @@ namespace StrongCarleson
 def dyadMax (h : ℂ → ℝ) (x : UnitAddCircle) : ℝ≥0∞ :=
   ⨆ n : ℕ, ENNReal.ofReal (h (arcOf n x).center)
 
-/-- The function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.18). -/
+/-- The function `𝖦 = (P[g^{3/4}])^{4/3}` of (4.13). -/
 def Gfun (α : ℕ → ℂ) (N : ℕ) (z : ℂ) : ℝ :=
   (poissonInt (fun x => gfun α N (circ x) ^ (3 / 4 : ℝ)) z) ^ (4 / 3 : ℝ)
 

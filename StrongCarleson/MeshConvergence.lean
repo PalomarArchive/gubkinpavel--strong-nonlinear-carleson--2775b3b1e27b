@@ -5,11 +5,11 @@ public import StrongCarleson.MeshAverages
 /-!
 # The mesh generators converge in `L¹`, and the mesh solutions converge uniformly
 
-Section 13, Step 3 of the proof of estimate (1.2) of Theorem 1.1. With `ζ = e^{2ikτ}` the mesh
-generator on the cell `j` is `X((c_j/τ) e^{2ik·jτ})`, while the generator of Section 13 is `X(f(v)
+Section 12, Step 3 of the proof of estimate (1.2) of Theorem 1.1. With `ζ = e^{2ikτ}` the mesh
+generator on the cell `j` is `X((c_j/τ) e^{2ik·jτ})`, while the generator of Section 12 is `X(f(v)
 e^{2ikv})`. Their difference is at most `|avg f − f| + 2|k|τ |f|`, which tends to zero in `L¹(0,𝖱)`.
 By the stability of evolutions (Grönwall), the mesh solutions on the meshes `τ_N = 𝖱/(N+1)` converge
-uniformly on `[0,𝖱]` to a solution of the equation of Section 13 (`exists_mesh_limit`).
+uniformly on `[0,𝖱]` to a solution of the equation of Section 12 (`exists_mesh_limit`).
 -/
 
 @[expose] public section
@@ -69,7 +69,7 @@ theorem intervalIntegrable_scatGen {f : ℝ → ℂ} {p q : ℝ} (hf : IntervalI
 theorem meshGen_eq (f : ℝ → ℂ) (τ : ℝ) (ζ : ℂ) (v : ℝ) :
     meshGen f τ ζ v = potMatrix (cellAvg f τ v * ζ ^ ⌊v / τ⌋₊) := rfl
 
-/-- The pointwise comparison of the mesh generator and the generator of Section 13. -/
+/-- The pointwise comparison of the mesh generator and the generator of Section 12. -/
 theorem norm_meshGen_sub_scatGen_le (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) (k : ℝ) {v : ℝ}
     (hv : 0 ≤ v) :
     ‖meshGen f τ (gridPhase k τ) v - scatGen f k v‖ ≤
@@ -114,7 +114,7 @@ theorem intervalIntegrable_meshGen (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) (
     IntervalIntegrable (meshGen f τ ζ) volume 0 ((m : ℝ) * τ) :=
   intervalIntegrable_of_cells m fun i _ => intervalIntegrable_meshGen_cell f hτ ζ i
 
-/-- **The mesh generators converge to the generator of Section 13 in `L¹(0,𝖱)`.** -/
+/-- **The mesh generators converge to the generator of Section 12 in `L¹(0,𝖱)`.** -/
 theorem tendsto_integral_meshGen_sub {f : ℝ → ℂ} {R : ℝ} (hR : 0 ≤ R)
     (hf : IntervalIntegrable f volume 0 R) (k : ℝ) {τ : ℕ → ℝ} (hτ : ∀ n, 0 < τ n)
     (hτ0 : Tendsto τ atTop (𝓝 0)) (hgrid : ∀ n, ∃ m : ℕ, R = (m : ℝ) * τ n) :
@@ -165,7 +165,7 @@ theorem meshStep_mul (R : ℝ) (N : ℕ) : ((N + 1 : ℕ) : ℝ) * meshStep R N 
 
 /-- **The mesh limit.** For a potential integrable on `[0,𝖱]` the mesh solutions `H N` on the
 meshes `τ_N = 𝖱/(N+1)` converge uniformly on `[0,𝖱]` to a solution `G` of the equation of
-Section 13. At the grid points `H N` is the adjoint of the product (1.5). The mesh solutions
+Section 12. At the grid points `H N` is the adjoint of the product (1.5). The mesh solutions
 preserve `J = diag(1, −1)`, hence so does `G` (Step 3: `G` takes values in `SU(1,1)`). -/
 theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     (hf : IntervalIntegrable f volume 0 R) (k : ℝ) :

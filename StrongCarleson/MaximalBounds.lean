@@ -13,7 +13,7 @@ Estimates (5.11) and (5.12) of the manuscript, in the form of the interfaces `We
 * (5.11) `m{g^* > λ} ≤ C₅ λ^{-p} E_p` (`weakMaxBound_arcConst`): Jensen's inequality gives
   `g^p ≤ P[H_N^p]`, and Lemma 5.2 is applied at `I = 𝕋` with the threshold `λ^p`;
 * (5.12) `∫ (𝖦^*)^p dm ≤ C E_p` (`strongMaxBound_strongMaxConst`): for `x ∈ J` the nontangential
-  estimate (F8) gives `𝖦(z_J) ≤ (C 𝖬[H_N^{3/4}](x))^{4/3}`, and the maximal theorem is applied
+  estimate (F7) gives `𝖦(z_J) ≤ (C 𝖬[H_N^{3/4}](x))^{4/3}`, and the maximal theorem is applied
   at the exponent `4p/3 > 1`.
 
 Only the coefficients `α_j`, `j < N`, enter `g`, `𝖦` and `E_p`; this is the first part of the

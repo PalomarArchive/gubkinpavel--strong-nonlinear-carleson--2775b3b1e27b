@@ -3,7 +3,7 @@ module
 public import StrongCarleson.MeshConvergence
 
 /-!
-# Symmetries of the equation of Section 13
+# Symmetries of the equation of Section 12
 
 The equation `∂ₓY = 𝒲(x,k) Y`, `Y(x₀) = I` in the integral form `IsScattering`.
 

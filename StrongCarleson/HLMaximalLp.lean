@@ -5,7 +5,7 @@ public import StrongCarleson.HLMaximal
 /-!
 # The Hardy–Littlewood maximal function is bounded in `L^q`, `q > 1`
 
-Fact (F8) of Section 2.1 of the manuscript, second part:
+Fact (F7) of Section 2.1 of the manuscript, second part:
 `∫ (HLmax φ)^q dm ≤ C_q ∫ |φ|^q dm` with `C_q = HLconst q = 3 · 2^q · q / (q - 1)`.
 
 The proof is the Marcinkiewicz argument. For `t > 0` the function is cut at the level `t/2`,
@@ -214,7 +214,7 @@ theorem lintegral_HLmax_rpow_le_of_measurable (hφ : Measurable φ) (hq : 1 < q)
         field_simp
         ring
 
-/-- **The Hardy–Littlewood maximal theorem** on the circle, fact (F8) of the manuscript: for
+/-- **The Hardy–Littlewood maximal theorem** on the circle, fact (F7) of the manuscript: for
 `q > 1` and an a.e.-measurable `φ`,
 `∫ (HLmax φ)^q dm ≤ C_q ∫ |φ|^q dm` with `C_q = HLconst q = 3 · 2^q · q / (q - 1)`. -/
 theorem lintegral_HLmax_rpow_le (hφ : AEMeasurable φ mT) (hq : 1 < q) :

@@ -5,7 +5,7 @@ public import StrongCarleson.HyperbolicDist
 /-!
 # The Schwarz–Pick lemma
 
-Fact (F6) of the manuscript, proved at the end of the proof of Lemma 2.1 (ii): an analytic
+Fact (F5) of the manuscript, proved at the end of the proof of Lemma 2.1 (ii): an analytic
 self-map `f` of the unit disk does not increase the hyperbolic distance,
 `β(f(p), f(q)) ≤ β(p,q)`. The proof applies the Schwarz lemma to
 `φ_{-f(p)} ∘ f ∘ φ_p`, which fixes zero, at the point `φ_{-p}(q)`.
@@ -35,7 +35,7 @@ theorem mapsTo_mob {a : ℂ} (ha : ‖a‖ < 1) : Set.MapsTo (mob a) (ball 0 1) 
   have hv' : ‖v‖ < 1 := by simpa using hv
   simpa using norm_mob_lt_one ha hv'
 
-/-- Schwarz–Pick lemma (F6) for the pseudo-hyperbolic distance. -/
+/-- Schwarz–Pick lemma (F5) for the pseudo-hyperbolic distance. -/
 theorem pdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
     pdist (f p) (f q) ≤ pdist p q := by
@@ -55,7 +55,7 @@ theorem pdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
   rw [pdist_eq_norm_mob, pdist_eq_norm_mob]
   exact key
 
-/-- Schwarz–Pick lemma (F6): an analytic self-map of the disk does not increase the hyperbolic
+/-- Schwarz–Pick lemma (F5): an analytic self-map of the disk does not increase the hyperbolic
 distance. -/
 theorem hdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
@@ -63,7 +63,7 @@ theorem hdist_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
   Real.artanh_le_artanh (by linarith [pdist_nonneg (f p) (f q)]) (pdist_lt_one hp hq)
     (pdist_map_le hd hm hp hq)
 
-/-- Schwarz–Pick lemma (F6) for `d(·,·)`. -/
+/-- Schwarz–Pick lemma (F5) for `d(·,·)`. -/
 theorem dd_map_le {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f (ball 0 1))
     (hm : Set.MapsTo f (ball 0 1) (ball 0 1)) {p q : ℂ} (hp : ‖p‖ < 1) (hq : ‖q‖ < 1) :
     dd (f p) (f q) ≤ dd p q := by

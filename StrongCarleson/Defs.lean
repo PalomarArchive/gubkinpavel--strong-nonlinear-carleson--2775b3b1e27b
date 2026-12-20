@@ -51,7 +51,7 @@ def entropy (α : ℕ → ℂ) (N : ℕ) : ℝ :=
 /-- The matrix `[[0, c], [conj c, 0]]`. -/
 def potMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, c; starRingEnd ℂ c, 0]
 
-/-- The generator `𝒲(x,k) = [[0, F(x) e^{2ikx}], [conj F(x) · e^{−2ikx}, 0]]` of Section 13. -/
+/-- The generator `𝒲(x,k) = [[0, F(x) e^{2ikx}], [conj F(x) · e^{−2ikx}, 0]]` of Section 12. -/
 def scatGen (F : ℝ → ℂ) (k x : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   potMatrix (F x * Complex.exp (2 * Complex.I * k * x))
 

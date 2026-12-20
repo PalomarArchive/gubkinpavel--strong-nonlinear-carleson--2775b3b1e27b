@@ -5,7 +5,7 @@ public import StrongCarleson.ScatteringBasic
 /-!
 # Existence, a priori bounds and dependence on the spectral parameter
 
-Section 13. For a potential integrable on `[p,q]` the equation `∂ₓY = 𝒲(x,k) Y`, `Y(p) = I`
+Section 12. For a potential integrable on `[p,q]` the equation `∂ₓY = 𝒲(x,k) Y`, `Y(p) = I`
 has a solution on `[p,q]`: it is the limit of the mesh solutions (after a translation of `[p,q]`
 to `[0, q − p]`). Solutions are bounded by a constant depending only on `|F|`, and for a fixed
 `x` the solution depends continuously on the spectral parameter `k` (Grönwall).

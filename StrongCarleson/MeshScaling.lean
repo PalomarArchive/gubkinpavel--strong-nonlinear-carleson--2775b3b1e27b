@@ -3,12 +3,12 @@ module
 public import StrongCarleson.MeshHeight
 
 /-!
-# From the circle to the line: the mesh estimate (13.1)
+# From the circle to the line: the mesh estimate (12.1)
 
-Section 13, Step 2 of the proof of estimate (1.2) of Theorem 1.1. The grid phase `ζ = e^{2ikτ}` is
+Section 12, Step 2 of the proof of estimate (1.2) of Theorem 1.1. The grid phase `ζ = e^{2ikτ}` is
 the point `kτ/π mod 1` of the circle. As `k` runs over one period, `ζ` runs once over the circle and
 `dm = (τ/π) dk`. Together with estimate (1.8) and the bound for the entropy of the mesh parameters
-this gives (13.1): the integral over one period of the grid maximum of the heights is at most `πC
+this gives (12.1): the integral over one period of the grid maximum of the heights is at most `πC
 ∫_0^𝖱 |F|²` (`lintegral_gridMax_le`).
 -/
 
@@ -99,7 +99,7 @@ theorem hgt_nlft_le_gridMax (F : ℝ → ℂ) (R : ℝ) (N : ℕ) (k : ℝ) {n :
   rw [← circ_gridPoint, ← ofReal_height]
   exact ENNReal.ofReal_le_ofReal (height_le_maxHeight _ hn _)
 
-/-- **Estimate (13.1).** -/
+/-- **Estimate (12.1).** -/
 theorem lintegral_gridMax_le {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) {F : ℝ → ℂ} {R : ℝ}
     (hR : 0 < R) (hF : IntervalIntegrable F volume 0 R)
     (hF2 : IntervalIntegrable (fun x => ‖F x‖ ^ 2) volume 0 R) (N : ℕ) :

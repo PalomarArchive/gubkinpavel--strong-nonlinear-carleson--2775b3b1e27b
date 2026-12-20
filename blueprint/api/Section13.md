@@ -1,4 +1,4 @@
-# API раздела 13 (непрерывная оценка)
+# API раздела 12 (непрерывная оценка)
 
 Модули (цепочка импортов): `MeshCell → MeshAlpha → MeshEvolution → MeshAverages →
 MeshConvergence → {MeshHeight → MeshScaling, ScatteringBasic → ScatteringExist →
@@ -45,7 +45,7 @@ theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstima
           ∫⁻ k : ℝ, ⨆ x : ℝ, ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2)) ≤
             ENNReal.ofReal (Real.pi * C * ∫ x, ‖F x‖ ^ 2)
 
--- Line.lean; замечание 13.1
+-- Line.lean; замечание 12.1
 theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →
       ∀ Y : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ, (∀ k, IsScattering F k 0 Set.univ (Y k)) →
@@ -175,7 +175,7 @@ theorem tendsto_integral_meshGen_sub {f : ℝ → ℂ} {R : ℝ} (hR : 0 ≤ R)
       atTop (𝓝 0)
 def meshStep (R : ℝ) (N : ℕ) : ℝ := R / ((N + 1 : ℕ) : ℝ)   -- сетка из N+1 клеток на [0,𝖱]
 theorem meshStep_mul (R : ℝ) (N : ℕ) : ((N + 1 : ℕ) : ℝ) * meshStep R N = R
--- предел сетки: равномерная сходимость сеточных решений к решению уравнения раздела 13
+-- предел сетки: равномерная сходимость сеточных решений к решению уравнения раздела 12
 theorem exists_mesh_limit {f : ℝ → ℂ} {R : ℝ} (hR : 0 < R)
     (hf : IntervalIntegrable f volume 0 R) (k : ℝ) :
     ∃ (G : ℝ → Matrix (Fin 2) (Fin 2) ℂ) (H : ℕ → ℝ → Matrix (Fin 2) (Fin 2) ℂ),
@@ -216,7 +216,7 @@ theorem entropy_meshSeq_le {F : ℝ → ℂ} {τ : ℝ} (hτ : 0 < τ) (m : ℕ)
     entropy (meshSeq F τ) m ≤ τ * ∫ x in (0 : ℝ)..(m : ℝ) * τ, ‖F x‖ ^ 2
 ```
 
-### `MeshScaling.lean` — замена переменной и оценка (13.1)
+### `MeshScaling.lean` — замена переменной и оценка (12.1)
 
 ```lean
 def gridPoint (k τ : ℝ) : UnitAddCircle := ((k * τ / Real.pi : ℝ) : UnitAddCircle)
@@ -232,7 +232,7 @@ theorem lintegral_periodSet {τ : ℝ} (hτ : 0 < τ) {φ : UnitAddCircle → �
 def gridMax (F : ℝ → ℂ) (R : ℝ) (N : ℕ) (k : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (maxHeight (meshSeq F (meshStep R N)) (N + 1) (gridPoint k (meshStep R N)))
 theorem measurable_gridMax (F : ℝ → ℂ) (R : ℝ) (N : ℕ) : Measurable (gridMax F R N)
--- оценка (13.1)
+-- оценка (12.1)
 theorem lintegral_gridMax_le {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) {F : ℝ → ℂ} {R : ℝ}
     (hR : 0 < R) (hF : IntervalIntegrable F volume 0 R)
     (hF2 : IntervalIntegrable (fun x => ‖F x‖ ^ 2) volume 0 R) (N : ℕ) :
@@ -314,11 +314,11 @@ theorem measurable_iSup_nonneg {F : ℝ → ℂ} (hF : ∀ R : ℝ, IntervalInte
   принимает значения в `SU(1,1)`: функция `hgt y = ofReal (log |y|²)` непрерывна по `y` (в том
   числе в нуле), поэтому достаточно равномерной сходимости `Y_τ → Y` и полунепрерывности
   снизу. Значения сеточного решения внутри клеток не нужны: используются только узлы.
-- **[уточнение]** Измеримость по `k` в шаге 4, в комментарии после теоремы 1.1 и в замечании 13.1: `Y(x,k)` непрерывна по `k`
+- **[уточнение]** Измеримость по `k` в шаге 4, в комментарии после теоремы 1.1 и в замечании 12.1: `Y(x,k)` непрерывна по `k`
   при фиксированном `x` (Гронуолл, `continuous_param`), поэтому супремум по `x`
   полунепрерывен снизу. В шаге 3 измеримость предельной функции не нужна (`lintegral_mono`
   и лемма Фату для измеримых сеточных функций).
-- **[уточнение]** Замечание 13.1: «сложить две оценки» требует аддитивности
+- **[уточнение]** Замечание 12.1: «сложить две оценки» требует аддитивности
   нижнего интеграла, то есть измеримости одного из слагаемых; она получена тем же способом.
   Сумма констант: `∫_{x>0}|F|² + ∫_{x≤0}|F|² = ∫|F|²`, константа остаётся `πC`.
 - Период по `k`: `(−π/(2τ), π/(2τ)]` (полуоткрытый, `periodSet`).

@@ -1,14 +1,14 @@
 # API: `StrongCarleson.Mismatch*`
 
-Вектор рассогласования `𝖴_j` (раздел 4.5 рукописи: (4.15), (4.16), лемма 4.8) и оставшиеся
+Вектор рассогласования `𝖴_j` (раздел 4.2 рукописи: (4.10), (4.11), лемма 4.4) и оставшиеся
 части леммы 4.1 ((4.3) в форме неравенств о среднем). Пространство имён `StrongCarleson`.
 Четыре модуля, импортируются цепочкой:
 
 | Модуль | Файл | Импорт | Содержание |
 |---|---|---|---|
-| `StrongCarleson.MismatchDefs` | `StrongCarleson/MismatchDefs.lean` | `Entropy`, `EmbeddingMob`, `EmbeddingDiag` | `Umis`, (4.15), (4.16), отделённость от границы, лемма 4.8 (ii), (iii) |
-| `StrongCarleson.MismatchPoisson` | `StrongCarleson/MismatchPoisson.lean` | `MismatchDefs`, `PoissonCircleJensen` | лемма 4.8 (i): непрерывность, формула Пуассона |
-| `StrongCarleson.MismatchBounds` | `StrongCarleson/MismatchBounds.lean` | `MismatchPoisson`, `MaximalDefs` | лемма 4.8 (iv), (4.18); формула Пуассона для `g` |
+| `StrongCarleson.MismatchDefs` | `StrongCarleson/MismatchDefs.lean` | `Entropy`, `EmbeddingMob`, `EmbeddingDiag` | `Umis`, (4.10), (4.11), отделённость от границы, лемма 4.4 (ii), (iii) |
+| `StrongCarleson.MismatchPoisson` | `StrongCarleson/MismatchPoisson.lean` | `MismatchDefs`, `PoissonCircleJensen` | лемма 4.4 (i): непрерывность, формула Пуассона |
+| `StrongCarleson.MismatchBounds` | `StrongCarleson/MismatchBounds.lean` | `MismatchPoisson`, `MaximalDefs` | лемма 4.4 (iv), (4.13); формула Пуассона для `g` |
 | `StrongCarleson.MismatchMean` | `StrongCarleson/MismatchMean.lean` | `MismatchBounds` | лемма 4.1, (4.3): `SuperMean F_j`, `SubMean R_j`, `SubMean 𝒟_j`; непрерывность |
 
 Соглашения.
@@ -33,7 +33,7 @@
 ```lean
 def Umis (α : ℕ → ℂ) (N j : ℕ) (z : ℂ) : L2 := Ups (fwd α j z) - Ups (-conj (bwd α N j z))
 ```
-Вектор рассогласования `𝖴_j(z) = Υ(u_j(z)) − Υ(−conj s_j(z))`, (4.15).
+Вектор рассогласования `𝖴_j(z) = Υ(u_j(z)) − Υ(−conj s_j(z))`, (4.10).
 
 ```lean
 theorem neg_conj_bwd_eq {N j : ℕ} (h : j < N) (z : ℂ) :
@@ -65,7 +65,7 @@ theorem norm_Umis_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
 theorem norm_Umis {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     ‖Umis α N j z‖ = Real.sqrt (Dmis α N j z)
 ```
-(4.15): `𝒟_j = ‖𝖴_j‖²` в замкнутом круге.
+(4.10): `𝒟_j = ‖𝖴_j‖²` в замкнутом круге.
 
 ```lean
 theorem abs_sqrt_dH_fwd_sub_sqrt_dH_bwd_le {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
@@ -73,7 +73,7 @@ theorem abs_sqrt_dH_fwd_sub_sqrt_dH_bwd_le {N j : ℕ} (hj : j ≤ N) {z : ℂ} 
 theorem Dmis_le_two_mul {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     Dmis α N j z ≤ 2 * (dH (fwd α j z) + dH (bwd α N j z))
 ```
-(4.16), оба неравенства.
+(4.11), оба неравенства.
 
 ```lean
 theorem dH_bwd_le_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
@@ -81,7 +81,7 @@ theorem dH_bwd_le_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
 theorem dH_fwd_le_sq {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     dH (fwd α j z) ≤ (Real.sqrt (dH (bwd α N j z)) + Real.sqrt (Dmis α N j z)) ^ 2
 ```
-Следствия (4.16) в форме (9.3) рукописи и симметричное.
+Следствия (4.11) в форме (9.3) рукописи и симметричное.
 
 ```lean
 theorem continuousOn_fwd (j : ℕ) : ContinuousOn (fwd α j) (closedBall 0 1)
@@ -93,7 +93,7 @@ theorem continuousOn_bwd (N j : ℕ) : ContinuousOn (bwd α N j) (closedBall 0 1
 theorem exists_norm_fwd_bwd_le (N j : ℕ) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ z : ℂ, ‖z‖ ≤ 1 → ‖fwd α j z‖ ≤ ρ ∧ ‖bwd α N j z‖ ≤ ρ
 ```
-Равномерная отделённость от границы (число `𝗋` из доказательства леммы 4.8); `α, N, j` фиксированы.
+Равномерная отделённость от границы (число `𝗋` из доказательства леммы 4.4); `α, N, j` фиксированы.
 
 ```lean
 theorem norm_Umis_sq_circle {N j : ℕ} (hj : j ≤ N) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
@@ -101,7 +101,7 @@ theorem norm_Umis_sq_circle {N j : ℕ} (hj : j ≤ N) {ζ : ℂ} (hζ : ‖ζ�
 theorem norm_Umis_circle {N j : ℕ} (hj : j ≤ N) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     ‖Umis α N j ζ‖ = Real.sqrt (gfun α N ζ)
 ```
-Лемма 4.8 (ii): на окружности `‖𝖴_j‖² = g`.
+Лемма 4.4 (ii): на окружности `‖𝖴_j‖² = g`.
 
 ```lean
 theorem mob_conj_neg_conj_bwd {N j : ℕ} (h : j < N) {z : ℂ} (hz : ‖z‖ ≤ 1) :
@@ -113,7 +113,7 @@ theorem mob_conj_neg_conj_bwd {N j : ℕ} (h : j < N) {z : ℂ} (hz : ‖z‖ �
 theorem Umis_succ_circle {N j : ℕ} (h : j < N) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     Umis α N (j + 1) ζ = Sdiag ζ (Tmob (conj (α j)) (Umis α N j ζ))
 ```
-Лемма 4.8 (iii), (4.17).
+Лемма 4.4 (iii), (4.12).
 
 ## `MismatchPoisson`
 
@@ -195,7 +195,7 @@ theorem continuousOn_Umis (N j : ℕ) : ContinuousOn (Umis α N j) (closedBall 0
 theorem harmonicOnNhd_Umis_apply (N j l : ℕ) :
     HarmonicOnNhd (fun z => (Umis α N j z) l) (closedBall 0 1)
 ```
-Лемма 4.8 (i): `𝖴_j` непрерывна на замкнутом круге, координаты гармоничны.
+Лемма 4.4 (i): `𝖴_j` непрерывна на замкнутом круге, координаты гармоничны.
 
 ```lean
 theorem circleAverage_poissonKernel_smul_Ups_fwd (j : ℕ) {r : ℝ} (hr : r ≤ 1) {w : ℂ}
@@ -218,7 +218,7 @@ theorem circleAverage_poissonKernel_smul_Umis (N j : ℕ) {r : ℝ} (hr : r ≤ 
 theorem poissonInt_Umis (N j : ℕ) {w : ℂ} (hw : ‖w‖ < 1) :
     poissonInt (fun x => Umis α N j (circ x)) w = Umis α N j w
 ```
-Лемма 4.8 (i): формула Пуассона для `𝖴_j`.
+Лемма 4.4 (i): формула Пуассона для `𝖴_j`.
 
 ## `MismatchBounds`
 
@@ -244,7 +244,7 @@ theorem poissonInt_sqrt_gfun_sq_le_Gfun (N : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     (poissonInt (fun x => Real.sqrt (gfun α N (circ x))) z) ^ 2 ≤ Gfun α N z
 theorem Gfun_le_gfun (N : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : Gfun α N z ≤ gfun α N z
 ```
-Три неравенства (4.18): `𝒟_j ≤ (P[√g])² ≤ 𝖦 ≤ g`.
+Три неравенства (4.13): `𝒟_j ≤ (P[√g])² ≤ 𝖦 ≤ g`.
 
 ```lean
 theorem Gfun_nonneg (N : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : 0 ≤ Gfun α N z
@@ -253,7 +253,7 @@ theorem Dmis_le_Gfun {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ < 1) :
 theorem Dmis_le_Gfun_le_gfun {N j : ℕ} (hj : j ≤ N) {z : ℂ} (hz : ‖z‖ < 1) :
     Dmis α N j z ≤ Gfun α N z ∧ Gfun α N z ≤ gfun α N z
 ```
-`𝖦 ≥ 0`; итог леммы 4.8 (iv).
+`𝖦 ≥ 0`; итог леммы 4.4 (iv).
 
 ## `MismatchMean`
 
@@ -296,7 +296,7 @@ theorem subMean_Dmis {N j : ℕ} (hj : j ≤ N) : SubMean (Dmis α N j)
 
 ## Замечания для следующих модулей
 
-- Лемма 4.8 (i) в рукописи говорит ещё, что `z ↦ ⟨𝖴_j(z), c⟩` гармонична для каждого
+- Лемма 4.4 (i) в рукописи говорит ещё, что `z ↦ ⟨𝖴_j(z), c⟩` гармонична для каждого
   `c ∈ ℓ²`. В таком виде это не доказано и дальше не требуется: вместо этого доказана формула
   Пуассона для самого вектора (`circleAverage_poissonKernel_smul_Umis`), из которой формула
   Пуассона для `⟨𝖴_j, c⟩` получается через `ContinuousLinearMap.circleAverage_comp_comm` и

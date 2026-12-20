@@ -339,7 +339,7 @@ theorem posPart_famV_Ufull_ae {N j : ℕ} (hj : j ≤ N) :
 theorem negPart_famV_Ufull_ae {N j : ℕ} (hj : j ≤ N) :
     negPart (famV α (Ufull α N) j) =ᵐ[mT] fun x => -Ups (-conj (bwd α N j (circ x)))
 ```
-Семейство полных данных — `V_j = 𝖴_j|_𝕋` (из (4.17)); расщепление восстанавливает два
+Семейство полных данных — `V_j = 𝖴_j|_𝕋` (из (4.12)); расщепление восстанавливает два
 отклика.
 
 ```lean
