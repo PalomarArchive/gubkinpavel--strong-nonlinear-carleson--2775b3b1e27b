@@ -39,14 +39,6 @@ The source is the manuscript [The strong nonlinear Carleson conjecture holds](st
 | Theorem 1.1 | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the transfers |
 | Theorem 1.2 | `latticeMaximalEstimate` |
 
-All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same three statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
-
-The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorems 1.1 and 1.2 are integrated as functions with values in `ℝ≥0∞`. In Theorem 1.2 the energy is a sum in `ℝ≥0∞` too, so the hypothesis $`\mathcal E\lt\infty`$ is dropped: the estimate is trivial for infinite energy. In Theorem 1.1 the transfer $`G_{[s,t)}(\xi)`$ is `lineEvolution F s t ξ`, the value at $`t`$ of the solution on $`ℝ`$ with the value $`\mathrm{Id}`$ at $`s`$, and the constant is quantified separately instead of being $`\pi`$ times the constant of Theorem 1.2.
-
-The core of the proof, Sections 3–11 of the manuscript, is formalized for the one-sided products with the heights $`\log|a_{[0,n)}|^2`$, in an equivalent convention for the factors; [`StrongCarleson/LatticeBridge.lean`](StrongCarleson/LatticeBridge.lean) relates it to the product above, including the reflection lemma for negative indices (Lemma 11.5). [`StrongCarleson/TwoParameter.lean`](StrongCarleson/TwoParameter.lean) passes from intervals with one endpoint at $`0`$ to all intervals by Lemma 11.6, $`|a(AB)|\le\max(|a(A)|,|a(B)|)^4`$ in $`SU(1,1)`$. The mesh approximation of Section 12 is formalized with the phase frozen at the left endpoint of each cell; the manuscript freezes it at the right endpoint. Both give the same estimates.
-
-The earlier draft also contained the weak-type bound, the $`L^2`$ Carleson–Hunt inequality, almost everywhere convergence of Schur approximants and orthogonal polynomials, and divergence for symmetric truncations. These consequences are not formalized and were removed from the manuscript.
-
 ## AI statement
 
 The results of the manuscript were obtained through interaction with AI models: Anthropic's Claude Opus and Claude Fable and OpenAI's GPT Sol and GPT Astra helped develop the proofs. The text of the manuscript was also written by AI. The arguments in the manuscript have not been verified by a human.
