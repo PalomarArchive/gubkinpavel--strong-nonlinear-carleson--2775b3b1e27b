@@ -36,8 +36,8 @@ The source is the manuscript [The strong nonlinear Carleson conjecture holds](st
 
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
-| Theorem 1.1, estimate (1.2) | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the transfers |
-| Theorem 1.2, estimate (1.6) | `latticeMaximalEstimate` |
+| Theorem 1.1 | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the transfers |
+| Theorem 1.2 | `latticeMaximalEstimate` |
 
 All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same three statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
 
