@@ -11,7 +11,7 @@ For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`
 and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute constant $`C`$ such that for every $`F\in L^2(ℝ)`$
 
 ```math
-\int_{ℝ}\sup_{s<t}\log|a_{[s,t)}(\xi)|\,d\xi\le C\|F\|_{L^2(ℝ)}^2 .
+\int_{ℝ}\sup_{s\lt t}\log|a_{[s,t)}(\xi)|\,d\xi\le C\|F\|_{L^2(ℝ)}^2 .
 ```
 
 This is Theorem 1.1 of the manuscript. The supremum is over all bounded truncation intervals, as in the weak-type estimate of the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson).
@@ -27,7 +27,7 @@ G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha
 with larger indices on the left, and let $`a_{[s,t)}`$ be its upper left entry. With $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$, Theorem 1.2 states that for every such sequence with $`\mathcal E=\mathcal E_ℤ\lt\infty`$, whose support may be infinite in both directions,
 
 ```math
-\int_{𝕋}\sup_{\substack{s,t\in ℤ\\ s<t}}\log|a_{[s,t)}(e(x))|\,dm(x)\le C\,\mathcal E .
+\int_{𝕋}\sup_{\substack{s,t\in ℤ\\ s\lt t}}\log|a_{[s,t)}(e(x))|\,dm(x)\le C\,\mathcal E .
 ```
 
 The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the parts of the draft that are not formalized were removed, Theorems 1.1 and 1.2 were restated for the evolution normalized at an interior point, the manuscript was rewritten in the notation of the companion paper on the weak estimate, the moment estimate was dropped from Theorem 1.2, and the proof was specialized to $`p=1`$, with the intermediate estimates stated for the energy $`\mathcal E`$, Theorem 1.2 was stated directly for sequences with infinite support, and both theorems were stated with the supremum over all truncation intervals). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
