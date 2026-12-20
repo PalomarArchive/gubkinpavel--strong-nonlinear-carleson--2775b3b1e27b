@@ -17,7 +17,7 @@ open scoped ENNReal Matrix Matrix.Norms.L2Operator
 open MeasureTheory Filter Topology
 
 namespace StrongCarleson
-/-! ### The discrete nonlinear Fourier transform -/
+/-! ### The nonlinear Fourier transform on the integer lattice (Section 1.2) -/
 
 /-- The point `e(x) = exp(2πix)` of the unit circle. -/
 abbrev circ (x : UnitAddCircle) : ℂ := ((AddCircle.toCircle x : Circle) : ℂ)
@@ -25,48 +25,46 @@ abbrev circ (x : UnitAddCircle) : ℂ := ((AddCircle.toCircle x : Circle) : ℂ)
 /-- `ρ = √(1 − |a|²)` for a parameter `a` in the unit disk. -/
 def rho (a : ℂ) : ℝ := Real.sqrt (1 - ‖a‖ ^ 2)
 
-/-- The `j`th factor of (1.5): `ρ_j⁻¹ [[1, α_j ζ^j], [conj α_j · ζ^{−j}, 1]]`. -/
-def nlftFactor (α : ℕ → ℂ) (j : ℕ) (ζ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((rho (α j) : ℂ)⁻¹) • !![1, α j * ζ ^ j; starRingEnd ℂ (α j) * (ζ ^ j)⁻¹, 1]
+/-- The factor with index `k` of (1.4): `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−conj α_k · z^{−k−1}, 1]]`. -/
+def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((rho (α k) : ℂ)⁻¹) •
+    !![1, -(α k * z ^ (k + 1)); -(starRingEnd ℂ (α k) * z ^ (-(k + 1))), 1]
 
-/-- The ordered product `G_n(ζ)` of (1.5): the factors `0, …, n − 1`, ordered by increasing
-index from left to right. The empty product is the identity. -/
-def nlft (α : ℕ → ℂ) (n : ℕ) (ζ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((List.range n).map fun j => nlftFactor α j ζ).prod
+/-- The oscillating product `G_{[s,t)}(z)` of (1.4): the factors with indices `s, …, t − 1`,
+larger indices on the left. The empty product (`t ≤ s`) is the identity. -/
+def oscProd (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((List.range (t - s).toNat).reverse.map fun i : ℕ => oscFactor α (s + i) z).prod
 
-/-- The height `H_n(x) = log |a_n(e(x))|²`, where `a_n` is the upper left entry of `G_n`. -/
-def height (α : ℕ → ℂ) (n : ℕ) (x : UnitAddCircle) : ℝ :=
-  Real.log (‖nlft α n (circ x) 0 0‖ ^ 2)
+/-- The discrete evolution `G_n` normalized by `G_0 = Id` (Section 1.2): `G_n = G_{[0,n)}` for
+`n ≥ 0` and `G_n = G_{[n,0)}⁻¹` for `n < 0`. Its upper left entry is `a_n`. -/
+def latticeEvolution (α : ℤ → ℂ) (n : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  if 0 ≤ n then oscProd α 0 n z else (oscProd α n 0 z)⁻¹
 
-/-- The maximal function `H^*(x) = max_{0 ≤ n ≤ N} H_n(x)`. -/
-def maxHeight (α : ℕ → ℂ) (N : ℕ) (x : UnitAddCircle) : ℝ :=
-  ⨆ n : Fin (N + 1), height α n x
+/-- The energy `𝓔_{[s,t)} = −2 ∑_{s ≤ k < t} log ρ_k` of the block `[s,t)`. -/
+def energy (α : ℤ → ℂ) (s t : ℤ) : ℝ :=
+  -2 * ∑ k ∈ Finset.Ico s t, Real.log (rho (α k))
 
-/-- The entropy `E_{[0,N)} = ∑_{j<N} −log(1 − |α_j|²)`. -/
-def entropy (α : ℕ → ℂ) (N : ℕ) : ℝ :=
-  ∑ j ∈ Finset.range N, -Real.log (1 - ‖α j‖ ^ 2)
+/-! ### The nonlinear Fourier transform on the real line (Section 1.1) -/
 
-/-! ### The continuous model -/
-
-/-- The matrix `[[0, c], [conj c, 0]]`. -/
+/-- The matrix `X(c) = [[0, c], [conj c, 0]]`. -/
 def potMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, c; starRingEnd ℂ c, 0]
 
-/-- The generator `𝒲(x,k) = [[0, F(x) e^{2ikx}], [conj F(x) · e^{−2ikx}, 0]]` of Section 12. -/
-def scatGen (F : ℝ → ℂ) (k x : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  potMatrix (F x * Complex.exp (2 * Complex.I * k * x))
+/-- The generator `X(F(u) e^{2iξu})` of (1.1). -/
+def scatGen (F : ℝ → ℂ) (ξ u : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  potMatrix (F u * Complex.exp (2 * Complex.I * ξ * u))
 
-/-- `Y` solves `∂ₓY = 𝒲(x,k) Y`, `Y(x₀) = I` on the set `S`, in integral form:
-`Y` is continuous on `S` and `Y(x) = I + ∫_{x₀}^x 𝒲(t,k) Y(t) dt` for `x ∈ S`.
-For a locally integrable `F` on an interval `S ∋ x₀` this is the locally absolutely
-continuous solution of the manuscript. -/
-def IsScattering (F : ℝ → ℂ) (k x₀ : ℝ) (S : Set ℝ) (Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
-  ContinuousOn Y S ∧ ∀ x ∈ S, Y x = 1 + ∫ t in x₀..x, scatGen F k t * Y t
+/-- `Y` solves `∂ᵤY = X(F(u) e^{2iξu}) Y`, `Y(u₀) = Id` on the set `S`, in integral form:
+`Y` is continuous on `S` and `Y(u) = Id + ∫_{u₀}^u X(F(v) e^{2iξv}) Y(v) dv` for `u ∈ S`.
+For a locally integrable `F` on an interval `S ∋ u₀` this is the absolutely continuous
+solution of the manuscript. -/
+def IsScattering (F : ℝ → ℂ) (ξ u₀ : ℝ) (S : Set ℝ) (Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
+  ContinuousOn Y S ∧ ∀ u ∈ S, Y u = 1 + ∫ v in u₀..u, scatGen F ξ v * Y v
 
-/-- `G_{[s,t)}(k)`: the value at `t` of the solution of `∂ₓG = 𝒲(x,k) G`, `G(s) = I` on
-`[s,t]` (the identity when no solution exists; see `lineTransfer_wellPosed`). Its upper left
-entry `lineTransfer F s t k 0 0` is `a_{[s,t)}(k)`. -/
-def lineTransfer (F : ℝ → ℂ) (s t k : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+/-- The evolution `G(t,ξ)` normalized at `r` (Section 1.1): the value at `t` of the solution
+on `ℝ` of `∂ₜG = X(F(t) e^{2iξt}) G`, `G(r,ξ) = Id` (the identity when no solution exists; see
+`lineEvolution_wellPosed`). Its upper left entry `lineEvolution F r t ξ 0 0` is `a(t,ξ)`. -/
+def lineEvolution (F : ℝ → ℂ) (r t ξ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   open Classical in
-  if h : ∃ Y, IsScattering F k s (Set.Icc s t) Y then Classical.choose h t else 1
+  if h : ∃ Y, IsScattering F ξ r Set.univ Y then Classical.choose h t else 1
 
 end StrongCarleson

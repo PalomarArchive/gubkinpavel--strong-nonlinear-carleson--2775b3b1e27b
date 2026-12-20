@@ -1,7 +1,7 @@
 module
 
 public import StrongCarleson.HypDefs
-public import StrongCarleson.Defs
+public import StrongCarleson.OneSidedDefs
 
 /-!
 # The product inside the disk: responses and heights

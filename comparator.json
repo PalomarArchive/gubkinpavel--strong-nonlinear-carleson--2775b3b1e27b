@@ -2,12 +2,11 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "StrongCarleson.integral_height_eq_entropy",
-    "StrongCarleson.strongMaximalEstimate",
-    "StrongCarleson.momentMaximalEstimate",
-    "StrongCarleson.lineTransfer_wellPosed",
-    "StrongCarleson.lineStrongMaximalEstimate",
-    "StrongCarleson.lineStrongMaximalEstimate_leftEndpoint"
+    "StrongCarleson.integral_log_oscProd",
+    "StrongCarleson.latticeMaximalEstimate",
+    "StrongCarleson.latticeMomentEstimate",
+    "StrongCarleson.lineEvolution_wellPosed",
+    "StrongCarleson.lineMaximalEstimate"
   ],
   "definition_names": [],
   "permitted_axioms": [

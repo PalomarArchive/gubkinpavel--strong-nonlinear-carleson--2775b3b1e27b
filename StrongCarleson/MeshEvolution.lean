@@ -5,11 +5,13 @@ public import StrongCarleson.MeshAlpha
 /-!
 # The mesh equation is a product
 
-Section 12, Step 2 of the proof of estimate (1.2) of Theorem 1.1. On the mesh `τℕ` replace the
+Section 12, Step 2 of the proof of estimate (12.1). On the mesh `τℕ` replace the
 potential on the cell `[jτ,(j+1)τ)` by its average `c_j/τ` and freeze the phase at `ζ^j`, `ζ =
 e^{2ikτ}`. The resulting piecewise constant generator `meshGen` has an evolution `Y_τ` on `[0, mτ]`
 which is a product of cell matrices; at the grid point `nτ` it equals `G_n(ζ)ᴴ`, where `G_n` is the
-product (1.5) of the parameters `meshSeq f τ`.
+one-sided product of the parameters `meshSeq f τ`. The manuscript freezes the phase at the
+right endpoint of the cell, which gives the oscillating product (1.4) directly; freezing it at
+the left endpoint gives the same estimate for the one-sided products used here.
 -/
 
 @[expose] public section
@@ -113,7 +115,7 @@ theorem signJ_mul {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : Aᴴ * signJ * A = si
     _ = signJ := by rw [hA, hB]
 
 /-- **The mesh evolution.** It exists on `[0, mτ]`, its values at the grid points are the
-adjoints of the products (1.5), it is bounded by `exp (∑ |c_j|)`, and it preserves `J`. -/
+adjoints of the one-sided products, it is bounded by `exp (∑ |c_j|)`, and it preserves `J`. -/
 theorem exists_meshEvolution (f : ℝ → ℂ) {τ : ℝ} (hτ : 0 < τ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) (m : ℕ) :
     ∃ H : ℝ → Matrix (Fin 2) (Fin 2) ℂ,
       IsEvolution (meshGen f τ ζ) 0 ((m : ℝ) * τ) H ∧

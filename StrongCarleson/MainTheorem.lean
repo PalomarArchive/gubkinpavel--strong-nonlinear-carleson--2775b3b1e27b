@@ -3,12 +3,12 @@ module
 public import StrongCarleson.MainTheoremTail
 
 /-!
-# Theorem 1.3 from the main propositions
+# Theorem 1.2 from the main propositions
 
 Section 11.5 of the manuscript. Given Proposition 9.1 (`SmallHeights`), Proposition 11.1
 (`TailBound`) and the maximal estimates (5.11), (5.12) of Lemma 5.3 (`WeakMaxBound`,
-`StrongMaxBound`), the layer cake formula gives the moment estimate (1.9)
-(`moment_of_interfaces`). The case `p = 1` with the entropy identity (1.7) is estimate (1.8),
+`StrongMaxBound`), the layer cake formula gives the moment estimate (1.7)
+(`moment_of_interfaces`). The case `p = 1` with the Plancherel identity (1.5) is estimate (1.6),
 and monotone convergence extends it to infinite sequences (`strong_of_moment`).
 
 The constant is `momentConst … + 1`; the manuscript does not specify it.
@@ -48,9 +48,9 @@ theorem StrongMaxBound.mono {p C C' : ℝ} (h : StrongMaxBound p C) (hC : C ≤ 
     StrongMaxBound p C' := fun N α hα =>
   (h N α hα).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hC (Ep_nonneg hα p)))
 
-/-! ### The moment estimate (1.9) -/
+/-! ### The moment estimate (1.7) -/
 
-/-- The constant of (1.9) produced by the argument of Section 11.5 from the constants of
+/-- The constant of (1.7) produced by the argument of Section 11.5 from the constants of
 Propositions 9.1, 11.1 and of Lemma 5.3. -/
 def momentConst (p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ) : ℝ :=
   p * (4 ^ p * C₁ + max 1 (K₁ * σs) ^ p * C₁ +
@@ -118,7 +118,7 @@ theorem integral_maxHeight_rpow_le {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp
   congr 1
   ring
 
-/-- **Theorem 1.3, estimate (1.9)**, derived in Section 11.5 from Proposition 9.1,
+/-- **Theorem 1.2 for `M = 0`, estimate (1.7)**, derived in Section 11.5 from Proposition 9.1,
 Proposition 11.1 and the estimates (5.11), (5.12) of Lemma 5.3. -/
 theorem moment_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p) (hδ : 0 < δ) (hσ : 1 ≤ σs)
     (hK : 0 < K₁) (h1 : SmallHeights p C₁) (h2 : TailBound p δ σs K₁ C₂)
@@ -136,7 +136,7 @@ theorem moment_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 �
     (h4.mono (le_max_left _ _)) hα).trans ?_
   exact mul_le_mul_of_nonneg_right (by linarith) (Ep_nonneg hα p)
 
-/-! ### The strong estimate (1.8) -/
+/-! ### The strong estimate (1.6) -/
 
 theorem neg_log_one_sub_sq_nonneg {a : ℂ} (ha : ‖a‖ < 1) : 0 ≤ -Real.log (1 - ‖a‖ ^ 2) := by
   have h : 0 ≤ 1 - ‖a‖ ^ 2 := by nlinarith [norm_nonneg a]
@@ -153,8 +153,8 @@ theorem iSup_ofReal_height (α : ℕ → ℂ) (x : UnitAddCircle) :
   rw [← hn]
   exact le_iSup (fun n => ENNReal.ofReal (height α n x)) n
 
-/-- **Theorem 1.3, estimate (1.8)** from the case `p = 1` of (1.9): the finite estimate follows
-from `E_1 = E`, and the estimate for infinite sequences by monotone convergence. -/
+/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** from the case `p = 1` of (1.7): the finite
+estimate follows from `E_1 = E`, and the estimate for infinite sequences by monotone convergence. -/
 theorem strong_of_moment {C : ℝ} (hC : 0 < C)
     (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) :
@@ -183,13 +183,13 @@ theorem strong_of_moment {C : ℝ} (hC : 0 < C)
     ENNReal.ofReal_sum_of_nonneg fun j _ => neg_log_one_sub_sq_nonneg (hα j)]
   exact mul_le_mul' le_rfl (sum_le_tsum _)
 
-/-- Estimate (1.8) in the form of the interface `StrongEstimate`. -/
+/-- Estimate (1.6) in the form of the interface `StrongEstimate`. -/
 theorem strongEstimate_of_moment {C : ℝ} (hC : 0 < C)
     (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) : StrongEstimate C :=
   (strong_of_moment hC h).1
 
-/-- **Theorem 1.3, estimate (1.9)** in the form of `momentMaximalEstimate`. -/
+/-- **Theorem 1.2 for `M = 0`, estimate (1.7)** in the form of `momentMaximalEstimate`. -/
 theorem momentMaximalEstimate_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p)
     (hδ : 0 < δ) (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights p C₁)
     (h2 : TailBound p δ σs K₁ C₂) (h3 : WeakMaxBound p C₃) (h4 : StrongMaxBound p C₄) :
@@ -198,7 +198,7 @@ theorem momentMaximalEstimate_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ :
         C * ∫ x, height α N x ^ p ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) :=
   moment_of_interfaces hp hδ hσ hK h1 h2 h3 h4
 
-/-- **Theorem 1.3, estimate (1.8)** in the form of `strongMaximalEstimate`, from the
+/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** in the form of `strongMaximalEstimate`, from the
 interfaces at `p = 1`. -/
 theorem strongMaximalEstimate_of_interfaces {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 < δ)
     (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights 1 C₁) (h2 : TailBound 1 δ σs K₁ C₂)

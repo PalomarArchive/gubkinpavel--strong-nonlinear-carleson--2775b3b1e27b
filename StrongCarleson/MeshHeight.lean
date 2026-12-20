@@ -5,12 +5,12 @@ public import StrongCarleson.MeshConvergence
 /-!
 # Heights on the mesh and the entropy of the mesh parameters
 
-Section 12, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1.
+Section 12, Steps 1–2 of the proof of estimate (12.1).
 
 * `hgt y = ENNReal.ofReal (log |y|²)` is the height of a matrix entry as an extended
   nonnegative number. It is continuous in `y` (also at `y = 0`), which makes all limiting
   arguments of Step 3 work without knowing in advance that `|Y₁₁| ≥ 1`.
-* On the circle the heights `H_n` of the product (1.5) are continuous and nonnegative, so
+* On the circle the heights `H_n` of the one-sided product are continuous and nonnegative, so
   the maximal function `H^*` is continuous and integrable.
 * The entropy of the mesh parameters is at most `τ ∫_0^{mτ} |F|²` (Cauchy–Schwarz).
 -/
@@ -105,7 +105,7 @@ theorem integrable_maxHeight {α : ℕ → ℂ} (N : ℕ) (hα : ∀ j < N, ‖�
     Integrable (maxHeight α N) mT :=
   (continuous_maxHeight N hα).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The estimate (1.8) in `ℝ≥0∞`. -/
+/-- The estimate (1.6) in `ℝ≥0∞`. -/
 theorem lintegral_maxHeight_le {C : ℝ} (h : StrongEstimate C) {α : ℕ → ℂ} (N : ℕ)
     (hα : ∀ j < N, ‖α j‖ < 1) :
     ∫⁻ x, ENNReal.ofReal (maxHeight α N x) ∂mT ≤ ENNReal.ofReal (C * entropy α N) := by

@@ -8,9 +8,9 @@ public import StrongCarleson.MeshConvergence
 The equation `∂ₓY = 𝒲(x,k) Y`, `Y(x₀) = I` in the integral form `IsScattering`.
 
 * On `[x₀, b] ⊆ S` a solution is an evolution in the sense of `WeakCarleson.IsEvolution`.
-* Reflection (proof of estimate (1.3) of Theorem 1.1): `s ↦ Y(−s)` solves the equation with the
+* Reflection (proof of estimate (12.2)): `s ↦ Y(−s)` solves the equation with the
   potential `s ↦ −F(−s)`, the spectral parameter `−k` and the initial point `−x₀`.
-* Translation (Step 0 of the proof of estimate (1.2) of Theorem 1.1): `s ↦ D⁻¹ Y(x₀ + s) D` with the
+* Translation (Step 0 of the proof of estimate (12.1)): `s ↦ D⁻¹ Y(x₀ + s) D` with the
   diagonal unitary matrix `D = diag(e^{ikx₀}, e^{−ikx₀})` solves the equation with the potential `s
   ↦ F(x₀ + s)`, the same `k` and the initial point `0`. The entry `(0,0)` is not changed by the
   conjugation.

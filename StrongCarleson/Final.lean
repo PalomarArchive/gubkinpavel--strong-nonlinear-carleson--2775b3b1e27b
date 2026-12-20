@@ -6,17 +6,19 @@ public import StrongCarleson.NarrowCount
 public import StrongCarleson.LineTransfer
 
 /-!
-# Theorems 1.1 and 1.3
+# Theorem 1.2 for `M = 0` and estimates (12.1), (12.2)
 
-The final statements, in the form of `Challenge.lean`:
+The one-sided estimates for the products `nlft` of `StrongCarleson.OneSidedDefs`, with the
+heights `H_n = log |a_{[0,n)}|²`. The statements of `Challenge.lean` are derived from them in
+`StrongCarleson.Lattice` and `StrongCarleson.LineNormalized`.
 
 * `interfaces`: the four interfaces of Section 11.5 (Propositions 9.1, 11.1, estimates (5.11),
   (5.12)) for every `p ≥ 1`;
-* `momentMaximalEstimate'`: estimate (1.9);
-* `strongMaximalEstimate'`: estimate (1.8), finite and infinite case;
+* `momentMaximalEstimate'`: estimate (1.7) for `M = 0`;
+* `strongMaximalEstimate'`: estimate (1.6) for `M = 0`, finite and infinite case;
 * `exists_strongEstimate`: the finite case as `StrongEstimate C`;
-* `lineStrongMaximalEstimate'`, `lineStrongMaximalEstimate_leftEndpoint'`: Theorem 1.1,
-  estimates (1.2) and (1.3), for the transfer `G_{[s,t)}` on the line.
+* `lineStrongMaximalEstimate'`, `lineStrongMaximalEstimate_leftEndpoint'`: estimates (12.1)
+  and (12.2) (with `log |a|²`), for the transfer `G_{[s,t)}` on the line.
 -/
 
 @[expose] public section
@@ -34,7 +36,7 @@ theorem interfaces {p : ℝ} (hp : 1 ≤ p) :
   interfaces_of hp (fun _ hϱ => packingFailures hϱ)
     (fun _ _ h6 h' h => narrowCount_of hp h6 h' h)
 
-/-- **Theorem 1.3, estimate (1.9).** -/
+/-- **Theorem 1.2, estimate (1.7).** -/
 theorem momentMaximalEstimate' (p : ℝ) (hp : 1 ≤ p) :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ p ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
@@ -42,7 +44,7 @@ theorem momentMaximalEstimate' (p : ℝ) (hp : 1 ≤ p) :
   obtain ⟨σs, K₁, C₁, C₂, C₃, C₄, hσ, hK, h1, h2, h3, h4⟩ := interfaces hp
   exact momentMaximalEstimate_of_interfaces hp (by positivity) hσ hK h1 h2 h3 h4
 
-/-- **Theorem 1.3, estimate (1.8)**, for finite and for infinite sequences. -/
+/-- **Theorem 1.2 for `M = 0`, estimate (1.6)**, for finite and for infinite sequences. -/
 theorem strongMaximalEstimate' :
     ∃ C : ℝ, 0 < C ∧
       (∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
@@ -55,12 +57,12 @@ theorem strongMaximalEstimate' :
   obtain ⟨σs, K₁, C₁, C₂, C₃, C₄, hσ, hK, h1, h2, h3, h4⟩ := interfaces (le_refl (1 : ℝ))
   exact strongMaximalEstimate_of_interfaces (by positivity) hσ hK h1 h2 h3 h4
 
-/-- The finite case of (1.8) as the interface `StrongEstimate`. -/
+/-- The finite case of (1.6) as the interface `StrongEstimate`. -/
 theorem exists_strongEstimate : ∃ C : ℝ, 0 < C ∧ StrongEstimate C := by
   obtain ⟨C, hC, h, -⟩ := strongMaximalEstimate'
   exact ⟨C, hC, h⟩
 
-/-- **Theorem 1.1, estimate (1.2)**, for the transfer `G_{[s,t)}` with the left endpoint fixed. -/
+/-- **Estimate (12.1)**, for the transfer `G_{[s,t)}` with the left endpoint fixed. -/
 theorem lineStrongMaximalEstimate' :
     ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (s : ℝ), MemLp F 2 (volume.restrict (Set.Ioi s)) →
       ∫⁻ k : ℝ, ⨆ t : ℝ, ⨆ _ : s < t,
@@ -70,7 +72,7 @@ theorem lineStrongMaximalEstimate' :
   exact ⟨Real.pi * C, by positivity, fun F s hF =>
     (lineStrong_of_strongEstimate hC h F s hF).trans_eq (by rw [mul_assoc])⟩
 
-/-- **Theorem 1.1, estimate (1.3)**, for the transfer `G_{[s,t)}` with the right endpoint fixed. -/
+/-- **Estimate (12.2)**, for the transfer `G_{[s,t)}` with the right endpoint fixed. -/
 theorem lineStrongMaximalEstimate_leftEndpoint' :
     ∃ C : ℝ, 0 < C ∧ ∀ (F : ℝ → ℂ) (t : ℝ), MemLp F 2 (volume.restrict (Set.Iio t)) →
       ∫⁻ k : ℝ, ⨆ s : ℝ, ⨆ _ : s < t,

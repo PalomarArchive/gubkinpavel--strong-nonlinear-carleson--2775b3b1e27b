@@ -13,12 +13,12 @@ entry `a_{[s,t)}(k)`.
 * `lineTransfer_congr`: the transfer depends only on the values of `F` on `(s,t]` up to a null
   set.
 * `signJ_of_isEvolution`: every solution preserves `J = diag(1, −1)`, that is, takes values in
-  `SU(1,1)` (Step 3 of the proof of estimate (1.2) of Theorem 1.1), by the mesh limit.
+  `SU(1,1)` (Step 3 of the proof of estimate (12.1)), by the mesh limit.
 * `norm_lineTransfer_reflect`: `|a_{[s,t)}(k)| = |a♮_{[−t,−s)}(−k)|` for the reflected potential
   `F♮(x) = −F(−x)`, since `G_{[s,t)}(k) = G♮_{[−t,−s)}(−k)⁻¹` and `G ∈ SU(1,1)`.
-* `lineStrong_of_strongEstimate`: Theorem 1.1, estimate (1.2), `∫ sup_{t>s} log|a_{[s,t)}|² ≤ πC
+* `lineStrong_of_strongEstimate`: estimate (12.1), `∫ sup_{t>s} log|a_{[s,t)}|² ≤ πC
   ∫_s^∞ |F|²`.
-* `lineStrongLeft_of_strongEstimate`: Theorem 1.1, estimate (1.3), `∫ sup_{s<t} log|a_{[s,t)}|² ≤
+* `lineStrongLeft_of_strongEstimate`: estimate (12.2), `∫ sup_{s<t} log|a_{[s,t)}|² ≤
   πC ∫_{−∞}^t |F|²`.
 -/
 
@@ -222,8 +222,8 @@ end Sec13
 /-! ### The estimates -/
 
 open Sec13 in
-/-- **Theorem 1.1, estimate (1.2)**, with the constant `πC`, where `C` is a constant in estimate
-(1.8): for `s ∈ ℝ` and `F ∈ L²(s,∞)`, `∫_ℝ sup_{t>s} log|a_{[s,t)}(k)|² dk ≤ πC ∫_s^∞ |F|²`. -/
+/-- **Estimate (12.1)**, with the constant `πC`, where `C` is a constant in estimate
+(1.6): for `s ∈ ℝ` and `F ∈ L²(s,∞)`, `∫_ℝ sup_{t>s} log|a_{[s,t)}(k)|² dk ≤ πC ∫_s^∞ |F|²`. -/
 theorem lineStrong_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ (F : ℝ → ℂ) (s : ℝ), MemLp F 2 (volume.restrict (Set.Ioi s)) →
       ∫⁻ k : ℝ, ⨆ t : ℝ, ⨆ _ : s < t,
@@ -252,7 +252,7 @@ theorem lineStrong_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate 
   exact le_iSup (fun x => ENNReal.ofReal (Real.log (‖Y k x 0 0‖ ^ 2))) t
 
 open Sec13 in
-/-- **Theorem 1.1, estimate (1.3)**: the left endpoint varies, with the constant `πC`: for `t ∈ ℝ`
+/-- **Estimate (12.2)**: the left endpoint varies, with the constant `πC`: for `t ∈ ℝ`
 and `F ∈ L²(−∞,t)`, `∫_ℝ sup_{s<t} log|a_{[s,t)}(k)|² dk ≤ πC ∫_{−∞}^t |F|²`. -/
 theorem lineStrongLeft_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ (F : ℝ → ℂ) (t : ℝ), MemLp F 2 (volume.restrict (Set.Iio t)) →

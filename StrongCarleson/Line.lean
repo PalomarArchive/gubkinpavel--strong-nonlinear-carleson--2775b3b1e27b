@@ -3,11 +3,12 @@ module
 public import StrongCarleson.HalfLine
 
 /-!
-# Data on the line: the comment after Theorem 1.1 and Remark 12.1
+# Data on the line: the comment after Theorem 1.1 and Theorem 1.1 for `r = 0`
 
 The estimate for data on the line normalized at `−∞` (the comment after Theorem 1.1) and
-Remark 12.1, with estimate (1.8) of Theorem 1.3 as the hypothesis `StrongEstimate C` and with the
-constant `πC`.
+the proof of Theorem 1.1 for `r = 0`, with heights `log |a|²`, with estimate (1.6) of
+Theorem 1.2 for `M = 0` as the hypothesis `StrongEstimate C` and with the constant `πC`. The
+case of general `r` is in `StrongCarleson.LineNormalized`.
 
 * `leftSupported_of_strongEstimate`: `F ∈ L²(ℝ)` vanishes to the left of `x₀` and the equation
   starts at `x₀`. To the left of `x₀` the solution is the identity. Translating `x₀` to the
@@ -61,7 +62,7 @@ end Sec13
 
 open Sec13 in
 /-- **The comment after Theorem 1.1**, data normalized at `−∞`, with the constant `πC`, where `C` is
-a constant in estimate (1.8): if `F ∈ L²(ℝ)` vanishes almost everywhere to the left of `x₀` and
+a constant in estimate (1.6): if `F ∈ L²(ℝ)` vanishes almost everywhere to the left of `x₀` and
 `Y(·,k)` solves the equation on `ℝ` with `Y(x₀,k) = I`, then `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC
 ∫_ℝ |F|²`. -/
 theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
@@ -97,8 +98,8 @@ theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstima
     simp
 
 open Sec13 in
-/-- **Remark 12.1**, with the constant `πC`, where `C` is a constant in estimate
-(1.8): for `F ∈ L²(ℝ)` and the solutions on `ℝ` with `Y(0,k) = I`,
+/-- **Theorem 1.1 for `r = 0`**, with the constant `πC`, where `C` is a constant in estimate
+(1.6): for `F ∈ L²(ℝ)` and the solutions on `ℝ` with `Y(0,k) = I`,
 `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC ∫_ℝ |F|²`. -/
 theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 volume →

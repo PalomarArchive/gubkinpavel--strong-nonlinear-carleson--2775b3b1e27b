@@ -3,13 +3,13 @@ module
 public import StrongCarleson.MeshCell
 
 /-!
-# From cell integrals to the parameters of the product (1.5)
+# From cell integrals to the parameters of the one-sided product
 
-Section 12, Steps 1–2 of the proof of estimate (1.2) of Theorem 1.1. A cell with integral `c` gets
+Section 12, Steps 1–2 of the proof of estimate (12.1). A cell with integral `c` gets
 the parameter `α = (c/|c|) tanh |c|` (`meshAlpha c`). Then `ρ⁻¹ = cosh |c|`, the entropy of the cell
 is `−log(1 − |α|²) = 2 log cosh |c| ≤ |c|²`, and the cell matrix `exp(τ X((c/τ) ζ^j))` is the `j`th
-factor of (1.5). On the circle the factors are Hermitian and preserve the form `J = diag(1, −1)`;
-hence `|a_n| ≥ 1`.
+factor of the one-sided product. On the circle the factors are Hermitian and preserve the form
+`J = diag(1, −1)`; hence `|a_n| ≥ 1`.
 -/
 
 @[expose] public section
@@ -67,7 +67,7 @@ theorem conjTranspose_potMatrix (a : ℂ) : (potMatrix a)ᴴ = potMatrix a := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [potMatrix, Matrix.conjTranspose_apply]
 
-/-- On the circle the factor of (1.5) is `ρ⁻¹ (1 + X(α ζ^j))`. -/
+/-- On the circle the factor of the one-sided product is `ρ⁻¹ (1 + X(α ζ^j))`. -/
 theorem nlftFactor_eq (α : ℕ → ℂ) (j : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     nlftFactor α j ζ =
       ((rho (α j) : ℂ)⁻¹) • (1 + potMatrix (α j * ζ ^ j)) := by
@@ -78,7 +78,7 @@ theorem nlftFactor_eq (α : ℕ → ℂ) (j : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 
   ext i k
   fin_cases i <;> fin_cases k <;> simp [potMatrix, hconj]
 
-/-- **The cell matrix is the factor of (1.5).** -/
+/-- **The cell matrix is the factor of the one-sided product.** -/
 theorem cellMatrix_eq_nlftFactor {α : ℕ → ℂ} {c ζ : ℂ} (hζ : ‖ζ‖ = 1) {τ : ℝ} (hτ : 0 < τ)
     {j : ℕ} (hα : α j = meshAlpha c) :
     cellMatrix ((c / (τ : ℂ)) * ζ ^ j) τ = nlftFactor α j ζ := by
@@ -116,7 +116,7 @@ theorem cellMatrix_eq_nlftFactor {α : ℕ → ℂ} {c ζ : ℂ} (hζ : ‖ζ‖
     push_cast
     field_simp
 
-/-- On the circle the factors of (1.5) are Hermitian. -/
+/-- On the circle the factors of the one-sided product are Hermitian. -/
 theorem conjTranspose_nlftFactor (α : ℕ → ℂ) (j : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     (nlftFactor α j ζ)ᴴ = nlftFactor α j ζ := by
   rw [nlftFactor_eq α j hζ, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,
@@ -141,7 +141,7 @@ theorem conjTranspose_nlft_succ (α : ℕ → ℂ) (n : ℕ) {ζ : ℂ} (hζ : �
 /-- The matrix `J = diag(1, −1)`. -/
 def signJ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
 
-/-- A factor of (1.5) with a parameter in the disk preserves `J` on the circle. -/
+/-- A factor of the one-sided product with a parameter in the disk preserves `J` on the circle. -/
 theorem nlftFactor_signJ {α : ℕ → ℂ} {j : ℕ} (hα : ‖α j‖ < 1) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     (nlftFactor α j ζ)ᴴ * signJ * nlftFactor α j ζ = signJ := by
   have hρ : (0 : ℝ) < 1 - ‖α j‖ ^ 2 := by nlinarith [norm_nonneg (α j)]

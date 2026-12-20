@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "The strong nonlinear Carleson inequality"
+  name: "The strong nonlinear Carleson conjecture"
   description: >-
     Lean formalization of the strong maximal estimate for the SU(1,1) nonlinear
-    Fourier transform on the real line with one endpoint of the interval fixed
-    (Theorem 1.1 of the source, estimates (1.2) and (1.3)) and of its discrete
-    counterpart (Theorem 1.3, estimates (1.8) and (1.9)).
+    Fourier transform on the real line for the evolution normalized at an
+    arbitrary point (Theorem 1.1 of the source, estimate (1.2)) and of its
+    two-sided discrete counterpart (Theorem 1.2, estimates (1.6) and (1.7)).
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
@@ -15,22 +15,25 @@ classification:
   arxiv: ["math.CA"]
   msc2020: ["42A20", "42C05", "68V15"]
 sources:
-  - title: "The theory of NLFT: Part III, maximal bounds"
+  - title: "The strong nonlinear Carleson conjecture holds"
     type: "research draft"
     location: "strong Carleson/strong Carleson.tex"
     relationship: "formalizes"
     note: >-
-      Research draft dated 14 December 2026 (originally NLFT-Part-3.tex), version of
-      20 December 2026: the continuous estimate (formerly Corollary 13.1 and Remark
-      13.2) is restated for the upper left entry a_{[s,t)} of the transfer over [s,t)
-      instead of the solution Y and moved to the introduction as Theorem 1.1; the
-      numbers in Section 1 shifted accordingly. In the same version everything that is
-      not formalized was removed (the weak-type bound, the Carleson-Hunt corollary,
-      Schur convergence and orthogonal polynomials, symmetric truncations, the
-      Bessonov-Denisov interpretation, the linear dictionary and the open problems);
-      the continuous estimate is now proved in Section 12 and the title no longer
-      mentions a.e. convergence. SHA-256
-      4c201cf318cb58b83754e747a524908f196185fc44906f1911de0d49fe3da767.
+      Research draft dated 14 December 2026 (originally NLFT-Part-3.tex, title "The
+      theory of NLFT: Part III, maximal bounds"), version of 20 December 2026.
+      Everything that is not formalized was removed (the weak-type bound, the
+      Carleson-Hunt corollary, Schur convergence and orthogonal polynomials,
+      symmetric truncations, the Bessonov-Denisov interpretation, the linear
+      dictionary and the open problems). Theorem 1.1 is now the estimate for the
+      evolution normalized at an arbitrary point r, stated for its upper left entry
+      a(t,xi); the former one-sided estimates are (12.1) and (12.2). Theorem 1.2
+      (formerly Theorem 1.3) is two-sided, with the reflection Lemma 11.5. The whole
+      manuscript was rewritten in the notation of the companion paper on the weak
+      estimate (X(c), xi, the circle R/Z with e(x), the energy
+      E_I = -2 sum log rho_k, log|a| instead of log|a|^2, the oscillating product (1.4)
+      with larger indices on the left). SHA-256
+      5f452fbbccba9d13e93ef8584db43589e37406e33732101b87fb8a1ffedbcd0e.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -43,16 +46,17 @@ sources:
     note: "Conjecture 1.2 states the strong maximal estimate for the continuous model."
 status:
   scope: >-
-    Challenge states the well-posedness of the transfer G_{[s,t)} of Section 1.1
-    (lineTransfer), Theorem 1.1 (estimate (1.2), left endpoint fixed, and estimate
-    (1.3), right endpoint fixed, both for the upper left entry a_{[s,t)}), Theorem
-    1.3 (estimate (1.8) for finite and infinite sequences, estimate (1.9) for real
-    1 <= p < infinity) and identity (1.7). The library also proves, for solutions Y
-    on the line, the estimate for data normalized at minus infinity stated after
-    Theorem 1.1 and Remark 12.1. The manuscript contains no other results. All six theorems are proved in Solution
-    and listed in comparator.json, with only the axioms propext, Classical.choice
-    and Quot.sound. The library and Solution contain no sorry; the proof stubs of
-    Challenge are the only placeholders and are not counted below.
+    Challenge states the well-posedness of the evolution G(t,xi) normalized at r
+    (lineEvolution), Theorem 1.1 (estimate (1.2) for its upper left entry a(t,xi)),
+    Theorem 1.2 (estimate (1.6) for two-sided finite sequences and for sequences of
+    finite energy, estimate (1.7) for real 1 <= p < infinity) and identity (1.5).
+    The library also proves the one-sided estimates (12.1) and (12.2) for the
+    transfers G_{[s,t)} and the estimate for data normalized at minus infinity
+    stated after Theorem 1.1. The manuscript contains no other results. All five
+    theorems are proved in Solution and listed in comparator.json, with only the
+    axioms propext, Classical.choice and Quot.sound. The library and Solution
+    contain no sorry; the proof stubs of Challenge are the only placeholders and
+    are not counted below.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -63,20 +67,29 @@ automation:
       framework: "Claude Code"
       tool_setup: "Lean and Mathlib via Lake in the local repository."
   spend_usd: "not tracked"
-  notes: "The user supplied the manuscript, the plan and the project instructions. Claude Fable 5.2 wrote and checked the Lean code; Claude Opus 5.5 prepared the repository and the README."
+  notes: "The user supplied the manuscript, the plan and the project instructions. Claude Fable 5.2 wrote and checked the Lean code; Claude Opus 5.5 prepared the repository and the README, restated the theorems after the revision of the manuscript and wrote the modules OneSidedDefs, LatticeBridge, Lattice and LineNormalized."
 fidelity:
   divergences: >-
     The circle is the additive unit circle with normalized Haar measure. The
-    infinite case of (1.8) is stated in extended nonnegative reals without the
-    finite-entropy hypothesis (it is trivial for infinite entropy). N = 0 is
-    allowed. The continuous equation is stated in integral form
-    (IsScattering), and lineTransfer F s t k is its value at t for the initial value
-    I at s (the identity if no solution exists, which lineTransfer_wellPosed excludes
-    for F integrable on [s,t]). Theorem 1.1 is stated, as in the source, with its
-    own existential constant; the source and the library take pi*C with C of
-    Theorem 1.3. The suprema of
-    log |a_{[s,t)}|^2 are taken in extended nonnegative reals; they are nonnegative
-    since |a| >= 1. The modules in WeakCarleson are copied unchanged from
+    infinite case of (1.6) is stated in extended nonnegative reals without the
+    finite-energy hypothesis (it is trivial for infinite energy). In the finite
+    case of (1.6) the total energy E = E_Z is written as E_{[-M,N)}, which is equal
+    since alpha vanishes outside [-M,N). The continuous equation is stated in
+    integral form (IsScattering), and lineEvolution F r t xi is the value at t of
+    its solution on R with the value Id at r (the identity if no solution exists,
+    which lineEvolution_wellPosed excludes for F integrable on bounded intervals).
+    Theorem 1.1 is stated with its own existential constant; the source and the
+    library take pi*C with C of Theorem 1.2. The suprema of log |a(t,xi)| and of
+    log |a_n| over n in Z are taken in extended nonnegative reals; they are
+    nonnegative since |a| >= 1. The proof of Sections 3-11 is formalized for the
+    one-sided products prod_{j<n} rho_j^{-1} [[1, alpha_j z^j], [conj alpha_j z^{-j}, 1]]
+    with factors in increasing order and heights log |a|^2 (the convention of the
+    previous version); StrongCarleson/LatticeBridge.lean shows that conjugation by
+    diag(-zeta^{s+1}, 1) and the adjoint turn them into the products (1.4), and
+    proves the reflection Lemma 11.5 with diag(-1, 1). The mesh approximation of
+    Section 12 freezes the phase at the left endpoint of each cell; the source
+    freezes it at the right endpoint. Neither change affects a statement.
+    The modules in WeakCarleson are copied unchanged from
     the project "weak nonlinear Carleson" (repository gubkinpavel/weak-nonlinear-carleson).
     The proofs follow the manuscript with these changes, none of which affects a
     statement of Challenge. All implicit constants are explicit and several differ
@@ -106,33 +119,28 @@ review:
 alignment:
   namespace: "StrongCarleson"
   statements:
-    - source: "Identity (1.7)"
-      lean: "StrongCarleson.integral_height_eq_entropy"
+    - source: "Identity (1.5)"
+      lean: "StrongCarleson.integral_log_oscProd"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.3, estimate (1.8), finite and infinite case"
-      lean: "StrongCarleson.strongMaximalEstimate"
+    - source: "Theorem 1.2, estimate (1.6), finite and infinite case"
+      lean: "StrongCarleson.latticeMaximalEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.3, estimate (1.9)"
-      lean: "StrongCarleson.momentMaximalEstimate"
+    - source: "Theorem 1.2, estimate (1.7)"
+      lean: "StrongCarleson.latticeMomentEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Section 1.1, the transfer G_{[s,t)}"
-      lean: "StrongCarleson.lineTransfer_wellPosed"
+    - source: "Section 1.1, the evolution G(t,xi) normalized at r"
+      lean: "StrongCarleson.lineEvolution_wellPosed"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
     - source: "Theorem 1.1, estimate (1.2)"
-      lean: "StrongCarleson.lineStrongMaximalEstimate"
-      module: "Challenge"
-      status: "proved"
-      note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.1, estimate (1.3)"
-      lean: "StrongCarleson.lineStrongMaximalEstimate_leftEndpoint"
+      lean: "StrongCarleson.lineMaximalEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
