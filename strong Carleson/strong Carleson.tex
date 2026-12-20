@@ -207,7 +207,7 @@ This case, in which all products start at the same index, is the heart of the ma
 \subsection{Outline of the proof}\label{ss1.3}
 The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Up to Section~\ref{ss11.5} we treat the case $M=0$; Section~\ref{ss11.6} reduces the general case to it. Here is a guided tour of the case $M=0$. It is written so that it can be read before, and again after, the proofs. We fix $N$ and $\alpha_0,\dots,\alpha_{N-1}$, write $\En=\En_{[0,N)}$, identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle, and work with the \emph{heights} $H_n=2\log|a_{[0,n)}|=\log|a_{[0,n)}|^2$, $0\le n\le N$.
 
-\emph{The layer-cake formula and two regimes.} The proof bounds every moment $\int_{\T}(H^*)^p\,dm$, $1\le p<\infty$, by the terminal moment $\int_{\T}H_N^p\,dm$ (see \eqref{e11.11}); Theorem~\ref{t1.2} uses only $p=1$. We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_nH_n$ we have
+\emph{The layer-cake formula and two regimes.} For $H^*=\max_nH_n$ we have
 \[
 \int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
 \]
@@ -344,7 +344,7 @@ After restricting the boundary data to this band, we follow the cuts along a Poi
 
 \emph{Step 5. Displacement on passing chains} (Section~\ref{s8}). Fix a cut $j$ and an arc $J_0$. Follow each branch below $J_0$ while $j$ passes the tests. On a region covered by the passing balls, Step~3 gives a harmonic majorant of $d(u_j(z_{J_0}),u_j(z))$ whose value at the root is at most $q$. The maximum principle then bounds the fraction of $J_0$ on which the hyperbolic displacement reaches $c_*\Psi(\sigma)$. For $q/\sigma$ sufficiently small this fraction is small, independently of the length of the chains (Lemma~\ref{t8.1}).
 
-\emph{Step 6. First crossings} (Section~\ref{s9}). For $0<T\le1$ keep the arcs with $\sG\le T$ along the branch, up to and including the first arc where any forward height reaches $T$. At each level $\ell$ record the first crossings of $\sigma_\ell=T4^{-\ell-1}$ and select a separated family greedily. Write $L_\ell$ for the sum of their lengths, counting multiplicities. For a selected pair $(b,J)$ let $J'$ be the first crossing of $\sigma_{\ell+1}$ by the same cut. Between the parent of $J'$ and $J$, the response $u_b$ must travel a hyperbolic distance at least a fixed multiple of $\Psi(\sigma_\ell)$, even if $J'=J$. A failed test is counted by packing. If the tests pass, we transfer the displacement to a nearby cut selected at the lower threshold. Step~5 bounds the resulting fraction of its selection arc by $p_*\le2^{-12}$. Thus
+\emph{Step 6. First crossings} (Section~\ref{s9}). For $0<T\le1$ keep the arcs with $\sG\le T$ along the branch, up to and including the first arc where any forward height reaches $T$. At each level $\ell$ record the first crossings of $\sigma_\ell=T4^{-\ell-1}$ and select a separated family greedily. Write $L_\ell$ for the sum of their lengths, counting multiplicities. For a selected pair $(b,J)$ let $J'$ be the first crossing of $\sigma_{\ell+1}$ by the same cut. Between the parent of $J'$ and $J$, the response $u_b$ must travel a hyperbolic distance at least a fixed multiple of $\Psi(\sigma_\ell)$, even if $J'=J$. A failed test is counted by packing. If the tests pass, we transfer the displacement to a nearby cut selected at the lower threshold. Step~5 bounds the resulting fraction of its selection arc by $p_*=2^{-12}$. Thus
 \[
 L_\ell\le C\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,T}}g\,dm+p_*L_{\ell+1},
 \]
@@ -376,7 +376,7 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
 
 \emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} proves the entropy identities and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof for $M=0$, and Section~\ref{ss11.6} passes to two-sided products. Section~\ref{s12} passes to the continuous model and proves Theorem~\ref{t1.1}.
 
-\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. From Section~\ref{s2} on we identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle $\partial\D$, so that functions on $\T$ are functions on the circle and $m$ is normalized arc length; we also write $\T$ for the circle. In Sections~\ref{s3}--\ref{ss11.5} we assume $M=0$ and use the notation of Section~\ref{ss1.3}: $\En=\En_{[0,N)}$, $H_n=\log|a_{[0,n)}|^2$, $H^*=\max_{0\le n\le N}H_n$, and $\En_p=\int_{\T}H_N^p\,dm$ for $1\le p<\infty$. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
+\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. From Section~\ref{s2} on we identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle $\partial\D$, so that functions on $\T$ are functions on the circle and $m$ is normalized arc length; we also write $\T$ for the circle. In Sections~\ref{s3}--\ref{ss11.5} we assume $M=0$ and use the notation of Section~\ref{ss1.3}: $\En=\En_{[0,N)}$, $H_n=\log|a_{[0,n)}|^2$, and $H^*=\max_{0\le n\le N}H_n$. By \eqref{e1.5}, $\int_{\T}H_N\,dm=\En$. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.7mm]},font=\scriptsize,
@@ -427,7 +427,6 @@ $\beta(p,q)$, $d(p,q)$, $d(q)$ & hyperbolic distance and $d=2\log\cosh\beta$; $d
 $\Psi(t)=\sqrt t+t$, $\fr$ & comparison function; inverse of $x\mapsto2\log\cosh x$\\
 $F_j$, $R_j$, $\cD_j=R_j-F_j$ & monotone functions of the cut and their gap\\
 $\mu_i$, $\nu_i$ & increments of $F$ and $R$ in the degree\\
-$\En_p=\int_{\T}H_N^p\,dm$ & terminal moment, $1\le p<\infty$ (for $M=0$)\\
 $\Upsilon$, $\sT_a$, $\sU_j$ & embedding of $\D$ in $\ell^2$, its unitaries, the mismatch vector \eqref{e4.10}\\
 $\sG=(P[g^{3/4}])^{4/3}$ & common majorant of all mismatches \eqref{e4.13}\\
 $J$, $|J|$, $\Lambda_J=|J|^{-1}$ & dyadic arc, its normalized length, its resolution\\
@@ -867,16 +866,16 @@ If $\lambda\le2C\sP(z_I)$ the claim follows from the size of $I$. Otherwise use 
 \end{proof}
 
 \begin{lemma}[Maximal functions]\label{t5.3}
-For $1\le p<\infty$, $\lambda>0$ and $c>0$,
+For $\lambda>0$ and $c>0$,
 \begin{align}
-m\{g^*>\lambda\}&\lesssim\lambda^{-p}\En_p,\label{e5.11}\\
-\int_{\T}(\sG^*)^p\,dm&\lesssim_p\En_p,\label{e5.12}\\
-\sum_{T\in\{4^n:\,n\in\Z\}}T^p\,m\{\sG^*>cT\}&\lesssim_pc^{-p}\En_p.\label{e5.13}
+m\{g^*>\lambda\}&\lesssim\lambda^{-1}\En,\label{e5.11}\\
+\int_{\T}\sG^*\,dm&\lesssim\En,\label{e5.12}\\
+\sum_{T\in\{4^n:\,n\in\Z\}}T\,m\{\sG^*>cT\}&\lesssim c^{-1}\En.\label{e5.13}
 \end{align}
 \end{lemma}
 
 \begin{proof}
-Jensen's inequality gives $g(z)^p\le P[H_N^p](z)$. Apply Lemma~\ref{t5.2} at $I=\T$ to this majorant with threshold $\lambda^p$. For $x\in J$, $|x-z_J|\le(1+\pi)|J|$, so (F7) gives $\sG^*(x)\lesssim(\sM[H_N^{3/4}](x))^{4/3}$. The maximal theorem at exponent $4p/3>1$ proves \eqref{e5.12}. Finally, at each $x$ the sum of $T^p$ over powers of four with $T<\sG^*(x)/c$ is at most $(\sG^*(x)/c)^p/(1-4^{-p})$. Integrate to obtain \eqref{e5.13}.
+The terminal height is the Poisson integral $g=P[H_N]$, and $g(0)=\En$ by \eqref{e3.7}. Apply Lemma~\ref{t5.2} at $I=\T$ to $g$ with threshold $\lambda$. For $x\in J$, $|x-z_J|\le(1+\pi)|J|$, so (F7) gives $\sG^*(x)\lesssim(\sM[H_N^{3/4}](x))^{4/3}$. The maximal theorem at exponent $4/3>1$ proves \eqref{e5.12}. Finally, at each $x$ the sum of $T$ over powers of four with $T<\sG^*(x)/c$ is at most $\frac43\sG^*(x)/c$. Integrate to obtain \eqref{e5.13}.
 \end{proof}
 
 Thus capping $\sG^*$ at $T$ costs an exceptional set whose measure, multiplied by $T$, is summable over powers of $4$. In the endpoint argument we use the weak bound for $g^*$ only at levels that grow quadratically in the threshold.
@@ -1034,7 +1033,7 @@ The counts are therefore at most $M$ and $2(1+12k/\lambda)M$, respectively. Cond
 \end{proof}
 
 \subsection{Tests}\label{ss6.3}
-Fix $\varrho\ge\varrho_0$. Section~\ref{s8} chooses $\varrho$ depending only on $p$, with an absolute choice for $p=1$. Until then, constants depending on it carry the subscript $\varrho$. For a dyadic arc $J$ let
+Fix $\varrho\ge\varrho_0$. Remark~\ref{t8.2} fixes $\varrho$ as an absolute constant. Until then, constants depending on it carry the subscript $\varrho$. For a dyadic arc $J$ let
 \[
 \BB_J=\{\xi\in\D:\ \beta(\xi,z_J)\le\varrho+2\}
 \]
@@ -1227,7 +1226,7 @@ once $\varepsilon_0$ is chosen sufficiently small in terms of $p_*$ and $c_*$.
 \end{proof}
 
 \begin{remark}[Fixing the constants]\label{t8.2}
-For the rest of the proof fix $1\le p<\infty$ and put $c_*=\frac3{64}$ and $p_*=\min(2^{-12},4^{-p-2})$. In particular $p_*4^{p+3/2}\le4^{-1/2}=1/2$. Fix $\varrho$ and $\varepsilon_0$ by Lemma~\ref{t8.1} and put $d_*=d_\varrho$. The resulting constants depend only on $p$ and are absolute at $p=1$.
+For the rest of the proof put $c_*=\frac3{64}$ and $p_*=2^{-12}$. In particular $p_*4^{5/2}=2^{-7}\le1/2$. Fix $\varrho$ and $\varepsilon_0$ by Lemma~\ref{t8.1} and put $d_*=d_\varrho$. The resulting constants are absolute.
 \end{remark}
 
 \section{First crossings and small heights}\label{s9}
@@ -1237,11 +1236,11 @@ With the choice of constants in Remark~\ref{t8.2}, we first prove the following 
 \begin{proposition}[Small heights]\label{t9.1}
 For $H^*=\max_{0\le n\le N}H_n$,
 \begin{equation}\label{e9.1}
-\sum_{T\in\{4^{-n}:\,n\ge0\}}T^p\,m\{H^*>T\}\le C_p\En_p.
+\sum_{T\in\{4^{-n}:\,n\ge0\}}T\,m\{H^*>T\}\le C\En.
 \end{equation}
 \end{proposition}
 
-We count first crossings on a stopped tree. The same count will serve for large heights in Section~\ref{s10}. At small heights we also use that the count at each threshold is controlled by the part of the integral of $g^p$ in a moving band of amplitudes.
+We count first crossings on a stopped tree. The same count will serve for large heights in Section~\ref{s10}. At small heights we also use that the count at each threshold is controlled by the part of the integral of $g$ in a moving band of amplitudes.
 
 \subsection{The stopped tree and the selection rule}\label{ss9.1}
 Fix $\sigma>0$, put $B=\max(\sigma,\sigma^2)$ and let $\cT$ be any finite tree rooted at $\T$ satisfying
@@ -1256,7 +1255,7 @@ We allow the empty tree, with all counts zero. The first crossing of $B$ may its
 d(u_i(z_M))<B,\qquad d(s_i(z_M))\le(\sqrt B+\sqrt\sigma)^2\le4B\qquad(0\le i\le N).
 \end{equation}
 
-\emph{Parameters.} Take a large integer $\sM_0$ depending only on $p$. For $\ell=0,1,\dots$ set
+\emph{Parameters.} Take a large absolute integer $\sM_0$. For $\ell=0,1,\dots$ set
 \begin{equation}\label{e9.4}
 \begin{gathered}
 \sigma_\ell=\sigma4^{-\ell-1},\qquad\sm_\ell=\sM_0+\lceil20\max(1,B)\rceil+2\ell,\qquad q_\ell=\frac{\sigma_\ell}{\sM_0^2(\sm_\ell+1)^2},\\
@@ -1285,13 +1284,13 @@ L_\ell=\int_{\T}\cN_\ell\,dm=\sum_{(b,J)\text{ accepted at level }\ell}|J|.
 Since a cut is offered at most once on a branch, $\cN_\ell\le N+1$ and $L_\ell\le N+1$.
 
 \begin{proposition}[Recursion]\label{t9.2}
-For a sufficiently large $\sM_0$ depending only on $p$, every tree satisfying \eqref{e9.2} obeys
+For a sufficiently large absolute $\sM_0$, every tree satisfying \eqref{e9.2} obeys
 \begin{equation}\label{e9.6}
-L_\ell\le C_p\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm+p_*L_{\ell+1}\qquad(\ell\ge0).
+L_\ell\le C\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm+p_*L_{\ell+1}\qquad(\ell\ge0).
 \end{equation}
 In particular,
 \begin{equation}\label{e9.7}
-L_0\le C_p\,\sigma^{-p}(1+B)^{2p+3}\En_p,\qquad\Theta_0\lesssim_p1+\log(1+B).
+L_0\le C\,\sigma^{-1}(1+B)^5\En,\qquad\Theta_0\lesssim1+\log(1+B).
 \end{equation}
 \end{proposition}
 
@@ -1356,9 +1355,9 @@ Write $y=|M|$. The choice of waiting time ensures
 \begin{equation}\label{e9.11}
 ly\sqrt B\,e^{4B}\le\Theta_{\ell+1}2^{-\sm}\sqrt B\,e^{4B}\le\sM_0^{-1}\sqrt\varsigma.
 \end{equation}
-Indeed \eqref{e9.4} gives $\Theta_{\ell+1}\lesssim_p1+\ell+\log\sM_0+\log(1+B)$, and $\sqrt{B/\sigma}\le1+B$ in both ranges of $\sigma$. After division by $\sqrt\varsigma=2^{-\ell-1}\sqrt\sigma$, the middle expression is at most
+Indeed \eqref{e9.4} gives $\Theta_{\ell+1}\lesssim1+\ell+\log\sM_0+\log(1+B)$, and $\sqrt{B/\sigma}\le1+B$ in both ranges of $\sigma$. After division by $\sqrt\varsigma=2^{-\ell-1}\sqrt\sigma$, the middle expression is at most
 \[
-C_p(1+\ell+\log\sM_0+\log(1+B))(1+B)2^{-\sM_0-\ell}e^{-(20\log2-4)B}.
+C(1+\ell+\log\sM_0+\log(1+B))(1+B)2^{-\sM_0-\ell}e^{-(20\log2-4)B}.
 \]
 This is at most $\sM_0^{-1}$ uniformly in $B,\ell$ once $\sM_0$ is large. In particular $ly\le1$, because $\sqrt\varsigma\le\sqrt B$, and therefore $l\le\Lambda_M\le\Lambda_J$.
 
@@ -1370,7 +1369,7 @@ Test $j$ from $I$ down to $J$ inclusive, then $b$ at $J$, all at cost $q$. Again
 \]
 Thus the records are distinct. The lists are constant on dyadic arcs of the maximal generation of the tree since all choices depend only on the accepted pairs and their ancestors. By \eqref{e9.2} and Lemma~\ref{t6.6}, integrating the list sizes gives
 \[
-\sum_{(b,J)\text{ with a failure}}|J|\le C_p\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm.
+\sum_{(b,J)\text{ with a failure}}|J|\le C\,\frac{\Xi_\ell}{q_\ell}\int_{\Bd_{\ell,\sigma}}g\,dm.
 \]
 
 \emph{Transfer of the displacement.} Suppose all tests pass. Put $w=z_M$, $z=z_J$. Since $M$ is a strict ancestor of $J$, the heights in \eqref{e9.3} are bounded by $H=4B$ at $w$. Also $|z-w|\le A_0y$ by \eqref{e5.6} and $1-|w|^2\le2y\le2^{1-\sm}\le e^{-4B}/2$. Lemma~\ref{t7.1} therefore applies with error
@@ -1390,15 +1389,15 @@ since $\fr(q)\lesssim\Psi(q)\le\sM_0^{-1}\Psi(\varsigma)$. By \eqref{e9.9}, for 
 \[
 \sum_{(b,J)\text{ with all tests passing}}|J|\le\sum_{(j,I)\text{ accepted at level }\ell+1}m(S(j,I))\le p_*L_{\ell+1}.
 \]
-Together with the bound on failures this proves \eqref{e9.6}. Here $\sM_0$ is taken large enough for all the estimates above and for $\sM_0^{-2}\le\varepsilon_0$. Only $p$ enters these choices.
+Together with the bound on failures this proves \eqref{e9.6}. Here $\sM_0$ is taken large enough for all the estimates above and for $\sM_0^{-2}\le\varepsilon_0$. These choices are absolute.
 
-\emph{Iteration.} The remainder after $n$ iterations is at most $p_*^n(N+1)$ and tends to zero. On the band $g\ge q_\ell/64$, hence $g\le(64/q_\ell)^{p-1}g^p$. Using the value of $\Xi_\ell$ gives
+\emph{Iteration.} The remainder after $n$ iterations is at most $p_*^n(N+1)$ and tends to zero. Using the value of $\Xi_\ell$ gives
 \begin{equation}\label{e9.12}
-\sigma^pL_0\le C_p\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{\sigma}{q_\ell}\Bigr)^{p+3/2}\int_{\Bd_{\ell,\sigma}}g^p\,dm.
+\sigma L_0\le C\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{\sigma}{q_\ell}\Bigr)^{5/2}\int_{\Bd_{\ell,\sigma}}g\,dm.
 \end{equation}
-By \eqref{e9.4}, $\sigma/q_\ell\lesssim_p4^\ell(1+B)^2(1+\ell)^2$. Bounding each integral by $\En_p$ and using
+By \eqref{e9.4}, $\sigma/q_\ell\lesssim4^\ell(1+B)^2(1+\ell)^2$. Bounding each integral by $\int_{\T}g\,dm=\En$ and using
 \[
-\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+3}<\infty
+\sum_{\ell\ge0}\bigl(p_*4^{5/2}\bigr)^\ell(1+\ell)^5<\infty
 \]
 gives the first bound in \eqref{e9.7}. The second follows from the same estimate for $\sigma/q_0$ and the definition of $k_0$.
 \end{proof}
@@ -1412,22 +1411,22 @@ Let $T=4^{-n}$ with $n\ge0$ and put $\sigma=B=T$. For each depth limit $n_1$ tak
 
 If $H^*(x)>T$ and $\sG^*(x)\le T$, some forward height exceeds $T$ at $x$ by \eqref{e3.8}. By continuity there is a first arc through $x$ where a forward height reaches $T$ at the center. For all sufficiently large $n_1$ this arc is retained. Its crossing cut has an offer at level zero there or earlier, so (A2) gives $\cN_0(x)\ge1$. The sets $\{\cN_0\ge1\}$ increase with $n_1$ because acceptance depends only on the present arc and its ancestors. Their measures are bounded by $L_0$. Passing to the limit in the uniform estimate \eqref{e9.12} therefore gives
 \begin{equation}\label{e9.13}
-T^pm\{H^*>T\}\le T^pm\{\sG^*>T\}+C_p\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{T}{q_\ell}\Bigr)^{p+3/2}\int_{\Bd_{\ell,T}}g^p\,dm.
+T\,m\{H^*>T\}\le T\,m\{\sG^*>T\}+C\sum_{\ell\ge0}p_*^\ell\Bigl(\frac{T}{q_\ell}\Bigr)^{5/2}\int_{\Bd_{\ell,T}}g\,dm.
 \end{equation}
 
 For fixed $\ell$ put $A_\ell=T/q_\ell$. Both $A_\ell$ and $\Xi_\ell$ are independent of $T$ because $\max(1,B)=1$. By \eqref{e6.6} the band of values of $g$ is
 \[
 [q_\ell/64,\ \Xi_\ell^2q_\ell]=T\left[\frac1{64A_\ell},\ 64^2e^{8(\varrho+2)}A_\ell^2\right].
 \]
-Each positive boundary value of $g$ lies in at most $1+\log_4(64\Xi_\ell^2)\lesssim_p1+\ell$ of these bands. Thus $\sum_T\int_{\Bd_{\ell,T}}g^p\,dm\lesssim_p(1+\ell)\En_p$. Summing \eqref{e9.13} and using \eqref{e5.13}, we find
+Each positive boundary value of $g$ lies in at most $1+\log_4(64\Xi_\ell^2)\lesssim1+\ell$ of these bands. Thus $\sum_T\int_{\Bd_{\ell,T}}g\,dm\lesssim(1+\ell)\En$. Summing \eqref{e9.13} and using \eqref{e5.13}, we find
 \[
-\sum_TT^pm\{H^*>T\}\lesssim_p\En_p+\En_p\sum_{\ell\ge0}\bigl(p_*4^{p+3/2}\bigr)^\ell(1+\ell)^{2p+4}\lesssim_p\En_p.
+\sum_TT\,m\{H^*>T\}\lesssim\En+\En\sum_{\ell\ge0}\bigl(p_*4^{5/2}\bigr)^\ell(1+\ell)^6\lesssim\En.
 \]
 This proves \eqref{e9.1}.\qed
 
 \section{Counting at narrow separation}\label{s10}
 
-Keep $1\le p<\infty$ fixed and let $\sigma\ge1$. Use a finite tree $\cT$ rooted at $\T$ as in \eqref{e9.2}, with $B=\sigma^2$. We require
+Let $\sigma\ge1$. Use a finite tree $\cT$ rooted at $\T$ as in \eqref{e9.2}, with $B=\sigma^2$. We require
 \begin{equation}\label{e10.1}
 \begin{aligned}
 \sG(z_J)\le\delta\sigma,\qquad g(z_J)&\le\sigma^2&&(J\in\cT),\\
@@ -1439,18 +1438,18 @@ with a small absolute constant $\delta\in(0,1)$. In particular, $\cD_i(z_J)\le\d
 \subsection{The coarse count}\label{ss10.1}
 
 \begin{lemma}[Coarse count]\label{t10.1}
-There is a constant $C_{6,p}$ such that if $d(u_b(z_J))\ge\sigma/4$ for every listed pair and distinct pairs of each list satisfy
+There is an absolute constant $C_6$ such that if $d(u_b(z_J))\ge\sigma/4$ for every listed pair and distinct pairs of each list satisfy
 \[
-|b-b'|>C_{6,p}(1+\log\sigma)\max(\Lambda_J,\Lambda_{J'}),
+|b-b'|>C_6(1+\log\sigma)\max(\Lambda_J,\Lambda_{J'}),
 \]
 then
 \[
-\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}(1+\sigma^2)^{2p+3}\En_p.
+\int_{\T}\#\cL\,dm\lesssim\sigma^{-1}(1+\sigma^2)^5\En.
 \]
 \end{lemma}
 
 \begin{proof}
-Each listed cut was offered at level zero at $J$ or at an ancestor. By (A2) it lies within $\Theta_0\Lambda_J$ of an accepted cut on the branch. By \eqref{e9.7} we can take $C_{6,p}$ large enough that $2\Theta_0\le C_{6,p}(1+\log\sigma)$. Distinct pairs on the list then give distinct acceptances. Thus $\#\cL(x)\le\cN_0(x)$ and the claim follows by the bound for $L_0$ in \eqref{e9.7}.
+Each listed cut was offered at level zero at $J$ or at an ancestor. By (A2) it lies within $\Theta_0\Lambda_J$ of an accepted cut on the branch. By \eqref{e9.7} we can take $C_6$ large enough that $2\Theta_0\le C_6(1+\log\sigma)$. Distinct pairs on the list then give distinct acceptances. Thus $\#\cL(x)\le\cN_0(x)$ and the claim follows by the bound for $L_0$ in \eqref{e9.7}.
 \end{proof}
 
 \subsection{A simultaneous gain for both responses}\label{ss10.2}
@@ -1463,18 +1462,18 @@ Let $0<\theta\le1$ and assume \eqref{e10.1}. Suppose $d(u_b(z_J))\ge\sigma$ for 
 \end{equation}
 for distinct pairs in the same list. Set
 \[
-k=\bigl\lceil C_{0,p}(1+\log\sigma+\log(1/\theta))\bigr\rceil,\qquad l=\bigl\lceil\log_2(1024k/\theta)\bigr\rceil.
+k=\bigl\lceil C_0(1+\log\sigma+\log(1/\theta))\bigr\rceil,\qquad l=\bigl\lceil\log_2(1024k/\theta)\bigr\rceil.
 \]
-For $\delta$ sufficiently small and $C_{0,p}$ sufficiently large,
+For $\delta$ sufficiently small and $C_0$ sufficiently large,
 \[
-\int_{\T}\#\cL\,dm\lesssim_p\sigma^{-p}\bigl((1+\sigma^2)^{2p+3}+(k/\theta)^{p+1}\bigr)\En_p.
+\int_{\T}\#\cL\,dm\lesssim\sigma^{-1}\bigl((1+\sigma^2)^5+(k/\theta)^2\bigr)\En.
 \]
 \end{lemma}
 
 \begin{proof}
 We compare each listed pair with a coarser arc. If the height is already of order $\sigma$ there, the coarse count applies at that arc. Otherwise both responses travel far between the two arcs, and one observation of the Poisson chain gains a definite amount for both endpoint terms.
 
-For each $J$ let $U$ be its ancestor $l$ generations above, or the root if there are fewer generations. If $d(u_b(z_U))\ge\sigma/4$, then $U\ne\T$ since $u_b(0)=0$. Replacing $J$ by $U$ in these pairs gives separation greater than $\theta2^l\max(\Lambda_U,\Lambda_{U'})$. Since $\theta2^l\ge1024k$, Lemma~\ref{t10.1} gives the first term of the estimate for $C_{0,p}$ large enough.
+For each $J$ let $U$ be its ancestor $l$ generations above, or the root if there are fewer generations. If $d(u_b(z_U))\ge\sigma/4$, then $U\ne\T$ since $u_b(0)=0$. Replacing $J$ by $U$ in these pairs gives separation greater than $\theta2^l\max(\Lambda_U,\Lambda_{U'})$. Since $\theta2^l\ge1024k$, Lemma~\ref{t10.1} gives the first term of the estimate for $C_0$ large enough.
 
 Call $b$ active at $J\in\cT$ if $d(u_b(z_U))<\sigma/4$ and $d(u_b(z_J))\ge\sigma$. Every remaining pair is active. As in \eqref{e9.8}, the bound \eqref{e2.7} shows that the forward response moves by at least $\fr(\sigma)-\fr(\sigma/4)\ge3\Psi(\sigma)/16$ between the two centers. By \eqref{e7.2} the backward displacement differs by at most $2\fr(\delta\sigma)\lesssim\sqrt\delta\,\Psi(\sigma)$. Fix $\delta$ so small that for both $v=u_b,s_b$,
 \[
@@ -1501,16 +1500,16 @@ Q(V)\ge\tfrac12Q(\sU|_{\T})-Q(W)\ge a/4.
 \]
 The lower bound $a$ in \eqref{e10.3} is independent of the observed arc, the cut and the history. Thus one fixed restriction $V$ works simultaneously at every active cut on every branch. From now on use the triple of this $V$. It satisfies $\sg\le g$ and
 \[
-\sg(0)=\int_{\{g\ge a/4\}}g\,dm\le(4/a)^{p-1}\En_p.
+\sg(0)=\int_{\{g\ge a/4\}}g\,dm\le\En.
 \]
 
-\emph{Selecting active cuts.} Put $\gamma=e^{-k}$. Enlarge $C_{0,p}$ so that
+\emph{Selecting active cuts.} Put $\gamma=e^{-k}$. Enlarge $C_0$ so that
 \begin{equation}\label{e10.4}
 \gamma C_H\sigma^2\le a/8.
 \end{equation}
-Indeed $2^l\le2048k/\theta$ and $\gamma C_H\sigma^2/a\lesssim ke^{-k}\sigma/\theta\le ke^{-(1-1/C_{0,p})k}$, with $k\ge C_{0,p}$. At step $n$ take as candidates all active cuts at the observed arc if it belongs to $\cT$, and none otherwise. There are no active cuts at the root. These choices use only the current observation. By \eqref{e5.3}, \eqref{e10.1} and \eqref{e10.4}, $\gamma\sg(Z_n)\le a/8$ at each candidate. Both conditional gains for the restricted family are at least $a/4$. Thus Lemma~\ref{t6.4}(II) applies with $n_*=n_1$, $\kappa=a/8$, $d=0$, $\lambda=\theta$ and $\eta=(1+2\pi)^{-2}$ by \eqref{e5.9}. It bounds the integrated count of the remaining pairs by
+Indeed $2^l\le2048k/\theta$ and $\gamma C_H\sigma^2/a\lesssim ke^{-k}\sigma/\theta\le ke^{-(1-1/C_0)k}$, with $k\ge C_0$. At step $n$ take as candidates all active cuts at the observed arc if it belongs to $\cT$, and none otherwise. There are no active cuts at the root. These choices use only the current observation. By \eqref{e5.3}, \eqref{e10.1} and \eqref{e10.4}, $\gamma\sg(Z_n)\le a/8$ at each candidate. Both conditional gains for the restricted family are at least $a/4$. Thus Lemma~\ref{t6.4}(II) applies with $n_*=n_1$, $\kappa=a/8$, $d=0$, $\lambda=\theta$ and $\eta=(1+2\pi)^{-2}$ by \eqref{e5.9}. It bounds the integrated count of the remaining pairs by
 \[
-C\,\frac k\theta\,\frac{\sg(0)}{a}\lesssim_p\frac k\theta\left(\frac{2^l}{\sigma}\right)^p\En_p\lesssim_p\sigma^{-p}(k/\theta)^{p+1}\En_p.
+C\,\frac k\theta\,\frac{\sg(0)}{a}\lesssim\frac k\theta\,\frac{2^l}{\sigma}\,\En\lesssim\sigma^{-1}(k/\theta)^2\En.
 \]
 Combining this with the coarse count proves the lemma.
 \end{proof}
@@ -1524,9 +1523,9 @@ Let $\sigma\ge\sigma_*\ge1$. The lower bound $\sigma_*$ will be fixed at the end
 with a large absolute constant $C_7$ chosen below. We work on a finite tree $\cT$ of dyadic arcs, closed under taking ancestors, that satisfies \eqref{e10.1} with these parameters and with the constant $\delta$ of Lemma~\ref{t10.2}.
 
 \begin{proposition}[Tail]\label{t11.1}
-There are constants $\sigma_*$ and $K_1$ depending only on $p$ such that for $\sigma\ge\sigma_*$
+There are absolute constants $\sigma_*$ and $K_1$ such that for $\sigma\ge\sigma_*$
 \begin{equation}\label{e11.2}
-m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+C_p\,e^{-\sigma}\frac{\En_p}{\sigma^p}.
+m\{H^*>K_1\sigma\}\le m\{\sG^*>\delta\sigma\}+m\{g^*>\sigma^2\}+C\,e^{-\sigma}\frac{\En}{\sigma}.
 \end{equation}
 \end{proposition}
 
@@ -1601,11 +1600,11 @@ This is possible since $\theta=e^{-C_7\sL}$. Now $1-|w|^2\le2y$ and $|z-w|\le A_
 \subsection{Counting the representatives}\label{ss11.3}
 A \emph{birth} $(j,I)$ records a new representative and its birth arc. All branches through $I$ share this birth.
 
-\emph{Root births.} When a root representative $b$ is born at $Q$, no representative lies within $\theta\Lambda_Q$ of $b$. So on each branch the root births $(b,Q)$ satisfy \eqref{e10.2}, and $d(u_b(z_Q))\ge\sigma$. Lemma~\ref{t10.2} applies with $\theta=e^{-10C_7\sigma}$, so $k\lesssim_p\sigma$. Consequently
+\emph{Root births.} When a root representative $b$ is born at $Q$, no representative lies within $\theta\Lambda_Q$ of $b$. So on each branch the root births $(b,Q)$ satisfy \eqref{e10.2}, and $d(u_b(z_Q))\ge\sigma$. Lemma~\ref{t10.2} applies with $\theta=e^{-10C_7\sigma}$, so $k\lesssim\sigma$. Consequently
 \begin{equation}\label{e11.8}
-\sum_{\text{root births }(b,Q)}|Q|\lesssim_p\bigl((1+\sigma^2)^{2p+3}+\sigma^{p+1}e^{10(p+1)C_7\sigma}\bigr)\frac{\En_p}{\sigma^p}\lesssim_pe^{C_{11,p}\sigma}\frac{\En_p}{\sigma^p}.
+\sum_{\text{root births }(b,Q)}|Q|\lesssim\bigl((1+\sigma^2)^5+\sigma^2e^{20C_7\sigma}\bigr)\frac{\En}{\sigma}\lesssim e^{C_{11}\sigma}\frac{\En}{\sigma}.
 \end{equation}
-The exponent $C_{11,p}$ is fixed before choosing $K_1$.
+The absolute exponent $C_{11}$ is fixed before choosing $K_1$.
 
 \emph{Children.} On each branch a representative $j$ has at most one child on each side. Indeed, when a child $b>j$ is born, its interval is adjacent to the interval of $j$ on the right, and it stays adjacent since intervals only grow. Any cut beyond it that triggers later has $b$, or another representative on that side, nearer than $j$. Moreover, by (R3), a child of $j$ is born at an arc $Q$ contained in the birth arc $I$ of $j$ with $d(u_j(z_Q))>\sL$. By \eqref{e11.6} for the birth of $j$ and Lemma~\ref{t11.2},
 \begin{align*}
@@ -1614,17 +1613,17 @@ The exponent $C_{11,p}$ is fixed before choosing $K_1$.
 \end{align*}
 for $\sigma_*$ large. The factor two allows one child on each side. Summing the resulting geometric series over generations of representatives and using \eqref{e11.8} gives
 \begin{equation}\label{e11.9}
-\sum_{\text{all births }(j,I)}|I|\lesssim_pe^{C_{11,p}\sigma}\frac{\En_p}{\sigma^p}.
+\sum_{\text{all births }(j,I)}|I|\lesssim e^{C_{11}\sigma}\frac{\En}{\sigma}.
 \end{equation}
 
 \subsection{The high tail}\label{ss11.4}
-Fix $K_1\ge C_{11,p}+10C_9+3$. Let $Q\in\cT$ and $i$ be such that $d(u_i(z_Q))>K_1\sigma$. Then $i$ is covered after $Q$ has been processed. Let $j$ be its representative, with birth $(j,I)$. The cut $i$ was covered at an arc containing $Q$ and contained in $I$. By Lemma~\ref{t11.3},
+Fix $K_1\ge C_{11}+10C_9+3$. Let $Q\in\cT$ and $i$ be such that $d(u_i(z_Q))>K_1\sigma$. Then $i$ is covered after $Q$ has been processed. Let $j$ be its representative, with birth $(j,I)$. The cut $i$ was covered at an arc containing $Q$ and contained in $I$. By Lemma~\ref{t11.3},
 \[
 d(u_j(z_Q))\ge d(u_i(z_Q))-C_9\sL>(K_1-10C_9)\sigma.
 \]
 So $Q$ is contained in the set of Lemma~\ref{t11.2} for the birth $(j,I)$ and $t=(K_1-10C_9)\sigma$. By \eqref{e11.5} and \eqref{e11.9},
 \begin{equation}\label{e11.10}
-m\bigl(\bigcup\bigl\{Q\in\cT:\ \max_id(u_i(z_Q))>K_1\sigma\bigr\}\bigr)\le C_8e^{(2-K_1+10C_9)\sigma}\sum_{\text{births}}|I|\lesssim_pe^{-\sigma}\frac{\En_p}{\sigma^p}.
+m\bigl(\bigcup\bigl\{Q\in\cT:\ \max_id(u_i(z_Q))>K_1\sigma\bigr\}\bigr)\le C_8e^{(2-K_1+10C_9)\sigma}\sum_{\text{births}}|I|\lesssim e^{-\sigma}\frac{\En}{\sigma}.
 \end{equation}
 Here we sum only over births, regardless of the number of cuts they cover.
 
@@ -1637,22 +1636,23 @@ Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. B
 \subsection{Proof of Theorem \ref{t1.2} for $M=0$}\label{ss11.5}
 For a finite product write
 \[
-\int_{\T}(H^*)^p\,dm=p\int_0^\infty T^{p-1}m\{H^*>T\}\,dT.
+\int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
 \]
-Over $0<T\le1$, monotonicity on each interval $[4^{-n},4^{1-n}]$ bounds this integral, including the factor $p$, by
+Over $0<T\le1$, monotonicity on each interval $[4^{-n},4^{1-n}]$ bounds this integral by
 \[
-(4^p-1)\sum_{n\ge1}4^{-np}m\{H^*>4^{-n}\}\lesssim_p\En_p
+3\sum_{n\ge1}4^{-n}m\{H^*>4^{-n}\}\lesssim\En
 \]
-by Proposition~\ref{t9.1}. On $[1,K_1\sigma_*]$ use its $T=1$ term and the fact that $K_1,\sigma_*$ depend only on $p$. For the remaining range substitute $T=K_1\sigma$ and apply Proposition~\ref{t11.1} and \eqref{e5.11}. The contribution is bounded by a constant depending only on $p$ times
+by Proposition~\ref{t9.1}. On $[1,K_1\sigma_*]$ use its $T=1$ term and the fact that $K_1,\sigma_*$ are absolute. For the remaining range substitute $T=K_1\sigma$ and apply Proposition~\ref{t11.1} and \eqref{e5.11}. The contribution is bounded by an absolute constant times
 \[
-\int_{\sigma_*}^\infty\sigma^{p-1}m\{\sG^*>\delta\sigma\}\,d\sigma+\En_p\int_{\sigma_*}^\infty\left(\sigma^{-p-1}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
+\int_{\sigma_*}^\infty m\{\sG^*>\delta\sigma\}\,d\sigma+\En\int_{\sigma_*}^\infty\left(\sigma^{-2}+\frac{e^{-\sigma}}{\sigma}\right)d\sigma.
 \]
-The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression, and
+The first integral is at most $\delta^{-1}\int\sG^*\,dm$ by the layer-cake formula. Hence \eqref{e5.12} bounds the whole expression, and
 \begin{equation}\label{e11.11}
-\int_{\T}(H^*)^p\,dm\le C_p\En_p.
+\int_{\T}H^*\,dm\le C_{12}\En
 \end{equation}
+with an absolute constant $C_{12}$.
 
-At $p=1$ we have $\En_1=\int_{\T}H_N\,dm=\En$ by \eqref{e1.5}, so \eqref{e11.11} gives \eqref{e1.6} for $M=0$, with $C_1/2$ in place of $C$. For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
+Since $H^*=2\max_{0\le n\le N}\log|a_{[0,n)}|$, \eqref{e11.11} is \eqref{e1.6} for $M=0$, with $C_{12}/2$ in place of $C$. For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
 \begin{equation}\label{e11.12}
 \int_{\T}\sup_{n\ge0}\log|a_{[0,n)}(e(x))|\,dm(x)\le C\,\En_{[0,\infty)}.
 \end{equation}
