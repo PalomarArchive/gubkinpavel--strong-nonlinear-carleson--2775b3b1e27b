@@ -24,14 +24,6 @@ namespace StrongCarleson
 
 /-! ### Theorem 1.2 -/
 
-/-- **Identity (1.5)**, the discrete Plancherel identity:
-`∫_𝕋 log |a_{[s,t)}(e(x))| dm(x) = ½ 𝓔_{[s,t)}` for `s ≤ t`. -/
-theorem integral_log_oscProd (α : ℤ → ℂ) (s t : ℤ) (hst : s ≤ t)
-    (hα : ∀ k ∈ Finset.Ico s t, ‖α k‖ < 1) :
-    ∫ x, Real.log ‖oscProd α s t (circ x) 0 0‖
-        ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) = energy α s t / 2 := by
-  exact integral_log_oscProd' α s t hst hα
-
 /-- **Theorem 1.2**, estimate (1.6). There is an absolute constant `C` such that for all
 `M, N ≥ 0` and every sequence `α` in the disk with `α_k = 0` for `k ∉ [−M,N)`,
 `∫_𝕋 max_{−M≤n≤N} log |a_n(e(x))| dm(x) ≤ C 𝓔`, and such that for every sequence in the disk
@@ -50,20 +42,6 @@ theorem latticeMaximalEstimate :
             ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
           ENNReal.ofReal C * ∑' k : ℤ, ENNReal.ofReal (-2 * Real.log (rho (α k))) := by
   exact latticeMaximalEstimate'
-
-/-- **Theorem 1.2**, estimate (1.7). For every real `1 ≤ p < ∞` there is a constant `C_p`,
-depending only on `p`, such that for all `M, N ≥ 0` and every sequence `α` in the disk with
-`α_k = 0` for `k ∉ [−M,N)`,
-`∫_𝕋 (max_{−M≤n≤N} log |a_n|)^p dm ≤ C_p ∫_𝕋 ((log |a_N|)^p + (log |a_{−M}|)^p) dm`. -/
-theorem latticeMomentEstimate (p : ℝ) (hp : 1 ≤ p) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (M N : ℕ) (α : ℤ → ℂ), (∀ k, ‖α k‖ < 1) →
-      (∀ k, k ∉ Finset.Ico (-(M : ℤ)) N → α k = 0) →
-      ∫ x, (⨆ n : Set.Icc (-(M : ℤ)) N, Real.log ‖latticeEvolution α n (circ x) 0 0‖) ^ p
-          ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
-        C * ∫ x, (Real.log ‖latticeEvolution α N (circ x) 0 0‖ ^ p +
-            Real.log ‖latticeEvolution α (-(M : ℤ)) (circ x) 0 0‖ ^ p)
-          ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) := by
-  exact latticeMomentEstimate' p hp
 
 /-! ### Theorem 1.1 -/
 

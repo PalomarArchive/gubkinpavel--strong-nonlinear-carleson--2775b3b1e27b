@@ -121,7 +121,7 @@
 \keywords{Nonlinear Fourier transform, nonlinear Carleson conjecture, Dirac scattering, maximal functions, hyperbolic geometry}
 
 \begin{abstract}
-We prove the strong $L^2$ maximal estimate for the $\SU$ nonlinear Fourier transform on the real line for the evolution normalized at an arbitrary point, that is, uniformly over the truncation intervals with one fixed endpoint. For potentials whose support is bounded on the left, this proves Conjecture~1.2 in~\cite{MTT03a} by Muscalu, Tao and Thiele. The estimate follows from the analogous result on the integer lattice, which we prove together with bounds for the higher moments of the maximal function.
+We prove the strong $L^2$ maximal estimate for the $\SU$ nonlinear Fourier transform on the real line for the evolution normalized at an arbitrary point, that is, uniformly over the truncation intervals with one fixed endpoint. For potentials whose support is bounded on the left, this proves Conjecture~1.2 in~\cite{MTT03a} by Muscalu, Tao and Thiele. The estimate follows from the analogous result on the integer lattice.
 
 This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. The arguments in the paper have not been verified by a human.
 \end{abstract}
@@ -190,10 +190,7 @@ There is an absolute constant $C$ such that for all integers $M,N\ge0$ and every
 \begin{equation}\label{e1.6}
 \int_{\T}\max_{-M\le n\le N}\log|a_n(e(x))|\,dm(x)\le C\En.
 \end{equation}
-If $\En<\infty$, the same holds for every sequence $\alpha$, with the maximum replaced by the supremum over all $n\in\Z$. Moreover, for every $1\le p<\infty$ there is a constant $C_p$ depending only on $p$ such that, for $\alpha$ supported in $[-M,N)$,
-\begin{equation}\label{e1.7}
-\int_{\T}\Bigl(\max_{-M\le n\le N}\log|a_n(e(x))|\Bigr)^p\,dm(x)\le C_p\int_{\T}\Bigl(\bigl(\log|a_N(e(x))|\bigr)^p+\bigl(\log|a_{-M}(e(x))|\bigr)^p\Bigr)\,dm(x).
-\end{equation}
+If $\En<\infty$, the same holds for every sequence $\alpha$, with the maximum replaced by the supremum over all $n\in\Z$.
 \end{theorem}
 
 For $M=0$ the products $G_n$ are the transfers from $0$ normalized at $-\infty$, and \eqref{e1.6} reads
@@ -202,7 +199,7 @@ For $M=0$ the products $G_n$ are the transfers from $0$ normalized at $-\infty$,
 \]
 This case, in which all products start at the same index, is the heart of the matter. The general case reduces to it by a reflection (Section~\ref{ss11.6}). Theorem~\ref{t1.2} is the lattice counterpart of Conjecture~1.2 in~\cite{MTT03a} for intervals with one fixed endpoint. Three features of \eqref{e1.6} should be kept in mind.
 \begin{itemize}
-\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5} the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $\En/2$, so the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the two terminal functions. For $p>1$ the right side of \eqref{e1.7} involves their full distributions.
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5} the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $\En/2$, so the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the two terminal functions.
 \item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_k|$, and the constant does not depend on $M$ and $N$. For a single nonzero coefficient $\alpha_0$, $\log|a_1|=\En/2$ at every point, so $\En$ cannot be replaced by $\sum|\alpha_k|^2$ as $|\alpha_0|\to1$.
 \item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|$, equivalently $-\frac12\log(1-|b_n/a_n|^2)$, and not $a_n$ itself.
 \end{itemize}
@@ -210,7 +207,7 @@ This case, in which all products start at the same index, is the heart of the ma
 \subsection{Outline of the proof}\label{ss1.3}
 The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Up to Section~\ref{ss11.5} we treat the case $M=0$; Section~\ref{ss11.6} reduces the general case to it. Here is a guided tour of the case $M=0$. It is written so that it can be read before, and again after, the proofs. We fix $N$ and $\alpha_0,\dots,\alpha_{N-1}$, write $\En=\En_{[0,N)}$, identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle, and work with the \emph{heights} $H_n=2\log|a_{[0,n)}|=\log|a_{[0,n)}|^2$, $0\le n\le N$.
 
-\emph{The layer-cake formula and two regimes.} We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_nH_n$ we have
+\emph{The layer-cake formula and two regimes.} The proof bounds every moment $\int_{\T}(H^*)^p\,dm$, $1\le p<\infty$, by the terminal moment $\int_{\T}H_N^p\,dm$ (see \eqref{e11.11}); Theorem~\ref{t1.2} uses only $p=1$. We describe the argument for $p=1$. The same stopping rule treats every finite $p\ge1$. For $H^*=\max_nH_n$ we have
 \[
 \int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
 \]
@@ -1654,7 +1651,6 @@ The first integral is at most $(p\delta^p)^{-1}\int(\sG^*)^p\,dm$ by the layer-c
 \begin{equation}\label{e11.11}
 \int_{\T}(H^*)^p\,dm\le C_p\En_p.
 \end{equation}
-Since $H_n=2\log|a_n|$ for $0\le n\le N$ and $\log|a_0|=0$, dividing by $2^p$ gives \eqref{e1.7} for $M=0$.
 
 At $p=1$ we have $\En_1=\int_{\T}H_N\,dm=\En$ by \eqref{e1.5}, so \eqref{e11.11} gives \eqref{e1.6} for $M=0$, with $C_1/2$ in place of $C$. For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
 \begin{equation}\label{e11.12}
@@ -1693,11 +1689,7 @@ Let $M,N\ge0$ and let $\alpha$ be supported in $[-M,N)$. Put $\beta_l=\alpha_{-1
 \[
 \sM_+(\zeta)=\max_{0\le n\le N}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\max_{0\le i\le M}\log|a^\beta_{[0,i)}(\ol\zeta)|.
 \]
-The maximum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so
-\[
-\Bigl(\max_{-M\le n\le N}\log|a_n|\Bigr)^p\le\sM_+^p+\sM_-^p.
-\]
-Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e1.7} for $M=0$ to the two one-sided sequences $\alpha_0,\dots,\alpha_{N-1}$ and $\beta_0,\dots,\beta_{M-1}$. Since $|a^\beta_{[0,M)}(\ol\zeta)|=|a_{-M}(\zeta)|$, this gives \eqref{e1.7}. For $p=1$ apply \eqref{e1.6} for $M=0$ to the two sequences instead. This gives the bound $C(\En_{[0,N)}+\En^\beta_{[0,M)})=C(\En_{[0,N)}+\En_{[-M,0)})=C\En$, which is \eqref{e1.6}.
+The maximum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so it is at most $\sM_++\sM_-$. Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e1.6} for $M=0$ to the two one-sided sequences $\alpha_0,\dots,\alpha_{N-1}$ and $\beta_0,\dots,\beta_{M-1}$. This gives the bound $C(\En_{[0,N)}+\En^\beta_{[0,M)})=C(\En_{[0,N)}+\En_{[-M,0)})=C\En$, which is \eqref{e1.6}.
 
 For a two-sided sequence of finite energy, apply \eqref{e11.12} in the same way to $(\alpha_k)_{k\ge0}$ and to $(\alpha_{-1-l})_{l\ge0}$, using that $\sup_{n\in\Z}\log|a_n|\le\sup_{n\ge0}\log|a_n|+\sup_{n\le0}\log|a_n|$ and that Lemma~\ref{t11.5} applies to each finite truncation.
 \end{proof}

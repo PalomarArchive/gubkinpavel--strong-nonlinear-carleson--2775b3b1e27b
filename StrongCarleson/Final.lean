@@ -14,7 +14,7 @@ heights `H_n = log |a_{[0,n)}|²`. The statements of `Challenge.lean` are derive
 
 * `interfaces`: the four interfaces of Section 11.5 (Propositions 9.1, 11.1, estimates (5.11),
   (5.12)) for every `p ≥ 1`;
-* `momentMaximalEstimate'`: estimate (1.7) for `M = 0`;
+* `momentMaximalEstimate'`: the moment estimate (11.11) for every `p ≥ 1`;
 * `strongMaximalEstimate'`: estimate (1.6) for `M = 0`, finite and infinite case;
 * `exists_strongEstimate`: the finite case as `StrongEstimate C`;
 * `lineStrongMaximalEstimate'`, `lineStrongMaximalEstimate_leftEndpoint'`: estimates (12.1)
@@ -36,7 +36,7 @@ theorem interfaces {p : ℝ} (hp : 1 ≤ p) :
   interfaces_of hp (fun _ hϱ => packingFailures hϱ)
     (fun _ _ h6 h' h => narrowCount_of hp h6 h' h)
 
-/-- **Theorem 1.2, estimate (1.7).** -/
+/-- **Estimate (11.11)**, `∫ (H^*)^p dm ≤ C_p 𝓔_p`, for every `p ≥ 1`. -/
 theorem momentMaximalEstimate' (p : ℝ) (hp : 1 ≤ p) :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ p ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤

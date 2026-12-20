@@ -30,13 +30,9 @@ with larger indices on the left. Let $`G_n=G_{[0,n)}`$ for $`n\ge0`$, $`G_n=G_{[
 \int_{𝕋}\max_{-M\le n\le N}\log|a_n(e(x))|\,dm(x)\le C\,\mathcal E ,
 ```
 
-that the same holds with $`\sup_{n\in ℤ}`$ for every sequence of finite energy, and that for $`1\le p\lt\infty`$
+and that the same holds with $`\sup_{n\in ℤ}`$ for every sequence of finite energy.
 
-```math
-\int_{𝕋}\Bigl(\max_{-M\le n\le N}\log|a_n(e(x))|\Bigr)^p\,dm(x)\le C_p\int_{𝕋}\Bigl(\bigl(\log|a_N(e(x))|\bigr)^p+\bigl(\log|a_{-M}(e(x))|\bigr)^p\Bigr)\,dm(x).
-```
-
-The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the parts of the draft that are not formalized were removed, Theorems 1.1 and 1.2 were restated for the evolution normalized at an interior point, and the manuscript was rewritten in the notation of the companion paper on the weak estimate). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
+The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the parts of the draft that are not formalized were removed, Theorems 1.1 and 1.2 were restated for the evolution normalized at an interior point, the manuscript was rewritten in the notation of the companion paper on the weak estimate, and the moment estimate was dropped from Theorem 1.2). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
 
 ## Formalized statements
 
@@ -44,10 +40,8 @@ The source is the manuscript [The strong nonlinear Carleson conjecture holds](st
 |---|---|
 | Theorem 1.1, estimate (1.2) | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the evolution |
 | Theorem 1.2, estimate (1.6), finite and infinite sequences | `latticeMaximalEstimate` |
-| Theorem 1.2, estimate (1.7), $`1\le p\lt\infty`$ | `latticeMomentEstimate` |
-| Identity (1.5) | `integral_log_oscProd` |
 
-All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same five statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
+All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same three statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
 
 The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorem 1.1 and in the infinite case of (1.6) are integrated as functions with values in `ℝ≥0∞`. In (1.6) for finite sequences the energy $`\mathcal E=\mathcal E_ℤ`$ is written as $`\mathcal E_{[-M,N)}`$, which is the same number since $`\alpha`$ vanishes outside $`[-M,N)`$. In Theorem 1.1 the constant is quantified separately instead of being $`\pi`$ times the constant of Theorem 1.2.
 

@@ -7,7 +7,7 @@ public import StrongCarleson.MainTheoremTail
 
 Section 11.5 of the manuscript. Given Proposition 9.1 (`SmallHeights`), Proposition 11.1
 (`TailBound`) and the maximal estimates (5.11), (5.12) of Lemma 5.3 (`WeakMaxBound`,
-`StrongMaxBound`), the layer cake formula gives the moment estimate (1.7)
+`StrongMaxBound`), the layer cake formula gives the moment estimate (11.11)
 (`moment_of_interfaces`). The case `p = 1` with the Plancherel identity (1.5) is estimate (1.6),
 and monotone convergence extends it to infinite sequences (`strong_of_moment`).
 
@@ -48,9 +48,9 @@ theorem StrongMaxBound.mono {p C C' : ℝ} (h : StrongMaxBound p C) (hC : C ≤ 
     StrongMaxBound p C' := fun N α hα =>
   (h N α hα).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hC (Ep_nonneg hα p)))
 
-/-! ### The moment estimate (1.7) -/
+/-! ### The moment estimate (11.11) -/
 
-/-- The constant of (1.7) produced by the argument of Section 11.5 from the constants of
+/-- The constant of (11.11) produced by the argument of Section 11.5 from the constants of
 Propositions 9.1, 11.1 and of Lemma 5.3. -/
 def momentConst (p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ) : ℝ :=
   p * (4 ^ p * C₁ + max 1 (K₁ * σs) ^ p * C₁ +
@@ -118,7 +118,7 @@ theorem integral_maxHeight_rpow_le {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp
   congr 1
   ring
 
-/-- **Theorem 1.2 for `M = 0`, estimate (1.7)**, derived in Section 11.5 from Proposition 9.1,
+/-- **Estimate (11.11)**, derived in Section 11.5 from Proposition 9.1,
 Proposition 11.1 and the estimates (5.11), (5.12) of Lemma 5.3. -/
 theorem moment_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p) (hδ : 0 < δ) (hσ : 1 ≤ σs)
     (hK : 0 < K₁) (h1 : SmallHeights p C₁) (h2 : TailBound p δ σs K₁ C₂)
@@ -153,7 +153,7 @@ theorem iSup_ofReal_height (α : ℕ → ℂ) (x : UnitAddCircle) :
   rw [← hn]
   exact le_iSup (fun n => ENNReal.ofReal (height α n x)) n
 
-/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** from the case `p = 1` of (1.7): the finite
+/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** from the case `p = 1` of (11.11): the finite
 estimate follows from `E_1 = E`, and the estimate for infinite sequences by monotone convergence. -/
 theorem strong_of_moment {C : ℝ} (hC : 0 < C)
     (h : ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
@@ -189,7 +189,7 @@ theorem strongEstimate_of_moment {C : ℝ} (hC : 0 < C)
       ∫ x, maxHeight α N x ^ (1 : ℝ) ∂mT ≤ C * Ep 1 α N) : StrongEstimate C :=
   (strong_of_moment hC h).1
 
-/-- **Theorem 1.2 for `M = 0`, estimate (1.7)** in the form of `momentMaximalEstimate`. -/
+/-- **Estimate (11.11)** in the form of `momentMaximalEstimate`. -/
 theorem momentMaximalEstimate_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p)
     (hδ : 0 < δ) (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights p C₁)
     (h2 : TailBound p δ σs K₁ C₂) (h3 : WeakMaxBound p C₃) (h4 : StrongMaxBound p C₄) :

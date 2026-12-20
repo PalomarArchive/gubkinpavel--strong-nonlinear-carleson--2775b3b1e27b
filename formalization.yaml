@@ -6,7 +6,7 @@ project:
     Lean formalization of the strong maximal estimate for the SU(1,1) nonlinear
     Fourier transform on the real line for the evolution normalized at an
     arbitrary point (Theorem 1.1 of the source, estimate (1.2)) and of its
-    two-sided discrete counterpart (Theorem 1.2, estimates (1.6) and (1.7)).
+    two-sided discrete counterpart (Theorem 1.2, estimate (1.6)).
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
@@ -32,8 +32,9 @@ sources:
       manuscript was rewritten in the notation of the companion paper on the weak
       estimate (X(c), xi, the circle R/Z with e(x), the energy
       E_I = -2 sum log rho_k, log|a| instead of log|a|^2, the oscillating product (1.4)
-      with larger indices on the left). SHA-256
-      8a440c9884793084f41870ece03d8833e978cf276a188b5e43da42d91b6e3d2f.
+      with larger indices on the left). The moment estimate was then dropped from
+      Theorem 1.2; the moments are bounded only inside the proof, in (11.11). SHA-256
+      ead5f41201182239a1e15cd2e08e55d5d0315023274678a04fb7737a7a7a6306.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -49,10 +50,10 @@ status:
     Challenge states the well-posedness of the evolution G(t,xi) normalized at r
     (lineEvolution), Theorem 1.1 (estimate (1.2) for its upper left entry a(t,xi)),
     Theorem 1.2 (estimate (1.6) for two-sided finite sequences and for sequences of
-    finite energy, estimate (1.7) for real 1 <= p < infinity) and identity (1.5).
-    The library also proves the one-sided estimates (12.1) and (12.2) for the
+    finite energy). The library also proves identity (1.5), the moment estimate
+    (11.11) for one-sided products and every real 1 <= p < infinity, the one-sided estimates (12.1) and (12.2) for the
     transfers G_{[s,t)} and the estimate for data normalized at minus infinity
-    stated after Theorem 1.1. The manuscript contains no other results. All five
+    stated after Theorem 1.1. The manuscript contains no other results. All three
     theorems are proved in Solution and listed in comparator.json, with only the
     axioms propext, Classical.choice and Quot.sound. The library and Solution
     contain no sorry; the proof stubs of Challenge are the only placeholders and
@@ -119,18 +120,8 @@ review:
 alignment:
   namespace: "StrongCarleson"
   statements:
-    - source: "Identity (1.5)"
-      lean: "StrongCarleson.integral_log_oscProd"
-      module: "Challenge"
-      status: "proved"
-      note: "Proved in Solution; checked by Comparator."
     - source: "Theorem 1.2, estimate (1.6), finite and infinite case"
       lean: "StrongCarleson.latticeMaximalEstimate"
-      module: "Challenge"
-      status: "proved"
-      note: "Proved in Solution; checked by Comparator."
-    - source: "Theorem 1.2, estimate (1.7)"
-      lean: "StrongCarleson.latticeMomentEstimate"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."

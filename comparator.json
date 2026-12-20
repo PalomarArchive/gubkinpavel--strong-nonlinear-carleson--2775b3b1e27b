@@ -2,9 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "StrongCarleson.integral_log_oscProd",
     "StrongCarleson.latticeMaximalEstimate",
-    "StrongCarleson.latticeMomentEstimate",
     "StrongCarleson.lineEvolution_wellPosed",
     "StrongCarleson.lineMaximalEstimate"
   ],

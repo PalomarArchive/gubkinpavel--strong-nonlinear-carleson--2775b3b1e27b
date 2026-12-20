@@ -188,7 +188,7 @@ theorem momentConst_nonneg {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 0 ≤
     (h1 : 0 ≤ C₁) (h2 : 0 ≤ C₂) (h3 : 0 ≤ C₃) (h4 : 0 ≤ C₄) :
     0 ≤ momentConst p δ σs K₁ C₁ C₂ C₃ C₄
 ```
-Явная константа оценки (1.7).
+Явная константа оценки (11.11).
 
 ```lean
 theorem integral_maxHeight_rpow_le {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 ≤ p) (hδ : 0 < δ)
@@ -207,7 +207,7 @@ theorem moment_of_interfaces {p δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hp : 1 �
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
       ∫ x, maxHeight α N x ^ p ∂mT ≤ C * Ep p α N
 ```
-**Теорема 1.2 при `M = 0`, оценка (1.7)** из интерфейсов. Константа:
+**Оценка (11.11)** из интерфейсов. Константа:
 `momentConst p δ σs K₁ (max C₁ 0) (max C₂ 0) (max C₃ 0) (max C₄ 0) + 1`.
 
 ```lean
@@ -228,7 +228,7 @@ theorem strong_of_moment {C : ℝ} (hC : 0 < C)
       ∫⁻ x, ⨆ n : ℕ, ENNReal.ofReal (height α n x) ∂mT ≤
         ENNReal.ofReal C * ∑' j : ℕ, ENNReal.ofReal (-Real.log (1 - ‖α j‖ ^ 2))
 ```
-**Теорема 1.2 при `M = 0`, оценка (1.6)** из случая `p = 1` оценки (1.7): конечный случай и бесконечные
+**Теорема 1.2 при `M = 0`, оценка (1.6)** из случая `p = 1` оценки (11.11): конечный случай и бесконечные
 последовательности (монотонная сходимость), с той же константой.
 
 ```lean
