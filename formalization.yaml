@@ -37,7 +37,7 @@ sources:
       intermediate estimates are stated with the energy E instead of the p-th
       moment, the constants are absolute, and (11.11) is the bound
       int H^* dm <= C_12 E. Theorem statements and numbering did not change. SHA-256
-      e3f5407d00c0ab4dc44b073a781b8e91151ef524cd4fae18275219f4451bea17.
+      de4ae3d2d3df4b9a3e8869bd683242b2221fc734854c6ffcede5464961e488f2.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -52,8 +52,9 @@ status:
   scope: >-
     Challenge states the well-posedness of the evolution G(t,xi) normalized at r
     (lineEvolution), Theorem 1.1 (estimate (1.2) for its upper left entry a(t,xi)),
-    Theorem 1.2 (estimate (1.6) for two-sided finite sequences and for sequences of
-    finite energy). The library also proves identity (1.5), estimate (11.11)
+    Theorem 1.2 (estimate (1.6) for two-sided sequences of finite energy with
+    possibly infinite support). The library also proves the special case of
+    sequences supported in [-M,N), identity (1.5), estimate (11.11)
     for one-sided products, the one-sided estimates (12.1) and (12.2) for the
     transfers G_{[s,t)} and the estimate for data normalized at minus infinity
     stated after Theorem 1.1. The manuscript contains no other results. All three
@@ -74,11 +75,9 @@ automation:
   notes: "The user supplied the manuscript, the plan and the project instructions. Claude Fable 5.2 wrote and checked the Lean code; Claude Opus 5.5 prepared the repository and the README, restated the theorems after the revision of the manuscript and wrote the modules OneSidedDefs, LatticeBridge, Lattice and LineNormalized."
 fidelity:
   divergences: >-
-    The circle is the additive unit circle with normalized Haar measure. The
-    infinite case of (1.6) is stated in extended nonnegative reals without the
-    finite-energy hypothesis (it is trivial for infinite energy). In the finite
-    case of (1.6) the total energy E = E_Z is written as E_{[-M,N)}, which is equal
-    since alpha vanishes outside [-M,N). The continuous equation is stated in
+    The circle is the additive unit circle with normalized Haar measure. Theorem
+    1.2 is stated in extended nonnegative reals without the finite-energy
+    hypothesis (it is trivial for infinite energy). The continuous equation is stated in
     integral form (IsScattering), and lineEvolution F r t xi is the value at t of
     its solution on R with the value Id at r (the identity if no solution exists,
     which lineEvolution_wellPosed excludes for F integrable on bounded intervals).
@@ -123,7 +122,7 @@ review:
 alignment:
   namespace: "StrongCarleson"
   statements:
-    - source: "Theorem 1.2, estimate (1.6), finite and infinite case"
+    - source: "Theorem 1.2, estimate (1.6)"
       lean: "StrongCarleson.latticeMaximalEstimate"
       module: "Challenge"
       status: "proved"

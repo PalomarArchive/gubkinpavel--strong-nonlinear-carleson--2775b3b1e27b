@@ -186,26 +186,25 @@ with $G_{[s,s)}=\Id$. Larger indices appear on the left, so that $G_{[s,u)}=G_{[
 As on the line, we normalize at an interior point. Let $G_n(z)=G_{[0,n)}(z)$ for $n\ge0$ and $G_n(z)=G_{[n,0)}(z)^{-1}$ for $n<0$. This is the discrete evolution with $G_0=\Id$, in which the factor with index $n$ acts from the left at the step from $n$ to $n+1$. Let $a_n$ be its upper left entry. Then $|a_n|=|a_{[0,n)}|$ for $n\ge0$ and $|a_n|=|a_{[n,0)}|$ for $n<0$.
 
 \begin{theorem}\label{t1.2}
-There is an absolute constant $C$ such that for all integers $M,N\ge0$ and every sequence $\alpha$ with $\alpha_k=0$ for $k\notin[-M,N)$,
+There is an absolute constant $C$ such that for every sequence $\alpha=(\alpha_k)_{k\in\Z}$ in $\D$ with $\En<\infty$,
 \begin{equation}\label{e1.6}
-\int_{\T}\max_{-M\le n\le N}\log|a_n(e(x))|\,dm(x)\le C\En.
+\int_{\T}\sup_{n\in\Z}\log|a_n(e(x))|\,dm(x)\le C\En.
 \end{equation}
-If $\En<\infty$, the same holds for every sequence $\alpha$, with the maximum replaced by the supremum over all $n\in\Z$.
 \end{theorem}
 
-For $M=0$ the products $G_n$ are the transfers from $0$ normalized at $-\infty$, and \eqref{e1.6} reads
+The support of $\alpha$ may be infinite in both directions. If $\alpha_k=0$ for $k\notin[-M,N)$, the factors with indices outside $[-M,N)$ equal $\Id$, so $G_n=G_N$ for $n\ge N$ and $G_n=G_{-M}$ for $n\le-M$, and the supremum in \eqref{e1.6} is the maximum over $-M\le n\le N$. If $\alpha_k=0$ for $k<0$, then $G_n=\Id$ for $n\le0$, the products $G_n$ with $n\ge0$ are the transfers from $0$ normalized at $-\infty$, and \eqref{e1.6} reads
 \[
-\int_{\T}\max_{0\le t\le N}\log|a_{[0,t)}(e(x))|\,dm(x)\le C\En.
+\int_{\T}\sup_{t\ge0}\log|a_{[0,t)}(e(x))|\,dm(x)\le C\En.
 \]
 This case, in which all products start at the same index, is the heart of the matter. The general case reduces to it by a reflection (Section~\ref{ss11.6}). Theorem~\ref{t1.2} is the lattice counterpart of Conjecture~1.2 in~\cite{MTT03a} for intervals with one fixed endpoint. Three features of \eqref{e1.6} should be kept in mind.
 \begin{itemize}
-\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5} the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $\En/2$, so the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the two terminal functions.
-\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_k|$, and the constant does not depend on $M$ and $N$. For a single nonzero coefficient $\alpha_0$, $\log|a_1|=\En/2$ at every point, so $\En$ cannot be replaced by $\sum|\alpha_k|^2$ as $|\alpha_0|\to1$.
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5}, for $M,N\ge0$ the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $(\En_{[0,N)}+\En_{[-M,0)})/2$, which tends to $\En/2$ as $M,N\to\infty$. So the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the functions $\log|a_N|$ and $\log|a_{-M}|$ for large $M$ and $N$.
+\item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_k|$, and the constant does not depend on the support of $\alpha$. For a single nonzero coefficient $\alpha_0$, $\log|a_1|=\En/2$ at every point, so $\En$ cannot be replaced by $\sum|\alpha_k|^2$ as $|\alpha_0|\to1$.
 \item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|$, equivalently $-\frac12\log(1-|b_n/a_n|^2)$, and not $a_n$ itself.
 \end{itemize}
 
 \subsection{Outline of the proof}\label{ss1.3}
-The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Up to Section~\ref{ss11.5} we treat the case $M=0$; Section~\ref{ss11.6} reduces the general case to it. Here is a guided tour of the case $M=0$. It is written so that it can be read before, and again after, the proofs. We fix $N$ and $\alpha_0,\dots,\alpha_{N-1}$, write $\En=\En_{[0,N)}$, identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle, and work with the \emph{heights} $H_n=2\log|a_{[0,n)}|=\log|a_{[0,n)}|^2$, $0\le n\le N$.
+The proof of Theorem~\ref{t1.2} occupies Sections~\ref{s3}--\ref{s11}. Up to Section~\ref{ss11.5} we treat finite sequences $\alpha_0,\dots,\alpha_{N-1}$ with all products starting at the index $0$; Section~\ref{ss11.5} passes to infinite one-sided sequences, and Section~\ref{ss11.6} reduces the general case to them. Here is a guided tour of the finite one-sided case. It is written so that it can be read before, and again after, the proofs. We fix $N$ and $\alpha_0,\dots,\alpha_{N-1}$, write $\En=\En_{[0,N)}$, identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle, and work with the \emph{heights} $H_n=2\log|a_{[0,n)}|=\log|a_{[0,n)}|^2$, $0\le n\le N$.
 
 \emph{The layer-cake formula and two regimes.} For $H^*=\max_nH_n$ we have
 \[
@@ -374,9 +373,9 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
 \subsection{Structure of the paper}\label{ss1.5}
 \emph{Prerequisites.} Section~\ref{s2} records the standard facts about harmonic and subharmonic functions, disk maps and maximal functions used below. We also use orthogonal Fourier projections in $L^2(\T,\ell^2)$, applied coordinate by coordinate. The Poisson chain is a finite sequence of points on concentric circles. Each expectation can be read as an iterated integral.
 
-\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} proves the entropy identities and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof for $M=0$, and Section~\ref{ss11.6} passes to two-sided products. Section~\ref{s12} passes to the continuous model and proves Theorem~\ref{t1.1}.
+\emph{Organization.} Figure~\ref{f1.4} shows the logical structure. Section~\ref{s2} collects the standard facts and the few computations in hyperbolic geometry that are specific to this paper. Section~\ref{s3} extends the product to the disk and defines heights and responses. Section~\ref{s4} proves the entropy identities and introduces the Hilbert space model of the mismatch. Section~\ref{s5} sets up dyadic arcs, the Poisson chain and the maximal functions. The packing, propagation and displacement estimates of Sections~\ref{s6}--\ref{s8} enter a common recursion in Section~\ref{s9}. Sections~\ref{s10} and~\ref{s11} treat large heights and complete the proof for one-sided sequences, and Section~\ref{ss11.6} passes to two-sided sequences. Section~\ref{s12} passes to the continuous model and proves Theorem~\ref{t1.1}.
 
-\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. From Section~\ref{s2} on we identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle $\partial\D$, so that functions on $\T$ are functions on the circle and $m$ is normalized arc length; we also write $\T$ for the circle. In Sections~\ref{s3}--\ref{ss11.5} we assume $M=0$ and use the notation of Section~\ref{ss1.3}: $\En=\En_{[0,N)}$, $H_n=\log|a_{[0,n)}|^2$, and $H^*=\max_{0\le n\le N}H_n$. By \eqref{e1.5}, $\int_{\T}H_N\,dm=\En$. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
+\emph{Conventions.} We write $X\lesssim Y$ for $X\le CY$ with an absolute constant $C$, and $X\asymp Y$ for $X\lesssim Y\lesssim X$. Subscripts indicate allowed dependences. From Section~\ref{s2} on we identify $x\in\T$ with the point $\zeta=e(x)$ of the unit circle $\partial\D$, so that functions on $\T$ are functions on the circle and $m$ is normalized arc length; we also write $\T$ for the circle. In Sections~\ref{s3}--\ref{ss11.5} we consider a finite sequence $\alpha_0,\dots,\alpha_{N-1}$ and use the notation of Section~\ref{ss1.3}: $\En=\En_{[0,N)}$, $H_n=\log|a_{[0,n)}|^2$, and $H^*=\max_{0\le n\le N}H_n$. By \eqref{e1.5}, $\int_{\T}H_N\,dm=\En$. Constants in inequalities are independent of $N$, the thresholds and the parameters unless indicated. Remainders in Taylor expansions are for a fixed finite sequence. Constants that are referred to later carry a fixed index $(C_H,C_7,C_8,\ldots)$. The symbols that persist across sections are collected in Table~\ref{tab1}.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.7mm]},font=\scriptsize,
@@ -392,7 +391,7 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
   \node[box] (P91) at (-3.61,-4.72) {Propositions~\ref{t9.1}, \ref{t9.2}\\ small heights, recursion};
   \node[box] (L101) at (1.16,-4.72) {Lemmas~\ref{t10.1}, \ref{t10.2}\\ narrow separation};
   \node[box] (P111) at (4.99,-4.72) {Proposition~\ref{t11.1}\\ large heights};
-  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\max_n\log|a_n|\,dm\le C\En$};
+  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\sup_n\log|a_n|\,dm\le C\En$};
   \node[box] (T11) at (0,-7.71) {Theorem~\ref{t1.1}\\ continuous maximal inequality};
   \draw[->] (L51) -- (S6);
   \draw[->] (L41.200) -- (S6.north east);
@@ -1633,7 +1632,7 @@ Choose $\sigma_*>K_1$ large enough also for the estimate on children. For each d
 Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. By \eqref{e3.8} and continuity there is a first arc $Q$ through $x$ with $\max_id(u_i(z_Q))>K_1\sigma$. On every strict ancestor all forward heights are at most $K_1\sigma<\sigma^2$. Thus this first arc is retained as soon as the depth limit reaches its generation. Taking the increasing limit in \eqref{e11.10} proves \eqref{e11.2}.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{t1.2} for $M=0$}\label{ss11.5}
+\subsection{Proof of Theorem \ref{t1.2} for one-sided sequences}\label{ss11.5}
 For a finite product write
 \[
 \int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
@@ -1652,10 +1651,15 @@ The first integral is at most $\delta^{-1}\int\sG^*\,dm$ by the layer-cake formu
 \end{equation}
 with an absolute constant $C_{12}$.
 
-Since $H^*=2\max_{0\le n\le N}\log|a_{[0,n)}|$, \eqref{e11.11} is \eqref{e1.6} for $M=0$, with $C_{12}/2$ in place of $C$. For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
+Put $C=C_{12}/2$. Since $H^*=2\max_{0\le n\le N}\log|a_{[0,n)}|$, \eqref{e11.11} gives
+\[
+\int_{\T}\max_{0\le n\le N}\log|a_{[0,n)}(e(x))|\,dm(x)\le C\En_{[0,N)}.
+\]
+For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy at most $\En_{[0,\infty)}$ and leaves the products $G_{[0,n)}$ for smaller $n$ unchanged. The truncated maxima increase to the supremum over all $n\ge0$, so by monotone convergence
 \begin{equation}\label{e11.12}
 \int_{\T}\sup_{n\ge0}\log|a_{[0,n)}(e(x))|\,dm(x)\le C\,\En_{[0,\infty)}.
 \end{equation}
+This is \eqref{e1.6} for sequences with $\alpha_k=0$ for $k<0$.
 \qed
 
 \begin{remark}[Where the gains come from]\label{t11.4}
@@ -1685,13 +1689,11 @@ Conjugation by a diagonal matrix does not change the upper left entry, and the u
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t1.2}]
-Let $M,N\ge0$ and let $\alpha$ be supported in $[-M,N)$. Put $\beta_l=\alpha_{-1-l}$ for $0\le l<M$. For $0\le n\le N$ we have $a_n=a_{[0,n)}$, which depends only on $\alpha_0,\dots,\alpha_{N-1}$. For $-M\le n\le0$ we have $|a_n|=|a_{[n,0)}|$, and Lemma~\ref{t11.5} with $L=M$ gives $|a_n(\zeta)|=|a^\beta_{[0,-n)}(\ol\zeta)|$. Put
+Let $\alpha$ be a sequence of finite energy, and put $\beta_l=\alpha_{-1-l}$ for $l\ge0$. For $n\ge0$ we have $a_n=a_{[0,n)}$, which depends only on $\alpha_0,\dots,\alpha_{n-1}$. For $n=-i<0$ we have $|a_n|=|a_{[-i,0)}|$, and Lemma~\ref{t11.5} with $L=i$ gives $|a_n(\zeta)|=|a^\beta_{[0,i)}(\ol\zeta)|$. Put
 \[
-\sM_+(\zeta)=\max_{0\le n\le N}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\max_{0\le i\le M}\log|a^\beta_{[0,i)}(\ol\zeta)|.
+\sM_+(\zeta)=\sup_{n\ge0}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\sup_{i\ge0}\log|a^\beta_{[0,i)}(\ol\zeta)|.
 \]
-The maximum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so it is at most $\sM_++\sM_-$. Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e1.6} for $M=0$ to the two one-sided sequences $\alpha_0,\dots,\alpha_{N-1}$ and $\beta_0,\dots,\beta_{M-1}$. This gives the bound $C(\En_{[0,N)}+\En^\beta_{[0,M)})=C(\En_{[0,N)}+\En_{[-M,0)})=C\En$, which is \eqref{e1.6}.
-
-For a two-sided sequence of finite energy, apply \eqref{e11.12} in the same way to $(\alpha_k)_{k\ge0}$ and to $(\alpha_{-1-l})_{l\ge0}$, using that $\sup_{n\in\Z}\log|a_n|\le\sup_{n\ge0}\log|a_n|+\sup_{n\le0}\log|a_n|$ and that Lemma~\ref{t11.5} applies to each finite truncation.
+The supremum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so it is at most $\sM_++\sM_-$. Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e11.12} to the two one-sided sequences $(\alpha_k)_{k\ge0}$ and $(\beta_l)_{l\ge0}$. This gives the bound $C(\En_{[0,\infty)}+\En^\beta_{[0,\infty)})=C(\En_{[0,\infty)}+\En_{(-\infty,0)})=C\En$, which is \eqref{e1.6}.
 \end{proof}
 
 \section{The continuous maximal estimate}\label{s12}
@@ -1724,7 +1726,7 @@ because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwa
 \[
 \exp\bigl(X(c_kz^{k+1})\bigr)=\cosh|c_k|\,\Id+\sinh|c_k|\,X\Bigl(\frac{c_k}{|c_k|}z^{k+1}\Bigr)=\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix},
 \]
-which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Theorem~\ref{t1.2} with $M=0$ and Step~1 give
+which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Theorem~\ref{t1.2} for the parameters of Step~1, extended by zero outside $[0,N)$, and Step~1 give
 \begin{equation}\label{e12.3}
 \int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|a^\tau(n\tau,\xi)|\,d\xi\le\frac{\pi C}{\tau}\,\En_\tau\le\pi C\int_0^{\sR}|F|^2\,du.
 \end{equation}

@@ -12,7 +12,9 @@ conventions of `StrongCarleson.LatticeBridge`.
 
 * `integral_log_oscProd'`: identity (1.5), from the Plancherel identity (3.7) for the one-sided
   sequence `β_j = α_{s+j}`.
-* `latticeMaximalEstimate'`: estimate (1.6). For `0 ≤ n ≤ N` the height `2 log |a_n|` is a
+* `latticeMaximalEstimate'`: estimate (1.6), first for sequences supported in `[−M,N)` (the
+  maximum over `−M ≤ n ≤ N`), then for all sequences (Theorem 1.2, the supremum over `n ∈ ℤ`,
+  `latticeMaximal_infinite`). For `0 ≤ n ≤ N` the height `2 log |a_n|` is a
   height of the one-sided sequence `j ↦ α_j`; for `−M ≤ n ≤ 0` it is, by Lemma 11.5, a height
   of the reflected sequence `l ↦ α_{−1−l}` at the point `−x`. So the maximum over `[−M,N]` is at
   most the sum of the two one-sided maxima (proof of Theorem 1.2 in Section 11.6). The energy
@@ -181,8 +183,9 @@ theorem integral_log_oscProd' (α : ℤ → ℂ) (s t : ℤ) (hst : s ≤ t)
   simp only [log_oscProd]
   rw [integral_div, integral_height_eq_entropy' _ n hβ, energy_eq_entropy α s n hβ]
 
-/-- **Theorem 1.2, estimate (1.6)**, for finite two-sided sequences and for sequences of finite
-energy. -/
+/-- **Theorem 1.2, estimate (1.6)**: the special case of sequences supported in `[−M,N)` (with
+the maximum over `−M ≤ n ≤ N`) and the theorem itself for all sequences (with the supremum over
+`n ∈ ℤ`, in `ℝ≥0∞`). -/
 theorem latticeMaximalEstimate' :
     ∃ C : ℝ, 0 < C ∧
       (∀ (M N : ℕ) (α : ℤ → ℂ), (∀ k, ‖α k‖ < 1) →

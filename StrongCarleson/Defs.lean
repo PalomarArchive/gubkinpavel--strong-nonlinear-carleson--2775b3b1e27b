@@ -40,10 +40,6 @@ def oscProd (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) �
 def latticeEvolution (α : ℤ → ℂ) (n : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   if 0 ≤ n then oscProd α 0 n z else (oscProd α n 0 z)⁻¹
 
-/-- The energy `𝓔_{[s,t)} = −2 ∑_{s ≤ k < t} log ρ_k` of the block `[s,t)`. -/
-def energy (α : ℤ → ℂ) (s t : ℤ) : ℝ :=
-  -2 * ∑ k ∈ Finset.Ico s t, Real.log (rho (α k))
-
 /-! ### The nonlinear Fourier transform on the real line (Section 1.1) -/
 
 /-- The matrix `X(c) = [[0, c], [conj c, 0]]`. -/

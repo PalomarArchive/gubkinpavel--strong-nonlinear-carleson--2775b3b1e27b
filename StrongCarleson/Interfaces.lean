@@ -5,7 +5,7 @@ public import StrongCarleson.OneSidedDefs
 /-!
 # Interfaces between the parts of the proof
 
-`StrongEstimate C` is estimate (1.6) of Theorem 1.2 for `M = 0` with the constant `C`, written
+`StrongEstimate C` is estimate (1.6) of Theorem 1.2 for one-sided sequences with the constant `C`, written
 with the heights `log |a|²`. The continuous results of Section 12 are derived from it.
 -/
 

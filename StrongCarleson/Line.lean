@@ -7,7 +7,7 @@ public import StrongCarleson.HalfLine
 
 The estimate for data on the line normalized at `−∞` (the comment after Theorem 1.1) and
 the proof of Theorem 1.1 for `r = 0`, with heights `log |a|²`, with estimate (1.6) of
-Theorem 1.2 for `M = 0` as the hypothesis `StrongEstimate C` and with the constant `πC`. The
+Theorem 1.2 for one-sided sequences as the hypothesis `StrongEstimate C` and with the constant `πC`. The
 case of general `r` is in `StrongCarleson.LineNormalized`.
 
 * `leftSupported_of_strongEstimate`: `F ∈ L²(ℝ)` vanishes to the left of `x₀` and the equation

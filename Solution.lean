@@ -24,24 +24,19 @@ namespace StrongCarleson
 
 /-! ### Theorem 1.2 -/
 
-/-- **Theorem 1.2**, estimate (1.6). There is an absolute constant `C` such that for all
-`M, N ≥ 0` and every sequence `α` in the disk with `α_k = 0` for `k ∉ [−M,N)`,
-`∫_𝕋 max_{−M≤n≤N} log |a_n(e(x))| dm(x) ≤ C 𝓔`, and such that for every sequence in the disk
-`∫_𝕋 sup_{n∈ℤ} log |a_n(e(x))| dm(x) ≤ C 𝓔`. Here `𝓔 = 𝓔_ℤ`; in the first estimate it equals
-`𝓔_{[−M,N)}` because `α` vanishes outside `[−M,N)`. The second estimate is stated in `ℝ≥0∞`,
-so it is trivial when the energy is infinite; the manuscript assumes `𝓔 < ∞`. -/
+/-- **Theorem 1.2**, estimate (1.6). There is an absolute constant `C` such that for every
+sequence `α = (α_k)_{k∈ℤ}` in the disk `∫_𝕋 sup_{n∈ℤ} log |a_n(e(x))| dm(x) ≤ C 𝓔`, where
+`𝓔 = −2 ∑_{k∈ℤ} log ρ_k`. The support of `α` may be infinite. The supremum, the integral and the
+energy are taken in `ℝ≥0∞`, so the estimate is trivial when the energy is infinite; the
+manuscript assumes `𝓔 < ∞`. -/
 theorem latticeMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
-      (∀ (M N : ℕ) (α : ℤ → ℂ), (∀ k, ‖α k‖ < 1) →
-        (∀ k, k ∉ Finset.Ico (-(M : ℤ)) N → α k = 0) →
-        ∫ x, ⨆ n : Set.Icc (-(M : ℤ)) N, Real.log ‖latticeEvolution α n (circ x) 0 0‖
-            ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
-          C * energy α (-(M : ℤ)) N) ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) →
         ∫⁻ x, ⨆ n : ℤ, ENNReal.ofReal (Real.log ‖latticeEvolution α n (circ x) 0 0‖)
             ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
           ENNReal.ofReal C * ∑' k : ℤ, ENNReal.ofReal (-2 * Real.log (rho (α k))) := by
-  exact latticeMaximalEstimate'
+  obtain ⟨C, hC, -, h⟩ := latticeMaximalEstimate'
+  exact ⟨C, hC, h⟩
 
 /-! ### Theorem 1.1 -/
 

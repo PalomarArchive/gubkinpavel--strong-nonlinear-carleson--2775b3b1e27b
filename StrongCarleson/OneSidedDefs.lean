@@ -5,7 +5,7 @@ public import StrongCarleson.Defs
 /-!
 # One-sided products in the convention of the proof
 
-The proof of Theorem 1.2 for `M = 0` (Sections 3–11 of the manuscript) is formalized for the
+The proof of Theorem 1.2 for one-sided sequences (Sections 3–11 of the manuscript) is formalized for the
 one-sided products `nlft α n ζ = A_0(ζ) ⋯ A_{n−1}(ζ)`, ordered by increasing index from left to
 right, with the factors `A_j(ζ) = ρ_j⁻¹ [[1, α_j ζ^j], [conj α_j · ζ^{−j}, 1]]`. On the circle the
 factors are Hermitian, and conjugation by a diagonal unitary matrix turns the adjoint of

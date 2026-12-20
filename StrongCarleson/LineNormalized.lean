@@ -10,7 +10,7 @@ public import StrongCarleson.ScatteringWellPosed
 * `lineEvolution_wellPosed'`: the solution on `ℝ` with `G(r,ξ) = Id` exists and is unique
   (`scattering_wellPosed'` with `S = ℝ`), and `lineEvolution F r t ξ` is its value at `t`.
 * `lineMaximalEstimate'`: estimate (1.2) with the constant `πC`, where `C` is a constant in the
-  one-sided estimate (1.6) for `M = 0` in the form `StrongEstimate C` (heights `log |a|²`).
+  estimate (1.6) for one-sided sequences in the form `StrongEstimate C` (heights `log |a|²`).
   Translating `r` to the origin conjugates the evolution by `diag(e^{iξr}, e^{−iξr})`, which does
   not change the upper left entry; for the evolution normalized at `0` the estimate with
   `log |a|²` is `line_of_strongEstimate` (the two half-lines of Section 12, estimates (12.1) and

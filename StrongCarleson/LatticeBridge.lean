@@ -5,7 +5,7 @@ public import StrongCarleson.MeshHeight
 /-!
 # The oscillating product (1.4) and the one-sided products of the proof
 
-The proof of Theorem 1.2 for `M = 0` is formalized for the one-sided products `nlft`
+The proof of Theorem 1.2 for one-sided sequences is formalized for the one-sided products `nlft`
 (`StrongCarleson.OneSidedDefs`). This file relates them to the oscillating products `oscProd`
 of (1.4) on the circle.
 
@@ -32,6 +32,10 @@ open scoped Matrix ComplexConjugate
 open MeasureTheory
 
 namespace StrongCarleson
+
+/-- The energy `𝓔_{[s,t)} = −2 ∑_{s ≤ k < t} log ρ_k` of the block `[s,t)`. -/
+def energy (α : ℤ → ℂ) (s t : ℤ) : ℝ :=
+  -2 * ∑ k ∈ Finset.Ico s t, Real.log (rho (α k))
 
 namespace TwoSided
 

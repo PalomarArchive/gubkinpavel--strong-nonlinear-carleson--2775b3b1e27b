@@ -139,7 +139,7 @@ theorem iSup_ofReal_height (α : ℕ → ℂ) (x : UnitAddCircle) :
   rw [← hn]
   exact le_iSup (fun n => ENNReal.ofReal (height α n x)) n
 
-/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** from (11.11): the finite estimate is (11.11),
+/-- **Theorem 1.2 for one-sided sequences, estimate (1.6)** from (11.11): the finite estimate is (11.11),
 and the estimate for infinite sequences follows by monotone convergence. -/
 theorem strong_of_finite {C : ℝ} (hC : 0 < C) (hfin : StrongEstimate C) :
     (∀ (N : ℕ) (α : ℕ → ℂ), (∀ j < N, ‖α j‖ < 1) →
@@ -161,7 +161,7 @@ theorem strong_of_finite {C : ℝ} (hC : 0 < C) (hfin : StrongEstimate C) :
     ENNReal.ofReal_sum_of_nonneg fun j _ => neg_log_one_sub_sq_nonneg (hα j)]
   exact mul_le_mul' le_rfl (sum_le_tsum _)
 
-/-- **Theorem 1.2 for `M = 0`, estimate (1.6)** in the form of `strongMaximalEstimate`, from the
+/-- **Theorem 1.2 for one-sided sequences, estimate (1.6)** in the form of `strongMaximalEstimate`, from the
 interfaces of Section 11.5. -/
 theorem strongMaximalEstimate_of_interfaces {δ σs K₁ C₁ C₂ C₃ C₄ : ℝ} (hδ : 0 < δ)
     (hσ : 1 ≤ σs) (hK : 0 < K₁) (h1 : SmallHeights C₁) (h2 : TailBound δ σs K₁ C₂)

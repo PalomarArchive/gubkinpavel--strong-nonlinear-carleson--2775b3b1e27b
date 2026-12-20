@@ -24,26 +24,26 @@ The formalization also covers the discrete estimate on the integers, from which 
 G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\ -\bar\alpha_kz^{-k-1}&1\end{pmatrix},
 ```
 
-with larger indices on the left. Let $`G_n=G_{[0,n)}`$ for $`n\ge0`$, $`G_n=G_{[n,0)}^{-1}`$ for $`n<0`$, and let $`a_n`$ be the upper left entry of $`G_n`$. With $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$, Theorem 1.2 states that for all $`M,N\ge0`$ and $`\alpha`$ supported in $`[-M,N)`$
+with larger indices on the left. Let $`G_n=G_{[0,n)}`$ for $`n\ge0`$, $`G_n=G_{[n,0)}^{-1}`$ for $`n<0`$, and let $`a_n`$ be the upper left entry of $`G_n`$. With $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$, Theorem 1.2 states that for every such sequence with $`\mathcal E=\mathcal E_ℤ\lt\infty`$, whose support may be infinite in both directions,
 
 ```math
-\int_{𝕋}\max_{-M\le n\le N}\log|a_n(e(x))|\,dm(x)\le C\,\mathcal E ,
+\int_{𝕋}\sup_{n\in ℤ}\log|a_n(e(x))|\,dm(x)\le C\,\mathcal E .
 ```
 
-and that the same holds with $`\sup_{n\in ℤ}`$ for every sequence of finite energy.
+For $`\alpha`$ supported in $`[-M,N)`$ the supremum is the maximum over $`-M\le n\le N`$.
 
-The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the parts of the draft that are not formalized were removed, Theorems 1.1 and 1.2 were restated for the evolution normalized at an interior point, the manuscript was rewritten in the notation of the companion paper on the weak estimate, the moment estimate was dropped from Theorem 1.2, and the proof was specialized to $`p=1`$, with the intermediate estimates stated for the energy $`\mathcal E`$). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
+The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft of 14 December 2026; on 19–20 December 2026 the parts of the draft that are not formalized were removed, Theorems 1.1 and 1.2 were restated for the evolution normalized at an interior point, the manuscript was rewritten in the notation of the companion paper on the weak estimate, the moment estimate was dropped from Theorem 1.2, and the proof was specialized to $`p=1`$, with the intermediate estimates stated for the energy $`\mathcal E`$, and Theorem 1.2 was stated directly for sequences with infinite support). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
 
 ## Formalized statements
 
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
 | Theorem 1.1, estimate (1.2) | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the evolution |
-| Theorem 1.2, estimate (1.6), finite and infinite sequences | `latticeMaximalEstimate` |
+| Theorem 1.2, estimate (1.6) | `latticeMaximalEstimate` |
 
 All names are in the namespace `StrongCarleson`. `Solution.lean` proves the same three statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean`, `StrongCarleson/Defs.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
 
-The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorem 1.1 and in the infinite case of (1.6) are integrated as functions with values in `ℝ≥0∞`. In (1.6) for finite sequences the energy $`\mathcal E=\mathcal E_ℤ`$ is written as $`\mathcal E_{[-M,N)}`$, which is the same number since $`\alpha`$ vanishes outside $`[-M,N)`$. In Theorem 1.1 the constant is quantified separately instead of being $`\pi`$ times the constant of Theorem 1.2.
+The statements use normalized Haar measure on the circle `UnitAddCircle`. The suprema in Theorems 1.1 and 1.2 are integrated as functions with values in `ℝ≥0∞`. In Theorem 1.2 the energy is a sum in `ℝ≥0∞` too, so the hypothesis $`\mathcal E\lt\infty`$ is dropped: the estimate is trivial for infinite energy. In Theorem 1.1 the constant is quantified separately instead of being $`\pi`$ times the constant of Theorem 1.2.
 
 The core of the proof, Sections 3–11 of the manuscript, is formalized for the one-sided products with the heights $`\log|a_{[0,n)}|^2`$, in an equivalent convention for the factors; [`StrongCarleson/LatticeBridge.lean`](StrongCarleson/LatticeBridge.lean) relates it to the product above, including the reflection lemma for negative indices (Lemma 11.5). The mesh approximation of Section 12 is formalized with the phase frozen at the left endpoint of each cell; the manuscript freezes it at the right endpoint. Both give the same estimates.
 
