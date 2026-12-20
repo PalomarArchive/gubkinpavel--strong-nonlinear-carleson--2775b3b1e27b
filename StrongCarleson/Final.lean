@@ -6,7 +6,7 @@ public import StrongCarleson.NarrowCount
 public import StrongCarleson.LineTransfer
 
 /-!
-# Theorem 1.2 for one-sided sequences and estimates (12.1), (12.2)
+# Estimates (11.11), (11.12) for one-sided sequences and estimates (12.1), (12.2)
 
 The one-sided estimates for the products `nlft` of `StrongCarleson.OneSidedDefs`, with the
 heights `H_n = log |a_{[0,n)}|²`. The statements of `Challenge.lean` are derived from them in
@@ -14,7 +14,7 @@ heights `H_n = log |a_{[0,n)}|²`. The statements of `Challenge.lean` are derive
 
 * `interfaces`: the four interfaces of Section 11.5 (Propositions 9.1, 11.1, estimates (5.11),
   (5.12));
-* `strongMaximalEstimate'`: estimate (1.6) for one-sided sequences, finite and infinite case (the finite
+* `strongMaximalEstimate'`: estimates (11.11) and (11.12) for one-sided sequences (the finite
   case is estimate (11.11), `∫ H^* dm ≤ C 𝓔`);
 * `exists_strongEstimate`: the finite case as `StrongEstimate C`;
 * `lineStrongMaximalEstimate'`, `lineStrongMaximalEstimate_leftEndpoint'`: estimates (12.1)
@@ -35,7 +35,7 @@ theorem interfaces :
       TailBound (2⁻¹ ^ 10) σs K₁ C₂ ∧ WeakMaxBound C₃ ∧ StrongMaxBound C₄ :=
   interfaces_of (fun _ hϱ => packingFailures hϱ) (fun _ _ h6 h' h => narrowCount_of h6 h' h)
 
-/-- **Theorem 1.2 for one-sided sequences, estimate (1.6)**, for finite and for infinite sequences. The
+/-- **Estimates (11.11) and (11.12)** for one-sided sequences, finite and infinite. The
 finite case is estimate (11.11), `∫ H^* dm ≤ C 𝓔`. -/
 theorem strongMaximalEstimate' :
     ∃ C : ℝ, 0 < C ∧

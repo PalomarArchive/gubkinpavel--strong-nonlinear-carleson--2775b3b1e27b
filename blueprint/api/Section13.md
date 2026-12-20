@@ -6,7 +6,7 @@ ScatteringWellPosed} → HalfLine → Line`. Для итоговых теоре�
 `public import StrongCarleson.Line`.
 
 Зависимости: `StrongCarleson.Interfaces` (`StrongEstimate`, `mT`), `WeakCarleson.EvolutionGlue`
-(`IsEvolution`, Гронуолл, склейка). Теорема 1.2 для односторонних последовательностей используется только как гипотеза
+(`IsEvolution`, Гронуолл, склейка). Оценка (11.11) для односторонних последовательностей используется только как гипотеза
 `StrongEstimate C`. Других модулей `StrongCarleson` раздел не импортирует.
 
 Итоговые формулировки Challenge выражены через перенос `lineTransfer F s t k = G_{[s,t)}(k)`

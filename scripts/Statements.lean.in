@@ -4,8 +4,7 @@ module
 public import Mathlib
 --@ solution
 public import StrongCarleson.Defs
-public import StrongCarleson.Lattice
-public import StrongCarleson.LineNormalized
+public import StrongCarleson.TwoParameter
 --@ end
 
 --@ challenge
@@ -16,10 +15,10 @@ Main results of `strong Carleson/strong Carleson.tex` ("The strong nonlinear Car
 conjecture holds") that are in the scope of this formalization.
 
 * Theorem 1.1, estimate (1.2) (`lineMaximalEstimate`): the strong maximal estimate on the real
-  line for the evolution normalized at an arbitrary point `r`, and the well-posedness of that
-  evolution (`lineEvolution_wellPosed`).
-* Theorem 1.2, estimate (1.6) for two-sided sequences of finite energy, with possibly infinite
-  support (`latticeMaximalEstimate`).
+  line, uniformly over all bounded truncation intervals `[s,t)`, and the well-posedness of the
+  evolution that defines the transfers `G_{[s,t)}` (`lineEvolution_wellPosed`).
+* Theorem 1.2, estimate (1.6) (`latticeMaximalEstimate`): the same on the integer lattice, for
+  two-sided sequences of finite energy with possibly infinite support.
 
 The circle `𝕋` is `ℝ ⧸ ℤ` with normalized Haar measure `m`, and `e(x)` is `AddCircle.toCircle x`.
 Matrices carry the operator norm on Euclidean `ℂ²`; it is used only to define the integral
@@ -64,11 +63,6 @@ larger indices on the left. The empty product (`t ≤ s`) is the identity. -/
 def oscProd (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((List.range (t - s).toNat).reverse.map fun i : ℕ => oscFactor α (s + i) z).prod
 
-/-- The discrete evolution `G_n` normalized by `G_0 = Id` (Section 1.2): `G_n = G_{[0,n)}` for
-`n ≥ 0` and `G_n = G_{[n,0)}⁻¹` for `n < 0`. Its upper left entry is `a_n`. -/
-def latticeEvolution (α : ℤ → ℂ) (n : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  if 0 ≤ n then oscProd α 0 n z else (oscProd α n 0 z)⁻¹
-
 /-! ### The nonlinear Fourier transform on the real line (Section 1.1) -/
 
 /-- The matrix `X(c) = [[0, c], [conj c, 0]]`. -/
@@ -85,9 +79,11 @@ solution of the manuscript. -/
 def IsScattering (F : ℝ → ℂ) (ξ u₀ : ℝ) (S : Set ℝ) (Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   ContinuousOn Y S ∧ ∀ u ∈ S, Y u = 1 + ∫ v in u₀..u, scatGen F ξ v * Y v
 
-/-- The evolution `G(t,ξ)` normalized at `r` (Section 1.1): the value at `t` of the solution
-on `ℝ` of `∂ₜG = X(F(t) e^{2iξt}) G`, `G(r,ξ) = Id` (the identity when no solution exists; see
-`lineEvolution_wellPosed`). Its upper left entry `lineEvolution F r t ξ 0 0` is `a(t,ξ)`. -/
+/-- The evolution normalized at `r`: the value at `t` of the solution on `ℝ` of
+`∂ₜG = X(F(t) e^{2iξt}) G`, `G(r,ξ) = Id` (the identity when no solution exists; see
+`lineEvolution_wellPosed`). For `r < t` it is the transfer `G_{[r,t)}(ξ)` of (1.1), the value at
+`t` of the solution on `[r,t]` with the value `Id` at `r`, and `lineEvolution F r t ξ 0 0` is
+`a_{[r,t)}(ξ)`. -/
 def lineEvolution (F : ℝ → ℂ) (r t ξ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   open Classical in
   if h : ∃ Y, IsScattering F ξ r Set.univ Y then Classical.choose h t else 1
@@ -96,19 +92,19 @@ def lineEvolution (F : ℝ → ℂ) (r t ξ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ 
 /-! ### Theorem 1.2 -/
 
 /-- **Theorem 1.2**, estimate (1.6). There is an absolute constant `C` such that for every
-sequence `α = (α_k)_{k∈ℤ}` in the disk `∫_𝕋 sup_{n∈ℤ} log |a_n(e(x))| dm(x) ≤ C 𝓔`, where
-`𝓔 = −2 ∑_{k∈ℤ} log ρ_k`. The support of `α` may be infinite. The supremum, the integral and the
-energy are taken in `ℝ≥0∞`, so the estimate is trivial when the energy is infinite; the
-manuscript assumes `𝓔 < ∞`. -/
+sequence `α = (α_k)_{k∈ℤ}` in the disk
+`∫_𝕋 sup_{s,t∈ℤ, s<t} log |a_{[s,t)}(e(x))| dm(x) ≤ C 𝓔`, where `𝓔 = −2 ∑_{k∈ℤ} log ρ_k`. The
+support of `α` may be infinite. The supremum, the integral and the energy are taken in `ℝ≥0∞`,
+so the estimate is trivial when the energy is infinite; the manuscript assumes `𝓔 < ∞`. -/
 theorem latticeMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) →
-        ∫⁻ x, ⨆ n : ℤ, ENNReal.ofReal (Real.log ‖latticeEvolution α n (circ x) 0 0‖)
+        ∫⁻ x, ⨆ s : ℤ, ⨆ t : ℤ, ⨆ (_ : s < t),
+            ENNReal.ofReal (Real.log ‖oscProd α s t (circ x) 0 0‖)
             ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
           ENNReal.ofReal C * ∑' k : ℤ, ENNReal.ofReal (-2 * Real.log (rho (α k))) := by
 --@ proof
-  obtain ⟨C, hC, -, h⟩ := latticeMaximalEstimate'
-  exact ⟨C, hC, h⟩
+  exact latticeIntervalEstimate'
 --@ end
 
 /-! ### Theorem 1.1 -/
@@ -125,16 +121,17 @@ theorem lineEvolution_wellPosed (F : ℝ → ℂ) (r ξ : ℝ)
 --@ end
 
 /-- **Theorem 1.1**, estimate (1.2). There is an absolute constant `C` such that for every
-`F ∈ L²(ℝ)` and every `r ∈ ℝ`, `∫_ℝ sup_{t∈ℝ} log |a(t,ξ)| dξ ≤ C ‖F‖²_{L²(ℝ)}`, where `a(t,ξ)`
-is the upper left entry of the evolution normalized by `G(r,ξ) = Id`. The manuscript takes `C`
-to be `π` times the constant of Theorem 1.2; here `C` is quantified separately. The left side
-is an integral in `ℝ≥0∞`. -/
+`F ∈ L²(ℝ)`, `∫_ℝ sup_{s<t} log |a_{[s,t)}(ξ)| dξ ≤ C ‖F‖²_{L²(ℝ)}`, where `a_{[s,t)}(ξ)` is the
+upper left entry of the transfer `G_{[s,t)}(ξ) = lineEvolution F s t ξ` over `[s,t)`. The
+supremum and the integral are taken in `ℝ≥0∞`. The manuscript takes `C` to be `π` times the
+constant of Theorem 1.2; here `C` is quantified separately. -/
 theorem lineMaximalEstimate :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ r : ℝ,
-      ∫⁻ ξ : ℝ, ⨆ t : ℝ, ENNReal.ofReal (Real.log ‖lineEvolution F r t ξ 0 0‖) ≤
+    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
+      ∫⁻ ξ : ℝ, ⨆ s : ℝ, ⨆ t : ℝ, ⨆ (_ : s < t),
+          ENNReal.ofReal (Real.log ‖lineEvolution F s t ξ 0 0‖) ≤
         ENNReal.ofReal (C * ∫ t, ‖F t‖ ^ 2) := by
 --@ proof
-  exact lineMaximalEstimate'
+  exact lineIntervalEstimate'
 --@ end
 
 end StrongCarleson

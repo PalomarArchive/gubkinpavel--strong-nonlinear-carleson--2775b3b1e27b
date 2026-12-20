@@ -121,7 +121,7 @@
 \keywords{Nonlinear Fourier transform, nonlinear Carleson conjecture, Dirac scattering, maximal functions, hyperbolic geometry}
 
 \begin{abstract}
-We prove the strong $L^2$ maximal estimate for the $\SU$ nonlinear Fourier transform on the real line for the evolution normalized at an arbitrary point, that is, uniformly over the truncation intervals with one fixed endpoint. For potentials whose support is bounded on the left, this proves Conjecture~1.2 in~\cite{MTT03a} by Muscalu, Tao and Thiele. The estimate follows from the analogous result on the integer lattice.
+We prove the strong $L^2$ maximal estimate for the $\SU$ nonlinear Fourier transform on the real line, uniformly over all bounded truncation intervals. For potentials whose support is bounded on the left, this proves Conjecture~1.2 in~\cite{MTT03a} by Muscalu, Tao and Thiele. The estimate follows from the analogous result on the integer lattice.
 
 This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. The arguments in the paper have not been verified by a human.
 \end{abstract}
@@ -141,23 +141,20 @@ For $c\in\CC$, set $X(c)=\left(\begin{smallmatrix}0&c\\\bar c&0\end{smallmatrix}
 \end{equation}
 Thus $G=\Id$ to the left of the truncation interval, and $G_{[s,t)}(\xi)$ is the value at $t$ of the absolutely continuous solution of $\partial_uG=X(F(u)e^{2\ii\xi u})G$ on $[s,t]$ with $G(s,\xi)=\Id$. The solution exists and is unique, and later parts of the interval act from the left: $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$. The evolution matrices belong to $\SU$ (Section~\ref{s12}). We write their entries as $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ and denote the entries of $G_{[s,t)}$ by $a_{[s,t)}$ and $b_{[s,t)}$. Then $|a|^2-|b|^2=1$, so that $\log|a_{[s,t)}|\ge0$.
 
-Now let $F\in L^2(\R)$ and fix $r\in\R$. Let $G(t,\xi)$, $t\in\R$, be the evolution normalized at $r$, that is, the solution of $\partial_tG(t,\xi)=X(F(t)e^{2\ii\xi t})G(t,\xi)$ with $G(r,\xi)=\Id$, and let $a(t,\xi)$ be its upper left entry. By the composition rule,
-\[
-G(t,\xi)=G_{[r,t)}(\xi)\quad(t\ge r),\qquad G(t,\xi)=G_{[t,r)}(\xi)^{-1}\quad(t\le r).
-\]
+The following theorem gives a uniform estimate over all bounded truncation intervals.
 
 \begin{theorem}\label{t1.1}
-There is an absolute constant $C$ such that for every $F\in L^2(\R)$ and every $r\in\R$,
+There is an absolute constant $C$ such that for every $F\in L^2(\R)$,
 \begin{equation}\label{e1.2}
-\int_{\R}\sup_{t\in\R}\log|a(t,\xi)|\,d\xi\le C\|F\|_{L^2(\R)}^2.
+\int_{\R}\sup_{s<t}\log|a_{[s,t)}(\xi)|\,d\xi\le C\|F\|_{L^2(\R)}^2.
 \end{equation}
 \end{theorem}
 
-The inverse of a matrix in $\SU$ has the conjugate upper left entry. Hence $|a(t,\xi)|=|a_{[r,t)}(\xi)|$ for $t\ge r$ and $|a(t,\xi)|=|a_{[t,r)}(\xi)|$ for $t\le r$, so \eqref{e1.2} controls the supremum over all truncation intervals with one endpoint at $r$. If the support of $F$ is bounded on the left, take $r$ to the left of the support. Then $G(t,\xi)=\Id$ for $t\le r$, so $G$ is the evolution normalized by $G(-\infty,\xi)=\Id$ as in~\cite{MTT03a}, and \eqref{e1.2} reads
+The matrix $G_{[s,t)}(\xi)$ depends continuously on $s$ and $t$, so the supremum may be taken over rational $s<t$, and the integrand in \eqref{e1.2} is measurable. If the support of $F$ is bounded on the left, let $G(t,\xi)$ be the evolution normalized by $G(-\infty,\xi)=\Id$ as in~\cite{MTT03a}, and let $a(t,\xi)$ be its upper left entry. For $s$ to the left of the support, $G(t,\xi)=G_{[s,t)}(\xi)$ for $t>s$ and $G(t,\xi)=\Id$ for $t\le s$, so \eqref{e1.2} gives
 \begin{equation}\label{e1.3}
 \Bigl\|\sup_{t\in\R}\sqrt{\log|a(t,\xi)|}\Bigr\|_{L^2(\R,d\xi)}\le C^{1/2}\|F\|_{L^2(\R)},
 \end{equation}
-which is the form of Conjecture~1.2 in~\cite{MTT03a}. The constant does not depend on the support. Normalization at $-\infty$ for general potentials in $L^2(\R)$ requires a separate construction of the evolution, and Theorem~\ref{t1.1} does not control the supremum over intervals in which both endpoints move. Theorem~\ref{t1.1} follows from its lattice counterpart, Theorem~\ref{t1.2}, by a mesh approximation (Section~\ref{s12}); one can take for $C$ in \eqref{e1.2} $\pi$ times the constant of Theorem~\ref{t1.2}.
+which is the form of Conjecture~1.2 in~\cite{MTT03a}. The constant does not depend on the support. Normalization at $-\infty$ for general potentials in $L^2(\R)$ requires a separate construction of the evolution. Theorem~\ref{t1.1} follows from its lattice counterpart, Theorem~\ref{t1.2}, by a mesh approximation (Section~\ref{s12}); one can take for $C$ in \eqref{e1.2} $\pi$ times the constant of Theorem~\ref{t1.2}.
 
 The weak conjecture (Conjecture~1.3 in~\cite{MTT03a}) was studied in \cite{Pol21}, \cite{Pol26} by Poltoratski. In~\cite{Pol26} a weak-type maximal estimate is proved for potentials $F\in L^2(0,\infty)$ on the half-line under the additional assumption that $F$ has bounded dyadic $L^1$ masses,
 \begin{equation*}
@@ -182,24 +179,22 @@ with $G_{[s,s)}=\Id$. Larger indices appear on the left, so that $G_{[s,u)}=G_{[
 \end{equation}
 (Section~\ref{s3}). For small parameters, $b_{[0,n)}(z)=-\sum_{k<n}\alpha_kz^{k+1}$ up to terms of third order, and $2\log|a_{[0,n)}|=\log(1+|b_{[0,n)}|^2)$. So $\log|a_{[0,n)}|$ is a nonlinear counterpart of the squared modulus of a partial Fourier sum, and \eqref{e1.5} is the counterpart of Parseval's identity.
 
-As on the line, we normalize at an interior point. Let $G_n(z)=G_{[0,n)}(z)$ for $n\ge0$ and $G_n(z)=G_{[n,0)}(z)^{-1}$ for $n<0$. This is the discrete evolution with $G_0=\Id$, in which the factor with index $n$ acts from the left at the step from $n$ to $n+1$. Let $a_n$ be its upper left entry. Then $|a_n|=|a_{[0,n)}|$ for $n\ge0$ and $|a_n|=|a_{[n,0)}|$ for $n<0$.
-
 \begin{theorem}\label{t1.2}
 There is an absolute constant $C$ such that for every sequence $\alpha=(\alpha_k)_{k\in\Z}$ in $\D$ with $\En<\infty$,
 \begin{equation}\label{e1.6}
-\int_{\T}\sup_{n\in\Z}\log|a_n(e(x))|\,dm(x)\le C\En.
+\int_{\T}\sup_{\substack{s,t\in\Z\\s<t}}\log|a_{[s,t)}(e(x))|\,dm(x)\le C\En.
 \end{equation}
 \end{theorem}
 
-The support of $\alpha$ may be infinite in both directions. If $\alpha_k=0$ for $k\notin[-M,N)$, the factors with indices outside $[-M,N)$ equal $\Id$, so $G_n=G_N$ for $n\ge N$ and $G_n=G_{-M}$ for $n\le-M$, and the supremum in \eqref{e1.6} is the maximum over $-M\le n\le N$. If $\alpha_k=0$ for $k<0$, then $G_n=\Id$ for $n\le0$, the products $G_n$ with $n\ge0$ are the transfers from $0$ normalized at $-\infty$, and \eqref{e1.6} reads
+The support of $\alpha$ may be infinite in both directions. If $\alpha_k=0$ for $k\notin[-M,N)$, the factors with indices outside $[-M,N)$ equal $\Id$, and the supremum in \eqref{e1.6} is the maximum over $-M\le s<t\le N$. For support in $[0,N)$, the estimate for the products normalized at $-\infty$ reads
 \[
-\int_{\T}\sup_{t\ge0}\log|a_{[0,t)}(e(x))|\,dm(x)\le C\En.
+\int_{\T}\max_{0\le t\le N}\log|a_{[0,t)}(e(x))|\,dm(x)\le C\En.
 \]
-This case, in which all products start at the same index, is the heart of the matter. The general case reduces to it by a reflection (Section~\ref{ss11.6}). Theorem~\ref{t1.2} is the lattice counterpart of Conjecture~1.2 in~\cite{MTT03a} for intervals with one fixed endpoint. Three features of \eqref{e1.6} should be kept in mind.
+This case, in which all products start at the same index, is the heart of the matter. The general case reduces to it by a reflection and an elementary inequality in $\SU$ (Section~\ref{ss11.6}). Theorem~\ref{t1.2} is the lattice counterpart of Conjecture~1.2 in~\cite{MTT03a}. Three features of \eqref{e1.6} should be kept in mind.
 \begin{itemize}
-\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5}, for $M,N\ge0$ the integrals of $\log|a_N|$ and $\log|a_{-M}|$ add up to $(\En_{[0,N)}+\En_{[-M,0)})/2$, which tends to $\En/2$ as $M,N\to\infty$. So the left side of \eqref{e1.6} is at least $\En/4$. The maximal function over all degrees has the same size in $L^1(m)$ as the functions $\log|a_N|$ and $\log|a_{-M}|$ for large $M$ and $N$.
+\item \noprotrusion\emph{It is a strong-type inequality, and it is sharp up to the constant.} By \eqref{e1.5}, for $M,N\ge0$ the integral of $\log|a_{[-M,N)}|$ is $\En_{[-M,N)}/2$, which tends to $\En/2$ as $M,N\to\infty$. So the left side of \eqref{e1.6} is at least $\En/2$. The maximal function over all intervals has the same size in $L^1(m)$ as the function $\log|a_{[-M,N)}|$ for large $M$ and $N$.
 \item \noprotrusion\emph{No smallness is assumed.} No upper bound smaller than one is imposed on the moduli $|\alpha_k|$, and the constant does not depend on the support of $\alpha$. For a single nonzero coefficient $\alpha_0$, $\log|a_1|=\En/2$ at every point, so $\En$ cannot be replaced by $\sum|\alpha_k|^2$ as $|\alpha_0|\to1$.
-\item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_n|$, equivalently $-\frac12\log(1-|b_n/a_n|^2)$, and not $a_n$ itself.
+\item \noprotrusion\emph{The estimate is radial.} It controls $\log|a_{[s,t)}|$, equivalently $-\frac12\log(1-|b_{[s,t)}/a_{[s,t)}|^2)$, and not $a_{[s,t)}$ itself.
 \end{itemize}
 
 \subsection{Outline of the proof}\label{ss1.3}
@@ -390,7 +385,7 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
   \node[box] (P91) at (-3.61,-4.72) {Propositions~\ref{t9.1}, \ref{t9.2}\\ small heights, recursion};
   \node[box] (L101) at (1.16,-4.72) {Lemmas~\ref{t10.1}, \ref{t10.2}\\ narrow separation};
   \node[box] (P111) at (4.99,-4.72) {Proposition~\ref{t11.1}\\ large heights};
-  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\sup_n\log|a_n|\,dm\le C\En$};
+  \node[box] (T12) at (0,-6.31) {Theorem~\ref{t1.2}\\ $\int\sup_{s<t}\log|a_{[s,t)}|\,dm\le C\En$};
   \node[box] (T11) at (0,-7.71) {Theorem~\ref{t1.1}\\ continuous maximal inequality};
   \draw[->] (L51) -- (S6);
   \draw[->] (L41.200) -- (S6.north east);
@@ -417,7 +412,7 @@ To apply this gain to all cuts at once, we group the cuts into intervals, each w
 \begin{tabular}{@{}ll@{}}
 \toprule
 $\En_{[a,b)}$, $\En$ & energy of a block of parameters, total energy\\
-$H_n=\log|a_n|^2$, $H^*$ & boundary heights and their maximal function\\
+$H_n=\log|a_{[0,n)}|^2$, $H^*$ & boundary heights and their maximal function\\
 $W_I$; $A_I,B_I,C_I,D_I$ & analytic transfer matrix of the block $I$ and its entries \eqref{e3.2}\\
 $h_I=\log|D_I|^2$, $h_j$, $g$ & heights; $h_j=h_{[0,j)}$, $g=h_N$\\
 $u_j$, $v_j$, $s_j$ & forward responses and backward response \eqref{e3.5}\\
@@ -1631,7 +1626,7 @@ Choose $\sigma_*>K_1$ large enough also for the estimate on children. For each d
 Suppose $\sG^*(x)\le\delta\sigma$, $g^*(x)\le\sigma^2$ and $H^*(x)>K_1\sigma$. By \eqref{e3.8} and continuity there is a first arc $Q$ through $x$ with $\max_id(u_i(z_Q))>K_1\sigma$. On every strict ancestor all forward heights are at most $K_1\sigma<\sigma^2$. Thus this first arc is retained as soon as the depth limit reaches its generation. Taking the increasing limit in \eqref{e11.10} proves \eqref{e11.2}.
 \end{proof}
 
-\subsection{Proof of Theorem \ref{t1.2} for one-sided sequences}\label{ss11.5}
+\subsection{The estimate for one-sided sequences}\label{ss11.5}
 For a finite product write
 \[
 \int_{\T}H^*\,dm=\int_0^\infty m\{H^*>T\}\,dT.
@@ -1658,7 +1653,7 @@ For a sequence $(\alpha_k)_{k\ge0}$ of finite energy, each truncation has energy
 \begin{equation}\label{e11.12}
 \int_{\T}\sup_{n\ge0}\log|a_{[0,n)}(e(x))|\,dm(x)\le C\,\En_{[0,\infty)}.
 \end{equation}
-This is \eqref{e1.6} for sequences with $\alpha_k=0$ for $k<0$.
+Section~\ref{ss11.6} derives Theorem~\ref{t1.2} from \eqref{e11.12}.
 \qed
 
 \begin{remark}[Where the gains come from]\label{t11.4}
@@ -1687,19 +1682,33 @@ D\,G_{[-i,0)}(\zeta)^\dagger D^{-1}=DM_{-i}(\zeta)\cdots M_{-1}(\zeta)D^{-1}=M^\
 Conjugation by a diagonal matrix does not change the upper left entry, and the upper left entry of $G^\dagger$ is the conjugate of that of $G$. So $|a_{[-i,0)}(\zeta)|=|a^\beta_{[0,i)}(\omega)|$.
 \end{proof}
 
+Intervals that contain $0$ in their interior split at $0$. The resulting products are combined by an elementary inequality in $\SU$.
+
+\begin{lemma}\label{t11.6}
+Let $A,B\in\SU$ have upper left entries $a_A,a_B$, and put $\mu=\max(|a_A|,|a_B|)$. Then the upper left entries of $AB$, $A^{-1}B$ and $AB^{-1}$ have modulus at most $2\mu^2-1\le\mu^4$.
+\end{lemma}
+
+\begin{proof}
+The inverse of $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)\in\SU$ is $\left(\begin{smallmatrix}\bar a&-b\\-\bar b&a\end{smallmatrix}\right)\in\SU$, whose upper left entry has the same modulus. So it suffices to consider $AB$. Its upper left entry is $a_Aa_B+b_A\ol{b_B}$, where $b_A,b_B$ are the upper right entries, and $|b_A|^2=|a_A|^2-1\le\mu^2-1$, $|b_B|^2\le\mu^2-1$. Hence its modulus is at most $\mu^2+(\mu^2-1)=2\mu^2-1$. Finally $\mu^4-(2\mu^2-1)=(\mu^2-1)^2\ge0$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{t1.2}]
-Let $\alpha$ be a sequence of finite energy, and put $\beta_l=\alpha_{-1-l}$ for $l\ge0$. For $n\ge0$ we have $a_n=a_{[0,n)}$, which depends only on $\alpha_0,\dots,\alpha_{n-1}$. For $n=-i<0$ we have $|a_n|=|a_{[-i,0)}|$, and Lemma~\ref{t11.5} with $L=i$ gives $|a_n(\zeta)|=|a^\beta_{[0,i)}(\ol\zeta)|$. Put
+Let $\alpha$ be a sequence of finite energy, and put $\beta_l=\alpha_{-1-l}$ for $l\ge0$. Put
 \[
-\sM_+(\zeta)=\sup_{n\ge0}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\sup_{i\ge0}\log|a^\beta_{[0,i)}(\ol\zeta)|.
+\sM_+(\zeta)=\sup_{n\ge0}\log|a_{[0,n)}(\zeta)|,\qquad\sM_-(\zeta)=\sup_{i\ge0}\log|a_{[-i,0)}(\zeta)|=\sup_{i\ge0}\log|a^\beta_{[0,i)}(\ol\zeta)|,
 \]
-The supremum in \eqref{e1.6} equals $\max(\sM_+,\sM_-)$, and both are nonnegative, so it is at most $\sM_++\sM_-$. Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e11.12} to the two one-sided sequences $(\alpha_k)_{k\ge0}$ and $(\beta_l)_{l\ge0}$. This gives the bound $C(\En_{[0,\infty)}+\En^\beta_{[0,\infty)})=C(\En_{[0,\infty)}+\En_{(-\infty,0)})=C\En$, which is \eqref{e1.6}.
+where the last equality is Lemma~\ref{t11.5} with $L=i$. Both are nonnegative. Let $s<t$ be integers. By the composition rule,
+\[
+G_{[s,t)}=G_{[0,t)}G_{[0,s)}^{-1}\ (0\le s),\qquad G_{[s,t)}=G_{[0,t)}G_{[s,0)}\ (s<0\le t),\qquad G_{[s,t)}=G_{[t,0)}^{-1}G_{[s,0)}\ (t<0).
+\]
+In each case Lemma~\ref{t11.6} applies to two products whose upper left entries have logarithms of modulus at most $\max(\sM_+,\sM_-)$. Hence $\log|a_{[s,t)}|\le4\max(\sM_+,\sM_-)\le4(\sM_++\sM_-)$. Integrate over $\T$, use that $\zeta\mapsto\ol\zeta$ preserves $m$, and apply \eqref{e11.12} to the two one-sided sequences $(\alpha_k)_{k\ge0}$ and $(\beta_l)_{l\ge0}$. This gives the bound $4C(\En_{[0,\infty)}+\En^\beta_{[0,\infty)})=4C(\En_{[0,\infty)}+\En_{(-\infty,0)})=4C\En$, which is \eqref{e1.6} with the constant $4C$, where $C=C_{12}/2$ is the constant in \eqref{e11.12}.
 \end{proof}
 
 \section{The continuous maximal estimate}\label{s12}
 
 We prove Theorem~\ref{t1.1}, passing from the products \eqref{e1.4} to the differential equation \eqref{e1.1}. The passage from a mesh to the continuum is standard; compare the discrete-to-continuous argument for the nonlinear Hausdorff--Young inequality in \cite{Sur26}. The only point that needs attention is that the mesh approximation must preserve the maximum over the truncation intervals. In this section $N$ denotes the number of mesh cells.
 
-We use the notation $X(c)$, $G_{[s,t)}$ and $a_{[s,t)}$ of Section~\ref{ss1.1}, and write $\cW(u,\xi)=X(F(u)e^{2\ii\xi u})$ for the generator. Let $C$ denote the constant in \eqref{e1.6}. We first prove two estimates in which one endpoint of the interval is fixed and $F$ is given on a half-line: for every $s\in\R$ and every $F\in L^2(s,\infty)$,
+We use the notation $X(c)$, $G_{[s,t)}$ and $a_{[s,t)}$ of Section~\ref{ss1.1}, and write $\cW(u,\xi)=X(F(u)e^{2\ii\xi u})$ for the generator. Let $C$ denote the constant in \eqref{e11.12}. We first prove two estimates in which one endpoint of the interval is fixed and $F$ is given on a half-line: for every $s\in\R$ and every $F\in L^2(s,\infty)$,
 \begin{equation}\label{e12.1}
 \int_{\R}\sup_{t>s}\log|a_{[s,t)}(\xi)|\,d\xi\le\pi C\int_s^\infty|F(u)|^2\,du,
 \end{equation}
@@ -1707,7 +1716,7 @@ and for every $t\in\R$ and every $F\in L^2(-\infty,t)$,
 \begin{equation}\label{e12.2}
 \int_{\R}\sup_{s<t}\log|a_{[s,t)}(\xi)|\,d\xi\le\pi C\int_{-\infty}^t|F(u)|^2\,du.
 \end{equation}
-Then we deduce \eqref{e1.2} with the constant $\pi C$ in place of $C$.
+Then we deduce \eqref{e1.2} with the constant $4\pi C$ in place of $C$, that is, with $\pi$ times the constant $4C$ of Theorem~\ref{t1.2}.
 
 \begin{proof}[Proof of \eqref{e12.1}]
 \emph{Step 0. Reduction to $s=0$.} Put $F_s(y)=F(s+y)$ and $D=\diag(e^{\ii\xi s},e^{-\ii\xi s})$. Since $DX(c)D^{-1}=X(ce^{2\ii\xi s})$, the matrix $D^{-1}\cW(s+y,\xi)D$ is the generator of $F_s$ at the point $y$. So $y\mapsto D^{-1}G_{[s,s+y)}(\xi)D$ solves the equation for $F_s$ with the value $\Id$ at $y=0$. Conjugation by $D$ does not change the upper left entry, so $a_{[s,t)}(\xi)$ for $F$ equals $a_{[0,t-s)}(\xi)$ for $F_s$, and $\int_s^\infty|F|^2\,du=\int_0^\infty|F_s|^2\,dy$. We may therefore assume $s=0$. Write $Y(u,\xi)=G_{[0,u)}(\xi)$ for $u\ge0$. Then $Y$ solves $\partial_uY=\cW(u,\xi)Y$ on $[0,\infty)$ with $Y(0,\xi)=\Id$, and its upper left entry is $a_{[0,u)}(\xi)$. The claim reads
@@ -1725,7 +1734,7 @@ because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwa
 \[
 \exp\bigl(X(c_kz^{k+1})\bigr)=\cosh|c_k|\,\Id+\sinh|c_k|\,X\Bigl(\frac{c_k}{|c_k|}z^{k+1}\Bigr)=\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix},
 \]
-which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Theorem~\ref{t1.2} for the parameters of Step~1, extended by zero outside $[0,N)$, and Step~1 give
+which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Estimate \eqref{e11.12} for the parameters of Step~1, extended by zero outside $[0,N)$, and Step~1 give
 \begin{equation}\label{e12.3}
 \int_{-\pi/(2\tau)}^{\pi/(2\tau)}\max_{0\le n\le N}\log|a^\tau(n\tau,\xi)|\,d\xi\le\frac{\pi C}{\tau}\,\En_\tau\le\pi C\int_0^{\sR}|F|^2\,du.
 \end{equation}
@@ -1747,13 +1756,17 @@ We fix the right endpoint $t$ instead of the left one. Put $F^\natural(y)=-F(-y)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t1.1}]
-Let $F\in L^2(\R)$ and $r\in\R$, and let $G(t,\xi)$ and $a(t,\xi)$ be as in Theorem~\ref{t1.1}. As explained there, $G(t,\xi)=G_{[r,t)}(\xi)$ for $t\ge r$ and $G(t,\xi)=G_{[t,r)}(\xi)^{-1}$ for $t\le r$. All evolutions lie in $\SU$ (Step~3 of the proof of \eqref{e12.1}), so $|a(t,\xi)|=|a_{[r,t)}(\xi)|$ for $t\ge r$, $|a(t,\xi)|=|a_{[t,r)}(\xi)|$ for $t\le r$, and $\log|a(r,\xi)|=0$. These quantities are nonnegative, hence
+Let $F\in L^2(\R)$ and put
 \[
-\sup_{t\in\R}\log|a(t,\xi)|\le\sup_{t>r}\log|a_{[r,t)}(\xi)|+\sup_{s<r}\log|a_{[s,r)}(\xi)|.
+\sM_+(\xi)=\sup_{t>0}\log|a_{[0,t)}(\xi)|,\qquad\sM_-(\xi)=\sup_{s<0}\log|a_{[s,0)}(\xi)|.
 \]
-Integrate in $\xi$ and apply \eqref{e12.1} with $s=r$ and \eqref{e12.2} with $t=r$ to the restrictions of $F$ to the two half-lines. This gives
+All evolutions lie in $\SU$ (Step~3 of the proof of \eqref{e12.1}), so these quantities are nonnegative. Let $s<t$. By the composition rule, $G_{[s,t)}$ equals $G_{[0,t)}G_{[0,s)}^{-1}$ if $0\le s$, $G_{[0,t)}G_{[s,0)}$ if $s<0\le t$, and $G_{[t,0)}^{-1}G_{[s,0)}$ if $t<0$, with $G_{[0,0)}=\Id$. Lemma~\ref{t11.6} gives
 \[
-\int_{\R}\sup_{t\in\R}\log|a(t,\xi)|\,d\xi\le\pi C\int_r^\infty|F|^2\,du+\pi C\int_{-\infty}^r|F|^2\,du=\pi C\|F\|_{L^2(\R)}^2,
+\sup_{s<t}\log|a_{[s,t)}(\xi)|\le4\max(\sM_+(\xi),\sM_-(\xi))\le4\bigl(\sM_+(\xi)+\sM_-(\xi)\bigr).
+\]
+Integrate in $\xi$ and apply \eqref{e12.1} with $s=0$ and \eqref{e12.2} with $t=0$ to the restrictions of $F$ to the two half-lines. This gives
+\[
+\int_{\R}\sup_{s<t}\log|a_{[s,t)}(\xi)|\,d\xi\le4\pi C\int_0^\infty|F|^2\,du+4\pi C\int_{-\infty}^0|F|^2\,du=4\pi C\|F\|_{L^2(\R)}^2,
 \]
 which is \eqref{e1.2}.
 \end{proof}

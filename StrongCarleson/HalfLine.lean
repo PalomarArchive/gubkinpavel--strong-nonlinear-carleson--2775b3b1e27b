@@ -7,7 +7,7 @@ public import StrongCarleson.ScatteringWellPosed
 # Estimate (12.1) on the half-line `[0,∞)`
 
 Section 12, Steps 3–4 of the proof of estimate (12.1), with estimate (1.6) of
-Theorem 1.2 for one-sided sequences as the hypothesis `StrongEstimate C`.
+estimate (11.11) for one-sided sequences as the hypothesis `StrongEstimate C`.
 
 * Step 3 (`hgt_le_liminf_gridMax`): for fixed `k` the mesh solutions converge uniformly on
   `[0,𝖱]` to the solution `Y(·,k)`, so the height of `Y₁₁(x,k)` at any `x ∈ [0,𝖱]` is at most
@@ -111,7 +111,7 @@ end Sec13
 
 open Sec13 in
 /-- **Estimate (12.1)**, for `s = 0`, with the constant `πC`, where `C` is a constant in
-estimate (1.6) of Theorem 1.2 for one-sided sequences: for `F ∈ L²(0,∞)` and the solutions `Y(·,k)` of
+estimate (11.11) for one-sided sequences: for `F ∈ L²(0,∞)` and the solutions `Y(·,k)` of
 `∂ₓY = 𝒲(x,k)Y`, `Y(0,k) = I` on `[0,∞)`, `∫_ℝ sup_{x≥0} log|Y₁₁(x,k)|² dk ≤ πC ∫_0^∞ |F|²`. -/
 theorem halfLine_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :
     ∀ F : ℝ → ℂ, MemLp F 2 (volume.restrict (Set.Ioi 0)) →

@@ -3,12 +3,12 @@ module
 public import StrongCarleson.HalfLine
 
 /-!
-# Data on the line: the comment after Theorem 1.1 and Theorem 1.1 for `r = 0`
+# Data on the line: the comment after Theorem 1.1 and the evolution normalized at `0`
 
-The estimate for data on the line normalized at `−∞` (the comment after Theorem 1.1) and
-the proof of Theorem 1.1 for `r = 0`, with heights `log |a|²`, with estimate (1.6) of
-Theorem 1.2 for one-sided sequences as the hypothesis `StrongEstimate C` and with the constant `πC`. The
-case of general `r` is in `StrongCarleson.LineNormalized`.
+The estimate for data on the line normalized at `−∞` (the comment after Theorem 1.1) and the
+estimate for the evolution normalized at `0` (proof of Theorem 1.1 in Section 12), with heights
+`log |a|²`, with estimate (11.11) for one-sided sequences as the hypothesis `StrongEstimate C` and
+with the constant `πC`. The case of general `r` is in `StrongCarleson.LineNormalized`.
 
 * `leftSupported_of_strongEstimate`: `F ∈ L²(ℝ)` vanishes to the left of `x₀` and the equation
   starts at `x₀`. To the left of `x₀` the solution is the identity. Translating `x₀` to the
@@ -98,7 +98,7 @@ theorem leftSupported_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstima
     simp
 
 open Sec13 in
-/-- **Theorem 1.1 for `r = 0`**, with the constant `πC`, where `C` is a constant in estimate
+/-- **The evolution normalized at `0`**, with the constant `πC`, where `C` is a constant in estimate
 (1.6): for `F ∈ L²(ℝ)` and the solutions on `ℝ` with `Y(0,k) = I`,
 `∫_ℝ sup_{x∈ℝ} log|Y₁₁(x,k)|² dk ≤ πC ∫_ℝ |F|²`. -/
 theorem line_of_strongEstimate {C : ℝ} (hC : 0 < C) (h : StrongEstimate C) :

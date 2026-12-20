@@ -5,7 +5,7 @@ public import StrongCarleson.MainTheoremLayer
 /-!
 # The range of large heights in Section 11.5
 
-For `T ≥ K₁σ_*` the proof of Theorem 1.2 substitutes `T = K₁σ` and applies Proposition 11.1 and
+For `T ≥ K₁σ_*` the proof of (11.11) in Section 11.5 substitutes `T = K₁σ` and applies Proposition 11.1 and
 the two maximal estimates (5.11), (5.12). This file contains this step for a general function `H`
 and general `ℝ≥0∞`-valued functions `G`, `g` on a finite measure space, with the three estimates
 as hypotheses (`lintegral_Ioi_meas_lt_le_tail`).

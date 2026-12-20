@@ -1,8 +1,7 @@
 module
 
 public import StrongCarleson.Defs
-public import StrongCarleson.Lattice
-public import StrongCarleson.LineNormalized
+public import StrongCarleson.TwoParameter
 
 /-!
 # Solution
@@ -25,18 +24,18 @@ namespace StrongCarleson
 /-! ### Theorem 1.2 -/
 
 /-- **Theorem 1.2**, estimate (1.6). There is an absolute constant `C` such that for every
-sequence `α = (α_k)_{k∈ℤ}` in the disk `∫_𝕋 sup_{n∈ℤ} log |a_n(e(x))| dm(x) ≤ C 𝓔`, where
-`𝓔 = −2 ∑_{k∈ℤ} log ρ_k`. The support of `α` may be infinite. The supremum, the integral and the
-energy are taken in `ℝ≥0∞`, so the estimate is trivial when the energy is infinite; the
-manuscript assumes `𝓔 < ∞`. -/
+sequence `α = (α_k)_{k∈ℤ}` in the disk
+`∫_𝕋 sup_{s,t∈ℤ, s<t} log |a_{[s,t)}(e(x))| dm(x) ≤ C 𝓔`, where `𝓔 = −2 ∑_{k∈ℤ} log ρ_k`. The
+support of `α` may be infinite. The supremum, the integral and the energy are taken in `ℝ≥0∞`,
+so the estimate is trivial when the energy is infinite; the manuscript assumes `𝓔 < ∞`. -/
 theorem latticeMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) →
-        ∫⁻ x, ⨆ n : ℤ, ENNReal.ofReal (Real.log ‖latticeEvolution α n (circ x) 0 0‖)
+        ∫⁻ x, ⨆ s : ℤ, ⨆ t : ℤ, ⨆ (_ : s < t),
+            ENNReal.ofReal (Real.log ‖oscProd α s t (circ x) 0 0‖)
             ∂(AddCircle.haarAddCircle : Measure UnitAddCircle) ≤
           ENNReal.ofReal C * ∑' k : ℤ, ENNReal.ofReal (-2 * Real.log (rho (α k))) := by
-  obtain ⟨C, hC, -, h⟩ := latticeMaximalEstimate'
-  exact ⟨C, hC, h⟩
+  exact latticeIntervalEstimate'
 
 /-! ### Theorem 1.1 -/
 
@@ -50,14 +49,15 @@ theorem lineEvolution_wellPosed (F : ℝ → ℂ) (r ξ : ℝ)
   exact lineEvolution_wellPosed' F r ξ hF
 
 /-- **Theorem 1.1**, estimate (1.2). There is an absolute constant `C` such that for every
-`F ∈ L²(ℝ)` and every `r ∈ ℝ`, `∫_ℝ sup_{t∈ℝ} log |a(t,ξ)| dξ ≤ C ‖F‖²_{L²(ℝ)}`, where `a(t,ξ)`
-is the upper left entry of the evolution normalized by `G(r,ξ) = Id`. The manuscript takes `C`
-to be `π` times the constant of Theorem 1.2; here `C` is quantified separately. The left side
-is an integral in `ℝ≥0∞`. -/
+`F ∈ L²(ℝ)`, `∫_ℝ sup_{s<t} log |a_{[s,t)}(ξ)| dξ ≤ C ‖F‖²_{L²(ℝ)}`, where `a_{[s,t)}(ξ)` is the
+upper left entry of the transfer `G_{[s,t)}(ξ) = lineEvolution F s t ξ` over `[s,t)`. The
+supremum and the integral are taken in `ℝ≥0∞`. The manuscript takes `C` to be `π` times the
+constant of Theorem 1.2; here `C` is quantified separately. -/
 theorem lineMaximalEstimate :
-    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ r : ℝ,
-      ∫⁻ ξ : ℝ, ⨆ t : ℝ, ENNReal.ofReal (Real.log ‖lineEvolution F r t ξ 0 0‖) ≤
+    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume →
+      ∫⁻ ξ : ℝ, ⨆ s : ℝ, ⨆ t : ℝ, ⨆ (_ : s < t),
+          ENNReal.ofReal (Real.log ‖lineEvolution F s t ξ 0 0‖) ≤
         ENNReal.ofReal (C * ∫ t, ‖F t‖ ^ 2) := by
-  exact lineMaximalEstimate'
+  exact lineIntervalEstimate'
 
 end StrongCarleson

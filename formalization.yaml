@@ -4,9 +4,10 @@ project:
   name: "The strong nonlinear Carleson conjecture"
   description: >-
     Lean formalization of the strong maximal estimate for the SU(1,1) nonlinear
-    Fourier transform on the real line for the evolution normalized at an
-    arbitrary point (Theorem 1.1 of the source, estimate (1.2)) and of its
-    two-sided discrete counterpart (Theorem 1.2, estimate (1.6)).
+    Fourier transform on the real line, uniformly over all bounded truncation
+    intervals (Theorem 1.1 of the source, estimate (1.2)), and of its two-sided
+    discrete counterpart (Theorem 1.2, estimate (1.6)), both with the supremum of
+    log |a_{[s,t)}| over all s < t.
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
@@ -25,9 +26,9 @@ sources:
       Everything that is not formalized was removed (the weak-type bound, the
       Carleson-Hunt corollary, Schur convergence and orthogonal polynomials,
       symmetric truncations, the Bessonov-Denisov interpretation, the linear
-      dictionary and the open problems). Theorem 1.1 is now the estimate for the
-      evolution normalized at an arbitrary point r, stated for its upper left entry
-      a(t,xi); the former one-sided estimates are (12.1) and (12.2). Theorem 1.2
+      dictionary and the open problems). Theorem 1.1 is now the estimate with the
+      supremum of log |a_{[s,t)}(xi)| over all bounded intervals [s,t); the former
+      one-sided estimates are (12.1) and (12.2). Theorem 1.2
       (formerly Theorem 1.3) is two-sided, with the reflection Lemma 11.5. The whole
       manuscript was rewritten in the notation of the companion paper on the weak
       estimate (X(c), xi, the circle R/Z with e(x), the energy
@@ -36,8 +37,12 @@ sources:
       Theorem 1.2, and on 20 December 2026 the proof was specialized to p = 1: the
       intermediate estimates are stated with the energy E instead of the p-th
       moment, the constants are absolute, and (11.11) is the bound
-      int H^* dm <= C_12 E. Theorem statements and numbering did not change. SHA-256
-      882e151225c0c03800b7c72574d88ea953dd90b6933a362f9d2a7a82e34226ef.
+      int H^* dm <= C_12 E. Theorem statements and numbering did not change. Finally
+      both theorems were stated with the supremum over all intervals s < t, as in the
+      companion paper; the new Lemma 11.6 (|a(AB)| <= max(|a_A|,|a_B|)^4 in SU(1,1))
+      reduces them to the estimates with one endpoint at 0, with the constants 4C and
+      4 pi C. SHA-256
+      2ee2cf2c6aea135666b115f374297a3560e1bf2f8dcff9a82b935cfaf9d5c043.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -50,14 +55,15 @@ sources:
     note: "Conjecture 1.2 states the strong maximal estimate for the continuous model."
 status:
   scope: >-
-    Challenge states the well-posedness of the evolution G(t,xi) normalized at r
-    (lineEvolution), Theorem 1.1 (estimate (1.2) for its upper left entry a(t,xi)),
-    Theorem 1.2 (estimate (1.6) for two-sided sequences of finite energy with
-    possibly infinite support). The library also proves the special case of
+    Challenge states the well-posedness of the transfers G_{[s,t)}(xi)
+    (lineEvolution), Theorem 1.1 (estimate (1.2) with the supremum over s < t of
+    log |a_{[s,t)}(xi)|) and Theorem 1.2 (estimate (1.6) with the supremum over
+    integers s < t, for two-sided sequences of finite energy with possibly infinite
+    support). The library also proves Lemma 11.6, the estimates for the evolution
+    normalized at a point r (and at 0 on the lattice), the special case of
     sequences supported in [-M,N), identity (1.5), estimate (11.11)
-    for one-sided products, the one-sided estimates (12.1) and (12.2) for the
-    transfers G_{[s,t)} and the estimate for data normalized at minus infinity
-    stated after Theorem 1.1. The manuscript contains no other results. All three
+    for one-sided products, the one-sided estimates (12.1) and (12.2) and the
+    estimate for data normalized at minus infinity stated after Theorem 1.1. The manuscript contains no other results. All three
     theorems are proved in Solution and listed in comparator.json, with only the
     axioms propext, Classical.choice and Quot.sound. The library and Solution
     contain no sorry; the proof stubs of Challenge are the only placeholders and
@@ -78,12 +84,13 @@ fidelity:
     The circle is the additive unit circle with normalized Haar measure. Theorem
     1.2 is stated in extended nonnegative reals without the finite-energy
     hypothesis (it is trivial for infinite energy). The continuous equation is stated in
-    integral form (IsScattering), and lineEvolution F r t xi is the value at t of
-    its solution on R with the value Id at r (the identity if no solution exists,
-    which lineEvolution_wellPosed excludes for F integrable on bounded intervals).
-    Theorem 1.1 is stated with its own existential constant; the source and the
-    library take pi*C with C of Theorem 1.2. The suprema of log |a(t,xi)| and of
-    log |a_n| over n in Z are taken in extended nonnegative reals; they are
+    integral form (IsScattering), and the transfer G_{[s,t)}(xi) is
+    lineEvolution F s t xi, the value at t of its solution on R with the value Id
+    at s (the identity if no solution exists, which lineEvolution_wellPosed
+    excludes for F integrable on bounded intervals). Theorem 1.1 is stated with its
+    own existential constant; the source and the library take pi times the
+    constant of Theorem 1.2. The suprema of log |a_{[s,t)}| over s < t are taken in
+    extended nonnegative reals; they are
     nonnegative since |a| >= 1. The proof of Sections 3-11 is formalized for the
     one-sided products prod_{j<n} rho_j^{-1} [[1, alpha_j z^j], [conj alpha_j z^{-j}, 1]]
     with factors in increasing order and heights log |a|^2 (the convention of the
@@ -127,7 +134,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Section 1.1, the evolution G(t,xi) normalized at r"
+    - source: "Section 1.1, the transfers G_{[s,t)}(xi)"
       lean: "StrongCarleson.lineEvolution_wellPosed"
       module: "Challenge"
       status: "proved"

@@ -5,8 +5,8 @@ public import StrongCarleson.MeshHeight
 /-!
 # The oscillating product (1.4) and the one-sided products of the proof
 
-The proof of Theorem 1.2 for one-sided sequences is formalized for the one-sided products `nlft`
-(`StrongCarleson.OneSidedDefs`). This file relates them to the oscillating products `oscProd`
+The proof of the estimate (11.11) for one-sided sequences is formalized for the one-sided products
+`nlft` (`StrongCarleson.OneSidedDefs`). This file relates them to the oscillating products `oscProd`
 of (1.4) on the circle.
 
 * Shift (Section 3.1): conjugation by `diag(−ζ^{s+1}, 1)` turns the factor `A_i(ζ)` of the
@@ -32,6 +32,11 @@ open scoped Matrix ComplexConjugate
 open MeasureTheory
 
 namespace StrongCarleson
+
+/-- The discrete evolution `G_n` normalized by `G_0 = Id`: `G_n = G_{[0,n)}` for `n ≥ 0` and
+`G_n = G_{[n,0)}⁻¹` for `n < 0`. Its upper left entry is `a_n`. -/
+def latticeEvolution (α : ℤ → ℂ) (n : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  if 0 ≤ n then oscProd α 0 n z else (oscProd α n 0 z)⁻¹
 
 /-- The energy `𝓔_{[s,t)} = −2 ∑_{s ≤ k < t} log ρ_k` of the block `[s,t)`. -/
 def energy (α : ℤ → ℂ) (s t : ℤ) : ℝ :=

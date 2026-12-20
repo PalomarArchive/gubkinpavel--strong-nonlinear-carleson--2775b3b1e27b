@@ -5,14 +5,15 @@ public import StrongCarleson.Final
 public import StrongCarleson.ScatteringWellPosed
 
 /-!
-# Theorem 1.1: the evolution normalized at an arbitrary point
+# The evolution normalized at an arbitrary point
 
 * `lineEvolution_wellPosed'`: the solution on `ℝ` with `G(r,ξ) = Id` exists and is unique
   (`scattering_wellPosed'` with `S = ℝ`), and `lineEvolution F r t ξ` is its value at `t`.
-* `lineMaximalEstimate'`: estimate (1.2) with the constant `πC`, where `C` is a constant in the
-  estimate (1.6) for one-sided sequences in the form `StrongEstimate C` (heights `log |a|²`).
-  Translating `r` to the origin conjugates the evolution by `diag(e^{iξr}, e^{−iξr})`, which does
-  not change the upper left entry; for the evolution normalized at `0` the estimate with
+* `lineMaximalEstimate'`: the estimate for the evolution normalized at `r` (the supremum of
+  `log |a_{[s,t)}|` over the intervals with one endpoint at `r`), with the constant `πC`, where
+  `C` is a constant in the estimate (11.11) for one-sided sequences in the form `StrongEstimate C`
+  (heights `log |a|²`). Translating `r` to the origin conjugates the evolution by `diag(e^{iξr}, e^{−iξr})`,
+  which does not change the upper left entry; for the evolution normalized at `0` the estimate with
   `log |a|²` is `line_of_strongEstimate` (the two half-lines of Section 12, estimates (12.1) and
   (12.2), added). Finally `log |a| ≤ log |a|²` where `log |a| ≥ 0`.
 -/
@@ -48,7 +49,8 @@ theorem ofReal_log_le_ofReal_log_sq (y : ℝ) :
   · rw [ENNReal.ofReal_of_nonpos (le_of_lt (not_le.1 h))]
     exact bot_le
 
-/-- **Theorem 1.1, estimate (1.2)**, for the evolution normalized at `r`. -/
+/-- The estimate for the evolution normalized at `r`, with the constant `πC`. Theorem 1.1 follows
+from it in `StrongCarleson.TwoParameter` with the constant `4πC`. -/
 theorem lineMaximalEstimate' :
     ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ r : ℝ,
       ∫⁻ ξ : ℝ, ⨆ t : ℝ, ENNReal.ofReal (Real.log ‖lineEvolution F r t ξ 0 0‖) ≤
