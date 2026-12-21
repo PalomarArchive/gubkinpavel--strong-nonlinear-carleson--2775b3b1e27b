@@ -1,4 +1,4 @@
-# The strong nonlinear Carleson conjecture
+# The proof of the strong nonlinear Carleson conjecture
 
 This is a Lean 4 formalization of the strong $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
 
