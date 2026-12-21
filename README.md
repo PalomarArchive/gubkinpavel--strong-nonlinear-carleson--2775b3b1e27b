@@ -30,7 +30,7 @@ with larger indices on the left, and let $`a_{[s,t)}`$ be its upper left entry. 
 \int_{𝕋}\sup_{\substack{s,t\in ℤ\\ s\lt t}}\log|a_{[s,t)}(e(x))|\,dm(x)\le C\,\mathcal E .
 ```
 
-The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
+The source is the manuscript [The strong nonlinear Carleson conjecture holds](strong%20Carleson/strong%20Carleson.tex) (research draft, [PDF](strong%20Carleson/strong%20Carleson.pdf)). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`StrongCarleson/`](StrongCarleson). The library [`WeakCarleson/`](WeakCarleson) holds ten modules copied unchanged from the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson): Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.
 
 ## Formalized statements
 
