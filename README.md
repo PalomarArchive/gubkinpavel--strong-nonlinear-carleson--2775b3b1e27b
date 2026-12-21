@@ -14,9 +14,7 @@ and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute co
 \int_{ℝ}\sup_{s\lt t}\log|a_{[s,t)}(\xi)|\,d\xi\le C\|F\|_{L^2(ℝ)}^2 .
 ```
 
-This is Theorem 1.1 of the manuscript. The supremum is over all bounded truncation intervals, as in the weak-type estimate of the companion project [weak nonlinear Carleson](https://github.com/gubkinpavel/weak-nonlinear-carleson).
-
-[Conjecture 1.2 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139) is the estimate $`\|\sup_t\sqrt{\log|a(t,\xi)|}\|_{L^2(d\xi)}\le C^{1/2}\|F\|_{L^2}`$ for the evolution $`G(t,\xi)`$ normalized by $`G(-\infty,\xi)=\mathrm{Id}`$, with upper left entry $`a(t,\xi)`$. If the support of $`F`$ is bounded on the left and $`s`$ lies to the left of it, then $`G(t,\xi)=G_{[s,t)}(\xi)`$ for $`t>s`$, so Theorem 1.1 proves the conjecture for such $`F`$. The constant does not depend on the support.
+This is Theorem 1.1 of the manuscript and [Conjecture 1.2 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139). 
 
 The formalization also covers the discrete estimate on the integers, from which the continuous one is derived. Let $`\alpha=(\alpha_k)_{k\in ℤ}`$ with $`\alpha_k\in 𝔻`$, $`\rho_k=(1-|\alpha_k|^2)^{1/2}`$ and $`\mathcal E_I=-2\sum_{k\in I}\log\rho_k`$. For integers $`s\le t`$ and $`|z|=1`$ let
 
