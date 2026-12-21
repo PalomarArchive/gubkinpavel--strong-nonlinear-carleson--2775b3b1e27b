@@ -9,15 +9,15 @@ The proof of the estimate (11.11) for one-sided sequences is formalized for the 
 `nlft` (`StrongCarleson.OneSidedDefs`). This file relates them to the oscillating products `oscProd`
 of (1.4) on the circle.
 
-* Shift (Section 3.1): conjugation by `diag(−ζ^{s+1}, 1)` turns the factor `A_i(ζ)` of the
+* Shift (Section 3.1): conjugation by `diag(−ζ^s, 1)` turns the factor `A_i(ζ)` of the
   sequence `β_i = α_{s+i}` into the factor with index `s + i` of (1.4). Since the factors are
   Hermitian on the circle, `G_{[s,s+n)}(ζ) = D (nlft β n ζ)ᴴ D⁻¹` (`oscProd_eq_conj`), so
   `a_{[s,s+n)}(ζ)` is the conjugate of the upper left entry of `nlft β n ζ`.
-* Reflection (Lemma 11.5): with `γ_l = α_{−1−l}`, conjugation by `diag(−1, 1)` turns `A_l(ζ̄)`
-  for `γ` into the factor with index `−1−l` of (1.4), so
-  `G_{[−i,0)}(ζ) = E (nlft γ i ζ̄) E` (`oscProd_neg_eq`).
-* The upper left entry of the inverse of a matrix preserving `J = diag(1,−1)` is the conjugate
-  of its upper left entry.
+* Reflection (Lemma 11.5): with `γ_l = α_{−1−l}`, conjugation by `E = diag(−ζ̄, 1)` turns
+  `A_l(ζ̄)` for `γ` into the factor with index `−1−l` of (1.4), so
+  `G_{[−i,0)}(ζ) = E (nlft γ i ζ̄) E⁻¹` (`oscProd_neg_eq`).
+* The upper left entry of the inverse of a diagonal conjugate of a matrix preserving
+  `J = diag(1,−1)` is the conjugate of its upper left entry.
 
 On the circle the heights of the one-sided products are therefore `2 log |a_n|`
 (`log_latticeEvolution_nat`, `log_latticeEvolution_neg`), and the energies agree
@@ -110,16 +110,16 @@ theorem oscProd_neg_succ (α : ℤ → ℂ) (i : ℕ) (z : ℂ) :
 
 theorem oscFactor_eq_conj (α : ℤ → ℂ) (s : ℤ) (i : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     oscFactor α (s + i) ζ =
-      dg (-(ζ ^ (s + 1))) * nlftFactor (fun j : ℕ => α (s + j)) i ζ * dg (-(ζ ^ (s + 1)))⁻¹ := by
+      dg (-(ζ ^ s)) * nlftFactor (fun j : ℕ => α (s + j)) i ζ * dg (-(ζ ^ s))⁻¹ := by
   have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hζ
-  have hw : ζ ^ (s + 1) ≠ 0 := zpow_ne_zero _ hζ0
-  have h1 : ζ ^ (s + (i : ℤ) + 1) = ζ ^ (s + 1) * ζ ^ i := by
-    rw [show s + (i : ℤ) + 1 = (s + 1) + (i : ℤ) by ring, zpow_add₀ hζ0, zpow_natCast]
-  have h2 : ζ ^ (-(s + (i : ℤ) + 1)) = (ζ ^ (s + 1) * ζ ^ i)⁻¹ := by rw [zpow_neg, h1]
+  have hw : ζ ^ s ≠ 0 := zpow_ne_zero _ hζ0
+  have h1 : ζ ^ (s + (i : ℤ)) = ζ ^ s * ζ ^ i := by
+    rw [zpow_add₀ hζ0, zpow_natCast]
+  have h2 : ζ ^ (-(s + (i : ℤ))) = (ζ ^ s * ζ ^ i)⁻¹ := by rw [zpow_neg, h1]
   have hi : ζ ^ i ≠ 0 := pow_ne_zero _ hζ0
   have e : oscFactor α (s + i) ζ = ((rho (α (s + i)) : ℂ)⁻¹) •
-      !![1, -(α (s + i) * (ζ ^ (s + 1) * ζ ^ i));
-        -(starRingEnd ℂ (α (s + i)) * (ζ ^ (s + 1) * ζ ^ i)⁻¹), 1] := by
+      !![1, -(α (s + i) * (ζ ^ s * ζ ^ i));
+        -(starRingEnd ℂ (α (s + i)) * (ζ ^ s * ζ ^ i)⁻¹), 1] := by
     rw [oscFactor, h1, h2]
   rw [e]
   ext a b
@@ -128,23 +128,23 @@ theorem oscFactor_eq_conj (α : ℤ → ℂ) (s : ℤ) (i : ℕ) {ζ : ℂ} (hζ
     simp [nlftFactor, dg] <;> field_simp
 
 /-- **Shift.** On the circle, `G_{[s,s+n)}(ζ) = D (nlft β n ζ)ᴴ D⁻¹` with `β_j = α_{s+j}` and
-`D = diag(−ζ^{s+1}, 1)`. -/
+`D = diag(−ζ^s, 1)`. -/
 theorem oscProd_eq_conj (α : ℤ → ℂ) (s : ℤ) (n : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     oscProd α s (s + n) ζ =
-      dg (-(ζ ^ (s + 1))) * (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ (s + 1)))⁻¹ := by
+      dg (-(ζ ^ s)) * (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ s))⁻¹ := by
   have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hζ
-  have hp : -(ζ ^ (s + 1)) ≠ 0 := neg_ne_zero.2 (zpow_ne_zero _ hζ0)
+  have hp : -(ζ ^ s) ≠ 0 := neg_ne_zero.2 (zpow_ne_zero _ hζ0)
   induction n with
   | zero =>
     simp only [Nat.cast_zero, add_zero, oscProd_self, nlft_zero', Matrix.conjTranspose_one,
       mul_one, dg_mul_dg_inv hp]
   | succ n ih =>
     rw [oscProd_succ, ih, oscFactor_eq_conj α s n hζ, conjTranspose_nlft_succ _ n hζ]
-    calc dg (-(ζ ^ (s + 1))) * nlftFactor (fun j : ℕ => α (s + j)) n ζ * dg (-(ζ ^ (s + 1)))⁻¹ *
-          (dg (-(ζ ^ (s + 1))) * (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ (s + 1)))⁻¹)
-        = dg (-(ζ ^ (s + 1))) * nlftFactor (fun j : ℕ => α (s + j)) n ζ *
-            (dg (-(ζ ^ (s + 1)))⁻¹ * dg (-(ζ ^ (s + 1)))) *
-            (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ (s + 1)))⁻¹ := by
+    calc dg (-(ζ ^ s)) * nlftFactor (fun j : ℕ => α (s + j)) n ζ * dg (-(ζ ^ s))⁻¹ *
+          (dg (-(ζ ^ s)) * (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ s))⁻¹)
+        = dg (-(ζ ^ s)) * nlftFactor (fun j : ℕ => α (s + j)) n ζ *
+            (dg (-(ζ ^ s))⁻¹ * dg (-(ζ ^ s))) *
+            (nlft (fun j : ℕ => α (s + j)) n ζ)ᴴ * dg (-(ζ ^ s))⁻¹ := by
           simp only [Matrix.mul_assoc]
       _ = _ := by rw [dg_inv_mul_dg hp, Matrix.mul_one]; simp only [Matrix.mul_assoc]
 
@@ -152,50 +152,65 @@ theorem oscProd_eq_conj (α : ℤ → ℂ) (s : ℤ) (n : ℕ) {ζ : ℂ} (hζ :
 theorem norm_oscProd_apply (α : ℤ → ℂ) (s : ℤ) (n : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
     ‖oscProd α s (s + n) ζ 0 0‖ = ‖nlft (fun j : ℕ => α (s + j)) n ζ 0 0‖ := by
   have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hζ
-  have hp : -(ζ ^ (s + 1)) ≠ 0 := neg_ne_zero.2 (zpow_ne_zero _ hζ0)
+  have hp : -(ζ ^ s) ≠ 0 := neg_ne_zero.2 (zpow_ne_zero _ hζ0)
   rw [oscProd_eq_conj α s n hζ, dg_conj_apply hp, Matrix.conjTranspose_apply, norm_star]
 
 /-! ### Reflection: Lemma 11.5 -/
 
 theorem oscFactor_neg_eq (α : ℤ → ℂ) (l : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
-    oscFactor α (-((l : ℤ) + 1)) ζ = dg (-1) * nlftFactor (seqL α) l (conj ζ) * dg (-1) := by
+    oscFactor α (-((l : ℤ) + 1)) ζ =
+      dg (-ζ⁻¹) * nlftFactor (seqL α) l (conj ζ) * dg (-ζ⁻¹)⁻¹ := by
   have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hζ
   have hc : conj ζ = ζ⁻¹ := (Complex.inv_eq_conj hζ).symm
+  have h1 : ζ ^ (-((l : ℤ) + 1)) = (ζ ^ l * ζ)⁻¹ := by
+    rw [zpow_neg, ← pow_succ]; norm_cast
+  have h2 : ζ ^ (-(-((l : ℤ) + 1))) = ζ ^ l * ζ := by
+    rw [neg_neg, ← pow_succ]; norm_cast
+  have e : oscFactor α (-((l : ℤ) + 1)) ζ = ((rho (α (-((l : ℤ) + 1))) : ℂ)⁻¹) •
+      !![1, -(α (-((l : ℤ) + 1)) * (ζ ^ l * ζ)⁻¹);
+        -(starRingEnd ℂ (α (-((l : ℤ) + 1))) * (ζ ^ l * ζ)), 1] := by
+    rw [oscFactor, h1, h2]
+  rw [e]
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [oscFactor, nlftFactor, seqL, dg, Matrix.mul_apply, Fin.sum_univ_two, hc, inv_pow]
+    simp [nlftFactor, seqL, dg, Matrix.mul_apply, Fin.sum_univ_two, hc, inv_pow] <;> field_simp
 
-/-- **Lemma 11.5.** On the circle, `G_{[−i,0)}(ζ) = E (nlft γ i ζ̄) E` with `γ_l = α_{−1−l}`
-and `E = diag(−1, 1)`. -/
+/-- **Lemma 11.5.** On the circle, `G_{[−i,0)}(ζ) = E (nlft γ i ζ̄) E⁻¹` with `γ_l = α_{−1−l}`
+and `E = diag(−ζ̄, 1)`. -/
 theorem oscProd_neg_eq (α : ℤ → ℂ) (i : ℕ) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
-    oscProd α (-(i : ℤ)) 0 ζ = dg (-1) * nlft (seqL α) i (conj ζ) * dg (-1) := by
+    oscProd α (-(i : ℤ)) 0 ζ = dg (-ζ⁻¹) * nlft (seqL α) i (conj ζ) * dg (-ζ⁻¹)⁻¹ := by
+  have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hζ
+  have hp : -ζ⁻¹ ≠ 0 := neg_ne_zero.2 (inv_ne_zero hζ0)
   induction i with
-  | zero => simp [oscProd_self, nlft_zero', dg_neg_one_mul_self]
+  | zero =>
+    simp only [Nat.cast_zero, neg_zero, oscProd_self, nlft_zero', Matrix.mul_one,
+      dg_mul_dg_inv hp]
   | succ i ih =>
     rw [oscProd_neg_succ, ih, oscFactor_neg_eq α i hζ, nlft_succ']
-    calc dg (-1) * nlft (seqL α) i (conj ζ) * dg (-1) *
-          (dg (-1) * nlftFactor (seqL α) i (conj ζ) * dg (-1))
-        = dg (-1) * nlft (seqL α) i (conj ζ) * (dg (-1) * dg (-1)) *
-            nlftFactor (seqL α) i (conj ζ) * dg (-1) := by simp only [Matrix.mul_assoc]
-      _ = _ := by rw [dg_neg_one_mul_self, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+    calc dg (-ζ⁻¹) * nlft (seqL α) i (conj ζ) * dg (-ζ⁻¹)⁻¹ *
+          (dg (-ζ⁻¹) * nlftFactor (seqL α) i (conj ζ) * dg (-ζ⁻¹)⁻¹)
+        = dg (-ζ⁻¹) * nlft (seqL α) i (conj ζ) * (dg (-ζ⁻¹)⁻¹ * dg (-ζ⁻¹)) *
+            nlftFactor (seqL α) i (conj ζ) * dg (-ζ⁻¹)⁻¹ := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [dg_inv_mul_dg hp, Matrix.mul_one]; simp only [Matrix.mul_assoc]
 
-/-- The upper left entry of the inverse of `E A E`, for `A` preserving `J`, is `conj A₀₀`. -/
-theorem inv_conj_apply {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : Aᴴ * signJ * A = signJ) :
-    (dg (-1) * A * dg (-1))⁻¹ 0 0 = conj (A 0 0) := by
+/-- The upper left entry of the inverse of `D A D⁻¹`, for `A` preserving `J` and
+`D = diag(p, 1)`, is `conj A₀₀`. -/
+theorem inv_conj_apply {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : Aᴴ * signJ * A = signJ) {p : ℂ}
+    (hp : p ≠ 0) : (dg p * A * dg p⁻¹)⁻¹ 0 0 = conj (A 0 0) := by
   have hJ : signJ * signJ = 1 := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [signJ]
-  have hinv : (dg (-1) * A * dg (-1))⁻¹ = dg (-1) * signJ * Aᴴ * signJ * dg (-1) := by
+  have hinv : (dg p * A * dg p⁻¹)⁻¹ = dg p * signJ * Aᴴ * signJ * dg p⁻¹ := by
     refine Matrix.inv_eq_left_inv ?_
-    calc dg (-1) * signJ * Aᴴ * signJ * dg (-1) * (dg (-1) * A * dg (-1))
-        = dg (-1) * signJ * (Aᴴ * signJ * A) * dg (-1) := by
-          simp only [Matrix.mul_assoc, ← Matrix.mul_assoc (dg (-1)) (dg (-1)),
-            dg_neg_one_mul_self, Matrix.one_mul]
+    calc dg p * signJ * Aᴴ * signJ * dg p⁻¹ * (dg p * A * dg p⁻¹)
+        = dg p * signJ * (Aᴴ * signJ * A) * dg p⁻¹ := by
+          simp only [Matrix.mul_assoc, ← Matrix.mul_assoc (dg p⁻¹) (dg p),
+            dg_inv_mul_dg hp, Matrix.one_mul]
       _ = 1 := by
-          rw [hA, Matrix.mul_assoc (dg (-1)) signJ signJ, hJ, Matrix.mul_one,
-            dg_neg_one_mul_self]
+          rw [hA, Matrix.mul_assoc (dg p) signJ signJ, hJ, Matrix.mul_one, dg_mul_dg_inv hp]
   rw [hinv]
   simp only [Matrix.mul_apply, Fin.sum_univ_two]
   simp [dg, signJ]
+  field_simp
 
 /-! ### Heights on the circle -/
 
@@ -232,7 +247,8 @@ theorem log_latticeEvolution_neg (α : ℤ → ℂ) (hα : ∀ k, ‖α k‖ < 1
   have hA := nlft_signJ (α := seqL α) i (fun l _ => hα _) (ζ := conj (circ x))
     (by rw [RCLike.norm_conj, norm_circ])
   simp only [latticeEvolution, hneg, ↓reduceIte]
-  rw [oscProd_neg_eq α i (norm_circ x), inv_conj_apply hA,
+  have hp : -(circ x)⁻¹ ≠ 0 := neg_ne_zero.2 (inv_ne_zero (by simp [circ]))
+  rw [oscProd_neg_eq α i (norm_circ x), inv_conj_apply hA hp,
     RCLike.norm_conj, log_norm_eq_half, height, circ_neg]
 
 /-! ### Energies -/

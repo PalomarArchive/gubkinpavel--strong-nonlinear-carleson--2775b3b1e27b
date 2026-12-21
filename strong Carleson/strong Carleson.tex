@@ -169,13 +169,13 @@ We write $\T=\R/\Z$ as $[0,1)$ with addition modulo $1$, and denote its normaliz
 \]
 and write $\En=\En_{\Z}$ for the sum of the energies over all sites. For integers $s\le t$ and $|z|=1$ define the oscillating product
 \begin{equation}\label{e1.4}
-G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix}=\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\ \ol{b_{[s,t)}(z)}&\ol{a_{[s,t)}(z)}\end{pmatrix},
+G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k}\\-\ol{\alpha_k}z^{-k}&1\end{pmatrix}=\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\ \ol{b_{[s,t)}(z)}&\ol{a_{[s,t)}(z)}\end{pmatrix},
 \end{equation}
 with $G_{[s,s)}=\Id$. Larger indices appear on the left, so that $G_{[s,u)}=G_{[t,u)}G_{[s,t)}$ for $s\le t\le u$, as on the line. Each factor has determinant one and the conjugation symmetry of $\SU$, so the product has the displayed form and $|a_{[s,t)}|^2-|b_{[s,t)}|^2=1$. Section~\ref{s12} shows how \eqref{e1.4} arises from \eqref{e1.1} by a mesh approximation. The discrete Plancherel identity reads
 \begin{equation}\label{e1.5}
 \int_{\T}\log|a_{[s,t)}(e(x))|\,dm(x)=\tfrac12\En_{[s,t)}
 \end{equation}
-(Section~\ref{s3}). For small parameters, $b_{[0,n)}(z)=-\sum_{k<n}\alpha_kz^{k+1}$ up to terms of third order, and $2\log|a_{[0,n)}|=\log(1+|b_{[0,n)}|^2)$. So $\log|a_{[0,n)}|$ is a nonlinear counterpart of the squared modulus of a partial Fourier sum, and \eqref{e1.5} is the counterpart of Parseval's identity.
+(Section~\ref{s3}). For small parameters, $b_{[0,n)}(z)=-\sum_{k<n}\alpha_kz^{k}$ up to terms of third order, and $2\log|a_{[0,n)}|=\log(1+|b_{[0,n)}|^2)$. So $\log|a_{[0,n)}|$ is a nonlinear counterpart of the squared modulus of a partial Fourier sum, and \eqref{e1.5} is the counterpart of Parseval's identity.
 
 \begin{theorem}\label{t1.2}
 There is an absolute constant $C$ such that for every sequence $\alpha=(\alpha_k)_{k\in\Z}$ in $\D$ with $\En<\infty$,
@@ -518,9 +518,9 @@ For $z\in\ol{\D}$ and a site $j$ let
 \[
 T_j(z)=\rho_j^{-1}\begin{pmatrix}1&-\alpha_jz\\-\ol{\alpha_j}&z\end{pmatrix},\qquad T_I(z)=\prod_{j\in I}{}^{\leftarrow}T_j(z),
 \]
-with larger indices on the left and $T_\emptyset=\Id$. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(1,z)$. Then $T_j(z)=T_j(1)Q(z)$, and for $|\zeta|=1$ the matrix $Q(\zeta)^{-j-1}T_j(1)Q(\zeta)^{j+1}$ is exactly the $j$th factor of \eqref{e1.4}. Moving each diagonal factor to the left gives
+with larger indices on the left and $T_\emptyset=\Id$. The symbol $I$ denotes an integer interval of factor indices. Its endpoints $a,b$ are indices of \emph{cuts} between factors, $0\le a\le b\le N$. Set $Q(z)=\diag(1,z)$. Then $T_j(z)=T_j(1)Q(z)$, and for $|\zeta|=1$ the matrix $Q(\zeta)^{-j}T_j(1)Q(\zeta)^{j}$ is exactly the $j$th factor of \eqref{e1.4}. Moving each diagonal factor to the left gives
 \begin{equation}\label{e3.1}
-T_{[a,b)}(\zeta)=Q(\zeta)^b\,G_{[a,b)}(\zeta)\,Q(\zeta)^{-a},\qquad\zeta\in\T.
+T_{[a,b)}(\zeta)=Q(\zeta)^{b-1}\,G_{[a,b)}(\zeta)\,Q(\zeta)^{1-a},\qquad\zeta\in\T.
 \end{equation}
 
 For the proofs it is convenient to reflect the transfers. Define the entries $A_I,B_I,C_I,D_I$ by
@@ -533,7 +533,7 @@ W_j(z)=\rho_j^{-1}\begin{pmatrix}z&\alpha_j\\ z\ol{\alpha_j}&1\end{pmatrix},\qqu
 \end{equation}
 with factors in increasing order from left to right. The entries of $W_I$ are polynomials in $z$. By \eqref{e3.1}, on $\T$
 \begin{equation}\label{e3.3}
-A_{[0,n)}=\zeta^n\,\ol{a_{[0,n)}},\qquad B_{[0,n)}=-\ol\zeta\,b_{[0,n)},\qquad C_{[0,n)}=-\zeta^{n+1}\,\ol{b_{[0,n)}},\qquad D_{[0,n)}=a_{[0,n)}.
+A_{[0,n)}=\zeta^n\,\ol{a_{[0,n)}},\qquad B_{[0,n)}=-b_{[0,n)},\qquad C_{[0,n)}=-\zeta^{n}\,\ol{b_{[0,n)}},\qquad D_{[0,n)}=a_{[0,n)}.
 \end{equation}
 For a general block $I$, \eqref{e3.1} shows that on $\T$ the entries of $T_I$ and $G_I$ differ by unimodular factors. Since $G_I\in\SU$, we get $|D_I|=|a_I|$ and $|B_I|=|C_I|=|b_I|$ there, and
 \begin{equation}\label{e3.4}
@@ -1673,7 +1673,7 @@ Let $L\ge0$ and $\alpha_k\in\D$ for $-L\le k<0$, and put $\beta_l=\alpha_{-1-l}$
 \end{lemma}
 
 \begin{proof}
-Fix $\zeta$ with $|\zeta|=1$, put $\omega=\ol\zeta$ and $D=\diag(\omega,1)$, and let $M^\beta_l$ be the factors of \eqref{e1.4} formed with $\beta$. For $0\le l<i$ the off-diagonal entries of $M_{-1-l}(\zeta)$ are $-\rho_{-1-l}^{-1}\alpha_{-1-l}\zeta^{-l}=-\rho_{-1-l}^{-1}\beta_l\,\omega^{l}$ and $-\rho_{-1-l}^{-1}\ol{\beta_l}\,\omega^{-l}$. Conjugation by $D$ multiplies the upper right entry by $\omega$ and the lower left entry by $\omega^{-1}$. Hence
+Fix $\zeta$ with $|\zeta|=1$, put $\omega=\ol\zeta$ and $D=\diag(\zeta,1)$, and let $M^\beta_l$ be the factors of \eqref{e1.4} formed with $\beta$. For $0\le l<i$ the off-diagonal entries of $M_{-1-l}(\zeta)$ are $-\rho_{-1-l}^{-1}\alpha_{-1-l}\zeta^{-1-l}=-\rho_{-1-l}^{-1}\beta_l\,\omega^{l+1}$ and $-\rho_{-1-l}^{-1}\ol{\beta_l}\,\omega^{-l-1}$. Conjugation by $D$ multiplies the upper right entry by $\zeta=\omega^{-1}$ and the lower left entry by $\omega$. Hence
 \[
 DM_{-1-l}(\zeta)D^{-1}=M^\beta_l(\omega),\qquad 0\le l<i.
 \]
@@ -1732,9 +1732,9 @@ Then we deduce \eqref{e1.2} with the constant $4\pi C$ in place of $C$, that is,
 \]
 because $2\log\cosh t\le t^2$ (compare the derivatives) and by the Cauchy--Schwarz inequality.
 
-\emph{Step 2. The mesh equation is a product.} On each mesh cell $[k\tau,(k+1)\tau)$ replace $F$ by its average $c_k/\tau$ and freeze the phase at the right endpoint $u=(k+1)\tau$. Denote the resulting generator and solution by $\cW_\tau$ and $Y_\tau$, and let $a^\tau(u,\xi)$ be the upper left entry of $Y_\tau(u,\xi)$. Put $z=e^{2\ii\xi\tau}$. On the cell, $\tau\cW_\tau=X(c_kz^{k+1})$ is constant, and $X(c)^2=|c|^2\Id$, so for $c_k\ne0$
+\emph{Step 2. The mesh equation is a product.} On each mesh cell $[k\tau,(k+1)\tau)$ replace $F$ by its average $c_k/\tau$ and freeze the phase at the left endpoint $u=k\tau$. Denote the resulting generator and solution by $\cW_\tau$ and $Y_\tau$, and let $a^\tau(u,\xi)$ be the upper left entry of $Y_\tau(u,\xi)$. Put $z=e^{2\ii\xi\tau}$. On the cell, $\tau\cW_\tau=X(c_kz^{k})$ is constant, and $X(c)^2=|c|^2\Id$, so for $c_k\ne0$
 \[
-\exp\bigl(X(c_kz^{k+1})\bigr)=\cosh|c_k|\,\Id+\sinh|c_k|\,X\Bigl(\frac{c_k}{|c_k|}z^{k+1}\Bigr)=\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\-\ol{\alpha_k}z^{-k-1}&1\end{pmatrix},
+\exp\bigl(X(c_kz^{k})\bigr)=\cosh|c_k|\,\Id+\sinh|c_k|\,X\Bigl(\frac{c_k}{|c_k|}z^{k}\Bigr)=\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k}\\-\ol{\alpha_k}z^{-k}&1\end{pmatrix},
 \]
 which is the factor with index $k$ in \eqref{e1.4}; for $c_k=0$ both sides equal $\Id$. In the differential equation later cells act from the left, as in \eqref{e1.4}, so $Y_\tau(n\tau,\xi)=G_{[0,n)}(z)$ and $a^\tau(n\tau,\xi)=a_{[0,n)}(z)$ for $0\le n\le N$. Write $z=e(x)$ with $x=\xi\tau/\pi$ modulo $1$. As $\xi$ runs over one period $(-\pi/(2\tau),\pi/(2\tau)]$, the point $x$ runs once over $\T$ and $dm(x)=(\tau/\pi)\,d\xi$. Estimate \eqref{e11.12} for the parameters of Step~1, extended by zero outside $[0,N)$, and Step~1 give
 \begin{equation}\label{e12.3}

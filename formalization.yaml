@@ -41,8 +41,13 @@ sources:
       both theorems were stated with the supremum over all intervals s < t, as in the
       companion paper; the new Lemma 11.6 (|a(AB)| <= max(|a_A|,|a_B|)^4 in SU(1,1))
       reduces them to the estimates with one endpoint at 0, with the constants 4C and
-      4 pi C. SHA-256
-      2ee2cf2c6aea135666b115f374297a3560e1bf2f8dcff9a82b935cfaf9d5c043.
+      4 pi C. On 21 December 2026 the factor with index k of (1.4) was changed
+      from rho_k^{-1} [[1, -alpha_k z^{k+1}], [-conj alpha_k z^{-k-1}, 1]] to
+      rho_k^{-1} [[1, -alpha_k z^k], [-conj alpha_k z^{-k}, 1]] (conjugation by
+      diag(z, 1), which does not change a_{[s,t)}); (3.1), (3.3), the proof of
+      Lemma 11.5 and the mesh of Section 12 (phase frozen at the left endpoint of each
+      cell) were adjusted. SHA-256
+      f04bb2498d0e1596e4f352b296c516858902eea271fb963e32ca06e1e9af176a.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
@@ -95,10 +100,9 @@ fidelity:
     one-sided products prod_{j<n} rho_j^{-1} [[1, alpha_j z^j], [conj alpha_j z^{-j}, 1]]
     with factors in increasing order and heights log |a|^2 (the convention of the
     previous version); StrongCarleson/LatticeBridge.lean shows that conjugation by
-    diag(-zeta^{s+1}, 1) and the adjoint turn them into the products (1.4), and
-    proves the reflection Lemma 11.5 with diag(-1, 1). The mesh approximation of
-    Section 12 freezes the phase at the left endpoint of each cell; the source
-    freezes it at the right endpoint. Neither change affects a statement.
+    diag(-zeta^s, 1) and the adjoint turn them into the products (1.4), and
+    proves the reflection Lemma 11.5 with diag(-conj zeta, 1). This change does not
+    affect a statement.
     The modules in WeakCarleson are copied unchanged from
     the project "weak nonlinear Carleson" (repository gubkinpavel/weak-nonlinear-carleson).
     The proofs follow the manuscript with these changes, none of which affects a

@@ -37,10 +37,10 @@ abbrev circ (x : UnitAddCircle) : ℂ := ((AddCircle.toCircle x : Circle) : ℂ)
 /-- `ρ = √(1 − |a|²)` for a parameter `a` in the unit disk. -/
 def rho (a : ℂ) : ℝ := Real.sqrt (1 - ‖a‖ ^ 2)
 
-/-- The factor with index `k` of (1.4): `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−conj α_k · z^{−k−1}, 1]]`. -/
+/-- The factor with index `k` of (1.4): `ρ_k⁻¹ [[1, −α_k z^k], [−conj α_k · z^{−k}, 1]]`. -/
 def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((rho (α k) : ℂ)⁻¹) •
-    !![1, -(α k * z ^ (k + 1)); -(starRingEnd ℂ (α k) * z ^ (-(k + 1))), 1]
+    !![1, -(α k * z ^ k); -(starRingEnd ℂ (α k) * z ^ (-k)), 1]
 
 /-- The oscillating product `G_{[s,t)}(z)` of (1.4): the factors with indices `s, …, t − 1`,
 larger indices on the left. The empty product (`t ≤ s`) is the identity. -/

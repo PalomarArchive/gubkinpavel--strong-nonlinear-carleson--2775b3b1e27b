@@ -162,10 +162,10 @@ theorem oscFactor_signJ {α : ℤ → ℂ} (hα : ∀ k, ‖α k‖ < 1) {ζ : �
     (oscFactor α k ζ)ᴴ * signJ * oscFactor α k ζ = signJ := by
   have h := oscFactor_eq_conj α k 0 hζ
   simp only [Nat.cast_zero, add_zero] at h
-  have hq : ‖-(ζ ^ (k + 1))‖ = 1 := by rw [norm_neg, norm_zpow, hζ, one_zpow]
+  have hq : ‖-(ζ ^ k)‖ = 1 := by rw [norm_neg, norm_zpow, hζ, one_zpow]
   have hβ : ‖(fun j : ℕ => α (k + j)) 0‖ < 1 := by simpa using hα k
   have hN := nlftFactor_signJ (α := fun j : ℕ => α (k + j)) (j := 0) hβ hζ
-  have hq' : ‖(-(ζ ^ (k + 1)))⁻¹‖ = 1 := by rw [norm_inv, hq, inv_one]
+  have hq' : ‖(-(ζ ^ k))⁻¹‖ = 1 := by rw [norm_inv, hq, inv_one]
   rw [h]
   exact signJ_mul (signJ_mul (dg_signJ hq) hN) (dg_signJ hq')
 

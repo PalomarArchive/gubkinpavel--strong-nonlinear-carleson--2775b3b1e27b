@@ -21,7 +21,7 @@ This is Theorem 1.1 of the manuscript. The supremum is over all bounded truncati
 The formalization also covers the discrete estimate on the integers, from which the continuous one is derived. Let $`\alpha=(\alpha_k)_{k\in ℤ}`$ with $`\alpha_k\in 𝔻`$, $`\rho_k=(1-|\alpha_k|^2)^{1/2}`$ and $`\mathcal E_I=-2\sum_{k\in I}\log\rho_k`$. For integers $`s\le t`$ and $`|z|=1`$ let
 
 ```math
-G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k+1}\\ -\bar\alpha_kz^{-k-1}&1\end{pmatrix},
+G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}\begin{pmatrix}1&-\alpha_kz^{k}\\ -\bar\alpha_kz^{-k}&1\end{pmatrix},
 ```
 
 with larger indices on the left, and let $`a_{[s,t)}`$ be its upper left entry. With $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$, Theorem 1.2 states that for every such sequence with $`\mathcal E=\mathcal E_ℤ\lt\infty`$, whose support may be infinite in both directions,
