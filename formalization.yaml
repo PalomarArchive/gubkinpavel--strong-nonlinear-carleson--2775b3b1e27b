@@ -47,7 +47,7 @@ sources:
       diag(z, 1), which does not change a_{[s,t)}); (3.1), (3.3), the proof of
       Lemma 11.5 and the mesh of Section 12 (phase frozen at the left endpoint of each
       cell) were adjusted. SHA-256
-      f04bb2498d0e1596e4f352b296c516858902eea271fb963e32ca06e1e9af176a.
+      d7bbc5f52224271dd1f4ef73aa6f2ce161879a73f443118cd507160d93452ae4.
       The author field is blank. The manuscript was written by AI; its results were
       obtained by Sergey Denisov through interaction with AI models.
     license: "unknown"
