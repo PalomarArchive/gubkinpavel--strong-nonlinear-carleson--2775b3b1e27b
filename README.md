@@ -1,6 +1,6 @@
 # The proof of the strong nonlinear Carleson conjecture
 
-This is a Lean 4 formalization of the strong $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
+This is a Lean 4 formalization of the proof of the strong $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
 
 For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`F\in L^2(ℝ)`$, a bounded interval $`[s,t)`$ and $`\xi\in ℝ`$, let $`G_{[s,t)}(\xi)`$ be the transfer over $`[s,t)`$, the value at $`t`$ of the solution of
 
