@@ -9,8 +9,8 @@ project:
     discrete counterpart (Theorem 1.2, estimate (1.6)), both with the supremum of
     log |a_{[s,t)}| over all s < t.
     All statements of Challenge are proved in Solution.
-  authors: ["Pavel Gubkin"]
-  responsible_maintainers: ["Pavel Gubkin"]
+  authors: ["Pavel Gubkin", "Sergey Denisov"]
+  responsible_maintainers: ["Pavel Gubkin", "Sergey Denisov"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CA"]
@@ -128,7 +128,7 @@ review:
     (scripts/verify-comparator.sh) accepts Solution against Challenge with the con-ron,
     nanoda and default Lean kernels. No human mathematical review of the formal
     statements is documented yet; the checklist for it is blueprint/review-checklist.md.
-    The repository licence is Apache-2.0 (root LICENSE); the maintainer is Pavel Gubkin.
+    The repository licence is Apache-2.0 (root LICENSE); the maintainers are Pavel Gubkin and Sergey Denisov.
     The manuscript source file keeps its own (unknown) licence.
 alignment:
   namespace: "StrongCarleson"
