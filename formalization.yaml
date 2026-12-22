@@ -15,39 +15,28 @@ classification:
   msc2020: ["42A20", "42C05"]
 sources:
   - title: "The strong nonlinear Carleson conjecture holds"
-    type: "research draft"
-    location: "strong Carleson/strong Carleson.tex"
+    type: "paper"
+    id: "strong Carleson/strong Carleson.tex"
+    location: "Theorems 1.1 and 1.2 and estimate (1.3)"
     relationship: "formalizes"
     note: >-
-      Research draft dated 14 December 2026 (originally NLFT-Part-3.tex, title "The
-      theory of NLFT: Part III, maximal bounds"), version of 20 December 2026.
-      Everything that is not formalized was removed (the weak-type bound, the
-      Carleson-Hunt corollary, Schur convergence and orthogonal polynomials,
-      symmetric truncations, the Bessonov-Denisov interpretation, the linear
-      dictionary and the open problems). Theorem 1.1 is now the estimate with the
-      supremum of log |a_{[s,t)}(xi)| over all bounded intervals [s,t); the former
-      one-sided estimates are (12.1) and (12.2). Theorem 1.2
-      (formerly Theorem 1.3) is two-sided, with the reflection Lemma 11.5. The whole
-      manuscript was rewritten in the notation of the companion paper on the weak
-      estimate (X(c), xi, the circle R/Z with e(x), the energy
-      E_I = -2 sum log rho_k, log|a| instead of log|a|^2, the oscillating product (1.4)
-      with larger indices on the left). The moment estimate was then dropped from
-      Theorem 1.2, and on 20 December 2026 the proof was specialized to p = 1: the
-      intermediate estimates are stated with the energy E instead of the p-th
-      moment, the constants are absolute, and (11.11) is the bound
-      int H^* dm <= C_12 E. Theorem statements and numbering did not change. Finally
-      both theorems were stated with the supremum over all intervals s < t, as in the
-      companion paper; the new Lemma 11.6 (|a(AB)| <= max(|a_A|,|a_B|)^4 in SU(1,1))
-      reduces them to the estimates with one endpoint at 0, with the constants 4C and
-      4 pi C. On 21 December 2026 the factor with index k of (1.4) was changed
-      from rho_k^{-1} [[1, -alpha_k z^{k+1}], [-conj alpha_k z^{-k-1}, 1]] to
-      rho_k^{-1} [[1, -alpha_k z^k], [-conj alpha_k z^{-k}, 1]] (conjugation by
-      diag(z, 1), which does not change a_{[s,t)}); (3.1), (3.3), the proof of
-      Lemma 11.5 and the mesh of Section 12 (phase frozen at the left endpoint of each
-      cell) were adjusted. SHA-256
-      d7bbc5f52224271dd1f4ef73aa6f2ce161879a73f443118cd507160d93452ae4.
-      The author field is blank. The manuscript was written by AI; its results were
-      obtained by Sergey Denisov through interaction with AI models. Sergey Denisov and
+      Unpublished research draft, bundled with the repository: the TeX source
+      strong Carleson/strong Carleson.tex (version of 21 December 2026, SHA-256
+      d7bbc5f52224271dd1f4ef73aa6f2ce161879a73f443118cd507160d93452ae4) and its
+      PDF strong Carleson/strong Carleson.pdf. It derives from the draft "The theory
+      of NLFT: Part III, maximal bounds" of 14 December 2026, revised between 19 and
+      21 December 2026. The revision removed everything that is not formalized (the
+      weak-type bound, the Carleson-Hunt corollary, Schur convergence and orthogonal
+      polynomials, symmetric truncations, the Bessonov-Denisov interpretation, the
+      linear dictionary and the open problems), rewrote the manuscript in the
+      notation of the companion paper on the weak estimate, dropped the moment
+      estimate and specialized the proof to p = 1. It also changed the statements:
+      Theorems 1.1 and 1.2 now take the supremum of log |a_{[s,t)}| over all
+      intervals s < t, reduced to the one-sided estimates (12.1), (12.2) and (11.11)
+      by the reflection Lemma 11.5 and the new Lemma 11.6. The author field is
+      blank. The manuscript was written by AI (subsection "AI disclosure" of the
+      introduction); its results were obtained by Sergey Denisov through interaction
+      with AI models, and the revision was made with Claude Opus 5.5. Sergey Denisov and
       Pavel Gubkin, the copyright holders, license both the TeX source and its PDF
       (strong Carleson/strong Carleson.pdf) under Apache-2.0, the licence of the
       repository (root LICENSE and NOTICE), which permits verbatim redistribution.
@@ -56,7 +45,7 @@ sources:
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
     type: "paper"
     id: "arXiv:math/0205139"
-    location: "https://arxiv.org/abs/math/0205139"
+    location: "Conjecture 1.2"
     relationship: "background"
     note: >-
       Conjecture 1.2 of this paper was posed by Muscalu, Tao and Thiele and is not proved
@@ -76,16 +65,17 @@ status:
     support). The library also proves Lemma 11.6, the estimates for the evolution
     normalized at a point r (and at 0 on the lattice), the special case of
     sequences supported in [-M,N), identity (1.5), estimate (11.11)
-    for one-sided products, the one-sided estimates (12.1) and (12.2) and the
-    estimate for data normalized at minus infinity stated after Theorem 1.1 in the form
-    with log |a|^2. The manuscript contains no other results. All four
+    for one-sided products, the one-sided estimates (12.1) and (12.2) and, as a step
+    of the proof, an estimate with log |a|^2 for F vanishing to the left of a point x_0
+    and the solution with the value Id at x_0 (leftSupported_of_strongEstimate). The
+    manuscript states no other theorems. All four
     theorems are proved in Solution and listed in comparator.json, with only the
     axioms propext, Classical.choice and Quot.sound. The library and Solution
     contain no sorry; the proof stubs of Challenge are the only placeholders and
     are not counted below.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: "agent"
@@ -93,7 +83,14 @@ automation:
       framework: "Claude Code"
       tool_setup: "Lean and Mathlib via Lake in the local repository."
   spend_usd: "not tracked"
-  notes: "The user supplied the manuscript, the plan and the project instructions. Claude Fable 5.2 wrote and checked the Lean code; Claude Opus 5.5 prepared the repository and the README, restated the theorems after the revision of the manuscript and wrote the modules OneSidedDefs, LatticeBridge, Lattice and LineNormalized."
+  notes: >-
+    Pavel Gubkin supplied the manuscript, the plan and the project instructions.
+    Claude Fable 5.2 wrote most of the Lean library, the proof of Sections 3-12 of the
+    manuscript. Claude Opus 5.5 revised the manuscript (see the note on the source),
+    prepared the repository and the README, restated the theorems in Challenge after
+    the revision and wrote the modules OneSidedDefs, LatticeBridge, Lattice,
+    LineNormalized, LineTransfer, TwoParameter and MTTConjecture. Lean checks every
+    proof; no person has checked the formal statements (see review).
 fidelity:
   divergences: >-
     The circle is the additive unit circle with normalized Haar measure. Theorem
@@ -138,12 +135,14 @@ fidelity:
     transfers lie in SU(1,1) by the mesh limit (exists_mesh_limit), as in Step 3. The
     full list is in blueprint/gaps.md and in the decision log of PLAN.md.
 review:
-  status: "self-assessed"
+  status: "unchecked"
   notes: >-
-    Lean checks the full proofs of all statements in Challenge. Comparator
+    No person has reviewed the formal statements in Challenge against the manuscript;
+    the checklist prepared for such a review is blueprint/review-checklist.md. Lean
+    checks the full proofs of all statements in Challenge, and Comparator
     (scripts/verify-comparator.sh) accepts Solution against Challenge with the con-ron,
-    nanoda and default Lean kernels. No human mathematical review of the formal
-    statements is documented yet; the checklist for it is blueprint/review-checklist.md.
+    nanoda and default Lean kernels; these are machine checks of the proofs, not a
+    review of the statements.
     The repository licence is Apache-2.0 (root LICENSE); the maintainers are Pavel Gubkin and Sergey Denisov.
     The bundled manuscript, the TeX source strong Carleson/strong Carleson.tex and the PDF
     strong Carleson/strong Carleson.pdf, is also licensed under Apache-2.0 by its copyright
