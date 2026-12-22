@@ -12,7 +12,7 @@ project:
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CA"]
-  msc2020: ["42A20", "42C05", "68V15"]
+  msc2020: ["42A20", "42C05"]
 sources:
   - title: "The strong nonlinear Carleson conjecture holds"
     type: "research draft"
