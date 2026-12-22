@@ -7,7 +7,9 @@ project:
     Fourier transform on the real line, uniformly over all bounded truncation
     intervals (Theorem 1.1 of the source, estimate (1.2)), and of its two-sided
     discrete counterpart (Theorem 1.2, estimate (1.6)), both with the supremum of
-    log |a_{[s,t)}| over all s < t.
+    log |a_{[s,t)}| over all s < t, and of the consequence (1.3) of Theorem 1.1, which is
+    Conjecture 1.2 of Muscalu, Tao and Thiele for potentials vanishing to the left of a
+    point, with the evolution normalized at minus infinity.
     All statements of Challenge are proved in Solution.
   authors: ["Pavel Gubkin", "Sergey Denisov"]
   responsible_maintainers: ["Pavel Gubkin", "Sergey Denisov"]
@@ -57,18 +59,24 @@ sources:
     id: "arXiv:math/0205139"
     location: "https://arxiv.org/abs/math/0205139"
     relationship: "background"
-    note: "Conjecture 1.2 states the strong maximal estimate for the continuous model."
+    note: >-
+      Conjecture 1.2 states the strong maximal estimate for the continuous model, for
+      compactly supported locally integrable F and the evolution normalized by
+      G(-infinity) = Id. Theorem 1.1 of the source implies it for F in L^2 vanishing to the
+      left of a point (estimate (1.3)); this is StrongCarleson.mttConjecture in Challenge.
 status:
   scope: >-
     Challenge states the well-posedness of the transfers G_{[s,t)}(xi)
     (lineEvolution), Theorem 1.1 (estimate (1.2) with the supremum over s < t of
-    log |a_{[s,t)}(xi)|) and Theorem 1.2 (estimate (1.6) with the supremum over
+    log |a_{[s,t)}(xi)|), its consequence (1.3), Conjecture 1.2 of Muscalu, Tao and Thiele
+    for F vanishing to the left of a point (mttConjecture), and Theorem 1.2 (estimate (1.6) with the supremum over
     integers s < t, for two-sided sequences of finite energy with possibly infinite
     support). The library also proves Lemma 11.6, the estimates for the evolution
     normalized at a point r (and at 0 on the lattice), the special case of
     sequences supported in [-M,N), identity (1.5), estimate (11.11)
     for one-sided products, the one-sided estimates (12.1) and (12.2) and the
-    estimate for data normalized at minus infinity stated after Theorem 1.1. The manuscript contains no other results. All three
+    estimate for data normalized at minus infinity stated after Theorem 1.1 in the form
+    with log |a|^2. The manuscript contains no other results. All four
     theorems are proved in Solution and listed in comparator.json, with only the
     axioms propext, Classical.choice and Quot.sound. The library and Solution
     contain no sorry; the proof stubs of Challenge are the only placeholders and
@@ -94,7 +102,13 @@ fidelity:
     at s (the identity if no solution exists, which lineEvolution_wellPosed
     excludes for F integrable on bounded intervals). Theorem 1.1 is stated with its
     own existential constant; the source and the library take pi times the
-    constant of Theorem 1.2. The suprema of log |a_{[s,t)}| over s < t are taken in
+    constant of Theorem 1.2. Estimate (1.3) (mttConjecture) is stated in squared form,
+    int sup_t log |a(t,xi)| dxi <= C ||F||^2, which is the square of
+    ||sup_t sqrt(log |a(t,xi)|)||_{L^2} <= C^{1/2} ||F||_{L^2}; the evolution normalized at
+    minus infinity is a continuous solution of G(t) = Id + int_{(-infinity,t]} X(F e^{2i xi .}) G,
+    and the statement asserts that it exists. The hypothesis is F in L^2 vanishing almost
+    everywhere to the left of a point, as in the source; Muscalu, Tao and Thiele take F
+    compactly supported. The suprema of log |a_{[s,t)}| over s < t are taken in
     extended nonnegative reals; they are
     nonnegative since |a| >= 1. The proof of Sections 3-11 is formalized for the
     one-sided products prod_{j<n} rho_j^{-1} [[1, alpha_j z^j], [conj alpha_j z^{-j}, 1]]
@@ -148,3 +162,14 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
+    - source: "Estimate (1.3) after Theorem 1.1 (Conjecture 1.2 of Muscalu, Tao and Thiele)"
+      lean: "StrongCarleson.mttConjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution from Theorem 1.1; checked by Comparator."
+related_formalizations:
+  - id: "https://github.com/gubkinpavel/weak-nonlinear-carleson"
+    relationship: "builds-on"
+    note: >-
+      The library WeakCarleson holds ten modules copied unchanged from this project:
+      Poisson kernels, dyadic cells, the Poisson chain and the continuous evolution.

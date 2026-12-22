@@ -1,7 +1,7 @@
 module
 
 public import StrongCarleson.Defs
-public import StrongCarleson.TwoParameter
+public import StrongCarleson.MTTConjecture
 
 /-!
 # Solution
@@ -59,5 +59,23 @@ theorem lineMaximalEstimate :
           ENNReal.ofReal (Real.log ‖lineEvolution F s t ξ 0 0‖) ≤
         ENNReal.ofReal (C * ∫ t, ‖F t‖ ^ 2) := by
   exact lineIntervalEstimate'
+
+/-- **Conjecture 1.2 of Muscalu, Tao and Thiele**, estimate (1.3), a consequence of Theorem 1.1.
+Let `F ∈ L²(ℝ)` vanish to the left of a point. The evolution `G(t,ξ)` normalized by
+`G(−∞,ξ) = Id` is a continuous solution of `G(t) = Id + ∫_{(−∞,t]} X(F(v) e^{2iξv}) G(v) dv`.
+It exists, and if `a(t,ξ)` is its upper left entry, then
+`∫_ℝ sup_{t∈ℝ} log |a(t,ξ)| dξ ≤ C ‖F‖²_{L²(ℝ)}` with an absolute constant `C`. This is the square
+of `‖sup_t √(log |a(t,ξ)|)‖_{L²(dξ)} ≤ C^{1/2} ‖F‖_{L²(ℝ)}`, the form of Conjecture 1.2 in
+arXiv:math/0205139, where `F` is compactly supported. The supremum and the integral are taken
+in `ℝ≥0∞`. -/
+theorem mttConjecture :
+    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → (∃ R : ℝ, ∀ᵐ u ∂volume, u < R → F u = 0) →
+      (∀ ξ : ℝ, ∃ Y : ℝ → Matrix (Fin 2) (Fin 2) ℂ,
+          Continuous Y ∧ ∀ t, Y t = 1 + ∫ v in Set.Iic t, scatGen F ξ v * Y v) ∧
+      ∀ G : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℂ,
+        (∀ ξ, Continuous (G ξ) ∧ ∀ t, G ξ t = 1 + ∫ v in Set.Iic t, scatGen F ξ v * G ξ v) →
+        ∫⁻ ξ : ℝ, ⨆ t : ℝ, ENNReal.ofReal (Real.log ‖G ξ t 0 0‖) ≤
+          ENNReal.ofReal (C * ∫ t, ‖F t‖ ^ 2) := by
+  exact mttConjecture'
 
 end StrongCarleson

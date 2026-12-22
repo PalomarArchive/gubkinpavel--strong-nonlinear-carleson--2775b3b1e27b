@@ -4,7 +4,8 @@
   "theorem_names": [
     "StrongCarleson.latticeMaximalEstimate",
     "StrongCarleson.lineEvolution_wellPosed",
-    "StrongCarleson.lineMaximalEstimate"
+    "StrongCarleson.lineMaximalEstimate",
+    "StrongCarleson.mttConjecture"
   ],
   "definition_names": [],
   "permitted_axioms": [
