@@ -3,7 +3,7 @@ version: "v0.4"
 project:
   name: "The strong nonlinear Carleson conjecture holds"
   description: >-
-    Lean formalization of the strong L^2 maximal estimate for the SU(1,1) nonlinear
+    Lean formalization of the proof of the strong L^2 maximal estimate for the SU(1,1) nonlinear
     Fourier transform on the real line, uniformly over all bounded truncation intervals.
     For potentials whose support is bounded on the left, the formalization also derives
     Conjecture 1.2 in arXiv:math/0205139 by Muscalu, Tao and Thiele. The estimate is
