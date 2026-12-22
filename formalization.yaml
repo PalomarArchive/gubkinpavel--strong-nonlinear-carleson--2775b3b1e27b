@@ -47,8 +47,11 @@ sources:
       cell) were adjusted. SHA-256
       d7bbc5f52224271dd1f4ef73aa6f2ce161879a73f443118cd507160d93452ae4.
       The author field is blank. The manuscript was written by AI; its results were
-      obtained by Sergey Denisov through interaction with AI models.
-    license: "unknown"
+      obtained by Sergey Denisov through interaction with AI models. Sergey Denisov and
+      Pavel Gubkin, the copyright holders, license both the TeX source and its PDF
+      (strong Carleson/strong Carleson.pdf) under Apache-2.0, the licence of the
+      repository (root LICENSE and NOTICE), which permits verbatim redistribution.
+    license: "Apache-2.0"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
     type: "paper"
@@ -142,7 +145,10 @@ review:
     nanoda and default Lean kernels. No human mathematical review of the formal
     statements is documented yet; the checklist for it is blueprint/review-checklist.md.
     The repository licence is Apache-2.0 (root LICENSE); the maintainers are Pavel Gubkin and Sergey Denisov.
-    The manuscript source file keeps its own (unknown) licence.
+    The bundled manuscript, the TeX source strong Carleson/strong Carleson.tex and the PDF
+    strong Carleson/strong Carleson.pdf, is also licensed under Apache-2.0 by its copyright
+    holders Sergey Denisov and Pavel Gubkin (README, section Licence, and NOTICE); the
+    licence permits verbatim redistribution of both files.
 alignment:
   namespace: "StrongCarleson"
   statements:
