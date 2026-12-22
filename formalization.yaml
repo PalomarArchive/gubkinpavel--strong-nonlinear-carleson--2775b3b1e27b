@@ -56,10 +56,13 @@ sources:
     location: "https://arxiv.org/abs/math/0205139"
     relationship: "background"
     note: >-
-      Conjecture 1.2 states the strong maximal estimate for the continuous model, for
-      compactly supported locally integrable F and the evolution normalized by
-      G(-infinity) = Id. Theorem 1.1 of the source implies it for F in L^2 vanishing to the
-      left of a point (estimate (1.3)); this is StrongCarleson.mttConjecture in Challenge.
+      Conjecture 1.2 of this paper was posed by Muscalu, Tao and Thiele and is not proved
+      there. It states the strong maximal estimate for the continuous model, for compactly
+      supported locally integrable F and the evolution normalized by G(-infinity) = Id.
+      The proof formalized here is in the manuscript "The strong nonlinear Carleson
+      conjecture holds" (strong Carleson/strong Carleson.tex): its Theorem 1.1 implies
+      the conjecture for F in L^2 vanishing to the left of a point (estimate (1.3) of the
+      manuscript). This is StrongCarleson.mttConjecture in Challenge.
 status:
   scope: >-
     Challenge states the well-posedness of the transfers G_{[s,t)}(xi)
@@ -158,11 +161,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution; checked by Comparator."
-    - source: "Estimate (1.3) after Theorem 1.1 (Conjecture 1.2 of Muscalu, Tao and Thiele)"
+    - source: "Estimate (1.3) after Theorem 1.1 (the form of Conjecture 1.2 posed by Muscalu, Tao and Thiele)"
       lean: "StrongCarleson.mttConjecture"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution from Theorem 1.1; checked by Comparator."
+      note: "Proved in Solution from Theorem 1.1 of the manuscript; checked by Comparator."
 related_formalizations:
   - id: "https://github.com/gubkinpavel/weak-nonlinear-carleson"
     relationship: "builds-on"

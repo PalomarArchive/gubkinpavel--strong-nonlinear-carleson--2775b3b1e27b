@@ -14,7 +14,7 @@ and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute co
 \int_{ℝ}\sup_{s\lt t}\log|a_{[s,t)}(\xi)|\,d\xi\le C\|F\|_{L^2(ℝ)}^2 .
 ```
 
-This is Theorem 1.1 of the manuscript. It implies [Conjecture 1.2 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139) for potentials vanishing to the left of a point, with the evolution normalized at $`-\infty`$.
+This is Theorem 1.1 of the manuscript. It implies Conjecture 1.2, posed by Muscalu, Tao and Thiele in [arXiv:math/0205139](https://arxiv.org/abs/math/0205139), for potentials vanishing to the left of a point, with the evolution normalized at $`-\infty`$.
 
 The formalization also covers the discrete estimate on the integers, from which the continuous one is derived. Let $`\alpha=(\alpha_k)_{k\in ℤ}`$ with $`\alpha_k\in 𝔻`$, $`\rho_k=(1-|\alpha_k|^2)^{1/2}`$ and $`\mathcal E_I=-2\sum_{k\in I}\log\rho_k`$. For integers $`s\le t`$ and $`|z|=1`$ let
 
@@ -35,7 +35,7 @@ The source is the manuscript [The strong nonlinear Carleson conjecture holds](st
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
 | Theorem 1.1 | `lineMaximalEstimate`, with `lineEvolution_wellPosed` for the definition of the transfers |
-| Estimate (1.3), Conjecture 1.2 of Muscalu, Tao and Thiele | `mttConjecture` |
+| Estimate (1.3), the form of Conjecture 1.2 posed by Muscalu, Tao and Thiele | `mttConjecture` |
 | Theorem 1.2 | `latticeMaximalEstimate` |
 
 ## AI statement
